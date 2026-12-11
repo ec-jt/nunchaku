@@ -38,6 +38,8 @@ def main():
     frames = video_vae.decode(sample["video"])
     if frames.ndim == 5:
         frames = frames.flatten(0, 1)
+    if not torch.isfinite(frames).all():
+        raise RuntimeError("Non-finite decoded video")
     frames = (frames[: sample["frames"]].clamp(0, 1) * 255).round().to(torch.uint8).cpu()
     torch.cuda.synchronize()
     video_seconds = time.perf_counter() - start

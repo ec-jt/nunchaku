@@ -1,6 +1,6 @@
 """Experimental Ulysses-style token/head exchange for dense H3 attention.
 
-All ranks hold the same quantized weights. Linears operate on token shards;
+Ranks in each sequence group hold the same weights. Linears operate on token shards;
 two all-to-all exchanges distribute full sequences over disjoint heads.
 Padding is removed from attention keys/values so it cannot affect softmax.
 """
@@ -16,7 +16,8 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     import comfy.quant_ops
     from comfy.ldm.modules.attention import AttentionTensorContainer, optimized_attention
 
-    world = dist.get_world_size()
+    group = getattr(self, "sp_group", None)
+    world = dist.get_world_size(group)
     tokens, heads, dim = x.shape[0], self.heads, self.head_dim
     if heads % world:
         raise ValueError("The number of heads must be divisible by the world size")
@@ -34,7 +35,7 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     local_heads = heads // world
     send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4).contiguous()
     received = torch.empty_like(send)
-    dist.all_to_all_single(received, send)
+    dist.all_to_all_single(received, send, group=group)
     total = transformer_options["h3_sp_tokens"]
     gathered = received.reshape(world * tokens, 3, local_heads, dim)[:total]
     q, k, v = [AttentionTensorContainer(gathered[:, i].transpose(0, 1).unsqueeze(0)) for i in range(3)]
@@ -53,7 +54,7 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     send_back[:total].copy_(attended)
     send_back = send_back.reshape(world, tokens, local_heads, dim)
     received_back = torch.empty_like(send_back)
-    dist.all_to_all_single(received_back, send_back)
+    dist.all_to_all_single(received_back, send_back, group=group)
     output = received_back.permute(1, 0, 2, 3).reshape(tokens, heads * dim)
     return self.out_proj(output)
 
@@ -61,7 +62,8 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
 def parallel_blocks(self, h, t_emb, mod_segments, layout, transformer_options):
     from comfy.ldm.minimax.model import rope_rotation_table
 
-    world, rank = dist.get_world_size(), dist.get_rank()
+    group = getattr(self, "sp_group", None)
+    world, rank = dist.get_world_size(group), dist.get_rank(group)
     total = h.shape[0]
     chunk = math.ceil(total / world)
     start, stop = rank * chunk, min((rank + 1) * chunk, total)
@@ -88,15 +90,17 @@ def parallel_blocks(self, h, t_emb, mod_segments, layout, transformer_options):
         transformer_options["block_index"] = i
         local = block(local, t_emb, segments, local_rope, transformer_options=transformer_options)
     gathered = torch.empty(world * chunk, h.shape[-1], device=h.device, dtype=h.dtype)
-    dist.all_gather_into_tensor(gathered, local.contiguous())
+    dist.all_gather_into_tensor(gathered, local.contiguous(), group=group)
     return gathered[:total]
 
 
-def enable_sequence_parallel(model):
+def enable_sequence_parallel(model, group=None):
     if not dist.is_initialized():
         raise RuntimeError("Initialize torch.distributed before enabling sequence parallelism")
-    if 56 % dist.get_world_size():
-        raise ValueError("H3 supports world sizes dividing its 56 attention heads")
     for block in model.blocks:
+        if block.attn.heads % dist.get_world_size(group):
+            raise ValueError("Sequence parallel size must divide the local attention heads")
+        block.attn.sp_group = group
         block.attn.forward = types.MethodType(parallel_attention, block.attn)
+    model.sp_group = group
     model._run_blocks = types.MethodType(parallel_blocks, model)

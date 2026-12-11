@@ -25,12 +25,19 @@ def main():
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--case", required=True)
     p.add_argument("--quant-block")
+    p.add_argument("--tp-size", type=int, default=1)
+    p.add_argument("--diagnostics", action="store_true", help="Compare TP linears on identical captured inputs")
     p.add_argument("--benchmark-output", help="Write matched block timings and a short CUDA profile")
     args = p.parse_args()
     torch.set_num_threads(1)
     local_rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(local_rank)
     dist.init_process_group("nccl", device_id=torch.device("cuda", local_rank))
+    groups = None
+    if args.tp_size > 1:
+        from tensor_parallel import create_parallel_groups, shard_block
+
+        groups = create_parallel_groups(args.tp_size)
     sys.path.insert(0, args.comfy)
     import comfy.ops
     from comfy.ldm.minimax.model import DiTBlock
@@ -72,12 +79,26 @@ def main():
     block.cuda().eval().requires_grad_(False)
     block.mlp.forward = types.MethodType(eager_mlp, block.mlp)
     x, t, rope = [case[k].cuda() for k in ("x", "t_emb", "rope")]
+    captures, handles = {}, []
+    if args.diagnostics:
+
+        def capture(name):
+            def hook(module, inputs, output):
+                captures[name] = (inputs[0].cpu(), output.cpu())
+
+            return hook
+
+        for name in LINEARS:
+            handles.append(block.get_submodule(name).register_forward_hook(capture(name)))
     expected = block(x.clone(), t, case["segments"], rope)
-    world, rank = dist.get_world_size(), dist.get_rank()
+    for handle in handles:
+        handle.remove()
+    group = None if groups is None else groups.sp
+    world, rank = dist.get_world_size(group), dist.get_rank(group)
     serial_ms = []
     if args.benchmark_output:
         dist.barrier()
-        if rank == 0:
+        if dist.get_rank() == 0:
             for repeat in range(7):
                 torch.cuda.synchronize()
                 begin = time.perf_counter()
@@ -86,6 +107,27 @@ def main():
                 if repeat >= 2:
                     serial_ms.append((time.perf_counter() - begin) * 1000)
         dist.barrier()
+    if groups is not None:
+        shard_block(block, groups)
+        block.attn.sp_group = groups.sp
+        if args.diagnostics:
+            size, tr = groups.tp_size, groups.tp_rank
+            for name, (original_input, original_output) in captures.items():
+                # A short real-input token slice isolates TP arithmetic from SP/attention.
+                original_input, original_output = original_input[:1024].cuda(), original_output[:1024].cuda()
+                selected_input, selected_output = original_input, original_output
+                if name in ("attn.qkv_proj", "mlp.fc1"):
+                    slabs = 3 if name == "attn.qkv_proj" else 2
+                    selected_output = torch.cat(
+                        [part.chunk(size, -1)[tr] for part in original_output.chunk(slabs, -1)], -1
+                    )
+                else:
+                    selected_input = original_input.chunk(size, -1)[tr].contiguous()
+                actual_linear = block.get_submodule(name)(selected_input)
+                err = (actual_linear.float() - selected_output.float()).norm() / selected_output.float().norm()
+                if dist.get_rank() == 0:
+                    print(json.dumps({"linear": name, "tp_relative_rmse_same_input": err.item()}), flush=True)
+            del captures, original_input, original_output, selected_input, selected_output, actual_linear
     chunk = math.ceil(len(x) / world)
     start, end = rank * chunk, min((rank + 1) * chunk, len(x))
     local = torch.zeros(chunk, x.shape[1], device=x.device, dtype=x.dtype)
@@ -102,16 +144,17 @@ def main():
         tag = case["segments"][-1][2]
         segments.append((end - start, chunk, tag[-1] if isinstance(tag, torch.Tensor) else tag))
     block.attn.forward = types.MethodType(parallel_attention, block.attn)
-    actual_local = block(local, t, segments, local_rope, transformer_options={"h3_sp_tokens": len(x)})
+    actual_local = block(local.clone(), t, segments, local_rope, transformer_options={"h3_sp_tokens": len(x)})
     actual = torch.empty(chunk * world, x.shape[1], device=x.device, dtype=x.dtype)
-    dist.all_gather_into_tensor(actual, actual_local.contiguous())
+    dist.all_gather_into_tensor(actual, actual_local.contiguous(), group=group)
     relative = (actual[: len(x)].float() - expected.float()).norm() / expected.float().norm()
-    if rank == 0:
+    if dist.get_rank() == 0:
         print(
             json.dumps(
                 {
                     "block": case["block"],
                     "world_size": world,
+                    "tp_size": args.tp_size,
                     "tokens": len(x),
                     "fp4": bool(args.quant_block),
                     "relative_rmse": relative.item(),
@@ -126,7 +169,7 @@ def main():
             dist.barrier()
             torch.cuda.synchronize()
             begin = time.perf_counter()
-            block(local, t, segments, local_rope, transformer_options={"h3_sp_tokens": len(x)})
+            block(local.clone(), t, segments, local_rope, transformer_options={"h3_sp_tokens": len(x)})
             torch.cuda.synchronize()
             elapsed = torch.tensor((time.perf_counter() - begin) * 1000, device=x.device)
             dist.all_reduce(elapsed, op=dist.ReduceOp.MAX)
@@ -138,14 +181,15 @@ def main():
         with torch.profiler.profile(
             activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA]
         ) as profile:
-            block(local, t, segments, local_rope, transformer_options={"h3_sp_tokens": len(x)})
+            block(local.clone(), t, segments, local_rope, transformer_options={"h3_sp_tokens": len(x)})
             torch.cuda.synchronize()
-        (folder / f"profile-rank-{rank}.txt").write_text(
+        (folder / f"profile-rank-{dist.get_rank()}.txt").write_text(
             profile.key_averages().table(sort_by="self_cuda_time_total", row_limit=40)
         )
-        if rank == 0:
+        if dist.get_rank() == 0:
             result = {
                 "world_size": world,
+                "tp_size": args.tp_size,
                 "block": case["block"],
                 "tokens": len(x),
                 "fp4": bool(args.quant_block),

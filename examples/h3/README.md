@@ -122,6 +122,55 @@ and per-rank CUDA profiles. Run these measurements with no other GPU jobs.
 Floating-point changes in attention and GEMM tiling mean different parallel
 layouts are not bit-identical; compare final decoded clips as well.
 
+## Matched resident layout benchmarks
+
+`benchmark_layout.py` compares SP1, SP2 and TP2×SP4 using the same checkpoint,
+conditioning, seed, sampler and mixed-precision block selection. It runs two
+warmup steps on the original 50-step sigma grid, then measures two complete
+50-step clips. Run layouts sequentially with the host otherwise idle.
+
+```sh
+export NCCL_P2P_LEVEL=SYS NCCL_P2P_READ_ENABLE=1
+# Tune channel count with check_block_parallel.py before full-clip measurement.
+export NCCL_MIN_NCHANNELS=2 NCCL_MAX_NCHANNELS=2
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+torchrun --standalone --nproc-per-node=8 examples/h3/benchmark_layout.py \
+  --layout tp2sp4 --comfy "$COMFY" --checkpoint "$BF16" \
+  --quant-dir "$RUN/fp4-r32" --conditioning "$RUN/conditioning.pt" \
+  --output "$RUN/layouts/tp2sp4" --indices 3 --repeats 2 --warmup-steps 2 \
+  --width 1344 --height 768 --frames 124 --steps 50
+```
+
+Use `--layout sp2`, two processes and two visible GPUs for SP2. Use
+`--layout sp1` with one visible GPU and ordinary `python` for SP1. The default
+BF16 blocks are 1 and 31–37; specify `--keep-bf16-blocks` to override them in
+every arm consistently. JSON records include checkpoint-manifest and
+conditioning hashes, NCCL settings and maximum allocated memory across ranks.
+
+TP groups follow adjacent **visible** GPU ranks: `[0,1]`, `[2,3]`, `[4,5]`,
+`[6,7]`. SP groups are `[0,2,4,6]` and `[1,3,5,7]`. Order visible GPU UUIDs to
+place each TP pair within one PCIe switch. `NCCL_P2P_LEVEL=SYS` permits P2P
+between switches; it does not change the rank mapping or supply NVLink.
+
+TP partitions Q/K/V heads and the gate/up FFN channels, and sums the partial
+attention and FFN output projections within each pair. For FP4 row projections,
+it first sums the small FP32 low-rank states so each branch is rounded only
+after its complete down projection. All main block weights
+are resident and sharded across TP ranks; other model components are replicated.
+The packed FP4 partitioner copies complete MMA tiles and preserves the original
+quantization, smoothing and low-rank factors. It does not requantize the model.
+The BF16 fallback blocks are tensor-sharded too. Output and low-rank reductions
+can outweigh the reduction in cross-switch attention traffic, so select layouts
+from complete clip timings rather than GPU count.
+
+For TP validation, pass `--tp-size 2` to `check_block_parallel.py` under eight
+processes. It compares a captured real block against unsharded execution.
+`tests/test_shard_fp4.py` additionally checks packed-byte preservation and fused
+CUDA linear outputs. TP changes accumulation order, so decoded output review
+remains necessary even when these checks pass.
+The optional `--layout sp8` runs a matched control for the original eight-way
+sequence-parallel path.
+
 ## Decode and compare
 
 ```sh

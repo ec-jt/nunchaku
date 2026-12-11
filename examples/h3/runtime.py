@@ -115,7 +115,7 @@ def synchronize(devices):
 
 
 @torch.inference_mode()
-def sample(model, condition, width, height, frames, steps, seed, devices, callback=None):
+def sample(model, condition, width, height, frames, steps, seed, devices, callback=None, limit_steps=None):
     from comfy.ldm.minimax.model import time_shift_sigma
 
     if width % 32 or height % 32 or frames % 17 != 5:
@@ -134,7 +134,8 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         torch.distributed.barrier()
     start = time.perf_counter()
     progress = []
-    for step in range(steps):
+    executed_steps = steps if limit_steps is None else min(steps, limit_steps)
+    for step in range(executed_steps):
         if callback is not None:
             callback(step)
         out = model(
@@ -142,7 +143,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         )
         video.add_(out[0].float(), alpha=float(video_grid[step + 1] - video_grid[step]))
         audio.add_(out[1].float(), alpha=float(audio_grid[step + 1] - audio_grid[step]))
-        if step % 5 == 0 or step == steps - 1:
+        if step % 5 == 0 or step == executed_steps - 1:
             synchronize(devices)
             observation = {
                 "step": step + 1,
@@ -166,6 +167,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         "height": height,
         "frames": frames,
         "steps": steps,
+        "executed_steps": executed_steps,
         "seed": seed,
         "prompt": condition["prompt"],
         "sampler": "Euler, independent video/audio grids, shifts 12/3",
