@@ -60,7 +60,7 @@ class SVDQW4A4Linear(nn.Module):
     wtscale : float or None
         Global weight scale (nvfp4 only).
     wcscales : nn.Parameter or None
-        Channel-wise weight scale (nvfp4 only), shape (out_features,), dtype float8_e4m3fn.
+        Channel-wise weight scale (nvfp4 only), shape (out_features,), dtype float16 or bfloat16.
     act_unsigned : bool
         If True, input activations are unsigned (int4 only).
     """
@@ -165,27 +165,33 @@ class SVDQW4A4Linear(nn.Module):
 
         Parameters
         ----------
-        x : torch.Tensor, shape (B, S, in_features), dtype float16 or bfloat16
+        x : torch.Tensor, shape (..., in_features), dtype float16 or bfloat16
             Input tensor.
         output : torch.Tensor or None, optional
             Optional output buffer.
 
         Returns
         -------
-        torch.Tensor, shape (B, S, out_features)
+        torch.Tensor, shape (..., out_features)
             Output tensor.
 
         Notes
         -----
-        B: batch size, S: sequence length
+        Supports two or more dimensions, preserving all leading dimensions.
         """
-        batch_size, seq_len, channels = x.shape
-        x = x.reshape(batch_size * seq_len, channels)
+        if x.ndim < 2 or x.shape[-1] != self.in_features:
+            raise ValueError(f"Expected (..., {self.in_features}) input with at least two dimensions")
+        output_shape = (*x.shape[:-1], self.out_features)
+        x = x.reshape(-1, self.in_features)
         if output is None:
-            output = torch.empty(batch_size * seq_len, self.out_features, dtype=x.dtype, device=x.device)
+            output = torch.empty(x.shape[0], self.out_features, dtype=x.dtype, device=x.device)
+        elif output.numel() != x.shape[0] * self.out_features or not output.is_contiguous():
+            raise ValueError("Output buffer must be contiguous and have the expected number of elements")
+        else:
+            output = output.view(x.shape[0], self.out_features)
         quantized_x, ascales, lora_act_out = self.quantize(x)
         output = self.forward_quant(quantized_x, ascales, lora_act_out, output)
-        output = output.reshape(batch_size, seq_len, -1)
+        output = output.reshape(output_shape)
         return output
 
     def quantize(self, x: torch.Tensor, pad_size: int = 256) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
