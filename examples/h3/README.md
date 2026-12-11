@@ -4,7 +4,7 @@ This directory converts the four large linear modules in each MiniMax-H3
 FL2VA denoiser block to NVFP4 with a BF16 low-rank branch. It reuses Nunchaku's
 fused activation/low-rank and GEMM kernels. It is an experimental calibration
 recipe, not an official DeepCompressor H3 integration or a reproduction of a
-proprietary real-time demo.
+proprietary real-time demo. See the [measured results and limitations](RESULTS.md).
 
 The implementation uses channel smoothing, rank-32 randomized SVD, E2M1
 residual weights, group-16 E4M3 scales and BF16 per-output outer scales.
@@ -40,6 +40,7 @@ export CUDA_HOME=/usr/local/cuda
 export MAX_JOBS=8
 export NUNCHAKU_INSTALL_MODE=FAST
 python -m pip install -e . --no-build-isolation
+python -m pip install pytest av safetensors
 python -m pytest -q tests/test_svdq_fp4.py
 ```
 
