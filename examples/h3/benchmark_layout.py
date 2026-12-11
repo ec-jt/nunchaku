@@ -30,6 +30,10 @@ def main():
     p.add_argument("--keep-bf16-blocks", default="1,31,32,33,34,35,36,37")
     p.add_argument("--pdd-adapter")
     p.add_argument("--pdd-time-embedder")
+    p.add_argument("--fp6-dir")
+    p.add_argument("--fp6-blocks", default="1,31,32,33,34,35,36,37", help="Comma-separated indices or all")
+    p.add_argument("--fp6-variant", type=int, choices=[0, 1], default=0)
+    p.add_argument("--capture-linear-inputs", help="Save fallback-layer inputs from the untimed warmup on rank zero")
     p.add_argument("--attention", choices=["bf16", "int8", "sol", "sage3", "sage3-hybrid"], default="bf16")
     p.add_argument("--sol-tau", type=float, default=1.0)
     p.add_argument("--sol-end-step", type=int, default=6, help="Use dense INT8 attention after this step")
@@ -53,6 +57,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     conditions = torch.load(args.conditioning, weights_only=True)
     keep = set(map(int, filter(None, args.keep_bf16_blocks.split(","))))
+    fp6_blocks = set(range(50)) if args.fp6_blocks == "all" else set(map(int, filter(None, args.fp6_blocks.split(","))))
     if rank == 0:
         print(json.dumps({"loading": args.layout}), flush=True)
     if args.layout == "tp2sp4":
@@ -60,12 +65,30 @@ def main():
 
         groups = create_parallel_groups(2)
         model = load_model(
-            args.checkpoint, [torch.device("cpu")], args.quant_dir, keep, args.pdd_adapter, args.pdd_time_embedder
+            args.checkpoint,
+            [torch.device("cpu")],
+            args.quant_dir,
+            keep,
+            args.pdd_adapter,
+            args.pdd_time_embedder,
+            args.fp6_dir,
+            fp6_blocks,
+            args.fp6_variant,
         )
         shard_model(model, groups)
         model.to(device)
     else:
-        model = load_model(args.checkpoint, [device], args.quant_dir, keep, args.pdd_adapter, args.pdd_time_embedder)
+        model = load_model(
+            args.checkpoint,
+            [device],
+            args.quant_dir,
+            keep,
+            args.pdd_adapter,
+            args.pdd_time_embedder,
+            args.fp6_dir,
+            fp6_blocks,
+            args.fp6_variant,
+        )
         if args.layout in ("sp2", "sp4", "sp8"):
             from sequence_parallel import enable_sequence_parallel
 
@@ -77,13 +100,44 @@ def main():
     torch.set_num_threads(1)
     for block in model.blocks:
         block.attn.h3_transport = args.transport
+    from runtime import LINEARS
+
+    projection_counts = {}
+    for block in model.blocks:
+        for name in LINEARS:
+            projection = block.get_submodule(name)
+            kind = type(getattr(projection, "linear", projection)).__name__
+            projection_counts[kind] = projection_counts.get(kind, 0) + 1
     indices = [int(i) for i in args.indices.split(",")]
     common = dict(width=args.width, height=args.height, frames=args.frames, steps=args.steps, devices=[device])
+    captures, handles = {}, []
+    if args.capture_linear_inputs and rank == 0:
+        from runtime import LINEARS
+
+        if not args.warmup_steps:
+            raise ValueError("Input capture requires an untimed warmup")
+
+        def capture(name):
+            def hook(module, inputs):
+                if name not in captures:
+                    captures[name] = inputs[0].detach().cpu()
+
+            return hook
+
+        for i in sorted(keep):
+            for name in LINEARS:
+                key = f"blocks.{i}.{name}"
+                handles.append(model.blocks[i].get_submodule(name).register_forward_pre_hook(capture(key)))
     if args.warmup_steps:
         if rank == 0:
             print(json.dumps({"warmup_steps": args.warmup_steps, "schedule_steps": args.steps}), flush=True)
         warmup = sample(model, conditions[indices[0]], seed=1000 + indices[0], limit_steps=args.warmup_steps, **common)
         del warmup
+    for handle in handles:
+        handle.remove()
+    if args.capture_linear_inputs and rank == 0:
+        torch.save(captures, args.capture_linear_inputs)
+        del captures
     for index in indices:
         for repeat in range(args.repeats):
             torch.cuda.reset_peak_memory_stats(device)
@@ -104,7 +158,9 @@ def main():
                 world_size=expected_world,
                 repeat=repeat,
                 warmup_steps=args.warmup_steps,
-                keep_bf16_blocks=sorted(keep),
+                keep_bf16_blocks=sorted(keep - fp6_blocks if args.fp6_dir else keep),
+                fp6=getattr(model, "h3_fp6_config", None),
+                projection_precision_counts=projection_counts,
                 quant_manifest_sha256=hashlib.sha256((Path(args.quant_dir) / "manifest.json").read_bytes()).hexdigest(),
                 conditioning_sha256=hashlib.sha256(Path(args.conditioning).read_bytes()).hexdigest(),
                 nccl_environment={k: v for k, v in os.environ.items() if k.startswith("NCCL_")},

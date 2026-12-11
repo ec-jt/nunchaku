@@ -44,7 +44,17 @@ def sharded_blocks(self, h, t_emb, mod_segments, layout, transformer_options):
     return h.to(original_device)
 
 
-def load_model(checkpoint, devices, quant_dir=None, keep_bf16_blocks=(), pdd_adapter=None, pdd_time_embedder=None):
+def load_model(
+    checkpoint,
+    devices,
+    quant_dir=None,
+    keep_bf16_blocks=(),
+    pdd_adapter=None,
+    pdd_time_embedder=None,
+    fp6_dir=None,
+    fp6_blocks=(),
+    fp6_variant=0,
+):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
 
@@ -105,6 +115,10 @@ def load_model(checkpoint, devices, quant_dir=None, keep_bf16_blocks=(), pdd_ada
         from pdd import apply_pdd
 
         apply_pdd(model, pdd_adapter, pdd_time_embedder)
+    if fp6_dir:
+        from fp6_overlay import apply_fp6_overlay
+
+        apply_fp6_overlay(model, fp6_dir, fp6_blocks, fp6_variant)
     for name, child in model.named_children():
         if name == "blocks":
             for i, block in enumerate(child):

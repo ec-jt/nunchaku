@@ -12,6 +12,10 @@ transport. The original 50-step controls below remain available.
 The [eight-step results](PDD_RESULTS.md) report the faster experimental path,
 including complete warmups, held-out video/audio checks and lossy-output limits.
 
+The optional [native W6A6 path](FP6.md) uses E2M3/group-32 FP6 on RTX 5090
+to replace the sensitive BF16 fallback projections, or all main projections.
+It supports resident SP and packed TP2xSP4, with a separate matched FP4 control.
+
 The implementation uses channel smoothing, rank-32 randomized SVD, E2M1
 residual weights, group-16 E4M3 scales and BF16 per-output outer scales.
 Calibration also sets a global activation range factor: H3's post-SwiGLU
