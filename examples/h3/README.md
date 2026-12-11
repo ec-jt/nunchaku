@@ -194,3 +194,25 @@ in BF16. It is the T2VA variant, with the full AdaLN branches, rather than the
 pruned FL2VA source used here. Its public recipe is useful for sensitivity
 checks, but its weights are not a drop-in SVDQuant checkpoint. Its published
 metrics and this experiment's metrics should not be compared as matched runs.
+
+## Lowest measured latency on eight PCIe RTX 5090s
+
+The [matched layout comparison](RESULTS.md#matched-single-clip-layout-follow-up)
+selected **SP8**, with a 352.6-second median for the 1344x768, 124-frame,
+50-step workload. TP2 x SP4 used less memory but took 398.8 seconds. These
+are warmed denoising times and exclude loading, text encoding and decoding.
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+NCCL_P2P_LEVEL=SYS NCCL_P2P_READ_ENABLE=1 \
+NCCL_MIN_NCHANNELS=1 NCCL_MAX_NCHANNELS=1 \
+torchrun --standalone --nproc-per-node=8 examples/h3/benchmark_layout.py \
+  --layout sp8 --comfy "$COMFY" --checkpoint "$BF16" \
+  --quant-dir "$RUN/fp4-r32" --conditioning "$RUN/conditioning.pt" \
+  --output "$RUN/low-latency" --indices 3,4 --repeats 1 --warmup-steps 2 \
+  --width 1344 --height 768 --frames 124 --steps 50
+```
+
+The current path has substantial same-seed variation between repetitions,
+including on SP1. Use decoded video/audio review; do not treat fixed seeds
+as a guarantee of numerical reproducibility.
