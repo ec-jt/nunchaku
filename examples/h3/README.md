@@ -6,6 +6,12 @@ fused activation/low-rank and GEMM kernels. It is an experimental calibration
 recipe, not an official DeepCompressor H3 integration or a reproduction of a
 proprietary real-time demo. See the [measured results and limitations](RESULTS.md).
 
+The optional [eight-step PDD path](PDD.md) adds the public distilled adapter,
+dense low-bit or sparse attention, and experimental INT8/FP8 sequence-parallel
+transport. The original 50-step controls below remain available.
+The [eight-step results](PDD_RESULTS.md) report the faster experimental path,
+including complete warmups, held-out video/audio checks and lossy-output limits.
+
 The implementation uses channel smoothing, rank-32 randomized SVD, E2M1
 residual weights, group-16 E4M3 scales and BF16 per-output outer scales.
 Calibration also sets a global activation range factor: H3's post-SwiGLU
@@ -13,8 +19,9 @@ activations can exceed the FP4 activation kernel's range without it. The
 plain-FP4 control gets the same range protection, without channel smoothing
 or a nonzero low-rank branch.
 
-Norms, AdaLN curves, embedders, token refiner, output heads, attention, VAEs,
-and sampling steps retain their original precision/behavior. The runner uses
+In the original 50-step controls, norms, AdaLN curves, embedders, token refiner,
+output heads, attention, VAEs and sampling steps retain their original
+precision/behavior. The runner uses
 the native ComfyUI H3 implementation with an explicit SwiGLU boundary in both
 arms and independent Euler updates on the video/audio sigma grids (shifts
 12 and 3). The default is 50 steps and CFG 1.
@@ -195,7 +202,7 @@ pruned FL2VA source used here. Its public recipe is useful for sensitivity
 checks, but its weights are not a drop-in SVDQuant checkpoint. Its published
 metrics and this experiment's metrics should not be compared as matched runs.
 
-## Lowest measured latency on eight PCIe RTX 5090s
+## Original 50-step latency on eight PCIe RTX 5090s
 
 The [matched layout comparison](RESULTS.md#matched-single-clip-layout-follow-up)
 selected **SP8**, with a 352.6-second median for the 1344x768, 124-frame,
@@ -213,6 +220,6 @@ torchrun --standalone --nproc-per-node=8 examples/h3/benchmark_layout.py \
   --width 1344 --height 768 --frames 124 --steps 50
 ```
 
-The current path has substantial same-seed variation between repetitions,
+The original 50-step path has substantial same-seed variation between repetitions,
 including on SP1. Use decoded video/audio review; do not treat fixed seeds
 as a guarantee of numerical reproducibility.

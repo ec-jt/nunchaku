@@ -1,8 +1,9 @@
 """Pinned-ComfyUI H3 experiment runner (no changes to ComfyUI required).
 
-The baseline and FP4 arms share BF16 attention, eager SwiGLU, seed and Euler
-updates on the original video/audio shifted grids. Model loading is excluded
-from denoising timings. Layer placement is for capacity, not parallel speedup.
+The original controls share BF16 attention, eager SwiGLU, seed and Euler grids.
+Optional PDD adds the trained eight-evaluation adapter and output heads.
+Model loading is excluded from denoising timings. Layer placement is for
+capacity, not parallel speedup.
 """
 
 import argparse
@@ -43,10 +44,12 @@ def sharded_blocks(self, h, t_emb, mod_segments, layout, transformer_options):
     return h.to(original_device)
 
 
-def load_model(checkpoint, devices, quant_dir=None, keep_bf16_blocks=()):
+def load_model(checkpoint, devices, quant_dir=None, keep_bf16_blocks=(), pdd_adapter=None, pdd_time_embedder=None):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
 
+    if bool(pdd_adapter) != bool(pdd_time_embedder):
+        raise ValueError("PDD requires both its adapter and original time-embedding checkpoint")
     weights_path = str(Path(quant_dir) / "unquantized.safetensors") if quant_dir else checkpoint
     with safe_open(weights_path, framework="pt") as f:
         grid, tdim = f.get_slice("adaln_t_table").get_shape()
@@ -98,6 +101,10 @@ def load_model(checkpoint, devices, quant_dir=None, keep_bf16_blocks=()):
     for module in model.modules():
         if module.__class__.__name__ == "MLP":
             module.forward = types.MethodType(eager_mlp, module)
+    if pdd_adapter:
+        from pdd import apply_pdd
+
+        apply_pdd(model, pdd_adapter, pdd_time_embedder)
     for name, child in model.named_children():
         if name == "blocks":
             for i, block in enumerate(child):
@@ -120,6 +127,8 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
 
     if width % 32 or height % 32 or frames % 17 != 5:
         raise ValueError("H3 requires multiples of 32 pixels and 17k+5 frames")
+    if hasattr(model, "pdd_config") and steps != model.pdd_config["nfe"]:
+        raise ValueError("This PDD adapter requires its trained eight-evaluation schedule")
     latent_t = 2 if frames <= 5 else (frames - 5) // 17 * 5 + 2
     generator = torch.Generator(device="cpu").manual_seed(seed)
     video = torch.randn((1, 24, latent_t, height // 16, width // 16), generator=generator).to(devices[0])
@@ -138,8 +147,13 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
     for step in range(executed_steps):
         if callback is not None:
             callback(step)
+        options = {"sample_sigmas": video_grid, "h3_step": step, "h3_steps": steps}
         out = model(
-            [video, audio], video_grid[step : step + 1] * 1000, context, transformer_options={}, minimax_payload=payload
+            [video, audio],
+            video_grid[step : step + 1] * 1000,
+            context,
+            transformer_options=options,
+            minimax_payload=payload,
         )
         video.add_(out[0].float(), alpha=float(video_grid[step + 1] - video_grid[step]))
         audio.add_(out[1].float(), alpha=float(audio_grid[step + 1] - audio_grid[step]))
@@ -171,7 +185,8 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         "seed": seed,
         "prompt": condition["prompt"],
         "sampler": "Euler, independent video/audio grids, shifts 12/3",
-        "attention": "ComfyUI BF16 default",
+        "attention": getattr(model, "h3_attention_config", "ComfyUI BF16 default"),
+        "pdd": getattr(model, "pdd_config", None),
         "cfg": 1.0,
         "progress": progress,
     }
@@ -185,6 +200,8 @@ def main():
     parser.add_argument("--conditioning", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--quant-dir")
+    parser.add_argument("--pdd-adapter")
+    parser.add_argument("--pdd-time-embedder")
     parser.add_argument("--devices", default="0,1")
     parser.add_argument("--width", type=int, default=512)
     parser.add_argument("--height", type=int, default=288)
@@ -223,7 +240,9 @@ def main():
     keep_bf16_blocks = set(map(int, filter(None, args.keep_bf16_blocks.split(","))))
     if any(i < 0 or i >= 50 for i in keep_bf16_blocks):
         raise ValueError("BF16 block indices must be between 0 and 49")
-    model = load_model(args.checkpoint, devices, args.quant_dir, keep_bf16_blocks)
+    model = load_model(
+        args.checkpoint, devices, args.quant_dir, keep_bf16_blocks, args.pdd_adapter, args.pdd_time_embedder
+    )
     if args.sequence_parallel:
         enable_sequence_parallel(model)
     print("Loaded H3", flush=True)

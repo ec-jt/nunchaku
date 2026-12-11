@@ -14,7 +14,7 @@ from runtime import load_model, sample
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--layout", choices=["sp1", "sp2", "tp2sp4", "sp8"], required=True)
+    p.add_argument("--layout", choices=["sp1", "sp2", "sp4", "tp2sp4", "sp8"], required=True)
     p.add_argument("--comfy", required=True)
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--quant-dir", required=True)
@@ -28,17 +28,23 @@ def main():
     p.add_argument("--frames", type=int, default=124)
     p.add_argument("--steps", type=int, default=50)
     p.add_argument("--keep-bf16-blocks", default="1,31,32,33,34,35,36,37")
+    p.add_argument("--pdd-adapter")
+    p.add_argument("--pdd-time-embedder")
+    p.add_argument("--attention", choices=["bf16", "int8", "sol", "sage3", "sage3-hybrid"], default="bf16")
+    p.add_argument("--sol-tau", type=float, default=1.0)
+    p.add_argument("--sol-end-step", type=int, default=6, help="Use dense INT8 attention after this step")
+    p.add_argument("--transport", choices=["bf16", "fp8", "int8", "int8_packed"], default="bf16")
     args = p.parse_args()
     if args.repeats < 1 or not 0 <= args.warmup_steps <= args.steps:
         raise ValueError("Invalid repetition or warmup count")
     sys.path.insert(0, args.comfy)
-    torch.set_num_threads(1)
+    torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
     rank = int(os.environ.get("RANK", 0))
     local_rank = int(os.environ.get("LOCAL_RANK", 0))
     device = torch.device("cuda", local_rank)
     torch.cuda.set_device(device)
-    expected_world = {"sp1": 1, "sp2": 2, "tp2sp4": 8, "sp8": 8}[args.layout]
+    expected_world = {"sp1": 1, "sp2": 2, "sp4": 4, "tp2sp4": 8, "sp8": 8}[args.layout]
     if int(os.environ.get("WORLD_SIZE", 1)) != expected_world:
         raise ValueError(f"{args.layout} requires {expected_world} processes")
     if expected_world > 1:
@@ -53,15 +59,24 @@ def main():
         from tensor_parallel import create_parallel_groups, shard_model
 
         groups = create_parallel_groups(2)
-        model = load_model(args.checkpoint, [torch.device("cpu")], args.quant_dir, keep)
+        model = load_model(
+            args.checkpoint, [torch.device("cpu")], args.quant_dir, keep, args.pdd_adapter, args.pdd_time_embedder
+        )
         shard_model(model, groups)
         model.to(device)
     else:
-        model = load_model(args.checkpoint, [device], args.quant_dir, keep)
-        if args.layout in ("sp2", "sp8"):
+        model = load_model(args.checkpoint, [device], args.quant_dir, keep, args.pdd_adapter, args.pdd_time_embedder)
+        if args.layout in ("sp2", "sp4", "sp8"):
             from sequence_parallel import enable_sequence_parallel
 
             enable_sequence_parallel(model)
+    if args.attention != "bf16":
+        from attention import enable_fast_attention
+
+        enable_fast_attention(model, args.attention, args.sol_tau, args.sol_end_step)
+    torch.set_num_threads(1)
+    for block in model.blocks:
+        block.attn.h3_transport = args.transport
     indices = [int(i) for i in args.indices.split(",")]
     common = dict(width=args.width, height=args.height, frames=args.frames, steps=args.steps, devices=[device])
     if args.warmup_steps:
@@ -85,6 +100,7 @@ def main():
                 denoise_seconds=elapsed,
                 peak_memory_bytes_max_rank=int(peak),
                 layout=args.layout,
+                transport=args.transport,
                 world_size=expected_world,
                 repeat=repeat,
                 warmup_steps=args.warmup_steps,

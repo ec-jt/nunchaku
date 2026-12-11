@@ -12,6 +12,45 @@ import torch
 import torch.distributed as dist
 
 
+def exchange_tokens(send, group, precision="bf16"):
+    """Optional per-token/head eight-bit transport; NCCL moves payload bytes."""
+    received = torch.empty_like(send)
+    if precision == "bf16":
+        dist.all_to_all_single(received, send, group=group)
+    elif precision in ("fp8", "int8", "int8_packed"):
+        maximum = 448 if precision == "fp8" else 127
+        scale = send.float().abs().amax(-1, keepdim=True).clamp_min_(1e-8).div_(maximum)
+        normalized = send.float() / scale
+        dtype = torch.float8_e4m3fn if precision == "fp8" else torch.int8
+        if precision != "fp8":
+            normalized = normalized.round_().clamp_(-127, 127)
+        packed = normalized.to(dtype).view(torch.uint8)
+        if precision == "int8_packed":
+            world = send.shape[0]
+            data_bytes = packed.numel() // world
+            scale_bytes = scale.numel() * scale.element_size() // world
+            # Align every destination's starting address for NCCL's vectorized path.
+            packet_bytes = math.ceil((data_bytes + scale_bytes) / 256) * 256
+            packet = torch.empty(world, packet_bytes, dtype=torch.uint8, device=send.device)
+            packet[:, :data_bytes].copy_(packed.reshape(world, -1))
+            packet[:, data_bytes : data_bytes + scale_bytes].copy_(
+                scale.contiguous().view(torch.uint8).reshape(world, -1)
+            )
+            packet[:, data_bytes + scale_bytes :].zero_()
+            packet_out = torch.empty_like(packet)
+            dist.all_to_all_single(packet_out, packet, group=group)
+            packed_out = packet_out[:, :data_bytes].reshape(packed.shape)
+            scale_out = packet_out[:, data_bytes : data_bytes + scale_bytes].view(torch.float32).reshape(scale.shape)
+        else:
+            packed_out, scale_out = torch.empty_like(packed), torch.empty_like(scale)
+            dist.all_to_all_single(packed_out, packed.contiguous(), group=group)
+            dist.all_to_all_single(scale_out, scale.contiguous(), group=group)
+        received.copy_(packed_out.view(dtype).float() * scale_out)
+    else:
+        raise ValueError(f"Unknown transport precision: {precision}")
+    return received
+
+
 def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     import comfy.quant_ops
     from comfy.ldm.modules.attention import AttentionTensorContainer, optimized_attention
@@ -34,27 +73,31 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     )
     local_heads = heads // world
     send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4).contiguous()
-    received = torch.empty_like(send)
-    dist.all_to_all_single(received, send, group=group)
+    precision = getattr(self, "h3_transport", "bf16")
+    received = exchange_tokens(send, group, precision)
     total = transformer_options["h3_sp_tokens"]
     gathered = received.reshape(world * tokens, 3, local_heads, dim)[:total]
-    q, k, v = [AttentionTensorContainer(gathered[:, i].transpose(0, 1).unsqueeze(0)) for i in range(3)]
-    attended = optimized_attention(
-        q,
-        k,
-        v,
-        local_heads,
-        preferred_attention=self.comfy_attention,
-        mask=None,
-        skip_reshape=True,
-        transformer_options=transformer_options,
-    )
+    if hasattr(self, "h3_attention_config"):
+        from attention import attention_kernel
+
+        attended = attention_kernel(self, gathered[:, 0], gathered[:, 1], gathered[:, 2], transformer_options)
+    else:
+        q, k, v = [AttentionTensorContainer(gathered[:, i].transpose(0, 1).unsqueeze(0)) for i in range(3)]
+        attended = optimized_attention(
+            q,
+            k,
+            v,
+            local_heads,
+            preferred_attention=self.comfy_attention,
+            mask=None,
+            skip_reshape=True,
+            transformer_options=transformer_options,
+        )
     attended = attended.reshape(total, local_heads, dim)
     send_back = torch.zeros(world * tokens, local_heads, dim, device=x.device, dtype=x.dtype)
     send_back[:total].copy_(attended)
     send_back = send_back.reshape(world, tokens, local_heads, dim)
-    received_back = torch.empty_like(send_back)
-    dist.all_to_all_single(received_back, send_back, group=group)
+    received_back = exchange_tokens(send_back, group, precision)
     output = received_back.permute(1, 0, 2, 3).reshape(tokens, heads * dim)
     return self.out_proj(output)
 

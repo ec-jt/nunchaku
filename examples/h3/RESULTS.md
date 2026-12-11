@@ -3,6 +3,10 @@
 This experiment adds a working H3 conversion and inference path to Nunchaku.
 It does not reproduce the unpublished Nunchux real-time recipe.
 
+This document records the original 50-step controls. See the subsequent
+[eight-step PDD results](PDD_RESULTS.md) for the distilled adapter, fast
+attention, compressed transport and updated layout comparisons.
+
 ## Configuration and boundaries
 
 - Eight desktop RTX 5090 GPUs, PCIe Gen4 x16 at each endpoint under simultaneous DMA and model load. Pairs share upstream Gen4 x16 links; there is no NVLink.

@@ -28,6 +28,8 @@ def main():
     for key in ("width", "height", "frames", "steps", "seed", "prompt", "sampler", "cfg"):
         if ref_l[key] != cand_l[key]:
             raise ValueError(f"Comparison is not paired: {key} differs")
+    if ref_l.get("pdd") != cand_l.get("pdd"):
+        raise ValueError("Comparison is not paired: distilled adapter or schedule differs")
     ref = torch.load(args.reference_decoded, weights_only=True)
     cand = torch.load(args.candidate_decoded, weights_only=True)
     if ref["video"].shape != cand["video"].shape or ref["audio"].shape != cand["audio"].shape:

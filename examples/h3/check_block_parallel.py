@@ -26,6 +26,12 @@ def main():
     p.add_argument("--case", required=True)
     p.add_argument("--quant-block")
     p.add_argument("--tp-size", type=int, default=1)
+    p.add_argument("--transport", choices=["bf16", "fp8", "int8", "int8_packed"], default="bf16")
+    p.add_argument(
+        "--measure-only",
+        action="store_true",
+        help="Report intentional lossy differences without enforcing the legacy 2% criterion",
+    )
     p.add_argument("--diagnostics", action="store_true", help="Compare TP linears on identical captured inputs")
     p.add_argument("--benchmark-output", help="Write matched block timings and a short CUDA profile")
     args = p.parse_args()
@@ -77,6 +83,7 @@ def main():
             parent, attr = name.rsplit(".", 1)
             setattr(block.get_submodule(parent), attr, layer)
     block.cuda().eval().requires_grad_(False)
+    block.attn.h3_transport = args.transport
     block.mlp.forward = types.MethodType(eager_mlp, block.mlp)
     x, t, rope = [case[k].cuda() for k in ("x", "t_emb", "rope")]
     captures, handles = {}, []
@@ -157,12 +164,17 @@ def main():
                     "tp_size": args.tp_size,
                     "tokens": len(x),
                     "fp4": bool(args.quant_block),
+                    "transport": args.transport,
                     "relative_rmse": relative.item(),
+                    "passes_legacy_2pct": bool(relative < 0.02),
+                    "measure_only": args.measure_only,
                 }
             ),
             flush=True,
         )
-    assert relative < 0.02, relative.item()
+    assert torch.isfinite(actual).all() and torch.isfinite(relative), "Non-finite distributed output"
+    if not args.measure_only:
+        assert relative < 0.02, relative.item()
     if args.benchmark_output:
         parallel_ms = []
         for repeat in range(7):
@@ -193,7 +205,10 @@ def main():
                 "block": case["block"],
                 "tokens": len(x),
                 "fp4": bool(args.quant_block),
+                "transport": args.transport,
                 "relative_rmse": relative.item(),
+                "passes_legacy_2pct": bool(relative < 0.02),
+                "measure_only": args.measure_only,
                 "single_gpu_ms": serial_ms,
                 "parallel_ms": parallel_ms,
                 "single_gpu_median_ms": statistics.median(serial_ms),
