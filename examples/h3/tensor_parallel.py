@@ -70,6 +70,11 @@ class RowParallel(torch.nn.Module):
 
 @torch.no_grad()
 def shard_linear(layer, outputs=None, inputs=None, include_bias=True):
+    from nunchaku.quantization.mxfp6 import MXFP6Linear
+    from nunchaku.quantization.mxfp6 import shard_linear as shard_fp6
+
+    if isinstance(layer, MXFP6Linear):
+        return shard_fp6(layer, outputs, inputs, include_bias)
     if isinstance(layer, SVDQW4A4Linear):
         return shard_nvfp4_linear(layer, outputs, inputs, include_bias)
     weight = layer.weight
