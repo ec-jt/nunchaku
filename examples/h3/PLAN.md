@@ -9,6 +9,8 @@ Completed experiment: [results and recommendation](FULL_SVDQUANT_RESULTS.md),
 measured full-pipeline arm is calibrated FP4/SP8 at **49.709 s decoded AV**.
 It remains experimental; repeatability and perceptual audio acceptance are
 open. The decoder-only change has the clearest isolated evidence.
+Code, plan and evidence are published in
+[draft PR #4](https://github.com/ec-jt/nunchaku/pull/4), stacked on profiling PR #3.
 
 ## Objective and accepted scope
 
@@ -125,7 +127,8 @@ Do not silently substitute a different model, resolution or step count.
   follow-up rather than a silently substituted result.
 - [x] Save timings, quality measurements, source/checkpoint hashes and media;
   update this plan and the final results report.
-- [ ] Commit/push the final results and open a draft PR.
+- [x] Commit/push the final results (`0a48676`) and open
+  [draft PR #4](https://github.com/ec-jt/nunchaku/pull/4).
 
 ## Open limits and next decision
 
