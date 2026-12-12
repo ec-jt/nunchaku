@@ -125,7 +125,8 @@ quantization, quantized few-step training, low-bit attention, and careful
 scheduling. Their use in H3 remains an inference.
 
 For our measured system, roughly 23 of 30 denoising seconds were in
-communication; low-bit GEMMs alone cannot remove that. The ongoing benchmark
-tests complete SVDQuant calibration and decoder W4A4 on identical inputs and
-timing boundaries. DeltaQuant, quantized distillation, and a public VC port
+communication; low-bit GEMMs alone cannot remove that. The completed
+[benchmark](FULL_SVDQUANT_RESULTS.md) reduces decoded-AV latency from 54.69 to
+49.71 seconds, chiefly through a 2.19x isolated decoder speedup; denoising
+improves only 1.45%. DeltaQuant, quantized distillation, and a public VC port
 remain distinct follow-up experiments, not features silently credited to it.

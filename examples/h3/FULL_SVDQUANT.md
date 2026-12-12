@@ -6,6 +6,9 @@ iterative low-rank calibration on the eight-step PDD denoiser and the original
 The audio decoder, attention precision, sampler and output dimensions are
 unchanged by this integration.
 
+The completed [paired benchmark and quality report](FULL_SVDQUANT_RESULTS.md)
+records the measured benefit and the unresolved FP4 repeatability limitation.
+
 ## Recipe and scope
 
 - DeepCompressor revision: `69f3473f5e1c1504bae35cc50c7858ef900a9b17`.

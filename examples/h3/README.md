@@ -3,6 +3,8 @@
 The [active plan](PLAN.md) tracks current work, benchmarks and recovery details.
 The [full PDD/decoder calibration](FULL_SVDQUANT.md) extends the original
 converter below with the published DeepCompressor search and refinement.
+Its [matched results](FULL_SVDQUANT_RESULTS.md) show 54.69 to 49.71 seconds
+to decoded AV, with a 2.19x isolated decoder speedup and explicit quality limits.
 [Related-author research](AUTHOR_RESEARCH.md) separates public implementation
 leads from hypotheses about Nunchux's private H3 stack.
 

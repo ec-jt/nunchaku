@@ -1,8 +1,14 @@
 # H3 on eight RTX 5090s — active plan
 
-Last synchronized: **2026-12-12, after all 344 projections completed calibration**. This is the canonical execution
+Last synchronized: **2026-12-12, after calibration, timing, quality checks and results review**. This is the canonical execution
 plan. Update its status and evidence after every completed experiment or
 material failure. Research candidates are not completed implementation.
+
+Completed experiment: [results and recommendation](FULL_SVDQUANT_RESULTS.md),
+[machine-readable evidence](FULL_SVDQUANT_RESULTS.json). The current fastest
+measured full-pipeline arm is calibrated FP4/SP8 at **49.709 s decoded AV**.
+It remains experimental; repeatability and perceptual audio acceptance are
+open. The decoder-only change has the clearest isolated evidence.
 
 ## Objective and accepted scope
 
@@ -20,9 +26,9 @@ Do not silently substitute a different model, resolution or step count.
 ## Fixed comparison
 
 - Host: `ubuntu@10.101.8.137` (server37), eight RTX 5090s, unchanged 400 W limits.
-- PCIe endpoints are x16; Gen4 x16 was observed under load in the earlier
-  hardware checks. Idle Gen1 is power management. Recheck active links when
-  running the final comparison; do not confuse endpoint width with shared
+- Fresh benchmark evidence confirms **all eight GPUs at Gen4 x16 and 100%
+  utilization**: `artifacts/full-svdquant/pcie-under-benchmark.json`.
+  Idle Gen1 is power management. Endpoint width does not imply unshared
   upstream bandwidth.
 - Workload: 1344x768, 124 frames, eight PDD evaluations, CFG 1, held-out
   conditioning indices 3/4 and seeds 1003/1004.
@@ -63,10 +69,10 @@ Do not silently substitute a different model, resolution or step count.
   Full integration executes all 144 layers (56 calls each) and produces finite
   124-frame video. The first held-out fixed-latent comparison achieves
   **45.409 dB PSNR** against FP16 decoding. This concurrent correctness run
-  supplies no latency claim; the clean serial decoder benchmark remains pending.
+  supplies no latency claim; the clean serial decoder benchmark below is complete.
 - [x] Prepare paired pipeline, isolated decoder and summary scripts.
 
-## Current work and immediate issue
+## Completed comparison and delivery
 
 - [x] Complete 200 denoiser projections: **200/200 saved**.
   All calibration workers have stopped. Maximum saved native-packing relative error is
@@ -80,23 +86,57 @@ Do not silently substitute a different model, resolution or step count.
   the scalar in layer metadata; loading early checkpoints folds their uniform
   channel scale into the accumulator scale. Both modern and early checkpoint
   reload regression cases pass. Full decoder execution now passes too.
-  **Next action: finish the queued matched comparison.**
-- [ ] Assemble both manifests only after complete validated coverage.
+  The corrected path completed the paired benchmark and quality checks.
+- [x] Assemble both manifests after complete validated coverage.
 - [x] Confirm all calibration processes have ended and GPUs are otherwise idle.
-- [ ] Run the baseline and calibrated full-pipeline arms serially.
-- [ ] Run the decoder-only comparison on identical held-out latents, with
-  hooks proving all 144 quantized modules execute.
-- [ ] Compare both arms to matched BF16 PDD references, and isolate decoder
+- [x] Run the baseline full-pipeline arm: six requests complete, four retained
+  for warm medians. **30.215 s denoising, 54.687 s decoded AV, 60.167 s MP4**.
+- [x] Run the calibrated full-pipeline arm serially after baseline: six requests,
+  four retained for warm medians. **29.778 s denoising, 49.709 s decoded AV,
+  55.215 s MP4**. Decoded-AV latency falls 9.10%; denoising falls only 1.45%.
+- [x] Run the decoder-only comparison on identical held-out latents, with
+  hooks proving all 144 quantized modules execute 56 times per warmup.
+  Per-prompt medians: FP16 **13.266 / 13.306 s**; FP4 **6.063 / 6.077 s**.
+  Peak allocated memory: **5.943 / 2.605 GB**. Three timed calls per case.
+- [x] Compare both arms to matched BF16 PDD references, and isolate decoder
   error by comparing identical latents through FP16 vs FP4 decoding.
-- [ ] Review video frames/motion, raw audio, clipping, dialogue/music and
-  synchronization. PSNR/SSIM/latent error alone cannot establish acceptability.
-- [ ] Measure same-seed repeat variation. The old FP4 path had substantial
-  variation; the new implementation must not hide this by selecting one run.
-- [ ] If full FP4 fails quality, identify sensitive layers and evaluate a
-  clearly labelled mixed-precision candidate. Keep the existing baseline
-  available; do not promote an invalid or unreviewed candidate.
-- [ ] Save timings, quality measurements, source/checkpoint hashes and media;
-  update this plan and a final results report; commit/push and open a draft PR.
+  Decoder-only isolation is complete: **42.892 / 48.296 dB PSNR**,
+  **0.99080 / 0.99455 mean SSIM**, across all 124 frames of each held-out clip.
+  Whole-pipeline PSNR is **13.493 / 12.473 dB baseline**, **12.523 / 13.071 dB
+  calibrated**. Neither path is near-lossless; two variable samples cannot
+  establish a causal quality ranking.
+- [x] Review representative video frames and objective raw-audio measurements, including
+  clipping. Both arms' representative frames have been inspected; subjects and
+  actions remain coherent in these samples. Audio listening is unavailable
+  in this model session; supply reviewable clips and leave perceptual audio and
+  audiovisual synchronization acceptance explicitly open. PSNR/SSIM/latent
+  error alone cannot establish acceptability.
+  All four audio arrays are finite with no clipping. Unprompted cached Whisper
+  Small recovered “Look what I found” from both dialogue clips. This is a
+  word-retention check, not subjective listening or synchronization approval.
+- [x] Measure same-seed repeat variation. Adjacent-repeat video latent relative
+  RMSE is **0.561–0.625 baseline / 0.398–0.605 calibrated**; audio is
+  **0.172–0.257 / 0.210–0.487**. These are substantial differences, not noise
+  to omit. Full calibration does not resolve repeatability.
+- [x] Retain both paths and state the quality limits. The full FP4 candidate
+  is fastest in this matched pair, but not promoted as deterministic or
+  near-lossless. Existing hybrid DiT plus new decoder is a possible ablation,
+  not a measured third arm. Broader quality/sensitive-layer work remains a
+  follow-up rather than a silently substituted result.
+- [x] Save timings, quality measurements, source/checkpoint hashes and media;
+  update this plan and the final results report.
+- [ ] Commit/push the final results and open a draft PR.
+
+## Open limits and next decision
+
+- Isolate substantial same-seed FP4 variation before service promotion.
+- Complete human listening and audiovisual synchronization review on the
+  saved clips; expand calibration and held-out coverage before broad claims.
+- For further latency work, measure communication/residency alternatives on
+  the complete request, retaining identical workload and explicit timing bounds.
+- Keep the research candidates below separate from completed implementation.
+  DWD/pi-H3, a new distilled student, DeltaQuant and an SM120 VC port are not
+  part of this completed SVDQuant/PDD experiment.
 
 ## Why the remaining gap is not just GEMM precision
 
@@ -112,14 +152,20 @@ has a larger direct opportunity; component staging remains a separate cost.
 
 ## Research-driven next candidates, conditional on the current result
 
-| Priority | Candidate and evidence                                                                                                             | What must be demonstrated before adoption                                                                                                                                                           |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1        | DeltaQuant: eight shared VC authors; FP8 local means plus FP4 activation residuals; custom Nunchaku W4A8/core accumulation kernels | H3 token geometry and joint audio/text handling; actual accuracy gain and native SM120 speed. Current calibration does not implement it. No official implementation found in the inspected sources. |
-| 2        | Communication and decoder scheduling, informed by StreamDiffusionV2                                                                | Reduce actual single-clip critical-path transfers or overlap work. Streaming FPS and multiple in-flight clips cannot be substituted for one-clip latency.                                           |
-| 3        | Public VC-Attention in FlashInfer/TRT-LLM                                                                                          | Port/benchmark on SM120; current public support is SM100/SM103. Preserve joint-sequence token handling. The public recipes are not the paper's native NVFP4 5090 kernel.                            |
-| 4        | FourTune: quantized training/distillation with a frozen numerical stabilizer and trainable LoRA                                    | Training code, data/compute plan and H3 validation. Its published speedup is training throughput. The public package is currently a placeholder.                                                    |
-| 5        | QKV/RMS/RoPE and SwiGLU fusions; deterministic low-rank reduction PR                                                               | Fit H3's layouts and prove numerical behavior and speed. These are independent from the completed calibration algorithm.                                                                            |
-| 6        | DC-VideoGen, Radial Attention, DWD or a new few-step student                                                                       | New model adaptation/quality experiment. No claim of drop-in decoder replacement or identical model semantics.                                                                                      |
+Before promotion, isolate the FP4 repeat variation; upstream deterministic
+low-rank reduction PR #820 is a diagnostic lead, not a proven fix. For latency,
+prioritize measured communication and component staging. DeltaQuant remains
+the strongest video-specific *quantization-quality* lead; its paper does not
+show that another GEMM optimization will remove our communication budget.
+
+| Research track | Candidate and evidence                                                                                                             | What must be demonstrated before adoption                                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quality        | DeltaQuant: eight shared VC authors; FP8 local means plus FP4 activation residuals; custom Nunchaku W4A8/core accumulation kernels | H3 token geometry and joint audio/text handling; actual accuracy gain and native SM120 speed. Current calibration does not implement it. No official implementation found in the inspected sources. |
+| Systems        | Communication and decoder scheduling, informed by StreamDiffusionV2                                                                | Reduce actual single-clip critical-path transfers or overlap work. Streaming FPS and multiple in-flight clips cannot be substituted for one-clip latency.                                           |
+| Attention      | Public VC-Attention in FlashInfer/TRT-LLM                                                                                          | Port/benchmark on SM120; current public support is SM100/SM103. Preserve joint-sequence token handling. The public recipes are not the paper's native NVFP4 5090 kernel.                            |
+| Training       | FourTune: quantized training/distillation with a frozen numerical stabilizer and trainable LoRA                                    | Training code, data/compute plan and H3 validation. Its published speedup is training throughput. The public package is currently a placeholder.                                                    |
+| Kernels        | QKV/RMS/RoPE and SwiGLU fusions; deterministic low-rank reduction PR                                                               | Fit H3's layouts and prove numerical behavior and speed. These are independent from the completed calibration algorithm.                                                                            |
+| New model      | DC-VideoGen, Radial Attention, DWD or a new few-step student                                                                       | New model adaptation/quality experiment. No claim of drop-in decoder replacement or identical model semantics.                                                                                      |
 
 Concrete DeltaQuant details: 16-token cubes (4x1x4) during the initial
 25–30% of steps, 64-token cubes (4x2x8) later, rank 128 for Wan and 64 for
@@ -158,7 +204,7 @@ reduces diffusion steps. They are separate techniques.**
 - Worker logs: `artifacts/full-svdquant/calibrate-{dit,decoder}-{0..7}.log`.
 - Denoiser worker PIDs in GPU order: 3108570, 3099779, 3099780, 3099781,
   3099782, 3099783, 3099784, 3099785 are historical. Finished layers were retained
-  and unfinished work redistributed; current PIDs are 3198068–3198075, with
+  and unfinished work redistributed; final PIDs were 3198068–3198075, with
   `calibrate-dit-balanced-N.log` logs. Exact assignments are recorded in
   `artifacts/full-svdquant/balanced-workers.json`.
 - Decoder worker PIDs in GPU order: 3153048–3153055; worker 4/PID 3153052
@@ -173,11 +219,12 @@ reduces diffusion steps. They are separate techniques.**
 - Full comparison: `examples/h3/run_svdquant_comparison.sh`;
   decoder isolation: `benchmark_svdquant_decoder.py`;
   quality metrics: `compare_outputs.py`; aggregation: `summarize_svdquant.py`.
-- Queued serial runner: `artifacts/full-svdquant/finalize.py`, progress in
+- Completed serial runner: `artifacts/full-svdquant/finalize.py`, progress in
   `finalize.log` and `runner-stage.json`. It waits for complete calibration and
   idle GPUs, assembles manifests, runs baseline/candidate serially, then decoder
-  isolation and held-out decode/quality checks. Inspect this existing runner
-  before launching anything duplicate. Do not treat its exit as media review.
+  isolation and held-out decode/quality checks. It completed normally; no
+  calibration or benchmark jobs remain. Its output directories must not be
+  overwritten. Frame review and separate audio sanity/ASR checks followed.
 - Full decoder integration evidence: `decoder-integration.json` and
   `decoder-integration-pixels.pt` under `artifacts/full-svdquant`.
 - Final calibration coverage/statistics: `calibration-summary.json` in that
