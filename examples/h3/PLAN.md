@@ -1,6 +1,6 @@
 # H3 on eight RTX 5090s — active plan
 
-## Completed implementation: overlap peer transfers with attention and GPU video export
+## Completed follow-up: overlap peer transfers with attention and GPU video export
 
 User authorization: implement and benchmark against the 11.2 s path, keep
 eight evaluations and preserve both separate reference requirements.
@@ -34,7 +34,11 @@ Branch `codex/h3-overlap-nvenc`, based on `7396adf`; new artifacts under
   clips pass frame/timestamp/colour checks, with 42.14/43.59 dB codec PSNR.
   NVENC files are larger. Software tracing confirms GPU surface copies and
   no raw-pixel D2H copies. Seventeen GPU regression tests pass.
-- [ ] Publish code, evidence, reproduction commands and an updated plan.
+- [x] Publish code, evidence, reproduction commands and an updated plan.
+  [Draft PR #9](https://github.com/ec-jt/nunchaku/pull/9) is stacked on #8;
+  implementation/evidence commit `51e5fe6`. The selected preset enables
+  grouped four-head overlap and GPU NVENC export, with explicit rollback.
+  Details: [report](OVERLAP_NVENC.md) and [evidence](OVERLAP_NVENC_RESULTS.json).
   Dedicated Ref2VA and VDN Ref2VA-like full-model validation remain open;
   preserving their routes/geometry is not a new end-to-end support claim.
 

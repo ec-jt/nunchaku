@@ -9,6 +9,8 @@ Measured on 2026-12-12 on `10.101.8.137`, eight RTX 5090s. Branch
 `codex/h3-overlap-nvenc` starts at `7396adf`, following
 [the 11.205-second path](PEER_LAYOUTS.md). Raw artifacts are under
 `/mnt/nvme0/h3-svdquant-20261211/artifacts/overlap-nvenc`.
+Published in [draft PR #9](https://github.com/ec-jt/nunchaku/pull/9), stacked
+on #8; implementation and evidence commit `51e5fe6`.
 
 ## Workload and controls
 
