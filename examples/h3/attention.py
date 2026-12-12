@@ -17,6 +17,27 @@ def attention_kernel(module, q, k, v, options):
     config = module.h3_attention_config
     step = options.get("h3_step", 0)
     backend = config["backend"]
+    use_vc = backend == "vc" or (backend == "sol-vc" and step >= config["sol_end_step"])
+    if use_vc:
+        from vc_attention import vc_attention, video_permutation
+
+        qh, kh, vh = [a.transpose(0, 1).unsqueeze(0).contiguous() for a in (q, k, v)]
+        smooth = step < math.ceil(options.get("h3_steps", 8) / 4)
+        permutation = None
+        if smooth:
+            layout = options["minimax_h3_layout"]
+            start, stop = next((a, b) for a, b, kind in layout.segments if kind == "video")
+            key = (tuple(layout.signature), tuple(vh.shape), str(vh.device))
+            cache = getattr(module, "h3_vc_permutation", None)
+            if step % 4 == 0 or cache is None or cache[0] != key:
+                cache = (key, video_permutation(vh, start, stop))
+                module.h3_vc_permutation = cache
+            permutation = cache[1]
+        return (
+            vc_attention(qh, kh, vh, smooth=smooth, permutation=permutation, native_preprocess=True)
+            .squeeze(0)
+            .transpose(0, 1)
+        )
     use_sage3 = backend == "sage3" or (backend == "sage3-hybrid" and 0 < step < options.get("h3_steps", 8) - 1)
     if use_sage3:
         from sageattn3 import sageattn3_blackwell
@@ -31,7 +52,7 @@ def attention_kernel(module, q, k, v, options):
             .squeeze(0)
             .transpose(0, 1)
         )
-    if config["backend"] == "sol" and options.get("h3_step", 0) < config["sol_end_step"]:
+    if config["backend"] in ("sol", "sol-vc") and options.get("h3_step", 0) < config["sol_end_step"]:
         layout = options["minimax_h3_layout"]
         video_start = next(a for a, _, kind in layout.segments if kind == "video")
         sink = [0, math.ceil(video_start / 64)]
@@ -78,14 +99,20 @@ def resident_attention(self, x, rope_freqs=None, transformer_options=None):
 def enable_fast_attention(model, backend, sol_tau=1.0, sol_end_step=6):
     import comfy_kitchen as ck
 
-    if backend not in ("int8", "sol", "sage3", "sage3-hybrid"):
+    if backend not in ("int8", "sol", "sage3", "sage3-hybrid", "vc", "sol-vc"):
         raise ValueError("Unknown experimental attention backend")
     if not ck.int8_attention_is_available(torch.device("cuda", torch.cuda.current_device())):
         raise RuntimeError("The pinned comfy-kitchen INT8 kernel is unavailable")
-    if backend == "sol" and not ck.sol_attn_is_available(torch.device("cuda", torch.cuda.current_device()), 128):
+    if backend in ("sol", "sol-vc") and not ck.sol_attn_is_available(
+        torch.device("cuda", torch.cuda.current_device()), 128
+    ):
         raise RuntimeError("The pinned comfy-kitchen Sol kernel is unavailable")
     if backend.startswith("sage3"):
         from sageattn3 import sageattn3_blackwell  # noqa: F401
+    if backend in ("vc", "sol-vc"):
+        from vc_attention import extension
+
+        extension()
     config = dict(backend=backend, sol_tau=sol_tau, sol_end_step=sol_end_step)
     for block in model.blocks:
         block.attn.h3_attention_config = config

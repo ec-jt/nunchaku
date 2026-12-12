@@ -58,6 +58,12 @@ def apply_calibrated_dit(model, directory):
         parent, child = name.rsplit(".", 1)
         setattr(model.get_submodule(parent), child, read_layer(directory, name, entry))
     model.h3_svdquant_config = manifest
+    if "student_nfe" in manifest:
+        if manifest.get("format") != "h3_fourtune_progressive_pilot_v1" or manifest["student_nfe"] != 4:
+            raise ValueError("Unknown distilled schedule metadata")
+        model.pdd_config = dict(
+            model.pdd_config, teacher_nfe=model.pdd_config["nfe"], nfe=4, student_scope=manifest["training_scope"]
+        )
 
 
 def apply_calibrated_decoder(vae, directory):
