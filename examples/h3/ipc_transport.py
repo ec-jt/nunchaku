@@ -7,6 +7,7 @@ visible in the same order to every rank. Up to six shape caches are retained;
 call close_all collectively before destroying the default process group.
 """
 
+import os
 from collections import OrderedDict
 
 import torch
@@ -15,7 +16,9 @@ from torch.multiprocessing.reductions import reduce_tensor
 
 
 class PullExchange:
-    def __init__(self, packet, group=None, events=False):
+    def __init__(
+        self, packet, group=None, events=False, kernel=False, parallel=False, host_barrier="gloo", gather=False
+    ):
         self.group = group
         self.rank = dist.get_rank(group)
         self.world = dist.get_world_size(group)
@@ -28,6 +31,16 @@ class PullExchange:
         dist.all_gather_object(hosts, socket.gethostname(), group=self.cpu)
         if len(set(hosts)) != 1:
             raise ValueError("CUDA IPC exchange requires a single host")
+        self.host = None
+        if host_barrier == "posix":
+            from local_barrier import LocalBarrier
+
+            self.host = LocalBarrier(self.cpu)
+        elif host_barrier != "gloo":
+            raise ValueError("Unknown host barrier")
+        self.parallel = parallel
+        self.gather = gather
+        self.streams = [torch.cuda.Stream(device=packet.device) for _ in range(self.world)] if parallel else []
         self.local = torch.empty_like(packet)
         metadata = [None] * self.world
         # Each receiver needs a distinct IPC reference counter. Broadcasting
@@ -41,7 +54,26 @@ class PullExchange:
             else:
                 rebuild, args = metadata[source][self.rank]
                 self.peers.append(rebuild(*args))
-        self.output = torch.empty_like(packet)
+        self.output = (
+            torch.empty((self.world, packet.shape[1]), device=packet.device, dtype=packet.dtype)
+            if gather
+            else torch.empty_like(packet)
+        )
+        self.kernel = kernel
+        if kernel:
+            if gather or not events or packet.ndim != 2 or packet.dtype != torch.uint8 or not packet.is_contiguous():
+                raise ValueError("Kernel pulls require event ordering and contiguous byte packets")
+            from peer_mapping import acquire
+
+            pointers, self.mappings = [], []
+            for source in range(self.world):
+                if source == self.rank:
+                    pointer = self.local.data_ptr()
+                else:
+                    pointer, key = acquire(metadata[source][self.rank][1], packet.device.index)
+                    self.mappings.append(key)
+                pointers.append(pointer + self.rank * packet.shape[1])
+            self.pointers = torch.tensor(pointers, device=packet.device, dtype=torch.int64)
         self.events = events
         if events:
             self.ready = torch.cuda.Event(interprocess=True)
@@ -61,6 +93,12 @@ class PullExchange:
                 for i, (device, ready, done) in enumerate(handles)
             ]
 
+    def barrier(self):
+        if self.host is not None:
+            self.host.wait()
+        else:
+            dist.barrier(group=self.cpu)
+
     def __call__(self, packet):
         if self.events:
             stream = torch.cuda.current_stream(packet.device)
@@ -71,22 +109,41 @@ class PullExchange:
             self.ready.record()
         else:
             torch.cuda.synchronize(packet.device)
-        dist.barrier(group=self.cpu)
+        self.barrier()
         # Pull from distinct peers in a rotating order to avoid concentrating
         # all receivers on the same source device at the same instant.
-        for offset in range(self.world):
-            source = (self.rank + offset) % self.world
-            if self.events:
-                stream.wait_event(self.peer_ready[source])
-            self.output[source].copy_(self.peers[source][self.rank], non_blocking=True)
+        if self.kernel:
+            from peer_kernels import pull_packets
+
+            for ready in self.peer_ready:
+                stream.wait_event(ready)
+            pull_packets(self.pointers, self.output, self.rank)
+        elif self.parallel:
+            if not self.events:
+                raise ValueError("Concurrent copy streams require IPC events")
+            for offset in range(self.world):
+                source = (self.rank + offset) % self.world
+                copy_stream = self.streams[source]
+                copy_stream.wait_event(self.ready)
+                copy_stream.wait_event(self.peer_ready[source])
+                with torch.cuda.stream(copy_stream):
+                    self.output[source].copy_(self.peers[source][0 if self.gather else self.rank], non_blocking=True)
+            for copy_stream in self.streams:
+                stream.wait_stream(copy_stream)
+        else:
+            for offset in range(self.world):
+                source = (self.rank + offset) % self.world
+                if self.events:
+                    stream.wait_event(self.peer_ready[source])
+                self.output[source].copy_(self.peers[source][0 if self.gather else self.rank], non_blocking=True)
         if self.events:
             self.done.record()
             # Every consumer must have recorded this generation before a
             # producer can enqueue waits for it on the next buffer reuse.
-            dist.barrier(group=self.cpu)
+            self.barrier()
         else:
             torch.cuda.synchronize(packet.device)
-            dist.barrier(group=self.cpu)
+            self.barrier()
         return self.output
 
     def close(self):
@@ -95,6 +152,12 @@ class PullExchange:
         device = self.local.device
         torch.cuda.synchronize(device)
         dist.barrier(group=self.cpu)
+        if self.kernel:
+            from peer_mapping import release
+
+            for key in self.mappings:
+                release(key)
+            self.mappings.clear()
         self.peers.clear()
         # All imported allocations must be released before any producer drops
         # its owning tensor or exits. Group destruction is not this barrier.
@@ -102,21 +165,72 @@ class PullExchange:
         self.local = self.output = None
         with torch.cuda.device(device):
             torch.cuda.ipc_collect()
+        if self.host is not None:
+            self.host.close()
         dist.destroy_process_group(self.cpu)
+
+
+class PushExchange(PullExchange):
+    """Sources write directly to each consumer's persistent receive slots."""
+
+    def __init__(
+        self, packet, group=None, events=True, kernel=False, parallel=False, host_barrier="gloo", gather=False
+    ):
+        if not events or kernel or gather:
+            raise ValueError("Push exchange requires event-ordered copy engines")
+        super().__init__(packet, group, events=True, host_barrier=host_barrier)
+
+    def __call__(self, packet):
+        stream = torch.cuda.current_stream(packet.device)
+        # The caller's previous unpack/compute precedes this marker. No source
+        # may overwrite a receive slot until that consumer has finished it.
+        self.done.record()
+        self.barrier()
+        for event in self.peer_done:
+            stream.wait_event(event)
+        for offset in range(self.world):
+            target = (self.rank + offset) % self.world
+            self.peers[target][self.rank].copy_(packet[target], non_blocking=True)
+        self.ready.record()
+        self.barrier()
+        for event in self.peer_ready:
+            stream.wait_event(event)
+        return self.local
 
 
 _cache = OrderedDict()
 
 
-def exchange(packet, group=None, events=False):
-    key = (tuple(packet.shape), packet.dtype, packet.device, group, events)
+def exchange(packet, group=None, events=False, kernel=False, push=False, gather=False):
+    parallel = os.environ.get("H3_IPC_PARALLEL") == "1"
+    host_barrier = os.environ.get("H3_IPC_HOST_BARRIER", "gloo")
+    key = (
+        tuple(packet.shape),
+        packet.dtype,
+        packet.device,
+        group,
+        events,
+        kernel,
+        push,
+        parallel,
+        host_barrier,
+        gather,
+    )
     if key not in _cache:
-        _cache[key] = PullExchange(packet, group, events)
+        _cache[key] = (PushExchange if push else PullExchange)(
+            packet, group, events, kernel, parallel, host_barrier, gather
+        )
         if len(_cache) > 6:
             _, old = _cache.popitem(last=False)
             old.close()
     _cache.move_to_end(key)
     return _cache[key](packet)
+
+
+def all_gather(local, group=None):
+    packet = local.contiguous().view(torch.uint8).reshape(1, -1)
+    output = exchange(packet, group, events=True, gather=True)
+    return output.view(local.dtype).reshape(dist.get_world_size(group) * local.shape[0], *local.shape[1:])
 
 
 def close_all():

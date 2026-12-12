@@ -42,7 +42,17 @@ def main():
     p.add_argument("--sol-end-step", type=int, default=6, help="Use dense INT8 attention after this step")
     p.add_argument(
         "--transport",
-        choices=["bf16", "fp8", "int8", "int8_packed", "int8_native", "int8_ipc", "int8_ipc_events"],
+        choices=[
+            "bf16",
+            "fp8",
+            "int8",
+            "int8_packed",
+            "int8_native",
+            "int8_ipc",
+            "int8_ipc_events",
+            "int8_ipc_kernel",
+            "int8_ipc_push",
+        ],
         default="bf16",
     )
     args = p.parse_args()
@@ -172,6 +182,16 @@ def main():
                 svdquant=getattr(model, "h3_svdquant_config", None),
                 projection_precision_counts=projection_counts,
                 stable_lowrank=os.environ.get("H3_STABLE_LOWRANK") == "1",
+                runtime_options={
+                    key: os.environ.get(key, default)
+                    for key, default in {
+                        "H3_IPC_PARALLEL": "0",
+                        "H3_IPC_HOST_BARRIER": "gloo",
+                        "H3_IPC_ALLGATHER": "0",
+                        "H3_VC_GROUPING": "deterministic",
+                        "H3_VC_PREPROCESS": "three",
+                    }.items()
+                },
                 quant_manifest_sha256=hashlib.sha256(
                     (Path(args.svdq_dir or args.quant_dir) / "manifest.json").read_bytes()
                 ).hexdigest(),
@@ -194,7 +214,7 @@ def main():
                 flush=True,
             )
     if expected_world > 1:
-        if args.transport.startswith("int8_ipc"):
+        if args.transport.startswith("int8_ipc") or os.environ.get("H3_IPC_ALLGATHER") == "1":
             from ipc_transport import close_all
 
             close_all()

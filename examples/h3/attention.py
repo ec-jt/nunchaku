@@ -5,6 +5,7 @@ includes the pooled tail, and switches to dense INT8 for the final steps.
 """
 
 import math
+import os
 import types
 
 import torch
@@ -34,7 +35,16 @@ def attention_kernel(module, q, k, v, options):
                 module.h3_vc_permutation = cache
             permutation = cache[1]
         return (
-            vc_attention(qh, kh, vh, smooth=smooth, permutation=permutation, native_preprocess=True, fused_qk=True)
+            vc_attention(
+                qh,
+                kh,
+                vh,
+                smooth=smooth,
+                permutation=permutation,
+                native_preprocess=True,
+                fused_qk=True,
+                three_pass=os.environ.get("H3_VC_PREPROCESS", "three") == "three",
+            )
             .squeeze(0)
             .transpose(0, 1)
         )

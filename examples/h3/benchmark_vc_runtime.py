@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -65,6 +66,16 @@ def main():
                 "vc_fused_qk": lambda: vc_attention(
                     q, k, v, smooth=smooth, permutation=order if smooth else None, native_preprocess=True, fused_qk=True
                 ),
+                "vc_three_pass": lambda: vc_attention(
+                    q,
+                    k,
+                    v,
+                    smooth=smooth,
+                    permutation=order if smooth else None,
+                    native_preprocess=True,
+                    fused_qk=True,
+                    three_pass=True,
+                ),
             }
             for name, fn in variants.items():
                 timing, out = measure(fn, repeats=5)
@@ -73,6 +84,7 @@ def main():
                     shape=list(q.shape),
                     step=data["step"],
                     variant=name,
+                    grouping_backend=os.environ.get("H3_VC_GROUPING", "deterministic"),
                     smooth=smooth,
                     head_chunk_size=sage_chunk if name.startswith("sage3") else heads,
                     grouping_ms=grouping["median_ms"] if smooth and name.startswith("vc") else 0,

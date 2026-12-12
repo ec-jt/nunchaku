@@ -36,6 +36,18 @@ The existing ComfyUI H3 backbone implements reference rows in its packed layout.
 The Nunchaku benchmark runner has so far exercised T2VA only; neither its current
 timings nor the FourTune clips establish reference-mode compatibility.
 
+## Preservation checks from the peer/VC follow-up
+
+The 2026-12-12 follow-up validates installed Comfy packing and this pinned VDN
+layout/anchor logic with one image and two mixed-aspect images. Reference rows
+remain unchanged by video grouping, global in the VDN softmax layout and
+outside its linear video span. Dedicated checkpoint header identity and pinned
+VDN source hashes are recorded in `artifacts/peer-vc-fusion/reference-guards.json`.
+These structural checks do not complete either full-model acceptance gate below.
+No FL2VA/PDD adapter is applied to the dedicated checkpoint, and no global VC
+replacement is applied to VDN. The VDN model remains unassembled/unintegrated
+in the current benchmark runtime.
+
 ## Integration constraints
 
 - Keep separately identified modes and checkpoint identities for dedicated

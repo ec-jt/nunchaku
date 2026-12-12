@@ -1,7 +1,7 @@
 """Independent dense SM120 VC prototype: ExpCast-FP4 and restored V tile means.
 
-The native attention loop is fused. V preprocessing has a fused GPU option;
-grouping and parts of Q/K preparation remain eager. All are timed.
+The runtime selects three native preparation passes and fixed-order grouping.
+Legacy preparation/grouping remain available for explicit operator comparisons.
 """
 
 import importlib
@@ -23,8 +23,15 @@ def extension():
 
 
 @torch.no_grad()
-def video_permutation(values, start, stop, iterations=10):
+def video_permutation(values, start, stop, iterations=10, backend=None):
     """Deterministic Lloyd initialization; preserve every non-video token position."""
+    backend = backend or os.environ.get("H3_VC_GROUPING", "deterministic")
+    if backend == "deterministic":
+        from vc_grouping import video_permutation as native
+
+        return native(values, start, stop, iterations)
+    if backend != "eager":
+        raise ValueError("Unknown grouping backend")
     b, h, n, d = values.shape
     if not 0 <= start < stop <= n:
         raise ValueError("Invalid video token range")
@@ -46,7 +53,7 @@ def video_permutation(values, start, stop, iterations=10):
 
 
 @torch.no_grad()
-def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=False, fused_qk=False):
+def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=False, fused_qk=False, three_pass=False):
     """Contiguous BHND input/output, equal heads, d=128, dense noncausal only."""
     from sageattn3.api import (
         preprocess_qkv,
@@ -75,7 +82,13 @@ def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=Fa
             k = k.gather(2, index)
         if not native_preprocess:
             v = v.gather(2, index)
-    if fused_qk:
+    if three_pass:
+        if not native_preprocess or not fused_qk:
+            raise ValueError("Three-pass preparation requires native fused Q/K")
+        from vc_three_pass import quantize_qkv
+
+        q4, qs, k4, ks, delta, v4, vs, means = quantize_qkv(q, k, v, smooth, permutation)
+    elif fused_qk:
         if not native_preprocess:
             raise ValueError("Fused Q/K requires native preprocessing")
         from vc_preprocess import quantize_qk, quantize_v

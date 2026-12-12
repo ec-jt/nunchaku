@@ -6,6 +6,7 @@ Padding is removed from attention keys/values so it cannot affect softmax.
 """
 
 import math
+import os
 import types
 
 import torch
@@ -14,14 +15,20 @@ import torch.distributed as dist
 
 def exchange_tokens(send, group, precision="bf16"):
     """Optional per-token/head eight-bit transport; NCCL moves payload bytes."""
-    if precision in ("int8_native", "int8_ipc", "int8_ipc_events"):
+    if precision in ("int8_native", "int8_ipc", "int8_ipc_events", "int8_ipc_kernel", "int8_ipc_push"):
         from transport_kernels import pack_int8, unpack_int8
 
         packet = pack_int8(send)
         if precision.startswith("int8_ipc"):
             from ipc_transport import exchange
 
-            packet_out = exchange(packet, group, events=precision == "int8_ipc_events")
+            packet_out = exchange(
+                packet,
+                group,
+                events=precision in ("int8_ipc_events", "int8_ipc_kernel", "int8_ipc_push"),
+                kernel=precision == "int8_ipc_kernel",
+                push=precision == "int8_ipc_push",
+            )
         else:
             packet_out = torch.empty_like(packet)
             dist.all_to_all_single(packet_out, packet, group=group)
@@ -86,7 +93,7 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     local_heads = heads // world
     precision = getattr(self, "h3_transport", "bf16")
     send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4)
-    if precision not in ("int8_native", "int8_ipc", "int8_ipc_events"):
+    if precision not in ("int8_native", "int8_ipc", "int8_ipc_events", "int8_ipc_kernel", "int8_ipc_push"):
         send = send.contiguous()
     received = exchange_tokens(send, group, precision)
     total = transformer_options["h3_sp_tokens"]
@@ -146,8 +153,13 @@ def parallel_blocks(self, h, t_emb, mod_segments, layout, transformer_options):
     for i, block in enumerate(self.blocks):
         transformer_options["block_index"] = i
         local = block(local, t_emb, segments, local_rope, transformer_options=transformer_options)
-    gathered = torch.empty(world * chunk, h.shape[-1], device=h.device, dtype=h.dtype)
-    dist.all_gather_into_tensor(gathered, local.contiguous(), group=group)
+    if os.environ.get("H3_IPC_ALLGATHER") == "1":
+        from ipc_transport import all_gather
+
+        gathered = all_gather(local, group)
+    else:
+        gathered = torch.empty(world * chunk, h.shape[-1], device=h.device, dtype=h.dtype)
+        dist.all_gather_into_tensor(gathered, local.contiguous(), group=group)
     return gathered[:total]
 
 
