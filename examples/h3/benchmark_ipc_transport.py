@@ -42,6 +42,11 @@ def main():
             "ipc_push": lambda: PushExchange(source),
             "ipc_parallel": lambda: PullExchange(source, events=True, parallel=True),
             "ipc_posix": lambda: PullExchange(source, events=True, host_barrier="posix"),
+            "ipc_runtime": lambda: PullExchange(source, events=True, host_barrier="posix", copy_method="runtime"),
+            "ipc_peer": lambda: PullExchange(source, events=True, host_barrier="posix", copy_method="peer"),
+            "ipc_peer_enabled": lambda: PullExchange(
+                source, events=True, host_barrier="posix", copy_method="peer_enabled"
+            ),
             "ipc_parallel_posix": lambda: PullExchange(source, events=True, parallel=True, host_barrier="posix"),
         }
         implementations = {mode: factories[mode]() for mode in modes if mode != "nccl"}
@@ -97,7 +102,9 @@ def main():
             implementation.close()
     # Exceed the bounded shape cache twice and verify imported allocations are
     # released collectively before their owning producer buffers disappear.
-    os.environ["H3_IPC_PARALLEL"] = "1"
+    native = next((method for method in ("peer_enabled", "peer", "runtime") if "ipc_" + method in modes), "torch")
+    os.environ["H3_IPC_PARALLEL"] = "0" if native != "torch" else "1"
+    os.environ["H3_IPC_COPY"] = native
     os.environ["H3_IPC_HOST_BARRIER"] = "posix"
     for repeat in range(14):
         source = torch.empty(world, 256 * (1 + repeat % 7), dtype=torch.uint8, device="cuda")

@@ -18,6 +18,7 @@ class Handle(ctypes.Structure):
 
 _runtime = None
 _mappings = {}
+_enabled = set()
 
 
 def runtime():
@@ -26,6 +27,22 @@ def runtime():
         _runtime = ctypes.CDLL(str(Path(os.environ.get("CUDA_HOME", "/usr/local/cuda")) / "lib64/libcudart.so"))
         _runtime.cudaIpcOpenMemHandle.argtypes = [ctypes.POINTER(ctypes.c_void_p), Handle, ctypes.c_uint]
         _runtime.cudaIpcCloseMemHandle.argtypes = [ctypes.c_void_p]
+        _runtime.cudaDeviceEnablePeerAccess.argtypes = [ctypes.c_int, ctypes.c_uint]
+        _runtime.cudaMemcpyAsync.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            ctypes.c_size_t,
+            ctypes.c_int,
+            ctypes.c_void_p,
+        ]
+        _runtime.cudaMemcpyPeerAsync.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_int,
+            ctypes.c_void_p,
+            ctypes.c_int,
+            ctypes.c_size_t,
+            ctypes.c_void_p,
+        ]
         _runtime.cudaGetErrorString.restype = ctypes.c_char_p
     return _runtime
 
@@ -33,6 +50,34 @@ def runtime():
 def check(status):
     if status:
         raise RuntimeError(runtime().cudaGetErrorString(status).decode())
+
+
+def copy_async(destination, source, size, stream):
+    """Copy already-mapped device bytes on the consumer's explicit CUDA stream."""
+    # cudaMemcpyDefault infers the devices from their unified virtual addresses.
+    # Ready/done IPC events, not PyTorch's cross-device tensor-copy machinery,
+    # protect these private exported buffers and their consumer lifetime.
+    check(runtime().cudaMemcpyAsync(destination, source, size, 4, stream))
+
+
+def copy_peer_async(destination, destination_device, source, source_device, size, stream):
+    """Copy between the original imported device contexts with explicit IDs."""
+    check(runtime().cudaMemcpyPeerAsync(destination, destination_device, source, source_device, size, stream))
+
+
+def enable_peer_access(device, peer):
+    """Establish direct addressing independently of any preceding tensor copy."""
+    if device == peer or (device, peer) in _enabled:
+        return
+    if not torch.cuda.can_device_access_peer(device, peer):
+        raise RuntimeError(f"Native direct copy requires peer access from {device} to {peer}")
+    with torch.cuda.device(device):
+        status = runtime().cudaDeviceEnablePeerAccess(peer, 0)
+        if status == 704:  # cudaErrorPeerAccessAlreadyEnabled, e.g. initialized by NCCL.
+            runtime().cudaGetLastError()
+        else:
+            check(status)
+    _enabled.add((device, peer))
 
 
 def acquire(args, consumer):
