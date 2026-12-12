@@ -9,6 +9,8 @@ Measured on 2026-12-12 on `10.101.8.137`, eight RTX 5090s, branch
 `codex/h3-streaming-av` based on `7227090`. Artifacts are under
 `/mnt/nvme0/h3-svdquant-20261211/artifacts/streaming-av`.
 This follows the [attention-overlap/NVENC path](OVERLAP_NVENC.md).
+Published in [draft PR #10](https://github.com/ec-jt/nunchaku/pull/10), stacked
+on #9; implementation and evidence commit `5229309`.
 
 ## Matched complete requests
 

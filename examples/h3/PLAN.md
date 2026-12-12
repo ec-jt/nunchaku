@@ -1,6 +1,6 @@
 # H3 on eight RTX 5090s — active plan
 
-## Completed implementation: stream decoder frames into NVENC and overlap audio
+## Completed follow-up: stream decoder frames into NVENC and overlap audio
 
 Branch `codex/h3-streaming-av`, based on `7227090`; artifacts under
 `artifacts/streaming-av`. Keep eight evaluations, model weights, both
@@ -24,7 +24,9 @@ reference routes and the 1344x768/124-frame stereo workload unchanged.
   option for that timing boundary. Keep eight evaluations and both routes.
   CUDA tracing observes audio/video overlap; NVENC hardware occupancy is
   unavailable on these cards and profiler event-coverage warnings are retained.
-- [ ] Publish code, evidence, reproduction/rollback commands and updated plan.
+- [x] Publish code, evidence, reproduction/rollback commands and updated plan.
+  [Draft PR #10](https://github.com/ec-jt/nunchaku/pull/10) is stacked on #9;
+  implementation and evidence commit `5229309`.
   [Report](STREAMING_AV.md), [evidence](STREAMING_AV_RESULTS.json).
   Reference guards pass again. Full-model acceptance for both reference modes
   remains separately open. Default NVENC uses `H3_POSTPROCESS=av`; `off`
