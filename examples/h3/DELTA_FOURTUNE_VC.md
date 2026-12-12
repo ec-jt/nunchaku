@@ -85,6 +85,9 @@ Three training prompts are a feasibility pilot, not sufficient evidence of
 production video/audio quality. A declared four-step checkpoint is required
 before the runtime accepts that schedule. `derive_fourtune_control.py` removes
 only trained adapters for an otherwise identical four-step control.
+`validate_fourtune_export.py` checks all 200 exported layers against the saved
+adapters and control, then compares fused and separate adapters on actual held-out
+H3 inputs. This catches export errors independently of training loss.
 
 ### VC attention
 
@@ -117,7 +120,7 @@ export PATH="$H3_ROOT/.venv/bin:$PATH"
 export PYTHONPATH=.
 export H3_COMFY="$H3_ROOT/ComfyUI"
 export H3_FP6_CUTLASS="$H3_ROOT/work/SageAttention/sageattention3_blackwell/csrc/cutlass"
-export H3_VC_BUILD="$H3_ROOT/work/h3-vc-sm120-v2"
+export H3_VC_BUILD="$H3_ROOT/work/h3-vc-sm120-v3"
 python -m pytest -q tests/test_h3_research_quant.py tests/test_h3_training.py tests/test_h3_vc.py
 python examples/h3/benchmark_research.py --root "$H3_ROOT" --kind linear
 python examples/h3/benchmark_research.py --root "$H3_ROOT" --kind attention
@@ -125,8 +128,11 @@ python examples/h3/benchmark_research.py --root "$H3_ROOT" --kind attention
 
 Do not time inference while capture, calibration or training runs. Operator
 results append to JSONL; preserve or rename the previous run before repeating.
-Full-clip layout comparisons use `run_fourtune_comparison.sh`. Its four-step
-arms keep the final two evaluations dense and label the changed step count.
+Full-clip layout comparisons use `run_fourtune_comparison.sh`, with arguments
+`arm output layout attention mode`. Its four-step arms keep the final two
+evaluations dense and label the changed step count. The optional `pipeline`
+mode includes fresh text encoding, transfers, both decoders and MP4 export;
+the default `denoise` mode uses cached conditioning.
 This pilot does not silently replace the eight-step baseline.
 
 ## Primary references

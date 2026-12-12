@@ -3,98 +3,71 @@
 ## Active follow-up: DeltaQuant, FourTune and VC
 
 Authorized 2026-12-12 after the completed calibration comparison. Development
-branch: `codex/h3-delta-fourtune-vc`, based on `afe89e5`. Preserve PR #4's
-baseline and model artifacts. No claim of speedup before matched measurement.
+branch: `codex/h3-delta-fourtune-vc`, based on `afe89e5`, published as
+[draft PR #5](https://github.com/ec-jt/nunchaku/pull/5), stacked on PR #4.
+Preserve the calibrated eight-step baseline and its model artifacts.
 
-- [x] Recheck public sources: DeltaQuant code link is still a placeholder;
+- [x] Recheck public sources: DeltaQuant code link remains a placeholder;
   FourTune has no verified released H3 implementation; public FlashInfer VC
   supports SM100/SM103, not SM120.
-- [x] Port VC's ExpCast-FP4, quantized probability normalization and block-mean
-  restoration to the pinned working SM120 SageAttention3 execution path.
-  Validate masking, odd sequence tails, value offsets and non-default streams
-  against an independent reference before H3 measurements. Add video-only
-  grouping and the first-quarter smoothing schedule without moving audio/text.
-  Native SM120 build and four attention invariants pass. Initial H3 operator
-  implementation was ~90 ms versus ~8.5 ms Sage3; scalar conversion has been
-  replaced and the optimized build passes those tests. Retiming is pending.
-- [x] Implement DeltaQuant video-cube decomposition with FP8 core tokens and
-  FP4 residuals; preserve SVDQuant's original low-rank contribution. Verify
-  geometry and partial cubes. Measure actual H3
-  activation error and complete operator latency, including the core path.
-  Thirteen quantization/training building-block tests pass. Native GPU cube
-  reduction, core quantization, residual packing and restoration are implemented.
-  Explicit FP4, FP6 and FP8 core variants have been tested and benchmarked.
-  Global sequence-shard cube sharing remains unsupported and is not enabled.
-- [ ] Implement FourTune's frozen residual/stabilizer plus trainable LoRA and
-  quantized backward path. Validate gradients and an actual optimization run.
-  Training kernels alone do not create a fewer-step H3 checkpoint: keep student
-  distillation, data coverage and held-out clip validation as explicit gates.
-- [ ] Benchmark usable candidates against the retained calibrated FP4 path,
-  including the established SP8 layout and promising lower-communication layouts.
-  Preserve resolution/frames; label any trained step-count change separately.
-- [ ] Update this plan with measured successes/failures, code/source pins,
-  current jobs and recovery commands; publish a separate reviewable change.
+- [x] Implement DeltaQuant video-cube decomposition and native GPU reduction,
+  quantization, residual packing, low-rank packing and output restoration.
+  Native FP4, FP6 and FP8 core options are benchmarked on real H3 captures.
+  Global sequence-shard cube sharing is unsupported; do not enable shard-local
+  cubes as a substitute. The paper's fused core-accumulation GEMM is not reproduced.
+- [x] Implement SM120 VC ExpCast-FP4, quantized probability normalization,
+  V-mean restoration, video-only grouping and first-quarter smoothing.
+  Native V gather/mean/FP4 transpose packing matches Sage3's packed bytes.
+- [x] Implement FourTune-style frozen transposable 16x16-scaled residuals,
+  frozen stabilizers, trainable LoRA and native FP4 forward/input-gradient GEMMs.
+  Two H3 QKV layers each completed 128 optimizer steps with lower held-out error.
+- [ ] Finish the full-resolution 8-to-4 progressive-distillation pilot, its
+  held-out evaluation and export validation. This objective is independent of
+  the paper's FLUX pi-Flow experiment, and three training prompts are not
+  sufficient to establish production video/audio quality.
+- [ ] Compare the declared student on SP1/SP2/SP8 with the eight-step baseline
+  and a matched four-step control without trained LoRA. Keep the final two
+  evaluations dense in every Sol arm. Measure full pipeline on the fastest layout.
+- [ ] Decode and inspect held-out clips/audio, record repeat variation and
+  keep candidates experimental when quality or latency gates fail.
+- [ ] Publish final code, evidence and updated recommendation in PR #5.
 
 ### Execution checkpoint: 2026-12-12
 
-- Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/delta-fourtune-vc`.
-  Captures use full 1344x768/124-frame calibrated-FP4 trajectories, prompts 0/3,
-  steps 0/7, blocks 0/36. Attention captures contain seven actual heads.
-- Eight DeltaQuant/FourTune tests and four optimized VC tests pass. The first
-  DeltaQuant H3 run exposed a low-rank activation packing bug; its results are
-  retained as `linear-operators-invalid-lora-layout.jsonl`, never used as final
-  evidence. The complete packed-layout regression now passes.
-- Corrected DeltaQuant reduces captured linear error, but the initial separate
-  core path is 2–3x slower than calibrated FP4. Native FP8-MMA core expansion is
-  a separate candidate; its additional weight rounding needs measurement.
-  Full-SP cube sharing is not implemented; do not treat shard-local cubes as
-  equivalent to the paper's global video cubes.
-- FourTune uses native FP4 forward and backward, exactly transposed 16x16-scaled
-  residual weights, frozen stabilizers and trainable LoRA. Two actual H3 QKV
-  layers each completed 128 optimizer steps, improving held-out error. This
-  is quantization recovery, not a fewer-step model or inference speedup.
-- Actual full-resolution 8-to-4 progressive-distillation pilot is now prepared.
-  Capture command: `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode capture` from the remote repo.
-  It uses BF16 eight-step PDD endpoints, training prompts 0–2 and held-out prompt
-  3\. Training runs only after block-gradient validation and complete captures.
-  This is an independently chosen progressive objective, **not** the paper's
-  FLUX pi-Flow experiment. Four prompts cannot establish production quality.
-  Logs: `distillation-capture.log`, `training-tests.log`, `distillation/training.jsonl`.
-- VC build directories preserve both versions: `work/h3-vc-sm120` and
-  `work/h3-vc-sm120-v2`. Do not time inference during teacher capture or training.
+Implementation scope, source pins and reproduction commands:
+[DeltaQuant/FourTune/VC notes](DELTA_FOURTUNE_VC.md).
+Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/delta-fourtune-vc`.
 
-### Native implementation and distillation checkpoint
-
-- Details and reproduction commands: [implementation notes](DELTA_FOURTUNE_VC.md).
-- Corrected native H3 operator medians across eight QKV captures: baseline
-  FP4 13.29 ms; DeltaQuant FP4 core 17.26 ms, FP6 core 18.27 ms, FP8 core
-  24.47 ms. Mean relative errors: 6.07%, 6.08%, 5.26%, 5.20%, respectively.
-  No DeltaQuant latency win over current FP4. The FP6 core uses additional
-  packed W6 weights; the main residual GEMM remains FP4.
-- VC v2 reduced ~90 ms to ~20 ms but remains slower than INT8 (~10.24 ms)
-  and Sage3 (~8.45 ms). v3 now builds at `work/h3-vc-sm120-v3`. It removes
-  unnecessary mean restoration when smoothing is disabled and optimizes
-  probability encoding/mass reduction. Native V gather/mean/FP4 transpose
-  packing is implemented. All **six** VC tests pass, including bitwise
-  comparison with Sage3's native V packing. Retiming v3 is pending.
-- BF16 full-resolution teacher capture is complete: **16 paired endpoints**,
-  prompts 0–3, four coarse intervals per prompt. All are retained under
-  `artifacts/delta-fourtune-vc/distillation/`.
-- The differentiable H3 block equivalence/backward test passes. Actual
-  full-model training is running: PID **3363041** (verify command identity
-  before signaling), 32 optimizer iterations, about 69 s/update. All 200
-  projections receive gradients via 1,100 native FP4 backward calls/update
-  (MLP chunks account for repeated calls). First eight updates and an adapter
-  snapshot are saved; gradients are finite. Source BF16 weights are merged
-  with PDD before the transposable block quantization.
-- Current run command: `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode train --iterations 32`. Logs: `distillation-train.log` and
-  `distillation/training.jsonl`. `distillation/adapters-latest.pt` is a
-  trainable-factor snapshot every eight updates, not an optimizer-resume state.
-- Next gates: finish training and held-out evaluation; export and reload the
-  declared four-step checkpoint; derive the untrained four-step control;
-  run uncontended SP1/SP2/SP8 denoising and baseline comparisons; decode and
-  inspect held-out clips/audio; keep failed quality or latency candidates
-  experimental. No four-step quality or denoising speedup is claimed yet.
+- **Tests:** 14 quantization/training building-block tests, six VC tests and
+  one differentiable H3 block equivalence/backward test pass on SM120.
+- **DeltaQuant:** eight full-resolution H3 QKV captures, prompts 0/3, steps
+  0/7, blocks 0/36. Median case times: baseline FP4 13.29 ms, native FP4 core
+  17.26 ms, native FP6 core 18.27 ms, native FP8 core 24.47 ms. Mean relative
+  errors: 6.07%, 6.08%, 5.26%, 5.20%. No latency win over existing FP4.
+  FP6 cores require additional packed W6 weights; the full-token residual stays
+  FP4. An earlier low-rank packing bug is fixed and covered by regression;
+  `linear-operators-invalid-lora-layout.jsonl` is retained only as invalid evidence.
+- **VC:** v2 reduced ~90 ms to ~20 ms, still slower than INT8 (~10.24 ms)
+  and Sage3 (~8.45 ms). v3 adds direct probability encoding/mass reduction,
+  skips unnecessary mean restoration and uses native V preparation. Six tests
+  pass; uncontended v3 timing is pending. Builds are preserved at
+  `work/h3-vc-sm120`, `work/h3-vc-sm120-v2` and `work/h3-vc-sm120-v3`.
+- **Distillation:** BF16 teacher capture is complete: 16 paired endpoints,
+  prompts 0–3, four coarse intervals per prompt. Prompts 0–2 train; prompt 3 is
+  held out. Capture command from the remote repo:
+  `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode capture`.
+- **Current training:** PID 3363041 (verify command identity before signaling),
+  32 optimizer iterations at ~69 s/update. All 200 projections receive adapter
+  gradients through 1,100 native FP4 backward calls/update. More than half the
+  updates are complete with finite gradients. Original BF16 weights and PDD
+  are merged before transposable block quantization. Command:
+  `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode train --iterations 32`.
+  Logs: `distillation-train.log`, `distillation/training.jsonl`.
+  `distillation/adapters-latest.pt` is a trainable-factor snapshot every eight
+  updates, not an optimizer-resume state. Do not time inference during training.
+- **Next:** finish training, derive the untrained control, validate all 200
+  exports plus fused-adapter equivalence, retime VC, run layout and quality
+  comparisons. No four-step inference speedup or quality acceptance is claimed yet.
 
 The prior trace puts roughly 23 of 30 denoising seconds in communication.
 DeltaQuant/VC optimize local arithmetic; FourTune can enable fewer trained

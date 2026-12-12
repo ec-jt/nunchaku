@@ -1,7 +1,7 @@
 """Independent dense SM120 VC prototype: ExpCast-FP4 and restored V tile means.
 
-The native attention loop is fused; this initial preprocessing implementation
-is eager PyTorch and must be included in all latency measurements.
+The native attention loop is fused. V preprocessing has a fused GPU option;
+grouping and parts of Q/K preparation remain eager. All are timed.
 """
 
 import importlib
