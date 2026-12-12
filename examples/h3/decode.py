@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--video-vae", required=True)
     parser.add_argument("--audio-vae", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--svdq-decoder")
     args = parser.parse_args()
     sys.path.insert(0, args.comfy)
     import comfy.model_management
@@ -33,6 +34,10 @@ def main():
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     video_vae = comfy.sd.VAE(sd=comfy.utils.load_torch_file(args.video_vae))
+    if args.svdq_decoder:
+        from calibrated_runtime import apply_calibrated_decoder
+
+        apply_calibrated_decoder(video_vae, args.svdq_decoder)
     torch.cuda.synchronize()
     start = time.perf_counter()
     frames = video_vae.decode(sample["video"])

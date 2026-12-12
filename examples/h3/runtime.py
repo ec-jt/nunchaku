@@ -54,6 +54,7 @@ def load_model(
     fp6_dir=None,
     fp6_blocks=(),
     fp6_variant=0,
+    svdq_dir=None,
 ):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
@@ -119,6 +120,10 @@ def load_model(
         from fp6_overlay import apply_fp6_overlay
 
         apply_fp6_overlay(model, fp6_dir, fp6_blocks, fp6_variant)
+    if svdq_dir:
+        from calibrated_runtime import apply_calibrated_dit
+
+        apply_calibrated_dit(model, svdq_dir)
     for name, child in model.named_children():
         if name == "blocks":
             for i, block in enumerate(child):
