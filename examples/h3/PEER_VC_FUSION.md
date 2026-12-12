@@ -1,7 +1,8 @@
 # H3 peer transfers and repeatable fused VC on eight RTX 5090s
 
 Measured 2026-12-12 on server37 (`10.101.8.137`), branch
-`codex/h3-peer-vc-fusion`, based on `bbfb030`. This follows
+`codex/h3-peer-vc-fusion`, based on `bbfb030`, published in
+[draft PR #7](https://github.com/ec-jt/nunchaku/pull/7). This follows
 [the 11.901-second runtime](NUNCHUX_RUNTIME.md). Raw artifacts are under
 `/mnt/nvme0/h3-svdquant-20261211/artifacts/peer-vc-fusion`.
 

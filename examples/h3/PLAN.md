@@ -5,8 +5,8 @@
 User authorization: benchmark against the 11.901 s path, retain eight PDD
 steps and preserve dedicated Ref2VA and VDN Ref2VA-like as distinct routes.
 Branch `codex/h3-peer-vc-fusion`, starting at `bbfb030`; outputs isolated under
-`artifacts/peer-vc-fusion`. The new selected preset uses Sol for six evaluations and fused VC for the
-last two, with local barriers and IPC hidden-state gathers. Matched warm
+`artifacts/peer-vc-fusion`. The new selected preset uses Sol for six
+evaluations and fused VC for the last two, with local barriers and IPC hidden-state gathers. Matched warm
 latency is **11.111 s**, versus 11.901 s previously and 11.962 s on the fresh
 control. Transfer-only Sol/INT8 is 11.338 s and retains exact control latents.
 Details are in [PEER_VC_FUSION.md](PEER_VC_FUSION.md).
@@ -40,7 +40,9 @@ Details are in [PEER_VC_FUSION.md](PEER_VC_FUSION.md).
   2.328 s attention and 1.968 s FP4/low-rank, with negligible NCCL.
 - [x] Package the preset, rollback commands, benchmark report and
   [machine-readable evidence](PEER_VC_FUSION_RESULTS.json).
-- [ ] Publish the reviewed branch and stacked draft PR.
+- [x] Publish [draft PR #7](https://github.com/ec-jt/nunchaku/pull/7), stacked
+  on #6. Implementation/evidence commit: `03808d4`; local and GPU source hashes
+  match the benchmark audit. Both complete reference-mode gates remain open.
 
 ## Current priority: reproduce the disclosed Nunchux stack
 
