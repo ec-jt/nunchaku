@@ -21,12 +21,12 @@ are in [the VDN/reference plan](VDN_REFERENCE_PLAN.md).
 - [ ] Benchmark VDN at eight evaluations on the same workload, then calibrate
   the correct merged VDN model for FP4 and compare suitable layouts.
 
-## Active follow-up: DeltaQuant, FourTune and VC
+## Completed follow-up: DeltaQuant, FourTune and VC
 
 Authorized 2026-12-12 after the completed calibration comparison. Development
 branch: `codex/h3-delta-fourtune-vc`, based on `afe89e5`, published as
 [draft PR #5](https://github.com/ec-jt/nunchaku/pull/5), stacked on PR #4.
-Preserve the calibrated eight-step baseline and its model artifacts.
+The calibrated eight-step baseline and its model artifacts remain available.
 
 - [x] Recheck public sources: DeltaQuant code link remains a placeholder;
   FourTune has no verified released H3 implementation; public FlashInfer VC
@@ -39,80 +39,92 @@ Preserve the calibrated eight-step baseline and its model artifacts.
 - [x] Implement SM120 VC ExpCast-FP4, quantized probability normalization,
   V-mean restoration, video-only grouping and first-quarter smoothing.
   Native V gather/mean/FP4 transpose packing matches Sage3's packed bytes.
+  Hardware paired FP4 conversion is verified in the compiled instructions.
 - [x] Implement FourTune-style frozen transposable 16x16-scaled residuals,
   frozen stabilizers, trainable LoRA and native FP4 forward/input-gradient GEMMs.
   Two H3 QKV layers each completed 128 optimizer steps with lower held-out error.
-- [ ] Finish the full-resolution 8-to-4 progressive-distillation pilot, its
-  held-out evaluation and export validation. This objective is independent of
-  the paper's FLUX pi-Flow experiment, and three training prompts are not
-  sufficient to establish production video/audio quality.
-- [ ] Compare the declared student on SP1/SP2/SP8 with the eight-step baseline
-  and a matched four-step control without trained LoRA. Keep the final two
-  evaluations dense in every Sol arm. Measure full pipeline on the fastest layout.
-- [ ] Decode and inspect held-out clips/audio, record repeat variation and
-  keep candidates experimental when quality or latency gates fail.
-- [ ] Publish final code, evidence and updated recommendation in PR #5.
+- [x] Finish the full-resolution 8-to-4 progressive-distillation pilot,
+  held-out endpoint evaluation and all-200-layer export validation. This is
+  separate from the paper's FLUX pi-Flow experiment; three training prompts do
+  not establish production video/audio quality.
+- [x] Compare the student on SP1/SP2/SP8 with the eight-step baseline and a
+  matched four-step control without trained LoRA. Keep the final two evaluations
+  dense in every Sol arm. Measure full pipeline on the fastest layout, SP8.
+- [x] Decode all eight held-out clips, review representative frames and the
+  student dialogue sequence, measure signal/ASR diagnostics and repeat variation.
+  Perceptual audio and lip-sync acceptance remain open; no listening was done.
+- [x] Save final operator, training, export, timing, quality and source-identity
+  evidence; update the adoption recommendation and reference-mode requirements.
+- [x] Publish final evidence and refreshed recommendation in PR #5.
 
-### Execution checkpoint: 2026-12-12
+### Completed results: 2026-12-12
 
-Implementation scope, source pins and reproduction commands:
-[DeltaQuant/FourTune/VC notes](DELTA_FOURTUNE_VC.md).
+Implementation scope, measurements and reproduction commands:
+[DeltaQuant/FourTune/VC report](DELTA_FOURTUNE_VC.md),
+[machine-readable evidence](DELTA_FOURTUNE_VC_RESULTS.json).
 Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/delta-fourtune-vc`.
 
-- **Tests:** 14 quantization/training building-block tests, six VC tests and
+- **Tests:** 14 quantization building-block tests, six final-v4 VC tests and
   one differentiable H3 block equivalence/backward test pass on SM120.
-- **DeltaQuant:** eight full-resolution H3 QKV captures, prompts 0/3, steps
-  0/7, blocks 0/36. Median case times: baseline FP4 13.29 ms, native FP4 core
-  17.26 ms, native FP6 core 18.27 ms, native FP8 core 24.47 ms. Mean relative
-  errors: 6.07%, 6.08%, 5.26%, 5.20%. No latency win over existing FP4.
-  FP6 cores require additional packed W6 weights; the full-token residual stays
-  FP4. An earlier low-rank packing bug is fixed and covered by regression;
-  `linear-operators-invalid-lora-layout.jsonl` is retained only as invalid evidence.
-- **VC:** v2 reduced ~90 ms to ~20 ms, still slower than INT8 (~10.24 ms)
-  and Sage3 (~8.45 ms). v3 adds direct probability encoding/mass reduction,
-  skips unnecessary mean restoration and uses native V preparation. Six tests
-  pass; uncontended v3 timing is pending. Builds are preserved at
-  `work/h3-vc-sm120`, `work/h3-vc-sm120-v2` and `work/h3-vc-sm120-v3`.
-- **Distillation:** BF16 teacher capture is complete: 16 paired endpoints,
-  prompts 0–3, four coarse intervals per prompt. Prompts 0–2 train; prompt 3 is
-  held out. Capture command from the remote repo:
-  `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode capture`.
-- **Training completed:** all 32 full-model optimizer updates and 35,200 native
-  FP4 backward calls completed with finite gradients. Mean held-out normalized
-  endpoint loss decreased from 0.0658351 to 0.0646027 (1.87%); the last interval
-  worsened slightly. This single pilot evaluation is not a clip-quality approval.
-  The exported student is `models/h3-fourtune-pilot-4step`; the adapter snapshot
-  is `distillation/adapters-latest.pt`. Logs: `distillation-train.log` and
-  `distillation/training.jsonl`. The snapshot is not an optimizer-resume state.
-  Original BF16 weights and PDD were merged before transposable quantization.
-- **Native VC conversion:** a fourth isolated build at `work/h3-vc-sm120-v4`
-  replaces scalar E2M1 rounding with paired hardware FP4 conversion and exact
-  register expansion for probability-mass normalization. All six attention
-  tests pass on this build. v3 and v4 timing remain separate measurements.
-- **Running validation:** `artifacts/delta-fourtune-vc/run-followup.sh` performs
-  export auditing, v3 operator timing, and serial baseline/student/control
-  layout comparisons. Its progress is in `followup.log`; no timing overlaps
-  training. The v4 timing comparison follows without concurrent GPU work.
-- **Next:** derive the untrained control, validate all 200
-  exports plus fused-adapter equivalence, retime VC, run layout and quality
-  comparisons. No four-step inference speedup or quality acceptance is claimed yet.
+- **DeltaQuant:** eight full-resolution H3 QKV captures. Median case times:
+  baseline FP4 13.290 ms, native FP4 core 17.263 ms, native FP6 core 18.268 ms,
+  native FP8 core 24.474 ms. Mean relative errors: 6.07%, 6.08%, 5.26%, 5.20%.
+  No latency win over existing FP4. FP6 requires additional W6 core weights;
+  the full-token residual stays FP4. The early incorrect low-rank packing run
+  is retained as invalid evidence and excluded from all results.
+- **VC:** v4 native preparation/ExpCast takes 10.497 ms versus dense INT8
+  10.328 ms and Sage3 8.485 ms. Native grouped VC takes 11.788 ms plus about
+  7 ms whenever grouping is rebuilt. No measured latency win; keep opt-in.
+  v1/v2/v3/v4 builds and their results remain separately identified.
+- **Training/export:** all 32 full-model updates and 35,200 native FP4 backward
+  calls finished with finite gradients. Mean held-out endpoint loss fell
+  1.87%, with the last interval slightly worse. All 200 exported layers and
+  400 adapter tensors pass the audit; fused versus separate adapter error is
+  below 0.08% on four held-out inputs. Student and control live in
+  `models/h3-fourtune-pilot-4step` and `models/h3-fourtune-untrained-4step`.
+  `distillation/adapters-latest.pt` is a factor snapshot, not optimizer-resume.
+- **Layouts:** cached-conditioning warm medians are 29.740 s for eight-step
+  FP4/SP8, 15.246 s for the four-step student/SP8, 22.230 s for student/SP2,
+  23.308 s for student/SP1, and 15.129 s for the untrained four-step control/SP8.
+  SP1 fits (18.53 GB peak), but SP8 is fastest. The control confirms that
+  reducing evaluations provides the speedup; training is for quality recovery.
+- **Full pipeline:** eight-step baseline versus four-step student, both SP8:
+  49.159 versus 29.682 s through decoded AV, 54.768 versus 35.364 s through MP4.
+  Denoising is 29.651 versus 15.234 s. Encoder/offload staging also differs,
+  so do not attribute the whole pipeline decrease to training or step count.
+  Four warm timings per arm, after excluding the first request of each prompt.
+- **Quality:** four-step clips retain broad actions but look softer and show
+  hand/object smearing. No established perceptual improvement over the control.
+  Student-to-BF16 PSNR is 13.411/12.457 dB across the two held-out clips, which
+  is similarity rather than a quality score. Large same-seed trajectory
+  variation persists. All eight audio arrays are finite without clipping;
+  unprompted Whisper recovered the dialogue in all four versions. This is
+  not listening or synchronization approval.
+- **Recommendation:** retain the eight-step calibrated path as the comparison
+  baseline. Leave all three research candidates opt-in. The four-step pilot
+  does not satisfy the eight-step VDN/dual-reference requirement; no current
+  T2VA result validates either reference mode.
 
-The prior trace puts roughly 23 of 30 denoising seconds in communication.
-DeltaQuant/VC optimize local arithmetic; FourTune can enable fewer trained
-steps, which also reduces communication. None is an automatic multiplier on
-the existing pipeline. Further work must target measured single-clip latency.
+`run-followup.sh`, `run-final-validation.sh` and the final audit completed.
+No training or timing job is left running. Their outputs must not be overwritten.
+The prior trace puts roughly 23 of 30 denoising seconds in communication;
+DeltaQuant/VC arithmetic changes cannot remove that budget. VDN needs a measured
+communication-aware integration, not a speedup extrapolated from datacenter GPUs.
 
-Last synchronized: **2026-12-12, after calibration, timing, quality checks and results review**. This is the canonical execution
-plan. Update its status and evidence after every completed experiment or
-material failure. Research candidates are not completed implementation.
+Last synchronized: **2026-12-12, after native kernels, full pilot, timings and
+quality review**. This is the canonical execution plan. Keep research,
+implementation and measured acceptance distinct.
 
-Completed experiment: [results and recommendation](FULL_SVDQUANT_RESULTS.md),
-[machine-readable evidence](FULL_SVDQUANT_RESULTS.json). The current fastest
-measured full-pipeline arm is calibrated FP4/SP8 at **49.709 s decoded AV**.
-It remains experimental; repeatability and perceptual audio acceptance are
-open. The decoder-only change has the clearest isolated evidence.
-Code, plan and evidence are published in
+## Prior completed calibration experiment
+
+[Results and recommendation](FULL_SVDQUANT_RESULTS.md),
+[machine-readable evidence](FULL_SVDQUANT_RESULTS.json),
 [draft PR #4](https://github.com/ec-jt/nunchaku/pull/4), stacked on profiling PR #3.
+The prior matched eight-step full-pipeline result was calibrated FP4/SP8 at
+**49.709 s decoded AV**; the new follow-up retime is **49.159 s**.
+Both remain experimental because repeatability and perceptual audio acceptance
+are open. The decoder-only change has the clearest isolated evidence.
+The following sections preserve the calibration experiment's scope and evidence.
 
 ## Objective and accepted scope
 
@@ -240,8 +252,9 @@ Do not silently substitute a different model, resolution or step count.
 - For further latency work, measure communication/residency alternatives on
   the complete request, retaining identical workload and explicit timing bounds.
 - Keep the research candidates below separate from completed implementation.
-  DWD/pi-H3, a new distilled student, DeltaQuant and an SM120 VC port are not
-  part of this completed SVDQuant/PDD experiment.
+  DWD/pi-H3 and VDN remain separate model changes. The completed independent
+  DeltaQuant, FourTune and SM120 VC follow-up is recorded above; it does not
+  retroactively change the calibration results below.
 
 ## Why the remaining gap is not just GEMM precision
 
@@ -263,14 +276,14 @@ prioritize measured communication and component staging. DeltaQuant remains
 the strongest video-specific *quantization-quality* lead; its paper does not
 show that another GEMM optimization will remove our communication budget.
 
-| Research track | Candidate and evidence                                                                                                             | What must be demonstrated before adoption                                                                                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quality        | DeltaQuant: eight shared VC authors; FP8 local means plus FP4 activation residuals; custom Nunchaku W4A8/core accumulation kernels | H3 token geometry and joint audio/text handling; actual accuracy gain and native SM120 speed. Current calibration does not implement it. No official implementation found in the inspected sources. |
-| Systems        | Communication and decoder scheduling, informed by StreamDiffusionV2                                                                | Reduce actual single-clip critical-path transfers or overlap work. Streaming FPS and multiple in-flight clips cannot be substituted for one-clip latency.                                           |
-| Attention      | Public VC-Attention in FlashInfer/TRT-LLM                                                                                          | Port/benchmark on SM120; current public support is SM100/SM103. Preserve joint-sequence token handling. The public recipes are not the paper's native NVFP4 5090 kernel.                            |
-| Training       | FourTune: quantized training/distillation with a frozen numerical stabilizer and trainable LoRA                                    | Training code, data/compute plan and H3 validation. Its published speedup is training throughput. The public package is currently a placeholder.                                                    |
-| Kernels        | QKV/RMS/RoPE and SwiGLU fusions; deterministic low-rank reduction PR                                                               | Fit H3's layouts and prove numerical behavior and speed. These are independent from the completed calibration algorithm.                                                                            |
-| New model      | DC-VideoGen, Radial Attention, DWD or a new few-step student                                                                       | New model adaptation/quality experiment. No claim of drop-in decoder replacement or identical model semantics.                                                                                      |
+| Research track | Candidate and evidence                                                                                                             | What must be demonstrated before adoption                                                                                                                                                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quality        | DeltaQuant: eight shared VC authors; FP8 local means plus FP4 activation residuals; custom Nunchaku W4A8/core accumulation kernels | H3 token geometry and joint audio/text handling; actual accuracy gain and native SM120 speed. Independent operator implementation is now measured above; no latency win and no global SP cubes. No official implementation found in the inspected sources. |
+| Systems        | Communication and decoder scheduling, informed by StreamDiffusionV2                                                                | Reduce actual single-clip critical-path transfers or overlap work. Streaming FPS and multiple in-flight clips cannot be substituted for one-clip latency.                                                                                                  |
+| Attention      | Public VC-Attention in FlashInfer/TRT-LLM                                                                                          | Independent SM120 port is now benchmarked above without a speed win. Public support is SM100/SM103. Preserve joint-sequence token handling; private NVFP4 H3 code is unavailable.                                                                          |
+| Training       | FourTune: quantized training/distillation with a frozen numerical stabilizer and trainable LoRA                                    | Native FP4 pilot, export and clip comparisons are complete above. Broader data and quality recovery are still required; the published paper speedup is training throughput.                                                                                |
+| Kernels        | QKV/RMS/RoPE and SwiGLU fusions; deterministic low-rank reduction PR                                                               | Fit H3's layouts and prove numerical behavior and speed. These are independent from the completed calibration algorithm.                                                                                                                                   |
+| New model      | DC-VideoGen, Radial Attention, DWD or a new few-step student                                                                       | New model adaptation/quality experiment. No claim of drop-in decoder replacement or identical model semantics.                                                                                                                                             |
 
 Concrete DeltaQuant details: 16-token cubes (4x1x4) during the initial
 25–30% of steps, 64-token cubes (4x2x8) later, rank 128 for Wan and 64 for

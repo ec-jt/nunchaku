@@ -1,9 +1,13 @@
 # DeltaQuant, FourTune and VC on RTX 5090
 
 Independent research implementations for the calibrated eight-step H3 PDD model.
-These are not released H3 implementations from the paper authors. The retained
-calibrated FP4 path remains the baseline until full-clip measurements justify a
-change. See [the execution plan](PLAN.md) for live status.
+These are not released H3 implementations from the paper authors. The completed
+comparison retains the calibrated eight-step FP4 path: DeltaQuant and VC did not
+improve its measured latency, and the faster four-step student has visible
+quality limitations. All clip measurements here are T2VA. The separate
+[VDN/reference plan](VDN_REFERENCE_PLAN.md) requires both reference modes and an
+eight-evaluation VDN comparison. See [the execution plan](PLAN.md) for live status
+and [machine-readable results](DELTA_FOURTUNE_VC_RESULTS.json) for raw measurements.
 
 ## What is implemented
 
@@ -81,13 +85,19 @@ projections receive adapters. Differentiable H3 blocks use dense Flash SDPA,
 checkpointing and model parallelism across eight GPUs. Inference exports merge
 the adapters into Nunchaku's fused low-rank branch.
 
-Three training prompts are a feasibility pilot, not sufficient evidence of
-production video/audio quality. A declared four-step checkpoint is required
+All 32 optimizer updates finished with finite gradients and 35,200 native FP4
+input-gradient calls. Mean held-out endpoint loss fell from 0.0658351 to
+0.0646027 (1.87%); the final interval worsened slightly. This single evaluation
+and three training prompts do not establish production video/audio quality.
+The saved adapter factors are an inference/export snapshot, not an optimizer
+resume state. A declared four-step checkpoint is required
 before the runtime accepts that schedule. `derive_fourtune_control.py` removes
 only trained adapters for an otherwise identical four-step control.
 `validate_fourtune_export.py` checks all 200 exported layers against the saved
 adapters and control, then compares fused and separate adapters on actual held-out
-H3 inputs. This catches export errors independently of training loss.
+H3 inputs. The audit passed all 200 layers and 400 adapter tensors. Four fused
+versus separate adapter comparisons had relative RMSE 0.000619–0.000731. This
+catches export errors independently of training loss.
 
 ### VC attention
 
@@ -105,11 +115,116 @@ some attention preprocessing are still eager; they must not be described as
 the paper's fused preprocessing implementation.
 
 The initial scalar conversion implementation took about 90 ms per captured
-attention call. Replacing it with direct bit arithmetic reduced that to about
-20 ms, but the comparable dense INT8 path took about 10.24 ms and Sage3 about
-8.45 ms. A fourth build uses paired hardware FP4 conversion and register-only expansion
-for the quantized probability mass; it passes all six attention tests. Its
-uncontended timing is pending. No VC speedup has been established on H3/SM120.
+attention call. Successive implementations reduced that to about 20 ms, 13 ms
+and finally 10.50 ms with native preprocessing. The final v4 build uses
+`cvt.rn.satfinite.e2m1x2.f16x2` and exact register expansion for quantized
+probability mass. Disassembly confirms E2M1 hardware conversion instructions;
+all six attention tests pass.
+
+Final uncontended operator results, eight H3 captures with seven heads (the
+SP8 head partition), all keys/values and 257 accuracy-query rows:
+
+| Path                           | Median of case medians (ms) | Mean relative RMSE against BF16 |
+| ------------------------------ | --------------------------: | ------------------------------: |
+| Dense INT8                     |                      10.328 |                         0.00663 |
+| SageAttention3                 |                       8.485 |                         0.05804 |
+| VC ExpCast, native preparation |                      10.497 |                         0.05451 |
+| VC grouped, native preparation |                      11.788 |                         0.05022 |
+| Existing Sol sparse attention  |                       4.225 |                         0.10717 |
+
+Grouped timings include applying a cached permutation. Rebuilding the grouping
+costs another approximately 7 ms on refresh and is reported separately in the
+raw results. No VC speedup over dense INT8 is established on this workload.
+Sol's higher operator error also means its timing is not a like-for-like dense
+attention replacement. These errors do not measure final video quality.
+
+## Completed clip comparison
+
+Host `10.101.8.137`, eight RTX 5090s at unchanged 400 W limits; 1344x768,
+124 frames, CFG 1, held-out prompts 3/4 and seeds 1003/1004. All runs were serial,
+after training stopped. Each arm uses three requests per prompt after full
+denoiser warmup; the first request per prompt is excluded from warm medians,
+leaving four retained timings. The final two evaluations use dense INT8 and
+earlier evaluations use Sol. Transport is packed INT8 with
+`NCCL_P2P_LEVEL=SYS`, peer reads and one NCCL channel.
+
+| Arm                                           | Evaluations | Layout | Warm denoising (s) | Peak allocated memory per rank (GB, decimal) |
+| --------------------------------------------- | ----------: | ------ | -----------------: | -------------------------------------------: |
+| Calibrated FP4 baseline                       |           8 | SP8    |             29.740 |                                        16.48 |
+| FourTune pilot                                |           4 | SP8    |             15.246 |                                        17.09 |
+| FourTune pilot                                |           4 | SP2    |             22.230 |                                        23.82 |
+| FourTune pilot                                |           4 | SP1    |             23.308 |                                        18.53 |
+| Same frozen weights, trained adapters removed |           4 | SP8    |             15.129 |                                        16.48 |
+
+SP8 is the fastest measured student layout. SP1 fits on one GPU, but is slower.
+The untrained control shows that reducing evaluations supplies the speedup;
+training is intended to recover quality, not to make a four-step pass faster.
+The baseline and pilot also differ in residual scaling and low-rank rank, so
+the matched four-step control is necessary to isolate adapter training.
+
+Fresh text encoding, transfers, video/audio decoding and MP4 export were then
+measured on SP8. Both arms use the same calibrated FP4 video decoder:
+
+| Full request                    | Eight-step baseline | Four-step pilot |
+| ------------------------------- | ------------------: | --------------: |
+| Denoising                       |            29.651 s |        15.234 s |
+| Through decoded video and audio |            49.159 s |        29.682 s |
+| Through MP4 export              |            54.768 s |        35.364 s |
+| Peak allocated memory on rank 0 |            30.20 GB |        30.61 GB |
+
+These are observed warm medians, excluding checkpoint construction. Loading
+components onto the GPU stays inside request timing. The full-request decrease
+is not all caused by denoising: median text encoding/loading was 5.689 versus
+2.487 s and encoder/prior-VAE offload was 6.130 versus 4.781 s. The cause of
+that staging variation was not isolated. Video decoding was 6.212 versus
+5.942 s, audio decoding 0.186 versus 0.187 s and MP4 export 5.541 versus
+5.710 s. Medians of separate stages need not sum to the total median.
+
+## Quality and adoption decision
+
+All four arms (BF16 PDD, eight-step FP4, untrained four-step control and trained
+four-step pilot) were decoded with the same calibrated decoder for prompts 3/4.
+Representative frames from all eight clips and the pilot dialogue sequence
+were inspected. The four-step clips preserve the broad actions, but are softer
+and show conspicuous hand/object smearing in the box/watch sequence. The
+trained and untrained four-step clips look broadly similar; this pilot does
+not establish a perceptual gain from training. Eight-step samples have finer
+texture and clearer object detail in these examples. Identities/compositions
+also differ across arms; these are text-only fixtures, not reference tests.
+
+| Student compared with       | Video PSNR, prompts 3 / 4 | Mean SSIM, prompts 3 / 4 |
+| --------------------------- | ------------------------- | ------------------------ |
+| Eight-step FP4 baseline     | 12.936 / 13.866 dB        | 0.538 / 0.553            |
+| Untrained four-step control | 18.875 / 21.963 dB        | 0.741 / 0.829            |
+| Eight-step BF16 PDD         | 13.411 / 12.457 dB        | 0.526 / 0.561            |
+
+These measure sample similarity, not perceptual quality. Same-seed repeats
+remain substantially different: cached-conditioning video latent relative RMSE
+against repeat 0 is 0.435–0.512 for the baseline and 0.345–0.394 for the SP8
+student. This prevents attributing an individual sample difference solely to
+training or quantization. Pipeline repeats have the same unresolved issue.
+
+All eight audio arrays are finite with no samples beyond full scale. Offline
+Whisper Small, without supplied expected words, recovered “Look what I found”
+from all four dialogue clips after mono resampling and volume normalization.
+The student's dialogue RMS is 0.00526 versus 0.00749 for the FP4 baseline.
+This is a word-retention and signal check, not listening or lip-sync approval;
+the active review model could not hear the audio.
+
+**Keep the eight-step calibrated path as the retained comparison baseline.**
+Keep DeltaQuant, VC and the four-step pilot opt-in. The pilot supplies a real
+latency result, but its limited training and visible quality issues do not
+justify promotion. It also does not satisfy the user's eight-step VDN or dual
+reference-mode requirement. Those integration and quality gates remain open.
+
+Raw artifacts live under
+`/mnt/nvme0/h3-svdquant-20261211/artifacts/delta-fourtune-vc`:
+`completed-report.json`, `pipeline-comparison.json`, `export-validation.json`,
+`attention-operators.jsonl` (v4), `linear-operators.jsonl`,
+`distillation/training.jsonl`, `native-vc-instructions.txt` and
+`{bf16,baseline,control,student}-{3,4}-preview/`.
+All earlier VC builds remain separately identified. The invalid low-rank
+layout run is excluded from every reported comparison.
 
 ## Reproduce and inspect
 
@@ -121,7 +236,7 @@ export PATH="$H3_ROOT/.venv/bin:$PATH"
 export PYTHONPATH=.
 export H3_COMFY="$H3_ROOT/ComfyUI"
 export H3_FP6_CUTLASS="$H3_ROOT/work/SageAttention/sageattention3_blackwell/csrc/cutlass"
-export H3_VC_BUILD="$H3_ROOT/work/h3-vc-sm120-v3"
+export H3_VC_BUILD="$H3_ROOT/work/h3-vc-sm120-v4"
 python -m pytest -q tests/test_h3_research_quant.py tests/test_h3_training.py tests/test_h3_vc.py
 python examples/h3/benchmark_research.py --root "$H3_ROOT" --kind linear
 python examples/h3/benchmark_research.py --root "$H3_ROOT" --kind attention
