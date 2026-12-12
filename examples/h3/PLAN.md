@@ -1,5 +1,66 @@
 # H3 on eight RTX 5090s — active plan
 
+## Current priority: reproduce the disclosed Nunchux stack
+
+User steering, 2026-12-12: focus on achieving Nunchux's setup. Keep the reference
+requirements below, but defer VDN integration and further FourTune/DeltaQuant
+expansion while resolving the measured reproduction gaps. These related methods
+are not confirmed ingredients of the advertised Nunchux H3 runs.
+
+Rechecked targets must stay separate:
+
+| Target                                                                                           | Disclosed setting                                                                                                                 | What is still unknown                                                               |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [Laptop demo](https://www.nunchux.ai/blog/real-time-video-generation-on-a-single-laptop-locally) | Embedded table specifies H3 at **832x480, 1.05x real time**, text/image-to-video with stereo audio; RTX 5090 Laptop, 24 GB, 175 W | Exact weights, steps, precision allocation, residency and timing boundaries         |
+| [VC paper, Appendix A/B](https://arxiv.org/html/2609.15810v2)                                    | H3 at 1344x768, 243 frames, **eight-step Alibaba PAI PDD**, Euler and no CFG; separate kernel and denoiser timing                 | Private kernel source; exact parity with our independent port                       |
+| [MI355X cloud run](https://www.nunchux.ai/blog/video-generation-on-amd-mi355x)                   | 1344x768, 124 frames, 1.33 s on eight MI355X; includes text and both VAE decodes, excludes MP4; custom MXFP6                      | Optimized step count, full precision map, parallel layout and component-level times |
+
+Corrections: laptop resolution is now verified from the page's iframe table,
+not inferred from a hosted tier. Fitting a 40 GB BF16 transformer into 24 GB
+does not uniquely establish FP4 or a particular SVDQuant recipe. The public
+attention paper already uses the PDD family we have; it does not require a new
+four-step model. Its setup does not prove the cloud/laptop runs use eight steps.
+The [attention blog](https://www.nunchux.ai/blog/attention-is-the-video-bottleneck)
+distinguishes public VC (1.59x on B200) from proprietary Nunchux Attention
+(1.91x); both are relative to BF16 FlashAttention-4, not our Sol/INT8 stack.
+
+Missing work, in the order needed to make claims reliable:
+
+1. Establish faithful matched baselines: keep 1344x768/124-frame cloud work,
+   add an explicitly separate 832x480 laptop comparison, and use the paper's
+   243-frame setting for attention parity. Record kernel-only, preprocessing,
+   denoising and decoded-AV timing separately. Keep our eight PDD evaluations
+   explicit wherever the private benchmark's count is unknown.
+1. Close the VC implementation gap. Our native V preparation and ExpCast port
+   still materialize Q/K intermediates and a correction matrix, and grouping
+   uses eager operations. Reproduce the paper's fused preparation and tune the
+   complete attention kernel for SM120. Test SP1 with all heads as well as
+   SP8's seven-head partition. A passing arithmetic test is not speed parity.
+1. Refresh the full calibrated eight-step trace and address communication.
+   The earlier hybrid trace measured 22.776 s NCCL residence/peer waiting and
+   2.610 s transport packing, versus 2.174 s attention, with 800 all-to-alls.
+   Measure complete requests when changing the GPU layout, collective format
+   or overlap. Gen4 x16 endpoints do not reproduce the MI355X peer fabric.
+1. Optimize auxiliary placement and decoder scheduling. Latest baseline stage
+   medians are 5.689 s text/load, 6.130 s offload and 6.212 s video decode;
+   isolated resident text compute was about 0.23 s in the earlier profile.
+   Test resident auxiliary models and parallel independent decoder tiles,
+   including their effect on the denoiser's available GPUs and memory. CUDA
+   graphs alone cannot remove the measured transfer budget.
+1. Resolve same-seed trajectory variation and broaden quality/reference checks
+   before promoting a replacement. Keep the correctly calibrated FP4 weights;
+   another precision change must beat the whole request, not only a GEMM.
+
+The proprietary optimizer's exact H3 weights/precision map and Nunchux Attention
+remain unavailable to this implementation. Custom MXFP6 on MI355X does not
+specify a complete W6A6 H3 recipe for RTX 5090. The public posts also do not
+establish VDN, DeltaQuant, FourTune, DWD or a particular caching algorithm in
+their H3 deployment. Use those only as explicitly separate hypotheses.
+
+No new GPU performance claim accompanies this source audit. The laptop HTML
+and extracted table are saved in local `work/research-evidence/` with the
+`nunchux-laptop-20261212` and `nunchux-laptop-table-20261212` prefixes.
+
 ## Hard requirement: retain both reference modes
 
 User clarified on 2026-12-12 that **dedicated MiniMax Ref2VA and VDN's
