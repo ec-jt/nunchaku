@@ -1,7 +1,8 @@
 # H3 layout scaling and consumer-stream peer copies
 
 Measured on 2026-12-12 on `10.101.8.137`, eight RTX 5090s, branch
-`codex/h3-peer-layouts`, based on `a3dda24`. This follows
+`codex/h3-peer-layouts`, based on `a3dda24`, published in
+[draft PR #8](https://github.com/ec-jt/nunchaku/pull/8). This follows
 [the 11.111-second path](PEER_VC_FUSION.md). Raw artifacts are under
 `/mnt/nvme0/h3-svdquant-20261211/artifacts/peer-layouts`.
 

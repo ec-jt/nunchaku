@@ -1,6 +1,6 @@
 # H3 on eight RTX 5090s — active plan
 
-## Active follow-up: output review, smaller layouts and consumer-stream peer copies
+## Completed follow-up: output review, smaller layouts and consumer-stream peer copies
 
 Branch `codex/h3-peer-layouts`, based on `a3dda24`; new artifacts under
 `artifacts/peer-layouts`. Keep 1344x768, 124 frames, eight PDD evaluations,
@@ -10,7 +10,7 @@ the calibrated FP4 weights and both reference requirements unchanged.
   and offline ASR checks are evidence, not full perceptual/audio acceptance.
 - [x] Measure current SP1, SP2, SP4 and SP7 with the same prompts and timing
   boundaries. State auxiliary cards explicitly: resident SP2/SP4 use 3/5 total
-  GPUs; true single-GPU mode stages the encoder/VAEs. Keep OOMs visible.
+  GPUs; true single-GPU mode stages the encoder/VAEs. Keep failed attempts visible.
 - [x] Fix the SP2 packet kernel's grid.y overflow and add a large-grid
   regression case. The first attempt failed at launch, not from memory use;
   the repaired layout completes both prompts. All 27 GPU tests pass.
@@ -29,7 +29,10 @@ the calibrated FP4 weights and both reference requirements unchanged.
   26.270 s SP2+aux, 16.121 s SP4+aux and 11.205 s retained SP7+aux.
   Details: [PEER_LAYOUTS.md](PEER_LAYOUTS.md) and
   [machine-readable evidence](PEER_LAYOUTS_RESULTS.json).
-- [ ] Update the report, plan and review branch with all outcomes.
+- [x] Update the report, plan and review branch with all outcomes. Published
+  [draft PR #8](https://github.com/ec-jt/nunchaku/pull/8), stacked on #7;
+  implementation/evidence commit `05be716`. The fastest established preset
+  remains selected. Both full reference-mode validation gates remain open.
 
 ## Completed follow-up: peer transfers and repeatable fused VC
 
