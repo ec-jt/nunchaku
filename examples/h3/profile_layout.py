@@ -53,6 +53,10 @@ def instrument(model):
     for name in ("_mod_scale_shift", "_mod_gate", "_pdd_head"):
         annotate(h3, name, name, restores)
     annotate(sequence_parallel, "exchange_tokens", "transport:pack_exchange_unpack", restores)
+    if any(getattr(block.attn, "h3_transport", "").startswith("int8_ipc") for block in model.blocks):
+        import ipc_transport
+
+        annotate(ipc_transport.PullExchange, "__call__", "collective:ipc_peer_exchange", restores)
     annotate(attention, "attention_kernel", "attention:kernel_and_preprocessing", restores)
     for name in ("all_to_all_single", "all_gather_into_tensor", "barrier"):
         annotate(dist, name, f"collective:{name}", restores)

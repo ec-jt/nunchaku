@@ -34,7 +34,7 @@ def attention_kernel(module, q, k, v, options):
                 module.h3_vc_permutation = cache
             permutation = cache[1]
         return (
-            vc_attention(qh, kh, vh, smooth=smooth, permutation=permutation, native_preprocess=True)
+            vc_attention(qh, kh, vh, smooth=smooth, permutation=permutation, native_preprocess=True, fused_qk=True)
             .squeeze(0)
             .transpose(0, 1)
         )

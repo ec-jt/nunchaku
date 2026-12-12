@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 from pathlib import Path
 
 from safetensors.torch import load_file
@@ -9,7 +10,28 @@ from safetensors.torch import load_file
 from nunchaku.models.linear import SVDQW4A4Linear
 
 
-class DecoderLinear(SVDQW4A4Linear):
+class CalibratedLinear(SVDQW4A4Linear):
+    def quantize(self, x, pad_size=256):
+        packed, scales, lowrank = super().quantize(x, pad_size)
+        if hasattr(self, "stable_down"):
+            import triton
+
+            from nunchaku.quantization.deltaquant_kernels import _lowrank
+
+            # Fixed accumulation order; no cross-CTA floating-point atomics.
+            _lowrank[(lowrank.shape[0] // 32,)](
+                x,
+                self.stable_down,
+                lowrank,
+                x.shape[0],
+                x.shape[1],
+                self.stable_down.shape[0],
+                triton.next_power_of_2(self.stable_down.shape[0]),
+            )
+        return packed, scales, lowrank
+
+
+class DecoderLinear(CalibratedLinear):
     # ComfyUI's dispatcher reads weight before consulting comfy_force_forward.
     # Exposing packed storage satisfies its type check; it never performs a
     # dense operation on this tensor because the forward path is mandatory.
@@ -31,7 +53,7 @@ def read_layer(directory, name, entry, decoder=False):
         state["wcscales"] = channel_scale.new_ones(channel_scale.shape)
     if not math.isfinite(global_scale) or global_scale <= 0:
         raise ValueError(f"Invalid global weight scale for {name}")
-    cls = DecoderLinear if decoder else SVDQW4A4Linear
+    cls = DecoderLinear if decoder else CalibratedLinear
     layer = cls(
         entry["in_features"],
         entry["out_features"],
@@ -43,6 +65,14 @@ def read_layer(directory, name, entry, decoder=False):
     )
     layer.load_state_dict(state, strict=True, assign=True)
     layer.wtscale = global_scale
+    if os.environ.get("H3_STABLE_LOWRANK") == "1":
+        from nunchaku.lora.flux.packer import NunchakuWeightPacker
+
+        layer.register_buffer(
+            "stable_down",
+            NunchakuWeightPacker(4).unpack_lowrank_weight(layer.proj_down, down=True).contiguous(),
+            persistent=False,
+        )
     return layer.eval().requires_grad_(False)
 
 

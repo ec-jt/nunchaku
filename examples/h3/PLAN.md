@@ -24,7 +24,7 @@ The [attention blog](https://www.nunchux.ai/blog/attention-is-the-video-bottlene
 distinguishes public VC (1.59x on B200) from proprietary Nunchux Attention
 (1.91x); both are relative to BF16 FlashAttention-4, not our Sol/INT8 stack.
 
-Missing work, in the order needed to make claims reliable:
+Workstreams for reproducing the disclosed stack (completed measurements below):
 
 1. Establish faithful matched baselines: keep 1344x768/124-frame cloud work,
    add an explicitly separate 832x480 laptop comparison, and use the paper's
@@ -57,7 +57,60 @@ specify a complete W6A6 H3 recipe for RTX 5090. The public posts also do not
 establish VDN, DeltaQuant, FourTune, DWD or a particular caching algorithm in
 their H3 deployment. Use those only as explicitly separate hypotheses.
 
-No new GPU performance claim accompanies this source audit. The laptop HTML
+### Active implementation checkpoint
+
+Branch `codex/h3-nunchux-runtime`, based on `313772c`. Outputs are isolated in
+`artifacts/nunchux-runtime` on server37; implementation and acceptance remain
+separate. The runtime implementation has achieved 49.159 to 11.901 seconds
+to decoded AV, with failed diagnostics retained. The selected configuration,
+final profile and validation are in [NUNCHUX_RUNTIME.md](NUNCHUX_RUNTIME.md)
+and [the machine-readable evidence](NUNCHUX_RUNTIME_RESULTS.json).
+
+- [x] Run 832x480/SP1 full-request baseline, eight PDD evaluations, prompts 3/4.
+- [x] Refresh calibrated 768p/SP8 trace: 29.85 s invocation, 22.68 s NCCL,
+  2.61 s transport preparation, 2.17 s attention and 1.60 s FP4 projections.
+- [x] Implement native strided INT8 transport packing/unpacking; six exact
+  packet/output tests pass for two/seven/eight destinations and FP16/BF16.
+- [x] Implement parallel stock temporal decoder dispatch and a resident
+  auxiliary-GPU pipeline. Fixed-order reduction resolves the initial parity
+  failure: both held-out clips now match serial decoding pixel-for-pixel.
+  GPU byte-pixel conversion also matches exactly, reducing decode to 1.3 s.
+- [x] Isolate layer variation to atomic low-rank reduction; implement an
+  opt-in fixed-order reduction. All six probed calibrated layers are now
+  bitwise repeatable. Both full video/audio trajectories are repeatable too.
+- [x] Finish SP7+auxiliary pipeline: 33.5 s decoded AV with native INT8/NCCL,
+  15.680 s with direct CUDA IPC pulls, 13.529 s with byte pixels, and
+  **11.901 s with event-ordered IPC** (4.13x faster than the calibrated baseline).
+- [x] Benchmark exact-byte IPC transport end to end; NCCL and IPC produce
+  identical video/audio latents on the paired comparison. SP4+auxiliary takes
+  17.806 s and is slower. Event mode is selected: four warm requests range
+  from 11.878 to 11.972 s; its video/audio latents match synchronized IPC exactly.
+- [x] Validate fused Q/K preparation (20 combined runtime tests pass) and
+  capture real 243-frame, 56-head inputs. Native descriptor overflow exposed
+  at this size is fixed with 64-bit layout and preprocessing offsets.
+- [x] Finish full-head VC benchmark: late-step VC 286.885 ms versus previous
+  port 303.113 ms and INT8 328.106 ms. Early grouping adds 212.730 ms; the
+  correction matrix and grouping remain substantial implementation costs.
+- [x] Test 480p single-GPU residency, including expandable allocator retry:
+  both fail during denoising at over 31 GiB. Keep staged 22.534 s control separate.
+- [x] Compare complete requests: Sol+VC 11.888 s is within timing spread of
+  Sol/INT8 11.901 s; all-step VC takes 14.022 s and fails bitwise repeatability.
+  Keep Sol/INT8 as the default. Final preset confirmation takes 11.735 s.
+- [x] Finish runtime validation: 20 tests pass; IPC stress and cache eviction
+  pass without teardown warnings; the final preset retains exact latents.
+  Offline ASR recovers the requested dialogue without expected-text input.
+- [x] Finish trace: 10.724 s invocation, with 3.239 s IPC copies, 2.438 s
+  attention, 1.967 s FP4/low-rank, 0.768 s NCCL and 1.407 s uncovered
+  host/event/peer gaps. Per-device and all-context interval unions are retained.
+- [x] Package the validated preset, benchmark report and raw summary.
+
+Remaining work is not claimed complete: finish the paper's preparation fusion
+and grouping optimization; investigate full-VC repeatability; validate both
+reference routes and broader video/audio quality; investigate remaining peer
+traffic and synchronization. The private Nunchux kernel/precision map and
+MI355X interconnect are not reproduced. The 1.33 s target remains unmet.
+
+The laptop HTML
 and extracted table are saved in local `work/research-evidence/` with the
 `nunchux-laptop-20261212` and `nunchux-laptop-table-20261212` prefixes.
 

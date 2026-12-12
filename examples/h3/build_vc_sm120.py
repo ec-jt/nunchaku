@@ -35,6 +35,23 @@ def build(source, output):
     native = output / "source"
     shutil.copytree(project / "sageattn3/blackwell", native, dirs_exist_ok=True)
     shutil.copyfile(Path(__file__).parent / "vc_sm120/softmax_fused.h", native / "softmax_fused.h")
+    # Full 56-head / 73k-token H3 corrections exceed 2^31 elements. Both
+    # the layout type and tile_to_shape's products must remain 64-bit.
+    replace(
+        native / "mainloop_tma_ws.h",
+        "make_stride(int32_t(0), _1{}, int32_t(0), int32_t(0))",
+        "make_stride(int64_t(0), _1{}, int64_t(0), int64_t(0))",
+    )
+    replace(
+        native / "mainloop_tma_ws.h",
+        "make_shape(int32_t(0), int32_t(0), int32_t(0), int32_t(0))",
+        "make_shape(int64_t(0), int64_t(0), int64_t(0), int64_t(0))",
+    )
+    replace(
+        native / "mainloop_tma_ws.h",
+        "make_shape(Seqlen_Q, Seqlen_K, HeadNum, Batch), Step<_2,_1,_3,_4>{}",
+        "make_shape(int64_t(Seqlen_Q), int64_t(Seqlen_K), int64_t(HeadNum), int64_t(Batch)), Step<_2,_1,_3,_4>{}",
+    )
     replace(
         native / "params.h",
         "void *__restrict__ delta_s_ptr;",
@@ -63,7 +80,8 @@ def build(source, output):
     replace(
         native / "api.cu",
         'm.doc() = "FlashAttention";',
-        'm.doc() = "Independent SM120 VC port"; m.attr("supports_empty_means") = true;',
+        'm.doc() = "Independent SM120 VC port"; m.attr("supports_empty_means") = true; '
+        'm.attr("supports_64bit_correction") = true;',
     )
     replace(native / "launch.h", "params.scale_softmax_log2\n", "params.scale_softmax_log2, params.vmeans_ptr\n")
     replace(

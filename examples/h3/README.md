@@ -1,6 +1,9 @@
 # Experimental H3 SVDQuant-style NVFP4
 
 The [active plan](PLAN.md) tracks current work, benchmarks and recovery details.
+The [runtime optimization report](NUNCHUX_RUNTIME.md) covers resident auxiliary
+models, exact-byte peer transport and parallel decoding on eight RTX 5090s.
+Its validated eight-step preset is `bash examples/h3/run_nunchux_fast.sh NEW_OUTPUT`.
 The [full PDD/decoder calibration](FULL_SVDQUANT.md) extends the original
 converter below with the published DeepCompressor search and refinement.
 Its [matched results](FULL_SVDQUANT_RESULTS.md) show 54.69 to 49.71 seconds

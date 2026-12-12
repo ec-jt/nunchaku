@@ -17,6 +17,8 @@ def classify(name, labels, component, full_name=""):
     joined = "|".join(labels)
     if "nccl" in name.lower():
         return "NCCL (transfer and peer wait)"
+    if "collective:ipc_peer_exchange" in joined:
+        return "IPC peer exchange and staging copies"
     if name.startswith("memcpy:"):
         return "device memory copies"
     if component != "dit":
@@ -116,8 +118,8 @@ def analyze(path, component):
             stat[1] += end - start
             module = next((label for label in reversed(labels) if label.startswith("module:")), "unannotated")
             module_stats[module] = module_stats.get(module, 0) + end - start
-    timelines = {}
-    for device, changes in events.items():
+
+    def timeline(changes):
         counts, bins, previous = collections.Counter(), collections.Counter(), lo
         for t, delta, category in sorted(changes):
             names = sorted(k for k, v in counts.items() if v)
@@ -126,9 +128,14 @@ def analyze(path, component):
             counts[category] += delta
             previous = t
         bins["idle / host gaps"] += hi - previous
-        timelines[device] = {k: v / 1e9 for k, v in bins.most_common() if v}
         if sum(bins.values()) != hi - lo:
             raise AssertionError("Device timeline did not reconcile")
+        return {k: v / 1e9 for k, v in bins.most_common() if v}
+
+    timelines = {device: timeline(changes) for device, changes in events.items()}
+    # Peer copies can be attributed to the source GPU's context even when
+    # rank zero is the receiver. Their intervals are not idle CPU time.
+    all_contexts = timeline([event for changes in events.values() for event in changes])
     return {
         "source": str(path),
         "component": component,
@@ -136,6 +143,7 @@ def analyze(path, component):
         "activity_launch_annotations_matched": matched,
         "activity_launch_annotations_missing": unmatched,
         "disjoint_device_seconds": timelines,
+        "disjoint_all_contexts_seconds": all_contexts,
         "kernel_work": [
             dict(category=k[0], name=k[1], count=v[0], summed_seconds=v[1] / 1e9)
             for k, v in sorted(stats.items(), key=lambda item: -item[1][1])
@@ -148,6 +156,8 @@ def analyze(path, component):
             for k, v in sorted(api_stats.items(), key=lambda item: -item[1][1])
         },
         "note": "One traced rank/process. Disjoint timeline bins sum to the captured stage wall time. "
+        "The all-context union includes this process's peer-device copies, not other ranks' compute. "
+        "Uncovered intervals can include host gaps, event waits or untraced peer activity. "
         "Kernel/module/API sums are work totals, not additive latency; NCCL includes peer waits.",
     }
 
