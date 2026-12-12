@@ -1,6 +1,6 @@
 # H3 on eight RTX 5090s — active plan
 
-Last synchronized: **2026-12-12, after full decoder integration validation**. This is the canonical execution
+Last synchronized: **2026-12-12, after all 344 projections completed calibration**. This is the canonical execution
 plan. Update its status and evidence after every completed experiment or
 material failure. Research candidates are not completed implementation.
 
@@ -68,8 +68,8 @@ Do not silently substitute a different model, resolution or step count.
 
 ## Current work and immediate issue
 
-- [ ] Complete 200 denoiser projections: **178/200 saved** at the latest count.
-  Eight workers are active. Maximum saved native-packing relative error is
+- [x] Complete 200 denoiser projections: **200/200 saved**.
+  All calibration workers have stopped. Maximum saved native-packing relative error is
   0.00718. This is implementation agreement, not whole-video quality.
 - [x] Complete 144 decoder projections: **144/144 saved**.
   Workers 0/3/4/5 hit FP16 intermediate overflow and completed after a fix.
@@ -80,9 +80,9 @@ Do not silently substitute a different model, resolution or step count.
   the scalar in layer metadata; loading early checkpoints folds their uniform
   channel scale into the accumulator scale. Both modern and early checkpoint
   reload regression cases pass. Full decoder execution now passes too.
-  **Next action: finish denoiser calibration and the queued matched comparison.**
+  **Next action: finish the queued matched comparison.**
 - [ ] Assemble both manifests only after complete validated coverage.
-- [ ] Confirm all calibration processes have ended and GPUs are otherwise idle.
+- [x] Confirm all calibration processes have ended and GPUs are otherwise idle.
 - [ ] Run the baseline and calibrated full-pipeline arms serially.
 - [ ] Run the decoder-only comparison on identical held-out latents, with
   hooks proving all 144 quantized modules execute.
@@ -143,7 +143,9 @@ reduces diffusion steps. They are separate techniques.**
 - Remote root: `/mnt/nvme0/h3-svdquant-20261211`; checkout `nunchaku`, Python
   `.venv/bin/python`, ComfyUI `ComfyUI`, source dependency `deepcompressor`.
 - Branch: `codex/h3-full-svdquant-calibration`, based on
-  `6e9ebb3513d60b2def270ffbfae523ff621202fb`. Current implementation is uncommitted.
+  `6e9ebb3513d60b2def270ffbfae523ff621202fb`. Implementation and research were
+  committed and pushed as `44b51136910982450dc8f16af2912c78375d1715`.
+  The GPU checkout was verified against the same committed tree.
 - DeepCompressor: `69f3473f5e1c1504bae35cc50c7858ef900a9b17`.
 - ComfyUI: `9e5ee761936faf42fea4fe90de5021e26c26caba`.
 - Torch 2.11/CUDA 13.3; calibration uses `TORCH_CUDA_ARCH_LIST=12.0` and
@@ -178,6 +180,10 @@ reduces diffusion steps. They are separate techniques.**
   before launching anything duplicate. Do not treat its exit as media review.
 - Full decoder integration evidence: `decoder-integration.json` and
   `decoder-integration-pixels.pt` under `artifacts/full-svdquant`.
+- Final calibration coverage/statistics: `calibration-summary.json` in that
+  directory. All layers used 39 smoothing candidates; refinement stopped within
+  43 iterations for the denoiser and 41 for the decoder. Maximum recorded
+  native-packing error was 0.00718 / 0.00321, respectively.
 
 Calibration uses three designated prompts and 256 sampled rows per call,
 covering all eight steps; decoder capture uses eight tile invocations per
