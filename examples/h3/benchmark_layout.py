@@ -186,6 +186,7 @@ def main():
                     key: os.environ.get(key, default)
                     for key, default in {
                         "H3_IPC_PARALLEL": "0",
+                        "H3_IPC_COPY": "torch",
                         "H3_IPC_HOST_BARRIER": "gloo",
                         "H3_IPC_ALLGATHER": "0",
                         "H3_VC_GROUPING": "deterministic",

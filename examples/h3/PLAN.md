@@ -1,5 +1,36 @@
 # H3 on eight RTX 5090s — active plan
 
+## Active follow-up: output review, smaller layouts and consumer-stream peer copies
+
+Branch `codex/h3-peer-layouts`, based on `a3dda24`; new artifacts under
+`artifacts/peer-layouts`. Keep 1344x768, 124 frames, eight PDD evaluations,
+the calibrated FP4 weights and both reference requirements unchanged.
+
+- [x] Present both selected Sol/VC clips for user review. Prior sparse-frame
+  and offline ASR checks are evidence, not full perceptual/audio acceptance.
+- [x] Measure current SP1, SP2, SP4 and SP7 with the same prompts and timing
+  boundaries. State auxiliary cards explicitly: resident SP2/SP4 use 3/5 total
+  GPUs; true single-GPU mode stages the encoder/VAEs. Keep OOMs visible.
+- [x] Fix the SP2 packet kernel's grid.y overflow and add a large-grid
+  regression case. The first attempt failed at launch, not from memory use;
+  the repaired layout completes both prompts. All 27 GPU tests pass.
+- [x] Test native copy-engine pulls on each consumer's stream, using explicit
+  CUDA IPC mappings and existing ready/done events. Do not change packet math.
+  The generic mapped-pointer route is byte-correct but 5x slower on large
+  transfers and is rejected. Explicit peer-device copies take 14.489 s before
+  explicit peer-access setup and 11.148 s after it, versus 11.205 s for the
+  paired control. Keep the established preset: the 57 ms difference has
+  overlapping ranges and does not establish a material end-to-end gain.
+- [x] Verify bytes, asynchronous reuse, cache eviction and complete trajectories;
+  adopt only a measured full-request improvement and refresh its profile.
+  All 36 trajectory checks pass; SP2/SP4 also match SP7 exactly. The fresh
+  9.783 s traced denoise includes 3.489 s peer copies, 2.312 s attention and
+  1.968 s FP4/low-rank work. Full-request medians are 55.208 s SP1,
+  26.270 s SP2+aux, 16.121 s SP4+aux and 11.205 s retained SP7+aux.
+  Details: [PEER_LAYOUTS.md](PEER_LAYOUTS.md) and
+  [machine-readable evidence](PEER_LAYOUTS_RESULTS.json).
+- [ ] Update the report, plan and review branch with all outcomes.
+
 ## Completed follow-up: peer transfers and repeatable fused VC
 
 User authorization: benchmark against the 11.901 s path, retain eight PDD

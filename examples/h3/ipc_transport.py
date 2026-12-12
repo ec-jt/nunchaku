@@ -17,8 +17,28 @@ from torch.multiprocessing.reductions import reduce_tensor
 
 class PullExchange:
     def __init__(
-        self, packet, group=None, events=False, kernel=False, parallel=False, host_barrier="gloo", gather=False
+        self,
+        packet,
+        group=None,
+        events=False,
+        kernel=False,
+        parallel=False,
+        host_barrier="gloo",
+        gather=False,
+        copy_method="torch",
     ):
+        if copy_method not in ("torch", "runtime", "peer", "peer_enabled"):
+            raise ValueError("Unknown IPC copy method")
+        if copy_method != "torch" and (
+            not events
+            or kernel
+            or parallel
+            or packet.ndim != 2
+            or packet.dtype != torch.uint8
+            or not packet.is_contiguous()
+        ):
+            raise ValueError("Native copies require event-ordered contiguous bytes and one consumer stream")
+        self.copy_method = copy_method
         self.group = group
         self.rank = dist.get_rank(group)
         self.world = dist.get_world_size(group)
@@ -60,8 +80,25 @@ class PullExchange:
             else torch.empty_like(packet)
         )
         self.kernel = kernel
-        if kernel:
-            if gather or not events or packet.ndim != 2 or packet.dtype != torch.uint8 or not packet.is_contiguous():
+        if copy_method in ("peer", "peer_enabled"):
+            self.native_sources = [
+                peer.data_ptr() + (0 if gather else self.rank * packet.shape[1]) for peer in self.peers
+            ]
+            self.native_devices = [peer.device.index for peer in self.peers]
+            if copy_method == "peer_enabled":
+                from peer_mapping import enable_peer_access
+
+                for device in self.native_devices:
+                    enable_peer_access(packet.device.index, device)
+                    enable_peer_access(device, packet.device.index)
+        if kernel or copy_method == "runtime":
+            if (
+                (kernel and gather)
+                or not events
+                or packet.ndim != 2
+                or packet.dtype != torch.uint8
+                or not packet.is_contiguous()
+            ):
                 raise ValueError("Kernel pulls require event ordering and contiguous byte packets")
             from peer_mapping import acquire
 
@@ -72,8 +109,10 @@ class PullExchange:
                 else:
                     pointer, key = acquire(metadata[source][self.rank][1], packet.device.index)
                     self.mappings.append(key)
-                pointers.append(pointer + self.rank * packet.shape[1])
-            self.pointers = torch.tensor(pointers, device=packet.device, dtype=torch.int64)
+                pointers.append(pointer + (0 if gather else self.rank * packet.shape[1]))
+            self.mapped_sources = pointers
+            if kernel:
+                self.pointers = torch.tensor(pointers, device=packet.device, dtype=torch.int64)
         self.events = events
         if events:
             self.ready = torch.cuda.Event(interprocess=True)
@@ -118,6 +157,31 @@ class PullExchange:
             for ready in self.peer_ready:
                 stream.wait_event(ready)
             pull_packets(self.pointers, self.output, self.rank)
+        elif self.copy_method in ("peer", "peer_enabled"):
+            from peer_mapping import copy_peer_async
+
+            size = packet.shape[1]
+            destination = self.output.data_ptr()
+            for offset in range(self.world):
+                source = (self.rank + offset) % self.world
+                stream.wait_event(self.peer_ready[source])
+                copy_peer_async(
+                    destination + source * size,
+                    packet.device.index,
+                    self.native_sources[source],
+                    self.native_devices[source],
+                    size,
+                    stream.cuda_stream,
+                )
+        elif self.copy_method == "runtime":
+            from peer_mapping import copy_async
+
+            size = packet.shape[1]
+            destination = self.output.data_ptr()
+            for offset in range(self.world):
+                source = (self.rank + offset) % self.world
+                stream.wait_event(self.peer_ready[source])
+                copy_async(destination + source * size, self.mapped_sources[source], size, stream.cuda_stream)
         elif self.parallel:
             if not self.events:
                 raise ValueError("Concurrent copy streams require IPC events")
@@ -152,7 +216,7 @@ class PullExchange:
         device = self.local.device
         torch.cuda.synchronize(device)
         dist.barrier(group=self.cpu)
-        if self.kernel:
+        if self.kernel or self.copy_method == "runtime":
             from peer_mapping import release
 
             for key in self.mappings:
@@ -174,9 +238,17 @@ class PushExchange(PullExchange):
     """Sources write directly to each consumer's persistent receive slots."""
 
     def __init__(
-        self, packet, group=None, events=True, kernel=False, parallel=False, host_barrier="gloo", gather=False
+        self,
+        packet,
+        group=None,
+        events=True,
+        kernel=False,
+        parallel=False,
+        host_barrier="gloo",
+        gather=False,
+        copy_method="torch",
     ):
-        if not events or kernel or gather:
+        if not events or kernel or gather or copy_method != "torch":
             raise ValueError("Push exchange requires event-ordered copy engines")
         super().__init__(packet, group, events=True, host_barrier=host_barrier)
 
@@ -204,6 +276,7 @@ _cache = OrderedDict()
 def exchange(packet, group=None, events=False, kernel=False, push=False, gather=False):
     parallel = os.environ.get("H3_IPC_PARALLEL") == "1"
     host_barrier = os.environ.get("H3_IPC_HOST_BARRIER", "gloo")
+    copy_method = os.environ.get("H3_IPC_COPY", "torch")
     key = (
         tuple(packet.shape),
         packet.dtype,
@@ -215,10 +288,11 @@ def exchange(packet, group=None, events=False, kernel=False, push=False, gather=
         parallel,
         host_barrier,
         gather,
+        copy_method,
     )
     if key not in _cache:
         _cache[key] = (PushExchange if push else PullExchange)(
-            packet, group, events, kernel, parallel, host_barrier, gather
+            packet, group, events, kernel, parallel, host_barrier, gather, copy_method
         )
         if len(_cache) > 6:
             _, old = _cache.popitem(last=False)

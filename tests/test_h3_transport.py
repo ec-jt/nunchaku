@@ -31,3 +31,17 @@ def test_packet_roundtrip(world, dtype):
     torch.testing.assert_close(packet, expected, rtol=0, atol=0)
     restored = unpack_int8(packet, send.shape, dtype)
     torch.testing.assert_close(restored, (quant.float() * scale).to(dtype), rtol=0, atol=0)
+
+
+def test_large_sp2_packet_exceeds_old_grid_y_limit():
+    from transport_kernels import pack_int8, unpack_int8
+
+    # 525,000 rows per destination require 65,625 blocks in both kernels.
+    # The old (world, tiles) launch failed even though memory fit on the card.
+    original = torch.ones(6250, 3, 2, 28, 128, device="cuda", dtype=torch.bfloat16)
+    original[:, :, 1].mul_(2)
+    original[0] = 0
+    send = original.permute(2, 0, 1, 3, 4)
+    packet = pack_int8(send)
+    restored = unpack_int8(packet, send.shape, send.dtype)
+    assert torch.equal(restored, send)

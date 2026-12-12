@@ -24,8 +24,8 @@ def _pack(
     R: tl.constexpr,
     C: tl.constexpr,
 ):
-    dest = tl.program_id(0)
-    row = tl.program_id(1) * R + tl.arange(0, R)
+    dest = tl.program_id(1)
+    row = tl.program_id(0) * R + tl.arange(0, R)
     col = tl.arange(0, C)
     remaining = row
     offset = tl.full((R,), 0, tl.int64)
@@ -44,15 +44,15 @@ def _pack(
     tl.store(P + dest * PACKET + row[:, None] * D + col[None, :], quant, (row[:, None] < ROWS) & (col[None, :] < D))
     scales = (P + dest * PACKET + ROWS * D).to(tl.pointer_type(tl.float32))
     tl.store(scales + row, scale, row < ROWS)
-    if tl.program_id(1) == 0:
+    if tl.program_id(0) == 0:
         tail = ROWS * (D + 4) + tl.arange(0, 256)
         tl.store(P + dest * PACKET + tail, 0, tail < PACKET)
 
 
 @triton.jit
 def _unpack(P, Y, ROWS: tl.constexpr, D: tl.constexpr, PACKET: tl.constexpr, BLOCK: tl.constexpr):
-    dest = tl.program_id(0)
-    element = tl.program_id(1) * BLOCK + tl.arange(0, BLOCK)
+    dest = tl.program_id(1)
+    element = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
     mask = element < ROWS * D
     code = tl.load((P + dest * PACKET).to(tl.pointer_type(tl.int8)) + element, mask, 0).to(tl.float32)
     scales = (P + dest * PACKET + ROWS * D).to(tl.pointer_type(tl.float32))
@@ -67,7 +67,9 @@ def pack_int8(send):
     rows = math.prod(send.shape[1:-1])
     size = triton.cdiv(rows * (channels + 4), 256) * 256
     packet = torch.empty((world, size), dtype=torch.uint8, device=send.device)
-    _pack[(world, triton.cdiv(rows, 8))](
+    # SP2 at 768p exceeds grid.y's 65,535-block limit. Put the unbounded
+    # row-tile dimension on grid.x; destination count stays small on grid.y.
+    _pack[(triton.cdiv(rows, 8), world)](
         send,
         packet,
         rows,
@@ -89,5 +91,5 @@ def unpack_int8(packet, shape, dtype):
     if tuple(packet.shape) != (world, expected) or packet.dtype != torch.uint8:
         raise ValueError("Packet shape does not match the tensor layout")
     output = torch.empty(shape, dtype=dtype, device=packet.device)
-    _unpack[(world, triton.cdiv(rows * channels, 1024))](packet, output, rows, channels, expected, 1024)
+    _unpack[(triton.cdiv(rows * channels, 1024), world)](packet, output, rows, channels, expected, 1024)
     return output
