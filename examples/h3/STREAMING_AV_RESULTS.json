@@ -1,0 +1,3129 @@
+{
+  "date": "2026-12-12",
+  "host": "10.101.8.137",
+  "gpus": "8x RTX 5090",
+  "branch": "codex/h3-streaming-av",
+  "base_commit": "7227090f2113fecaaa0da58ba389bc1a32b7fb15",
+  "selected_postprocess": "av",
+  "arms": {
+    "baseline": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 8.968798781512305,
+      "warm_range_decoded_av": [
+        8.94133778300602,
+        8.993382001062855
+      ],
+      "warm_median_mp4": 9.764577719499357,
+      "warm_median_denoise": 7.643853843037505,
+      "median_stages": {
+        "text_encode_resident": 0.19977958005620167,
+        "conditioning_broadcast": 0.0028422910254448652,
+        "denoise_invocation": 7.674420220020693,
+        "video_vae_distributed": 1.030258740473073,
+        "video_postprocess": 5.016999784857035e-05,
+        "audio_vae_resident": 0.06084622396156192,
+        "mp4_export": 0.7876866500009783
+      },
+      "peak_memory_bytes": 18885803008,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "warm_range_mp4": [
+        9.680060014943592,
+        9.840710122953169
+      ],
+      "warm_median_post_denoise": 1.879523998417426,
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "media": [
+        {
+          "file": "pipeline-0.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-1.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-2.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-3.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-4.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-5.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        }
+      ]
+    },
+    "video": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 9.254184581979644,
+      "warm_range_decoded_av": [
+        9.223283220082521,
+        9.274568168097176
+      ],
+      "warm_median_mp4": 9.537760510575026,
+      "warm_median_denoise": 7.612159914453514,
+      "median_stages": {
+        "text_encode_resident": 0.200164703943301,
+        "conditioning_broadcast": 0.003400099987629801,
+        "denoise_invocation": 7.649197648046538,
+        "post_denoise_streaming": 1.6789932890678756,
+        "video_vae_distributed": 1.2596926600090228,
+        "audio_vae_resident": 0.14389597403351218,
+        "audio_encode_overlapped": 0.19701708550564945,
+        "final_mux": 0.08589484402909875
+      },
+      "peak_memory_bytes": 18561453056,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "warm_range_mp4": [
+        9.477748020086437,
+        9.594649498932995
+      ],
+      "warm_median_post_denoise": 1.6792489140061662,
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "media": [
+        {
+          "file": "pipeline-0.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-1.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-2.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-3.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-4.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-5.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        }
+      ]
+    },
+    "av": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 9.170639767020475,
+      "warm_range_decoded_av": [
+        9.12820194393862,
+        9.206020830082707
+      ],
+      "warm_median_mp4": 9.318367124535143,
+      "warm_median_denoise": 7.656984725501388,
+      "median_stages": {
+        "text_encode_resident": 0.1997240024502389,
+        "conditioning_broadcast": 0.003802079998422414,
+        "denoise_invocation": 7.69406492903363,
+        "post_denoise_streaming": 1.4233534525264986,
+        "video_vae_distributed": 1.2730618009809405,
+        "audio_vae_resident": 0.4917132949922234,
+        "audio_encode_overlapped": 0.25679559900891036,
+        "final_mux": 0.08669449749868363
+      },
+      "peak_memory_bytes": 18561463808,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "warm_range_mp4": [
+        9.305403089965694,
+        9.33988138800487
+      ],
+      "warm_median_post_denoise": 1.4235706379986368,
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "media": [
+        {
+          "file": "pipeline-0.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-1.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-2.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "d2d9e4cd5c200644b63bdb03693e1fc34341f8592e9bbd265e0689f59c556883",
+          "audio_sha256": "11aa35651dd6f061bc841c1ca8cbecbe11d366e06f0579d5b1e5dee2a3fcd84a",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-3.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-4.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        {
+          "file": "pipeline-5.mp4",
+          "raw_pixels_identical": true,
+          "raw_audio_identical": true,
+          "decoded_video_identical": true,
+          "decoded_aac_identical": true,
+          "video_sha256": "e384f22ac853f6c41d0765b44472b49e778ae4322aab22f20090070e0bdeaf9b",
+          "audio_sha256": "665d3e491f865cc727d7eecb5abc7f879839a6a91175ca9d04a036165bd44cbd",
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.589742442848014,
+          "bytes": 4329849,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        }
+      ]
+    }
+  },
+  "audit_source_sha256": {
+    "streaming_export.py": "2e560feb1c24d8022e3b1af478efb8f089b18c3eb8c1c47d7aab3d6b0aada7ac",
+    "distributed_decoder.py": "2e2f5aed87bc8dca63ac203d17848e62aef9575165f9c84e16acff438d246cac",
+    "benchmark_resident_pipeline.py": "78327463e6f442109621285b4ea20dab8a75b7e43f6b93b0634779ccc4f84f4d",
+    "benchmark_distributed_decoder.py": "c88b985e5769aee432437f7b807e875c1440aafeaf0802f352415f31d90c13ca",
+    "run_runtime_comparison.sh": "a687172ad078d43a3dbeeda28327a5cace3f884040899f4b54418a21bf182572",
+    "run_nunchux_fast.sh": "727af66533d8a16dde9749dd1653cb1e2cb25d61a37810f2ccca794ec8dd0a39",
+    "profile_post_rank.sh": "011b41e0ee373815fb8f33124448fee611ba94bff5a01dcfa97d7ab28989f992",
+    "nvenc_export.py": "db09420c03e2441ccdc29e8a916b0754b9c02f874693e35e43924e20b0408a5b",
+    "audit_streaming_av.py": "6fb70b5a4521fca1a42385d45609d3040c8939beb111215deb4fbca0042e1962"
+  },
+  "final_source_sha256": {
+    "streaming_export.py": "2e560feb1c24d8022e3b1af478efb8f089b18c3eb8c1c47d7aab3d6b0aada7ac",
+    "distributed_decoder.py": "2e2f5aed87bc8dca63ac203d17848e62aef9575165f9c84e16acff438d246cac",
+    "benchmark_resident_pipeline.py": "78327463e6f442109621285b4ea20dab8a75b7e43f6b93b0634779ccc4f84f4d",
+    "benchmark_distributed_decoder.py": "c88b985e5769aee432437f7b807e875c1440aafeaf0802f352415f31d90c13ca",
+    "run_runtime_comparison.sh": "e4fd1e45106651a9d8813f5f3dea3de10c5ec035827e17587d414f307271ad5b",
+    "run_nunchux_fast.sh": "3d58bb7142df1427f3c0ab5d23eefbbde2e32d9162a51db8e15a9f3b8f16fc6e",
+    "profile_post_rank.sh": "011b41e0ee373815fb8f33124448fee611ba94bff5a01dcfa97d7ab28989f992",
+    "nvenc_export.py": "db09420c03e2441ccdc29e8a916b0754b9c02f874693e35e43924e20b0408a5b",
+    "audit_streaming_av.py": "6fb70b5a4521fca1a42385d45609d3040c8939beb111215deb4fbca0042e1962",
+    "analyze_streaming_profile.py": "32bf5802adf532950704a8579e3d0d8ce67373b752de7702f616a3e51a0cf8ee",
+    "tests/test_h3_streaming_export.py": "a2867dec82863188d22e345fd09bd82a1ef478055a98b1152d7a391b8dfa9fa7"
+  },
+  "decoder_validation": [
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/streaming-av/baseline/sample-3-r1.pt",
+      "baseline_seconds": [
+        6.145569627988152,
+        6.156228346051648
+      ],
+      "distributed_seconds": [
+        0.8105032310122624,
+        0.8201294629834592,
+        0.8219847239088267
+      ],
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "serial_repeat_mse": 0.0,
+      "serial_repeat_relative_rmse": 0.0,
+      "max_absolute": 0.0,
+      "output_dtype": "torch.uint8",
+      "output_device": "cuda:0",
+      "shape": [
+        1,
+        124,
+        768,
+        1344,
+        3
+      ],
+      "dispatch": {
+        "chunks": 7,
+        "workers": 7,
+        "received_raw_bytes": 1040449536,
+        "output_device": "cuda:0",
+        "streaming": true
+      },
+      "finalized_batches": [
+        {
+          "start": 0,
+          "frames": 17
+        },
+        {
+          "start": 17,
+          "frames": 17
+        },
+        {
+          "start": 34,
+          "frames": 17
+        },
+        {
+          "start": 51,
+          "frames": 17
+        },
+        {
+          "start": 68,
+          "frames": 17
+        },
+        {
+          "start": 85,
+          "frames": 17
+        },
+        {
+          "start": 102,
+          "frames": 17
+        },
+        {
+          "start": 119,
+          "frames": 5
+        }
+      ]
+    },
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/streaming-av/baseline/sample-4-r1.pt",
+      "baseline_seconds": [
+        6.224816781003028,
+        6.218640596023761
+      ],
+      "distributed_seconds": [
+        0.8330110230017453,
+        0.8295097519876435,
+        0.8292440829100087
+      ],
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "serial_repeat_mse": 0.0,
+      "serial_repeat_relative_rmse": 0.0,
+      "max_absolute": 0.0,
+      "output_dtype": "torch.uint8",
+      "output_device": "cuda:0",
+      "shape": [
+        1,
+        124,
+        768,
+        1344,
+        3
+      ],
+      "dispatch": {
+        "chunks": 7,
+        "workers": 7,
+        "received_raw_bytes": 1040449536,
+        "output_device": "cuda:0",
+        "streaming": true
+      },
+      "finalized_batches": [
+        {
+          "start": 0,
+          "frames": 17
+        },
+        {
+          "start": 17,
+          "frames": 17
+        },
+        {
+          "start": 34,
+          "frames": 17
+        },
+        {
+          "start": 51,
+          "frames": 17
+        },
+        {
+          "start": 68,
+          "frames": 17
+        },
+        {
+          "start": 85,
+          "frames": 17
+        },
+        {
+          "start": 102,
+          "frames": 17
+        },
+        {
+          "start": 119,
+          "frames": 5
+        }
+      ]
+    }
+  ],
+  "reference_guards": {
+    "checks": [
+      {
+        "reference_shapes": [
+          [
+            16,
+            16
+          ]
+        ],
+        "reference_rows": 64,
+        "generated_rows": 1792,
+        "references_excluded_from_permutation": true,
+        "reference_positions_unchanged": true,
+        "vdn_references_remain_global": true,
+        "vdn_references_outside_linear_video_span": true
+      },
+      {
+        "reference_shapes": [
+          [
+            16,
+            24
+          ],
+          [
+            24,
+            16
+          ]
+        ],
+        "reference_rows": 192,
+        "generated_rows": 1792,
+        "references_excluded_from_permutation": true,
+        "reference_positions_unchanged": true,
+        "vdn_references_remain_global": true,
+        "vdn_references_outside_linear_video_span": true
+      }
+    ],
+    "dedicated_checkpoint": {
+      "path": "/mnt/nvme2/comfyui/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "size": 20970379616,
+      "header_sha256": "c1a65ff59085cbed8a6ea7c935ae7e58b1d2f870239df54c58a68fb7989e1cd8"
+    },
+    "vdn_source_sha256": {
+      "src/models/sequence_layout.py": "b19731f1eca2f2d4f4bdf34a3a37d93edc7a00321172dc659cd5a9c32513a236",
+      "src/inference/utils/prompt_cache.py": "7806e35e013f484bf1ffc78e12882f9eeb4d2f2b550f6b48a0cd71f2fc790a75"
+    },
+    "end_to_end_reference_validated": false,
+    "vdn_attention_replaced": false,
+    "dedicated_pdd_adapter_applied": false,
+    "limitation": "Geometry/route checks only. Dedicated Ref2VA and VDN retain their separate weights and supported schedules; full-model reference fidelity and latency remain unmeasured."
+  },
+  "profile": {
+    "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/streaming-av/profile-av/trace/post-rank0.sqlite",
+    "window_seconds": 1.483676623,
+    "cpu_ranges": [
+      {
+        "name": "stream:encoder_initialize",
+        "start_seconds": 0.004642324,
+        "end_seconds": 0.334865384
+      },
+      {
+        "name": "stream:encode_frames:0:17",
+        "start_seconds": 0.966585159,
+        "end_seconds": 1.073461823
+      },
+      {
+        "name": "stream:encode_frames:17:17",
+        "start_seconds": 1.076583645,
+        "end_seconds": 1.100711217
+      },
+      {
+        "name": "stream:encode_frames:34:17",
+        "start_seconds": 1.101023117,
+        "end_seconds": 1.128383031
+      },
+      {
+        "name": "stream:encode_frames:51:17",
+        "start_seconds": 1.128708911,
+        "end_seconds": 1.175625442
+      },
+      {
+        "name": "stream:encode_frames:68:17",
+        "start_seconds": 1.175882133,
+        "end_seconds": 1.225985597
+      },
+      {
+        "name": "stream:encode_frames:85:17",
+        "start_seconds": 1.226115847,
+        "end_seconds": 1.276144621
+      },
+      {
+        "name": "stream:encode_frames:102:17",
+        "start_seconds": 1.276263011,
+        "end_seconds": 1.325460794
+      },
+      {
+        "name": "stream:encode_frames:119:5",
+        "start_seconds": 1.325580774,
+        "end_seconds": 1.333358741
+      },
+      {
+        "name": "stream:encoder_flush",
+        "start_seconds": 1.333400251,
+        "end_seconds": 1.338196195
+      },
+      {
+        "name": "stream:video_decode",
+        "start_seconds": 0.001876881,
+        "end_seconds": 1.303746665
+      },
+      {
+        "name": "stream:final_mux",
+        "start_seconds": 1.368930092,
+        "end_seconds": 1.482481582
+      },
+      {
+        "name": "stream:audio_decode",
+        "start_seconds": 0.001111211,
+        "end_seconds": 0.570247871
+      },
+      {
+        "name": "stream:audio_encode",
+        "start_seconds": 0.571631862,
+        "end_seconds": 0.879392162
+      }
+    ],
+    "cpu_video_decode_and_encode_overlap_seconds": 0.332896573,
+    "cpu_video_decode_and_audio_overlap_seconds": 0.87613129,
+    "gpu_work_union_seconds": {
+      "gpu0:unannotated": 7.072e-06,
+      "gpu0:video_decode": 0.999318417,
+      "gpu7:audio_decode": 0.031362429,
+      "gpu0:encode_frames": 0.003785567,
+      "gpu0:encoder_initialize": 1.952e-06
+    },
+    "gpu_video_decode_and_audio_overlap_seconds": 0.026428957,
+    "gpu_video_decode_and_export_overlap_seconds": 0.003469699,
+    "cuda_copies": {
+      "video_decode:HtoD": {
+        "count": 1,
+        "bytes": 7160832
+      },
+      "audio_decode:HtoD": {
+        "count": 1,
+        "bytes": 52992
+      },
+      "video_decode:DtoD": {
+        "count": 8,
+        "bytes": 131072
+      },
+      "audio_decode:DtoD": {
+        "count": 254,
+        "bytes": 146368
+      },
+      "audio_decode:DtoH": {
+        "count": 1,
+        "bytes": 1324800
+      },
+      "encode_frames:DtoD": {
+        "count": 124,
+        "bytes": 511967232
+      },
+      "video_decode:DtoH": {
+        "count": 1,
+        "bytes": 1
+      }
+    },
+    "nvvideo_api_events": {
+      "NVVIDEO_DECODER_API": 0,
+      "NVVIDEO_JPEG_API": 0,
+      "NVVIDEO_ENCODER_API": 0
+    },
+    "diagnostics": [
+      {
+        "timestamp": -80211142818,
+        "timestampType": 1,
+        "source": 2,
+        "severity": 1,
+        "text": "Process was launched by the profiler, see /tmp/nvidia/nsight_systems/quadd_session_10464825/streams/pid_464836_stdout.log and stderr.log for program output",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -80192329161,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "Common injection library initialized successfully.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -80188561717,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "NVENC libraries injection initialized successfully.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -80187217646,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "NVDEC libraries injection initialized successfully.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -80186865326,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "nvJPEG libraries injection initialized successfully.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -78130771359,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "Buffers holding CUDA trace data will be flushed on CudaProfilerStop() call. See --flush-on-cudaprofilerstop to control this behavior.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -78082537547,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "Loaded CUPTI library: /opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/libcupti.so.13.3",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -78082523517,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 2,
+        "text": "Installed CUDA driver version (13.4) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 13.3",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -77899135616,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "Enabling trace for device graph launch",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -77899094406,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "CUDA injection initialized successfully.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -76806515976,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "NVTX injection initialized successfully.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": -398440,
+        "timestampType": 1,
+        "source": 2,
+        "severity": 2,
+        "text": "The GPU(s) on this system do not support video acceleration trace.",
+        "globalPid": 281474976710656
+      },
+      {
+        "timestamp": -30950,
+        "timestampType": 1,
+        "source": 2,
+        "severity": 1,
+        "text": "Environment variable collection is disabled.",
+        "globalPid": 281474976710656
+      },
+      {
+        "timestamp": 0,
+        "timestampType": 1,
+        "source": 3,
+        "severity": 1,
+        "text": "Profiling has started.",
+        "globalPid": -144115188075855872
+      },
+      {
+        "timestamp": 44795907,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "Profiling started due to cudaProfilerStart API invoked in the application.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103426092,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "Not all NVTX events might have been collected.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103434372,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 1,
+        "text": "Number of NVTX events collected: \t530.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103437922,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "Not all CUDA events might have been collected.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103438882,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 1,
+        "text": "Number of CUDA events collected: \t32081.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103443902,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "Not all NvDecode events might have been collected.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103445042,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "No NvDecode events collected. Does the process use NvDecode?",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103446572,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "Not all NvEncode events might have been collected.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103447762,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "No NvEncode events collected. Does the process use NvEncode?",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103499402,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "Not all nvJPEG events might have been collected.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103500082,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "No nvJPEG events collected. Does the process use nvJPEG?",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 103511722,
+        "timestampType": 2,
+        "source": 3,
+        "severity": 2,
+        "text": "No GPU video accelerator events have been collected.",
+        "globalPid": 281474976710656
+      },
+      {
+        "timestamp": 1555153784,
+        "timestampType": 1,
+        "source": 3,
+        "severity": 1,
+        "text": "Profiling has stopped.",
+        "globalPid": -144115188075855872
+      },
+      {
+        "timestamp": 1556173774,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "CUDA legacy/software instrumented trace was collected.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 1558118906,
+        "timestampType": 1,
+        "source": 1,
+        "severity": 1,
+        "text": "Number of CUPTI events produced: \t32664, CUPTI buffers: 50.",
+        "globalPid": 289273630687232
+      },
+      {
+        "timestamp": 1805330597,
+        "timestampType": 1,
+        "source": 2,
+        "severity": 1,
+        "text": "S3EventHandler: S3 trace events were not found, not creating counters",
+        "globalPid": 281474976710656
+      }
+    ],
+    "note": "One process, GPUs 0 and 7 plus its communication contexts. CPU ranges include waits; their overlap does not prove simultaneous NVENC hardware execution. GPU overlap uses captured CUDA activities only. Work totals are not additive latency. Profiled timings do not select the preset."
+  },
+  "warm_pipeline_samples": {
+    "baseline": [
+      {
+        "repeat": 1,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "stages_seconds": {
+          "text_encode_resident": 0.199484386947006,
+          "conditioning_broadcast": 0.0025450809625908732,
+          "denoise_invocation": 7.649944740929641,
+          "video_vae_distributed": 1.0270379389403388,
+          "video_postprocess": 5.8420002460479736e-05,
+          "audio_vae_resident": 0.06211946508847177,
+          "mp4_export": 0.8990945799741894
+        },
+        "to_decoded_av_seconds": 8.94133778300602,
+        "to_mp4_seconds": 9.840710122953169,
+        "component_construction_seconds": 11.59748108801432,
+        "denoise_seconds": 7.620986773981713,
+        "peak_memory_bytes": 18885803008,
+        "aux_peak_memory_bytes": 16871186944,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0"
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "export_details": {
+          "backend": "pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "input_format": "ABGR",
+          "input_device": "cuda:0",
+          "input_conversion_option": "bt601",
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 10631986,
+          "frames": 124,
+          "encode_seconds": 0.49979493708815426,
+          "mux_audio_seconds": 0.39861773198936135,
+          "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 2,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "stages_seconds": {
+          "text_encode_resident": 0.2000918370904401,
+          "conditioning_broadcast": 0.0027569010853767395,
+          "denoise_invocation": 7.6677284489851445,
+          "video_vae_distributed": 1.0279389369534329,
+          "video_postprocess": 4.88299410790205e-05,
+          "audio_vae_resident": 0.060573213966563344,
+          "mp4_export": 0.8698821610305458
+        },
+        "to_decoded_av_seconds": 8.959623478003778,
+        "to_mp4_seconds": 9.829897749004886,
+        "component_construction_seconds": 11.59748108801432,
+        "denoise_seconds": 7.6373097320320085,
+        "peak_memory_bytes": 18885803008,
+        "aux_peak_memory_bytes": 16871186944,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0"
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "export_details": {
+          "backend": "pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "input_format": "ABGR",
+          "input_device": "cuda:0",
+          "input_conversion_option": "bt601",
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 10631986,
+          "frames": 124,
+          "encode_seconds": 0.502429936081171,
+          "mux_audio_seconds": 0.3668173549231142,
+          "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 4,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "stages_seconds": {
+          "text_encode_resident": 0.19996870507020503,
+          "conditioning_broadcast": 0.0032992810010910034,
+          "denoise_invocation": 7.681111991056241,
+          "video_vae_distributed": 1.032578543992713,
+          "video_postprocess": 5.009002052247524e-05,
+          "audio_vae_resident": 0.06081424397416413,
+          "mp4_export": 0.7018039099639282
+        },
+        "to_decoded_av_seconds": 8.977974085020833,
+        "to_mp4_seconds": 9.680060014943592,
+        "component_construction_seconds": 11.59748108801432,
+        "denoise_seconds": 7.650397954043001,
+        "peak_memory_bytes": 18885803008,
+        "aux_peak_memory_bytes": 16871123968,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0"
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "export_details": {
+          "backend": "pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "input_format": "ABGR",
+          "input_device": "cuda:0",
+          "input_conversion_option": "bt601",
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 4239153,
+          "frames": 124,
+          "encode_seconds": 0.49271749204490334,
+          "mux_audio_seconds": 0.20840540702920407,
+          "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 5,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "stages_seconds": {
+          "text_encode_resident": 0.1995904550421983,
+          "conditioning_broadcast": 0.002927680965512991,
+          "denoise_invocation": 7.69701211899519,
+          "video_vae_distributed": 1.0327752019511536,
+          "video_postprocess": 5.024997517466545e-05,
+          "audio_vae_resident": 0.06087820394895971,
+          "mp4_export": 0.7054911389714107
+        },
+        "to_decoded_av_seconds": 8.993382001062855,
+        "to_mp4_seconds": 9.699257689993829,
+        "component_construction_seconds": 11.59748108801432,
+        "denoise_seconds": 7.655320920050144,
+        "peak_memory_bytes": 18885803008,
+        "aux_peak_memory_bytes": 16871123968,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0"
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "export_details": {
+          "backend": "pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "input_format": "ABGR",
+          "input_device": "cuda:0",
+          "input_conversion_option": "bt601",
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 4239153,
+          "frames": 124,
+          "encode_seconds": 0.5056282540317625,
+          "mux_audio_seconds": 0.19914570497348905,
+          "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      }
+    ],
+    "video": [
+      {
+        "repeat": 1,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "stages_seconds": {
+          "text_encode_resident": 0.20678668608888984,
+          "conditioning_broadcast": 0.003003555000759661,
+          "denoise_invocation": 7.639067393029109,
+          "post_denoise_streaming": 1.7426973670953885,
+          "video_vae_distributed": 1.2337925410829484,
+          "audio_vae_resident": 0.14006139407865703,
+          "audio_encode_overlapped": 0.24864752893336117,
+          "final_mux": 0.11930509097874165
+        },
+        "to_decoded_av_seconds": 9.223283220082521,
+        "to_mp4_seconds": 9.591804371098988,
+        "component_construction_seconds": 10.087094109971076,
+        "denoise_seconds": 7.598727707983926,
+        "peak_memory_bytes": 18177488384,
+        "aux_peak_memory_bytes": 16871186944,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "video",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 10631986,
+          "compressed_audio_container_bytes": 84118,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.8843549709999934
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 0.9836567700840533
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 0.9846637709997594
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.0055726650170982
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.0330095289973542
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.0604622730752453
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1061692259972915
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.1564503069967031
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.8844123110175133,
+              "end_seconds": 1.0054790549911559
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.0055195650784299,
+              "end_seconds": 1.032936719013378
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.033026029006578,
+              "end_seconds": 1.0603651229757816
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.0603890030179173,
+              "end_seconds": 1.1061117859790102
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.106185096083209,
+              "end_seconds": 1.1563687269808725
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.156466917018406,
+              "end_seconds": 1.2062956570880488
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.206330917077139,
+              "end_seconds": 1.255653336062096
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.2556925960816443,
+              "end_seconds": 1.2635506790829822
+            }
+          ],
+          "encoder_initialize_seconds": 0.3395417860010639,
+          "video_completed_seconds": 1.2964449420105666,
+          "audio_decode_seconds": 0.14006139407865703,
+          "audio_encode_seconds": 0.24864752893336117,
+          "audio_decoded_seconds": 1.3741908060619608,
+          "mux_seconds": 0.11930509097874165,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 2,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "stages_seconds": {
+          "text_encode_resident": 0.20021911093499511,
+          "conditioning_broadcast": 0.005418748944066465,
+          "denoise_invocation": 7.620703893015161,
+          "post_denoise_streaming": 1.7680762860691175,
+          "video_vae_distributed": 1.266271413071081,
+          "audio_vae_resident": 0.1439927580067888,
+          "audio_encode_overlapped": 0.24540813697967678,
+          "final_mux": 0.11125427600927651
+        },
+        "to_decoded_av_seconds": 9.237176434951834,
+        "to_mp4_seconds": 9.594649498932995,
+        "component_construction_seconds": 10.087094109971076,
+        "denoise_seconds": 7.59233234799467,
+        "peak_memory_bytes": 18177488384,
+        "aux_peak_memory_bytes": 16871186944,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "video",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 10631986,
+          "compressed_audio_container_bytes": 84118,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.8908705998910591
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 0.8916395909618586
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 0.8949877569684759
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.1151348049752414
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.1402892739279196
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.1678937079850584
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1951922508887947
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.2230056149419397
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.8929130729520693,
+              "end_seconds": 1.1150712139206007
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.1151489249896258,
+              "end_seconds": 1.140038383891806
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.1400830239290372,
+              "end_seconds": 1.1677590579492971
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.1679176379693672,
+              "end_seconds": 1.1950395909370854
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.1950801509665325,
+              "end_seconds": 1.2228492749854922
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.222903264919296,
+              "end_seconds": 1.250341237988323
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.250385117949918,
+              "end_seconds": 1.2881019379710779
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.2881420579506084,
+              "end_seconds": 1.2959867198951542
+            }
+          ],
+          "encoder_initialize_seconds": 0.33280306693632156,
+          "video_completed_seconds": 1.3291513129370287,
+          "audio_decode_seconds": 0.1439927580067888,
+          "audio_encode_seconds": 0.24540813697967678,
+          "audio_decoded_seconds": 1.4106576419435441,
+          "mux_seconds": 0.11125427600927651,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 4,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "stages_seconds": {
+          "text_encode_resident": 0.19965834100730717,
+          "conditioning_broadcast": 0.003210684983059764,
+          "denoise_invocation": 7.659327903063968,
+          "post_denoise_streaming": 1.6152892110403627,
+          "video_vae_distributed": 1.2680057880934328,
+          "audio_vae_resident": 0.14379919006023556,
+          "audio_encode_overlapped": 0.14357653097249568,
+          "final_mux": 0.05866544006858021
+        },
+        "to_decoded_av_seconds": 9.274568168097176,
+        "to_mp4_seconds": 9.477748020086437,
+        "component_construction_seconds": 10.087094109971076,
+        "denoise_seconds": 7.625592120923102,
+        "peak_memory_bytes": 18561453056,
+        "aux_peak_memory_bytes": 16871123968,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "video",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 4239153,
+          "compressed_audio_container_bytes": 87669,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.9069667540024966
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 1.005411744932644
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 1.0062486459501088
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.0807688710046932
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.1085126529214904
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.136930066975765
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1640749089419842
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.1916273009264842
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.9073274339316413,
+              "end_seconds": 1.0807085109408945
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.080784130957909,
+              "end_seconds": 1.108444012934342
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.1085300729610026,
+              "end_seconds": 1.136820686981082
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.1369550169911236,
+              "end_seconds": 1.1640101689845324
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.1640872589778155,
+              "end_seconds": 1.191561311017722
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.1916407709941268,
+              "end_seconds": 1.2402359859552234
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.2402822559233755,
+              "end_seconds": 1.2898112419061363
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.289852662011981,
+              "end_seconds": 1.2976858739275485
+            }
+          ],
+          "encoder_initialize_seconds": 0.33615132700651884,
+          "video_completed_seconds": 1.3281829109182581,
+          "audio_decode_seconds": 0.14379919006023556,
+          "audio_encode_seconds": 0.14357653097249568,
+          "audio_decoded_seconds": 1.412124719005078,
+          "mux_seconds": 0.05866544006858021,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 5,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "stages_seconds": {
+          "text_encode_resident": 0.20011029695160687,
+          "conditioning_broadcast": 0.003589514992199838,
+          "denoise_invocation": 7.668056547991,
+          "post_denoise_streaming": 1.6117129699559882,
+          "video_vae_distributed": 1.2531139069469646,
+          "audio_vae_resident": 0.14579738094471395,
+          "audio_encode_overlapped": 0.1486260340316221,
+          "final_mux": 0.06053541204892099
+        },
+        "to_decoded_av_seconds": 9.271192729007453,
+        "to_mp4_seconds": 9.483716650051065,
+        "component_construction_seconds": 10.087094109971076,
+        "denoise_seconds": 7.6365295390132815,
+        "peak_memory_bytes": 18177477632,
+        "aux_peak_memory_bytes": 16871123968,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "video",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 4239153,
+          "compressed_audio_container_bytes": 87669,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.901376985013485
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 1.0013558560749516
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 1.0027080380823463
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.0230180090293288
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.0502290700096637
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.0777496420778334
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1253069940721616
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.1754874100442976
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.9013982550241053,
+              "end_seconds": 1.0229776790365577
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.023028529016301,
+              "end_seconds": 1.0501784400548786
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.050240261014551,
+              "end_seconds": 1.07771106204018
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.0777260720496997,
+              "end_seconds": 1.1251704440219328
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.1253377940738574,
+              "end_seconds": 1.1754245600895956
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.1754999100230634,
+              "end_seconds": 1.2251844650600106
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.2252050350653008,
+              "end_seconds": 1.2748885600594804
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.2749063100200146,
+              "end_seconds": 1.2828410420333967
+            }
+          ],
+          "encoder_initialize_seconds": 0.32877030805684626,
+          "video_completed_seconds": 1.318645257037133,
+          "audio_decode_seconds": 0.14579738094471395,
+          "audio_encode_seconds": 0.1486260340316221,
+          "audio_decoded_seconds": 1.3992492590332404,
+          "mux_seconds": 0.06053541204892099,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      }
+    ],
+    "av": [
+      {
+        "repeat": 1,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "stages_seconds": {
+          "text_encode_resident": 0.19968357891775668,
+          "conditioning_broadcast": 0.003126124036498368,
+          "denoise_invocation": 7.6632148190401495,
+          "post_denoise_streaming": 1.4391812069807202,
+          "video_vae_distributed": 1.2620129409478977,
+          "audio_vae_resident": 0.47608823503833264,
+          "audio_encode_overlapped": 0.29738431598525494,
+          "final_mux": 0.11394421104341745
+        },
+        "to_decoded_av_seconds": 9.12820194393862,
+        "to_mp4_seconds": 9.305403089965694,
+        "component_construction_seconds": 10.05386401899159,
+        "denoise_seconds": 7.628951853024773,
+        "peak_memory_bytes": 18561463808,
+        "aux_peak_memory_bytes": 16871186944,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "av",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 10631986,
+          "compressed_audio_container_bytes": 84118,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.9108799529494718
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 1.010214454960078
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 1.0110816670348868
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.0321537050185725
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.05939683096949
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.0870943979825824
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1345515509601682
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.1854042490012944
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.9109009730163962,
+              "end_seconds": 1.0320988149615005
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.0321662049973384,
+              "end_seconds": 1.0593503710115328
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.059409130946733,
+              "end_seconds": 1.0870440879371017
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.087105727987364,
+              "end_seconds": 1.134308481006883
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.1343355010030791,
+              "end_seconds": 1.185195868019946
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.1852293879492208,
+              "end_seconds": 1.2345660240389407
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.2346010139444843,
+              "end_seconds": 1.2838509900029749
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.2838859600014985,
+              "end_seconds": 1.2917968799592927
+            }
+          ],
+          "encoder_initialize_seconds": 0.32505825301632285,
+          "video_completed_seconds": 1.3248409639345482,
+          "audio_decode_seconds": 0.47608823503833264,
+          "audio_encode_seconds": 0.29738431598525494,
+          "audio_decoded_seconds": 0.4793290690286085,
+          "mux_seconds": 0.11394421104341745,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 2,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "stages_seconds": {
+          "text_encode_resident": 0.19981081504374743,
+          "conditioning_broadcast": 0.0038445459213107824,
+          "denoise_invocation": 7.685495231067762,
+          "post_denoise_streaming": 1.4505311159882694,
+          "video_vae_distributed": 1.271520760958083,
+          "audio_vae_resident": 0.5383244380354881,
+          "audio_encode_overlapped": 0.293277685996145,
+          "final_mux": 0.11342438904102892
+        },
+        "to_decoded_av_seconds": 9.160837172996253,
+        "to_mp4_seconds": 9.33988138800487,
+        "component_construction_seconds": 10.05386401899159,
+        "denoise_seconds": 7.645305588026531,
+        "peak_memory_bytes": 18561463808,
+        "aux_peak_memory_bytes": 16871186944,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "av",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 10631986,
+          "compressed_audio_container_bytes": 84118,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.9204987999983132
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 1.0201873009791598
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 1.0214412430068478
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.0422461399575695
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.0694710860261694
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.09718083194457
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1435938730137423
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.1941249900264665
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.9205186499748379,
+              "end_seconds": 1.0422020599944517
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.0422567300265655,
+              "end_seconds": 1.0694087860174477
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.0694395760074258,
+              "end_seconds": 1.0971227620029822
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.0971476819831878,
+              "end_seconds": 1.1435428929980844
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.143605642952025,
+              "end_seconds": 1.1940475599840283
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.194139669998549,
+              "end_seconds": 1.2440083449473605
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.244049514993094,
+              "end_seconds": 1.2933906599646434
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.2934294099686667,
+              "end_seconds": 1.3013097000075504
+            }
+          ],
+          "encoder_initialize_seconds": 0.33178255695383996,
+          "video_completed_seconds": 1.3357318859780207,
+          "audio_decode_seconds": 0.5383244380354881,
+          "audio_encode_seconds": 0.293277685996145,
+          "audio_decoded_seconds": 0.5390541990054771,
+          "mux_seconds": 0.11342438904102892,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 4,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "stages_seconds": {
+          "text_encode_resident": 0.19922500802204013,
+          "conditioning_broadcast": 0.0037641649832949042,
+          "denoise_invocation": 7.702634626999497,
+          "post_denoise_streaming": 1.402756585041061,
+          "video_vae_distributed": 1.274602841003798,
+          "audio_vae_resident": 0.4938053520163521,
+          "audio_encode_overlapped": 0.2203135120216757,
+          "final_mux": 0.05808683508075774
+        },
+        "to_decoded_av_seconds": 9.180442361044697,
+        "to_mp4_seconds": 9.308629575069062,
+        "component_construction_seconds": 10.05386401899159,
+        "denoise_seconds": 7.668663862976246,
+        "peak_memory_bytes": 18561453056,
+        "aux_peak_memory_bytes": 16871123968,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "av",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 4239153,
+          "compressed_audio_container_bytes": 87669,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.9228934410493821
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 1.0243433910654858
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 1.02552177303005
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.0466102299978957
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.0763668980216607
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.1013394200708717
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1468887981027365
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.1971994620980695
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.9229484610259533,
+              "end_seconds": 1.0465499589918181
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.0466597800841555,
+              "end_seconds": 1.0742234850768
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.0742682050913572,
+              "end_seconds": 1.1012925390386954
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.1013813100289553,
+              "end_seconds": 1.1467986380448565
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.1468256680527702,
+              "end_seconds": 1.197110072011128
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.1973015220137313,
+              "end_seconds": 1.2467500061029568
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.246790896053426,
+              "end_seconds": 1.2964524590643123
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.2964983290294185,
+              "end_seconds": 1.3043258590623736
+            }
+          ],
+          "encoder_initialize_seconds": 0.32086263108067214,
+          "video_completed_seconds": 1.344283000100404,
+          "audio_decode_seconds": 0.4938053520163521,
+          "audio_encode_seconds": 0.2203135120216757,
+          "audio_decoded_seconds": 0.4962143850279972,
+          "mux_seconds": 0.05808683508075774,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      },
+      {
+        "repeat": 5,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "stages_seconds": {
+          "text_encode_resident": 0.19976442598272115,
+          "conditioning_broadcast": 0.003839995013549924,
+          "denoise_invocation": 7.716737544978969,
+          "post_denoise_streaming": 1.407525698072277,
+          "video_vae_distributed": 1.285474494099617,
+          "audio_vae_resident": 0.48962123796809465,
+          "audio_encode_overlapped": 0.18336716201156378,
+          "final_mux": 0.059964605956338346
+        },
+        "to_decoded_av_seconds": 9.206020830082707,
+        "to_mp4_seconds": 9.328104674001224,
+        "component_construction_seconds": 10.05386401899159,
+        "denoise_seconds": 7.683115712949075,
+        "peak_memory_bytes": 18561453056,
+        "aux_peak_memory_bytes": 16871123968,
+        "aux_gpu": 7,
+        "dit_gpus": 7,
+        "total_gpus": 8,
+        "auxiliary_shares_dit_gpu": false,
+        "decoder": {
+          "chunks": 7,
+          "workers": 7,
+          "received_raw_bytes": 1040449536,
+          "output_device": "cuda:0",
+          "streaming": true
+        },
+        "pixel_conversion": "gpu_uint8_exact",
+        "export_backend": "nvenc",
+        "postprocess_mode": "av",
+        "timing_note": "Streaming stage intervals overlap; decoded AV is readiness while export is in progress.",
+        "export_details": {
+          "backend": "streaming_pynvvideocodec_nvenc",
+          "version": "3.0.0",
+          "codec": "h264",
+          "preset": "P5",
+          "qp": 18,
+          "color_matrix": "bt709",
+          "color_range": "full",
+          "input_conversion_option": "bt601",
+          "input_device": "cuda:0",
+          "host_raw_video_bytes": 0,
+          "compressed_video_bytes": 4239153,
+          "compressed_audio_container_bytes": 87669,
+          "frames": 124,
+          "queue_capacity": 2,
+          "submissions": [
+            {
+              "start": 0,
+              "frames": 17,
+              "submitted_seconds": 0.9329666789853945
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "submitted_seconds": 1.0350746979238465
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "submitted_seconds": 1.036058989004232
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "submitted_seconds": 1.057732166023925
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "submitted_seconds": 1.0852232709294185
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "submitted_seconds": 1.112513336003758
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "submitted_seconds": 1.1577471329364926
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "submitted_seconds": 1.2079458659281954
+            }
+          ],
+          "encoded_batches": [
+            {
+              "start": 0,
+              "frames": 17,
+              "begin_seconds": 0.933012178982608,
+              "end_seconds": 1.0576375359669328
+            },
+            {
+              "start": 17,
+              "frames": 17,
+              "begin_seconds": 1.057688865927048,
+              "end_seconds": 1.0851567910285667
+            },
+            {
+              "start": 34,
+              "frames": 17,
+              "begin_seconds": 1.085235961014405,
+              "end_seconds": 1.1122882749186829
+            },
+            {
+              "start": 51,
+              "frames": 17,
+              "begin_seconds": 1.1123285449575633,
+              "end_seconds": 1.1575378220295534
+            },
+            {
+              "start": 68,
+              "frames": 17,
+              "begin_seconds": 1.1575589620042592,
+              "end_seconds": 1.207834676024504
+            },
+            {
+              "start": 85,
+              "frames": 17,
+              "begin_seconds": 1.2078590859891847,
+              "end_seconds": 1.2588920699199662
+            },
+            {
+              "start": 102,
+              "frames": 17,
+              "begin_seconds": 1.2589267899747938,
+              "end_seconds": 1.3072420809185132
+            },
+            {
+              "start": 119,
+              "frames": 5,
+              "begin_seconds": 1.3072784809628502,
+              "end_seconds": 1.315088931005448
+            }
+          ],
+          "encoder_initialize_seconds": 0.3229962890036404,
+          "video_completed_seconds": 1.3470971619244665,
+          "audio_decode_seconds": 0.48962123796809465,
+          "audio_encode_seconds": 0.18336716201156378,
+          "audio_decoded_seconds": 0.49073862994555384,
+          "mux_seconds": 0.059964605956338346,
+          "note": "Overlapping intervals are not additive. GPU input surface copies remain; raw pixels never visit CPU."
+        },
+        "pixel_device": "cuda:0",
+        "video_shape": [
+          124,
+          768,
+          1344,
+          3
+        ],
+        "audio_shape": [
+          2,
+          165600
+        ],
+        "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+        "stable_lowrank": true
+      }
+    ]
+  },
+  "validation": {
+    "gpu_export_tests": 4,
+    "full_requests": 18,
+    "all_latents_identical": true,
+    "all_raw_pixels_and_audio_identical": true,
+    "all_decoded_video_and_aac_identical": true,
+    "all_media_timestamps_identical": true,
+    "preset_selection_checks": [
+      "default nvenc/av",
+      "explicit nvenc/off",
+      "libx264/off"
+    ]
+  },
+  "note": "Matched warm full requests determine latency. Profile timing is excluded; overlapping stages are not additive. Audit hashes identify the audited source; final hashes also cover the selected-default wrapper and profile analyzer. Both reference routes have preservation guards, not new end-to-end acceptance."
+}
