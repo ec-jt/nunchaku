@@ -29,6 +29,9 @@ def test_packet_roundtrip(world, dtype):
     expected[:, :data_bytes] = quant.contiguous().view(torch.uint8).reshape(world, -1)
     expected[:, data_bytes : data_bytes + scale_bytes] = scale.contiguous().view(torch.uint8).reshape(world, -1)
     torch.testing.assert_close(packet, expected, rtol=0, atol=0)
+    reused = torch.full_like(packet, 255)
+    assert pack_int8(send, reused) is reused
+    torch.testing.assert_close(reused, expected, rtol=0, atol=0)
     restored = unpack_int8(packet, send.shape, dtype)
     torch.testing.assert_close(restored, (quant.float() * scale).to(dtype), rtol=0, atol=0)
 

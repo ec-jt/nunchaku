@@ -1,7 +1,8 @@
 """Distribute independent stock H3 temporal decode chunks, preserving its blend.
 
 Every rank holds the same calibrated decoder. Raw FP16 chunks move to rank zero,
-where the unmodified upstream temporal blend/finalization writes the CPU output.
+where the unmodified upstream temporal blend/finalization writes the output.
+CPU output is the default; CUDA output avoids host pixels for GPU video export.
 No spatial/temporal tiles, frame overlaps or decoder weights are changed.
 """
 
@@ -20,10 +21,13 @@ class DistributedH3Decoder:
         self.last_record = {}
 
     @torch.inference_mode()
-    def decode(self, latents, uint8=False):
+    def decode(self, latents, uint8=False, output_device="cpu"):
         model = self.network
+        output_device = torch.device(output_device)
         z = latents.to(device=self.vae.device, dtype=self.vae.vae_dtype)
         if z.shape[2] == 1:
+            if output_device.type != "cpu":
+                raise ValueError("GPU-resident export currently requires a temporal video, not a single latent frame")
             if self.rank != 0:
                 return None
             output = self.vae.decode(latents)
@@ -62,7 +66,9 @@ class DistributedH3Decoder:
                 dist.recv(chunk, src=dist.get_global_rank(self.group, owner) if self.group else owner, group=self.group)
                 transferred += chunk.numel() * chunk.element_size()
                 chunks.append(chunk)
-        self.last_record = dict(chunks=count, workers=self.world, received_raw_bytes=transferred)
+        self.last_record = dict(
+            chunks=count, workers=self.world, received_raw_bytes=transferred, output_device=str(output_device)
+        )
         if self.rank != 0:
             return None
         # Reuse the upstream overlap handling verbatim rather than maintaining
@@ -82,7 +88,7 @@ class DistributedH3Decoder:
             model._finalize_pixels = finalize
         try:
             output = torch.empty(
-                model.decode_output_shape(z.shape), device="cpu", dtype=torch.uint8 if uint8 else torch.float32
+                model.decode_output_shape(z.shape), device=output_device, dtype=torch.uint8 if uint8 else torch.float32
             )
             model.decode(z, output_buffer=output)
             if next(pending, None) is not None:

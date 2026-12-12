@@ -1,5 +1,43 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed implementation: overlap peer transfers with attention and GPU video export
+
+User authorization: implement and benchmark against the 11.2 s path, keep
+eight evaluations and preserve both separate reference requirements.
+Branch `codex/h3-overlap-nvenc`, based on `7396adf`; new artifacts under
+`artifacts/overlap-nvenc`.
+
+- [x] Refresh the matched SP7+auxiliary control on both held-out prompts:
+  11.143 s decoded AV, 9.540 s denoising, 16.632 s through MP4.
+- [x] Split independent attention heads into chunks; transfer QKV and return
+  output on a communication stream while attention runs on the compute stream.
+  Preserve token order, padding removal and all reference/text/audio rows.
+- [x] Test sequential chunking separately from actual overlap, including
+  real-size attention, exact transfer/trajectory parity, asynchronous reuse,
+  and reference-layout invariants. Keep unsupported routes on their existing
+  implementation; do not replace VDN's window/linear attention with dense VC.
+  Both per-chunk and grouped publication pass exact real-size operator,
+  asynchronous reuse and cache-eviction checks. Initial four-head overlap
+  takes 9.306 s decoded AV / 7.712 s denoising; serial chunking takes 13.788 s.
+  All 24 initial full-request video/audio trajectory comparisons are exact.
+- [x] Benchmark complete requests, inspect an overlap trace, and select only
+  a measured improvement without reducing steps or changing weights.
+  Grouped four-head overlap takes 9.186 s decoded AV / 7.621 s denoising.
+  The trace observes 1.279 s of copy/attention overlap. All 42 full-request
+  video/audio trajectory comparisons, including final export runs, are exact.
+- [x] Keep decoder pixels on GPU and feed NVENC through a device-memory
+  interface. Measure generation and MP4 export separately; check colour,
+  frame count, timestamps, stereo audio, compression error and file playback.
+  nvJPEG is an image codec, not the MP4 video export path.
+  The final preset takes 8.988 s decoded AV and 9.764 s through MP4; export
+  is 0.782 s. Raw pixels and decoded AAC match the old path. Both current
+  clips pass frame/timestamp/colour checks, with 42.14/43.59 dB codec PSNR.
+  NVENC files are larger. Software tracing confirms GPU surface copies and
+  no raw-pixel D2H copies. Seventeen GPU regression tests pass.
+- [ ] Publish code, evidence, reproduction commands and an updated plan.
+  Dedicated Ref2VA and VDN Ref2VA-like full-model validation remain open;
+  preserving their routes/geometry is not a new end-to-end support claim.
+
 ## Completed follow-up: output review, smaller layouts and consumer-stream peer copies
 
 Branch `codex/h3-peer-layouts`, based on `a3dda24`; new artifacts under

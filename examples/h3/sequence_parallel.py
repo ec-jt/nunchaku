@@ -95,8 +95,52 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4)
     if precision not in ("int8_native", "int8_ipc", "int8_ipc_events", "int8_ipc_kernel", "int8_ipc_push"):
         send = send.contiguous()
-    received = exchange_tokens(send, group, precision)
     total = transformer_options["h3_sp_tokens"]
+    pipeline = os.environ.get("H3_ATTENTION_PIPELINE", "off")
+    if pipeline not in ("off", "serial", "overlap"):
+        raise ValueError("Unknown attention pipeline mode")
+    if pipeline != "off":
+        if precision != "int8_ipc_events":
+            raise ValueError("Head pipelining requires event-ordered INT8 IPC transport")
+        from attention_pipeline import run
+
+        def attend(gathered, start, stop):
+            if hasattr(self, "h3_attention_config"):
+                from attention import attention_kernel
+
+                # Full VC can cache a distinct permutation for each head chunk.
+                # Reusing one cache across chunks with identical shapes would
+                # silently use the preceding chunk's grouping on later steps.
+                if not hasattr(self, "h3_head_attention_modules"):
+                    self.h3_head_attention_modules = {}
+                key = (start, stop)
+                if key not in self.h3_head_attention_modules:
+                    self.h3_head_attention_modules[key] = types.SimpleNamespace(
+                        h3_attention_config=self.h3_attention_config
+                    )
+                return attention_kernel(
+                    self.h3_head_attention_modules[key],
+                    gathered[:, 0],
+                    gathered[:, 1],
+                    gathered[:, 2],
+                    transformer_options,
+                )
+            q, k, v = [AttentionTensorContainer(gathered[:, i].transpose(0, 1).unsqueeze(0)) for i in range(3)]
+            return optimized_attention(
+                q,
+                k,
+                v,
+                stop - start,
+                preferred_attention=self.comfy_attention,
+                mask=None,
+                skip_reshape=True,
+                transformer_options=transformer_options,
+            )
+
+        received_back = run(send, total, attend, group, overlap=pipeline == "overlap")
+        output = received_back.permute(1, 0, 2, 3).reshape(tokens, heads * dim)
+        return self.out_proj(output)
+    received = exchange_tokens(send, group, precision)
     gathered = received.reshape(world * tokens, 3, local_heads, dim)[:total]
     if hasattr(self, "h3_attention_config"):
         from attention import attention_kernel

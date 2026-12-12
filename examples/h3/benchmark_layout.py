@@ -185,6 +185,10 @@ def main():
                 runtime_options={
                     key: os.environ.get(key, default)
                     for key, default in {
+                        "H3_ATTENTION_PIPELINE": "off",
+                        "H3_HEAD_CHUNK": "4",
+                        "H3_OVERLAP_COPY": "peer_enabled",
+                        "H3_PIPELINE_SCHEDULE": "per_chunk",
                         "H3_IPC_PARALLEL": "0",
                         "H3_IPC_COPY": "torch",
                         "H3_IPC_HOST_BARRIER": "gloo",
@@ -215,6 +219,10 @@ def main():
                 flush=True,
             )
     if expected_world > 1:
+        if os.environ.get("H3_ATTENTION_PIPELINE", "off") != "off":
+            from attention_pipeline import close_all as close_pipelines
+
+            close_pipelines()
         if args.transport.startswith("int8_ipc") or os.environ.get("H3_IPC_ALLGATHER") == "1":
             from ipc_transport import close_all
 

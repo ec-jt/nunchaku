@@ -1,0 +1,182 @@
+"""Head-wise QKV/attention/output pipeline with independent communication.
+
+Tokens, modality order and per-head INT8 arithmetic are unchanged. Each head
+chunk owns distinct IPC buffers. Ready/done events protect producer reuse;
+compute events protect receive-buffer consumption and attention output reuse.
+All ranks must choose the same chunk size and call close_all collectively.
+"""
+
+import math
+import os
+from collections import OrderedDict
+
+import torch
+import torch.distributed as dist
+from ipc_transport import PullExchange
+from transport_kernels import pack_int8, unpack_int8
+
+
+class HeadPipeline:
+    def __init__(self, send, chunk_heads, group=None, copy_method="peer_enabled", schedule="per_chunk"):
+        if schedule not in ("per_chunk", "grouped"):
+            raise ValueError("Unknown head-pipeline schedule")
+        if schedule == "grouped" and copy_method != "peer_enabled":
+            raise ValueError("Grouped publication requires initialized native peer copies")
+        self.schedule = schedule
+        if send.ndim != 5 or send.shape[2] != 3 or send.dtype not in (torch.float16, torch.bfloat16):
+            raise ValueError("Expected destination/token/QKV/head/channel half-precision input")
+        if not 0 < chunk_heads <= send.shape[3]:
+            raise ValueError("Head chunk must be positive and no larger than the local head count")
+        self.device, self.shape, self.dtype = send.device, tuple(send.shape), send.dtype
+        self.world, self.tokens, _, self.heads, self.dim = self.shape
+        if self.world != dist.get_world_size(group):
+            raise ValueError("Packet destinations must match the sequence group")
+        self.spans = [(start, min(start + chunk_heads, self.heads)) for start in range(0, self.heads, chunk_heads)]
+        self.communication = torch.cuda.Stream(device=send.device)
+        self.qkv, self.returned, self.ready, self.computed = [], [], [], []
+        for start, stop in self.spans:
+            for count, exchanges in ((3, self.qkv), (1, self.returned)):
+                rows = self.tokens * count * (stop - start)
+                size = math.ceil(rows * (self.dim + 4) / 256) * 256
+                template = torch.empty(self.world, size, device=send.device, dtype=torch.uint8)
+                exchanges.append(
+                    PullExchange(template, group, events=True, host_barrier="posix", copy_method=copy_method)
+                )
+            self.ready.append(torch.cuda.Event())
+            self.computed.append(torch.cuda.Event())
+
+    def __call__(self, send, total, attend, overlap=True):
+        if tuple(send.shape) != self.shape or send.dtype != self.dtype or send.device != self.device:
+            raise ValueError("Head pipeline input changed shape, type or device")
+        if not 0 < total <= self.world * self.tokens:
+            raise ValueError("Invalid unpadded token count")
+        if self.schedule == "grouped":
+            return self.grouped(send, total, attend, overlap)
+        compute = torch.cuda.current_stream(self.device)
+        communication = self.communication if overlap else compute
+        communication.wait_stream(compute)
+        send.record_stream(communication)
+        output = torch.empty(self.world, self.tokens, self.heads, self.dim, device=self.device, dtype=self.dtype)
+        output.record_stream(communication)
+        packets = []
+        # Publish all QKV chunks first. Their completion events allow attention
+        # to start before the remaining peer transfers finish on the GPU.
+        with torch.cuda.stream(communication):
+            for i, (start, stop) in enumerate(self.spans):
+                packet = pack_int8(send[:, :, :, start:stop])
+                packets.append(self.qkv[i](packet))
+                self.ready[i].record(communication)
+        for i, (start, stop) in enumerate(self.spans):
+            compute.wait_event(self.ready[i])
+            shape = (self.world, self.tokens, 3, stop - start, self.dim)
+            gathered = unpack_int8(packets[i], shape, self.dtype).reshape(-1, 3, stop - start, self.dim)[:total]
+            attended = attend(gathered, start, stop).reshape(total, stop - start, self.dim)
+            attended.record_stream(communication)
+            self.computed[i].record(compute)
+            with torch.cuda.stream(communication):
+                communication.wait_event(self.computed[i])
+                padded = torch.zeros(
+                    self.world * self.tokens, stop - start, self.dim, device=self.device, dtype=self.dtype
+                )
+                padded[:total].copy_(attended)
+                shape = (self.world, self.tokens, stop - start, self.dim)
+                received = self.returned[i](pack_int8(padded.reshape(shape)))
+                output[:, :, start:stop].copy_(unpack_int8(received, shape, self.dtype))
+        compute.wait_stream(communication)
+        return output
+
+    def copy_chunk(self, exchange, communication, ready):
+        from peer_mapping import copy_peer_async
+
+        size = exchange.local.shape[1]
+        destination = exchange.output.data_ptr()
+        for offset in range(self.world):
+            source = (exchange.rank + offset) % self.world
+            communication.wait_event(ready[source])
+            copy_peer_async(
+                destination + source * size,
+                self.device.index,
+                exchange.native_sources[source],
+                exchange.native_devices[source],
+                size,
+                communication.cuda_stream,
+            )
+
+    def grouped(self, send, total, attend, overlap):
+        compute = torch.cuda.current_stream(self.device)
+        communication = self.communication if overlap else compute
+        communication.wait_stream(compute)
+        send.record_stream(communication)
+        output = torch.empty(self.world, self.tokens, self.heads, self.dim, device=self.device, dtype=self.dtype)
+        output.record_stream(communication)
+        forward, returned = self.qkv[0], self.returned[0]
+        with torch.cuda.stream(communication):
+            # One generation fence protects every chunk's source allocation.
+            for event in forward.peer_done:
+                communication.wait_event(event)
+            for exchange, (start, stop) in zip(self.qkv, self.spans):
+                pack_int8(send[:, :, :, start:stop], exchange.local)
+            forward.ready.record(communication)
+        forward.barrier()
+        with torch.cuda.stream(communication):
+            for i, exchange in enumerate(self.qkv):
+                self.copy_chunk(exchange, communication, forward.peer_ready)
+                self.ready[i].record(communication)
+            forward.done.record(communication)
+        forward.barrier()
+        # Pack return data on the compute stream as each head chunk finishes.
+        # Publishing the event handles together does not wait for GPU compute;
+        # consumers can copy an earlier chunk while later attention is running.
+        for i, (start, stop) in enumerate(self.spans):
+            compute.wait_event(self.ready[i])
+            shape = (self.world, self.tokens, 3, stop - start, self.dim)
+            gathered = unpack_int8(self.qkv[i].output, shape, self.dtype).reshape(-1, 3, stop - start, self.dim)[:total]
+            attended = attend(gathered, start, stop).reshape(total, stop - start, self.dim)
+            if i == 0:
+                for event in returned.peer_done:
+                    compute.wait_event(event)
+            padded = torch.zeros(self.world * self.tokens, stop - start, self.dim, device=self.device, dtype=self.dtype)
+            padded[:total].copy_(attended)
+            shape = (self.world, self.tokens, stop - start, self.dim)
+            pack_int8(padded.reshape(shape), self.returned[i].local)
+            self.returned[i].ready.record(compute)
+        returned.barrier()
+        with torch.cuda.stream(communication):
+            for i, (start, stop) in enumerate(self.spans):
+                exchange = self.returned[i]
+                self.copy_chunk(exchange, communication, exchange.peer_ready)
+                shape = (self.world, self.tokens, stop - start, self.dim)
+                output[:, :, start:stop].copy_(unpack_int8(exchange.output, shape, self.dtype))
+            returned.done.record(communication)
+        returned.barrier()
+        compute.wait_stream(communication)
+        return output
+
+    def close(self):
+        torch.cuda.synchronize(self.device)
+        for forward, returned in zip(self.qkv, self.returned):
+            forward.close()
+            returned.close()
+
+
+_pipelines = OrderedDict()
+
+
+def run(send, total, attend, group=None, overlap=True):
+    chunk = min(int(os.environ.get("H3_HEAD_CHUNK", "4")), send.shape[3])
+    method = os.environ.get("H3_OVERLAP_COPY", "peer_enabled")
+    schedule = os.environ.get("H3_PIPELINE_SCHEDULE", "per_chunk")
+    key = (tuple(send.shape), send.dtype, send.device, chunk, group, method, schedule)
+    if key not in _pipelines:
+        _pipelines[key] = HeadPipeline(send, chunk, group, method, schedule)
+        if len(_pipelines) > 2:
+            _, old = _pipelines.popitem(last=False)
+            old.close()
+    _pipelines.move_to_end(key)
+    return _pipelines[key](send, total, attend, overlap)
+
+
+def close_all():
+    while _pipelines:
+        _, pipeline = _pipelines.popitem(last=False)
+        pipeline.close()

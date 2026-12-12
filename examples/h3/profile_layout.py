@@ -53,6 +53,12 @@ def instrument(model):
     for name in ("_mod_scale_shift", "_mod_gate", "_pdd_head"):
         annotate(h3, name, name, restores)
     annotate(sequence_parallel, "exchange_tokens", "transport:pack_exchange_unpack", restores)
+    if os.environ.get("H3_ATTENTION_PIPELINE", "off") != "off":
+        import attention_pipeline
+
+        for name in ("pack_int8", "unpack_int8"):
+            annotate(attention_pipeline, name, "transport:pack_exchange_unpack", restores)
+        annotate(attention_pipeline.HeadPipeline, "copy_chunk", "collective:ipc_peer_exchange", restores)
     if any(getattr(block.attn, "h3_transport", "").startswith("int8_ipc") for block in model.blocks):
         import ipc_transport
 

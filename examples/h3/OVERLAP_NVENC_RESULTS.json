@@ -1,0 +1,5319 @@
+{
+  "arms": {
+    "baseline": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 11.142741511925124,
+      "warm_range_decoded_av": [
+        11.04451761895325,
+        11.185588377993554
+      ],
+      "warm_median_mp4": 16.631790724990424,
+      "warm_median_denoise": 9.539531354967039,
+      "median_stages": {
+        "text_encode_resident": 0.20024100498994812,
+        "conditioning_broadcast": 0.0035616219975054264,
+        "denoise_invocation": 9.572838874999434,
+        "video_vae_distributed": 1.3025658699916676,
+        "video_postprocess": 4.693999653682113e-05,
+        "audio_vae_resident": 0.06113734852988273,
+        "mp4_export": 5.5114279630361125
+      },
+      "peak_memory_bytes": 18489499648,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2777589140459895,
+            "conditioning_broadcast": 0.004166229977272451,
+            "denoise_invocation": 9.55533754604403,
+            "video_vae_distributed": 1.750307586044073,
+            "video_postprocess": 4.7269975766539574e-05,
+            "audio_vae_resident": 0.21484346908982843,
+            "mp4_export": 5.843979298952036
+          },
+          "to_decoded_av_seconds": 11.802603245014325,
+          "to_mp4_seconds": 17.64740905095823,
+          "component_construction_seconds": 9.492394207976758,
+          "denoise_seconds": 9.507981361006387,
+          "peak_memory_bytes": 18489499136,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20019490900449455,
+            "conditioning_broadcast": 0.0037929110694676638,
+            "denoise_invocation": 9.56898442399688,
+            "video_vae_distributed": 1.3146929050562903,
+            "video_postprocess": 4.52590174973011e-05,
+            "audio_vae_resident": 0.06282956607174128,
+            "mp4_export": 5.703630708041601
+          },
+          "to_decoded_av_seconds": 11.150689733913168,
+          "to_mp4_seconds": 16.85634468693752,
+          "component_construction_seconds": 9.492394207976758,
+          "denoise_seconds": 9.534814373939298,
+          "peak_memory_bytes": 18489499648,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20145492104347795,
+            "conditioning_broadcast": 0.002852153033018112,
+            "denoise_invocation": 9.507896797033027,
+            "video_vae_distributed": 1.27185699401889,
+            "video_postprocess": 4.701002035290003e-05,
+            "audio_vae_resident": 0.06026049505453557,
+            "mp4_export": 5.713345766067505
+          },
+          "to_decoded_av_seconds": 11.04451761895325,
+          "to_mp4_seconds": 16.75827021501027,
+          "component_construction_seconds": 9.492394207976758,
+          "denoise_seconds": 9.475853630923666,
+          "peak_memory_bytes": 18489499648,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20020598697010428,
+            "conditioning_broadcast": 0.0029323429334908724,
+            "denoise_invocation": 9.618729233974591,
+            "video_vae_distributed": 1.2676800990011543,
+            "video_postprocess": 4.6749948523938656e-05,
+            "audio_vae_resident": 0.06434953107964247,
+            "mp4_export": 5.392599695012905
+          },
+          "to_decoded_av_seconds": 11.154091893928126,
+          "to_mp4_seconds": 16.550819798954763,
+          "component_construction_seconds": 9.492394207976758,
+          "denoise_seconds": 9.586162834893912,
+          "peak_memory_bytes": 18489499648,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2002871009754017,
+            "conditioning_broadcast": 0.005655557964928448,
+            "denoise_invocation": 9.576693326001987,
+            "video_vae_distributed": 1.2904388349270448,
+            "video_postprocess": 4.8260088078677654e-05,
+            "audio_vae_resident": 0.06152156100142747,
+            "mp4_export": 5.219341044081375
+          },
+          "to_decoded_av_seconds": 11.134793289937079,
+          "to_mp4_seconds": 16.355255440925248,
+          "component_construction_seconds": 9.492394207976758,
+          "denoise_seconds": 9.54424833599478,
+          "peak_memory_bytes": 18489499648,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.1996965940343216,
+            "conditioning_broadcast": 0.003330332925543189,
+            "denoise_invocation": 9.604564624954946,
+            "video_vae_distributed": 1.317046341020614,
+            "video_postprocess": 4.6869972720742226e-05,
+            "audio_vae_resident": 0.060753136058337986,
+            "mp4_export": 5.319225218030624
+          },
+          "to_decoded_av_seconds": 11.185588377993554,
+          "to_mp4_seconds": 16.505311234970577,
+          "component_construction_seconds": 9.492394207976758,
+          "denoise_seconds": 9.570168685982935,
+          "peak_memory_bytes": 18489499648,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    },
+    "serial4": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 13.788346069515683,
+      "warm_range_decoded_av": [
+        13.53849236399401,
+        13.936032123980112
+      ],
+      "warm_median_mp4": 19.358619407052174,
+      "warm_median_denoise": 12.14471298904391,
+      "median_stages": {
+        "text_encode_resident": 0.2007907345541753,
+        "conditioning_broadcast": 0.0029663770110346377,
+        "denoise_invocation": 12.174310115980916,
+        "video_vae_distributed": 1.3477098500006832,
+        "video_postprocess": 4.6550005208700895e-05,
+        "audio_vae_resident": 0.06045374501263723,
+        "mp4_export": 5.575225755455904
+      },
+      "peak_memory_bytes": 18492891648,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "serial",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "serial",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.274320155964233,
+            "conditioning_broadcast": 0.003322185017168522,
+            "denoise_invocation": 12.355412008007988,
+            "video_vae_distributed": 1.7856588019058108,
+            "video_postprocess": 4.706007894128561e-05,
+            "audio_vae_resident": 0.20247032993938774,
+            "mp4_export": 5.864761741948314
+          },
+          "to_decoded_av_seconds": 14.621390281012282,
+          "to_mp4_seconds": 20.48674954206217,
+          "component_construction_seconds": 9.501416322076693,
+          "denoise_seconds": 12.310166372917593,
+          "peak_memory_bytes": 18492891136,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20076367305591702,
+            "conditioning_broadcast": 0.0028701770352199674,
+            "denoise_invocation": 11.972397201927379,
+            "video_vae_distributed": 1.300617752945982,
+            "video_postprocess": 4.5900000259280205e-05,
+            "audio_vae_resident": 0.061646499088965356,
+            "mp4_export": 5.838064103969373
+          },
+          "to_decoded_av_seconds": 13.53849236399401,
+          "to_mp4_seconds": 19.377061257022433,
+          "component_construction_seconds": 9.501416322076693,
+          "denoise_seconds": 11.939957530004904,
+          "peak_memory_bytes": 18492891648,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20093723095487803,
+            "conditioning_broadcast": 0.003062576986849308,
+            "denoise_invocation": 12.076465088990517,
+            "video_vae_distributed": 1.3454054140020162,
+            "video_postprocess": 4.824995994567871e-05,
+            "audio_vae_resident": 0.06043483305256814,
+            "mp4_export": 5.7467068379046395
+          },
+          "to_decoded_av_seconds": 13.686502884025685,
+          "to_mp4_seconds": 19.43351578095462,
+          "component_construction_seconds": 9.501416322076693,
+          "denoise_seconds": 12.044925815076567,
+          "peak_memory_bytes": 18492891648,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2007569189881906,
+            "conditioning_broadcast": 0.0060842030216008425,
+            "denoise_invocation": 12.073910314007662,
+            "video_vae_distributed": 1.3514358759857714,
+            "video_postprocess": 4.63300384581089e-05,
+            "audio_vae_resident": 0.060839994926936924,
+            "mp4_export": 5.373730515013449
+          },
+          "to_decoded_av_seconds": 13.69322168699,
+          "to_mp4_seconds": 19.067421271000057,
+          "component_construction_seconds": 9.501416322076693,
+          "denoise_seconds": 12.045983084011823,
+          "peak_memory_bytes": 18492891648,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20081779605243355,
+            "conditioning_broadcast": 0.006534312968142331,
+            "denoise_invocation": 12.272155142971314,
+            "video_vae_distributed": 1.3500142859993502,
+            "video_postprocess": 4.569999873638153e-05,
+            "audio_vae_resident": 0.06047265697270632,
+            "mp4_export": 5.322701154975221
+          },
+          "to_decoded_av_seconds": 13.89018925500568,
+          "to_mp4_seconds": 19.213293730048463,
+          "component_construction_seconds": 9.501416322076693,
+          "denoise_seconds": 12.244500163011253,
+          "peak_memory_bytes": 18492891648,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20008435402996838,
+            "conditioning_broadcast": 0.002629527007229626,
+            "denoise_invocation": 12.305269439937547,
+            "video_vae_distributed": 1.3675944739952683,
+            "video_postprocess": 4.7200010158121586e-05,
+            "audio_vae_resident": 0.06025524891447276,
+            "mp4_export": 5.403744673007168
+          },
+          "to_decoded_av_seconds": 13.936032123980112,
+          "to_mp4_seconds": 19.340177557081915,
+          "component_construction_seconds": 9.501416322076693,
+          "denoise_seconds": 12.270986355957575,
+          "peak_memory_bytes": 18492891648,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    },
+    "overlap4": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 9.306043997930828,
+      "warm_range_decoded_av": [
+        9.29256069904659,
+        9.339467221987434
+      ],
+      "warm_median_mp4": 14.913276056468021,
+      "warm_median_denoise": 7.711694288009312,
+      "median_stages": {
+        "text_encode_resident": 0.20061748748412356,
+        "conditioning_broadcast": 0.0030851729679852724,
+        "denoise_invocation": 7.747093474492431,
+        "video_vae_distributed": 1.298349253484048,
+        "video_postprocess": 4.77649737149477e-05,
+        "audio_vae_resident": 0.06116620101965964,
+        "mp4_export": 5.587294239550829
+      },
+      "peak_memory_bytes": 18501827584,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.29030873510055244,
+            "conditioning_broadcast": 0.0043197360355407,
+            "denoise_invocation": 7.782404721947387,
+            "video_vae_distributed": 1.7178948329528794,
+            "video_postprocess": 4.731002263724804e-05,
+            "audio_vae_resident": 0.19929752789903432,
+            "mp4_export": 5.918667543097399
+          },
+          "to_decoded_av_seconds": 9.994415384018794,
+          "to_mp4_seconds": 15.913654905976728,
+          "component_construction_seconds": 10.344498464022763,
+          "denoise_seconds": 7.730779737001285,
+          "peak_memory_bytes": 18501827072,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20027620799373835,
+            "conditioning_broadcast": 0.0028551779687404633,
+            "denoise_invocation": 7.752266205032356,
+            "video_vae_distributed": 1.2960430269595236,
+            "video_postprocess": 4.688999615609646e-05,
+            "audio_vae_resident": 0.06252634699922055,
+            "mp4_export": 5.724212022032589
+          },
+          "to_decoded_av_seconds": 9.314159404952079,
+          "to_mp4_seconds": 15.038761106901802,
+          "component_construction_seconds": 10.344498464022763,
+          "denoise_seconds": 7.7146724060876295,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20206583198159933,
+            "conditioning_broadcast": 0.004280866007320583,
+            "denoise_invocation": 7.724457831005566,
+            "video_vae_distributed": 1.3006554800085723,
+            "video_postprocess": 4.904996603727341e-05,
+            "audio_vae_resident": 0.060907250037416816,
+            "mp4_export": 5.743344735004939
+          },
+          "to_decoded_av_seconds": 9.29256069904659,
+          "to_mp4_seconds": 15.036311333999038,
+          "component_construction_seconds": 10.344498464022763,
+          "denoise_seconds": 7.694886695011519,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2005335260182619,
+            "conditioning_broadcast": 0.004456446971744299,
+            "denoise_invocation": 7.751672296086326,
+            "video_vae_distributed": 1.280416453955695,
+            "video_postprocess": 5.617900751531124e-05,
+            "audio_vae_resident": 0.06311512994579971,
+            "mp4_export": 5.378391570993699
+          },
+          "to_decoded_av_seconds": 9.300397622049786,
+          "to_mp4_seconds": 14.71036747796461,
+          "component_construction_seconds": 10.344498464022763,
+          "denoise_seconds": 7.718920193030499,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2008357299491763,
+            "conditioning_broadcast": 0.0033151679672300816,
+            "denoise_invocation": 7.741920743952505,
+            "video_vae_distributed": 1.331776108010672,
+            "video_postprocess": 4.763004835695028e-05,
+            "audio_vae_resident": 0.06142515200190246,
+            "mp4_export": 5.450376457069069
+          },
+          "to_decoded_av_seconds": 9.339467221987434,
+          "to_mp4_seconds": 14.790240778937005,
+          "component_construction_seconds": 10.344498464022763,
+          "denoise_seconds": 7.7087161699309945,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2003992450190708,
+            "conditioning_broadcast": 0.002577178063802421,
+            "denoise_invocation": 7.752682962920517,
+            "video_vae_distributed": 1.2817424010718241,
+            "video_postprocess": 4.789989907294512e-05,
+            "audio_vae_resident": 0.06031577393878251,
+            "mp4_export": 5.335603367071599
+          },
+          "to_decoded_av_seconds": 9.297928590909578,
+          "to_mp4_seconds": 14.633941216976382,
+          "component_construction_seconds": 10.344498464022763,
+          "denoise_seconds": 7.72132962802425,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    },
+    "overlap2": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 9.308693945000414,
+      "warm_range_decoded_av": [
+        9.182523245923221,
+        9.360983001999557
+      ],
+      "warm_median_mp4": 14.852938278985675,
+      "warm_median_denoise": 7.699414935486857,
+      "median_stages": {
+        "text_encode_resident": 0.20026418851921335,
+        "conditioning_broadcast": 0.004344852524809539,
+        "denoise_invocation": 7.730827925493941,
+        "video_vae_distributed": 1.3117422184441239,
+        "video_postprocess": 4.792498657479882e-05,
+        "audio_vae_resident": 0.06031838804483414,
+        "mp4_export": 5.580780720512848
+      },
+      "peak_memory_bytes": 18498549760,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "2",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "2",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2740546859567985,
+            "conditioning_broadcast": 0.0047166969161480665,
+            "denoise_invocation": 7.779716574004851,
+            "video_vae_distributed": 1.819129175040871,
+            "video_postprocess": 5.743990186601877e-05,
+            "audio_vae_resident": 0.2081321319565177,
+            "mp4_export": 5.871637834003195
+          },
+          "to_decoded_av_seconds": 10.085948153981008,
+          "to_mp4_seconds": 15.962843224056996,
+          "component_construction_seconds": 9.81856365792919,
+          "denoise_seconds": 7.729583977954462,
+          "peak_memory_bytes": 18498549248,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20020255900453776,
+            "conditioning_broadcast": 0.006139606004580855,
+            "denoise_invocation": 7.712061017984524,
+            "video_vae_distributed": 1.2035685608861968,
+            "video_postprocess": 4.760990850627422e-05,
+            "audio_vae_resident": 0.06035279203206301,
+            "mp4_export": 5.755431298981421
+          },
+          "to_decoded_av_seconds": 9.182523245923221,
+          "to_mp4_seconds": 14.938369663897902,
+          "component_construction_seconds": 9.81856365792919,
+          "denoise_seconds": 7.684839695924893,
+          "peak_memory_bytes": 18498549760,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20037500211037695,
+            "conditioning_broadcast": 0.0031660080421715975,
+            "denoise_invocation": 7.727365365019068,
+            "video_vae_distributed": 1.3559697340242565,
+            "video_postprocess": 4.824006464332342e-05,
+            "audio_vae_resident": 0.06149627093691379,
+            "mp4_export": 5.791914243018255
+          },
+          "to_decoded_av_seconds": 9.348571780021302,
+          "to_mp4_seconds": 15.140795693034306,
+          "component_construction_seconds": 9.81856365792919,
+          "denoise_seconds": 7.6939692969899625,
+          "peak_memory_bytes": 18498549760,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20003384503070265,
+            "conditioning_broadcast": 0.0037297180388122797,
+            "denoise_invocation": 7.746474068029784,
+            "video_vae_distributed": 1.3661640780046582,
+            "video_postprocess": 4.554004408419132e-05,
+            "audio_vae_resident": 0.06150981201790273,
+            "mp4_export": 5.476460031000897
+          },
+          "to_decoded_av_seconds": 9.37810695101507,
+          "to_mp4_seconds": 14.854952452005818,
+          "component_construction_seconds": 9.81856365792919,
+          "denoise_seconds": 7.7142875789431855,
+          "peak_memory_bytes": 18498549760,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20032581803388894,
+            "conditioning_broadcast": 0.005523697007447481,
+            "denoise_invocation": 7.734290485968813,
+            "video_vae_distributed": 1.2684729249449447,
+            "video_postprocess": 5.349994171410799e-05,
+            "audio_vae_resident": 0.06000053393654525,
+            "mp4_export": 5.378176586003974
+          },
+          "to_decoded_av_seconds": 9.268816109979525,
+          "to_mp4_seconds": 14.647385296062566,
+          "component_construction_seconds": 9.81856365792919,
+          "denoise_seconds": 7.704860573983751,
+          "peak_memory_bytes": 18498549760,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.19977525097783655,
+            "conditioning_broadcast": 0.002905978006310761,
+            "denoise_invocation": 7.742808297043666,
+            "video_vae_distributed": 1.355011511943303,
+            "video_postprocess": 4.6110013499855995e-05,
+            "audio_vae_resident": 0.06028398405760527,
+            "mp4_export": 5.406130142044276
+          },
+          "to_decoded_av_seconds": 9.360983001999557,
+          "to_mp4_seconds": 14.767506894073449,
+          "component_construction_seconds": 9.81856365792919,
+          "denoise_seconds": 7.706045419094153,
+          "peak_memory_bytes": 18498549760,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    },
+    "grouped4": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 9.186179131502286,
+      "warm_range_decoded_av": [
+        9.15654602192808,
+        9.216405372018926
+      ],
+      "warm_median_mp4": 14.806259739038069,
+      "warm_median_denoise": 7.621237678045873,
+      "median_stages": {
+        "text_encode_resident": 0.2006749864667654,
+        "conditioning_broadcast": 0.0027659640181809664,
+        "denoise_invocation": 7.65442866506055,
+        "video_vae_distributed": 1.263810503471177,
+        "video_postprocess": 4.538503708317876e-05,
+        "audio_vae_resident": 0.06256523448973894,
+        "mp4_export": 5.60825135797495
+      },
+      "peak_memory_bytes": 18501827584,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.2776698300149292,
+            "conditioning_broadcast": 0.0030899379635229707,
+            "denoise_invocation": 7.645472312928177,
+            "video_vae_distributed": 1.6916247199987993,
+            "video_postprocess": 4.764995537698269e-05,
+            "audio_vae_resident": 0.21232189994771034,
+            "mp4_export": 5.832259388989769
+          },
+          "to_decoded_av_seconds": 9.83036808099132,
+          "to_mp4_seconds": 15.663135840091854,
+          "component_construction_seconds": 9.853338003973477,
+          "denoise_seconds": 7.6011656320188195,
+          "peak_memory_bytes": 18501827072,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20041229599155486,
+            "conditioning_broadcast": 0.0028793190140277147,
+            "denoise_invocation": 7.63303438690491,
+            "video_vae_distributed": 1.2586451559327543,
+            "video_postprocess": 4.75799897685647e-05,
+            "audio_vae_resident": 0.061379274004139006,
+            "mp4_export": 5.813334828009829
+          },
+          "to_decoded_av_seconds": 9.15654602192808,
+          "to_mp4_seconds": 14.970278539927676,
+          "component_construction_seconds": 9.853338003973477,
+          "denoise_seconds": 7.599142241990194,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20093767694197595,
+            "conditioning_broadcast": 0.004298788029700518,
+            "denoise_invocation": 7.646015788079239,
+            "video_vae_distributed": 1.2606385049875826,
+            "video_postprocess": 4.4599990360438824e-05,
+            "audio_vae_resident": 0.06669657304883003,
+            "mp4_export": 5.70402722095605
+          },
+          "to_decoded_av_seconds": 9.178785591037013,
+          "to_mp4_seconds": 14.883218281087466,
+          "component_construction_seconds": 9.853338003973477,
+          "denoise_seconds": 7.613002830999903,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.19999921903945506,
+            "conditioning_broadcast": 0.0035483280662447214,
+            "denoise_invocation": 7.649541519000195,
+            "video_vae_distributed": 1.305723047000356,
+            "video_postprocess": 4.445994272828102e-05,
+            "audio_vae_resident": 0.060887156054377556,
+            "mp4_export": 5.319850699044764
+          },
+          "to_decoded_av_seconds": 9.219890999025665,
+          "to_mp4_seconds": 14.540133698028512,
+          "component_construction_seconds": 9.853338003973477,
+          "denoise_seconds": 7.616683992091566,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20111844991333783,
+            "conditioning_broadcast": 0.0025233390042558312,
+            "denoise_invocation": 7.66484863194637,
+            "video_vae_distributed": 1.2839670260436833,
+            "video_postprocess": 4.518008790910244e-05,
+            "audio_vae_resident": 0.06375119497533888,
+            "mp4_export": 5.512475494993851
+          },
+          "to_decoded_av_seconds": 9.216405372018926,
+          "to_mp4_seconds": 14.729301196988672,
+          "component_construction_seconds": 9.853338003973477,
+          "denoise_seconds": 7.630943706026301,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20012236200273037,
+            "conditioning_broadcast": 0.002652609022334218,
+            "denoise_invocation": 7.6628415420418605,
+            "video_vae_distributed": 1.2669825019547716,
+            "video_postprocess": 4.558998625725508e-05,
+            "audio_vae_resident": 0.060780677013099194,
+            "mp4_export": 5.416268383036368
+          },
+          "to_decoded_av_seconds": 9.193572671967559,
+          "to_mp4_seconds": 14.610240455018356,
+          "component_construction_seconds": 9.853338003973477,
+          "denoise_seconds": 7.629472525091842,
+          "peak_memory_bytes": 18501827584,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    },
+    "grouped2": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 9.220985791936982,
+      "warm_range_decoded_av": [
+        9.198424760019407,
+        9.230271577020176
+      ],
+      "warm_median_mp4": 14.715889638988301,
+      "warm_median_denoise": 7.711357918975409,
+      "median_stages": {
+        "text_encode_resident": 0.20005871850298718,
+        "conditioning_broadcast": 0.00318446900928393,
+        "denoise_invocation": 7.742636609473266,
+        "video_vae_distributed": 1.2156657644663937,
+        "video_postprocess": 4.7869980335235596e-05,
+        "audio_vae_resident": 0.06098298053257167,
+        "mp4_export": 5.50117828103248
+      },
+      "peak_memory_bytes": 18503484928,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "2",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "2",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.27392353501636535,
+            "conditioning_broadcast": 0.004037427948787808,
+            "denoise_invocation": 7.745555710978806,
+            "video_vae_distributed": 1.7874622360104695,
+            "video_postprocess": 4.7990004532039165e-05,
+            "audio_vae_resident": 0.20324618997983634,
+            "mp4_export": 5.9053519000299275
+          },
+          "to_decoded_av_seconds": 10.01441679999698,
+          "to_mp4_seconds": 15.921817979076877,
+          "component_construction_seconds": 10.551696357084438,
+          "denoise_seconds": 7.70351464592386,
+          "peak_memory_bytes": 18503484416,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20003257202915847,
+            "conditioning_broadcast": 0.0029550190083682537,
+            "denoise_invocation": 7.737579985987395,
+            "video_vae_distributed": 1.2101575519191101,
+            "video_postprocess": 4.7289999201893806e-05,
+            "audio_vae_resident": 0.061551438993774354,
+            "mp4_export": 5.737434712937102
+          },
+          "to_decoded_av_seconds": 9.212471117964014,
+          "to_mp4_seconds": 14.95029936102219,
+          "component_construction_seconds": 10.551696357084438,
+          "denoise_seconds": 7.70562536700163,
+          "peak_memory_bytes": 18503484928,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20051194308325648,
+            "conditioning_broadcast": 0.0034139190101996064,
+            "denoise_invocation": 7.718897209968418,
+            "video_vae_distributed": 1.2142612579045817,
+            "video_postprocess": 4.791992250829935e-05,
+            "audio_vae_resident": 0.0611355600412935,
+            "mp4_export": 5.701130351051688
+          },
+          "to_decoded_av_seconds": 9.198424760019407,
+          "to_mp4_seconds": 14.899961569928564,
+          "component_construction_seconds": 10.551696357084438,
+          "denoise_seconds": 7.690410158946179,
+          "peak_memory_bytes": 18503484928,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.19988354505039752,
+            "conditioning_broadcast": 0.0036197389708831906,
+            "denoise_invocation": 7.777441397076473,
+            "video_vae_distributed": 1.2176928640110418,
+            "video_postprocess": 4.812004044651985e-05,
+            "audio_vae_resident": 0.06058937998022884,
+            "mp4_export": 5.442271227017045
+          },
+          "to_decoded_av_seconds": 9.259421744965948,
+          "to_mp4_seconds": 14.702091612038203,
+          "component_construction_seconds": 10.551696357084438,
+          "denoise_seconds": 7.7451897480059415,
+          "peak_memory_bytes": 18503484928,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20008486497681588,
+            "conditioning_broadcast": 0.0042234089924022555,
+            "denoise_invocation": 7.747913911007345,
+            "video_vae_distributed": 1.2170702710282058,
+            "video_postprocess": 4.8110028728842735e-05,
+            "audio_vae_resident": 0.05997456994373351,
+            "mp4_export": 5.292520885937847
+          },
+          "to_decoded_av_seconds": 9.22950046590995,
+          "to_mp4_seconds": 14.522401781985536,
+          "component_construction_seconds": 10.551696357084438,
+          "denoise_seconds": 7.717090470949188,
+          "peak_memory_bytes": 18503484928,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.19917410693597049,
+            "conditioning_broadcast": 0.002588098985143006,
+            "denoise_invocation": 7.747693232959136,
+            "video_vae_distributed": 1.2197888069786131,
+            "video_postprocess": 4.782003816217184e-05,
+            "audio_vae_resident": 0.060830401023849845,
+            "mp4_export": 5.301226211013272
+          },
+          "to_decoded_av_seconds": 9.230271577020176,
+          "to_mp4_seconds": 14.531817708048038,
+          "component_construction_seconds": 10.551696357084438,
+          "denoise_seconds": 7.718028862960637,
+          "peak_memory_bytes": 18503484928,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cpu"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "libx264",
+          "export_details": null,
+          "pixel_device": "cpu",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    },
+    "final-nvenc": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 8.988075673463754,
+      "warm_range_decoded_av": [
+        8.942999868071638,
+        9.01230553991627
+      ],
+      "warm_median_mp4": 9.764298899041023,
+      "warm_median_denoise": 7.656076295534149,
+      "median_stages": {
+        "text_encode_resident": 0.200078695488628,
+        "conditioning_broadcast": 0.004843342525418848,
+        "denoise_invocation": 7.6860857589636,
+        "video_vae_distributed": 1.0333124980097637,
+        "video_postprocess": 4.912493750452995e-05,
+        "audio_vae_resident": 0.0627695104922168,
+        "mp4_export": 0.7819811385124922
+      },
+      "peak_memory_bytes": 18885803008,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "identity": [
+        {
+          "file": "sample-3-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-3-r2.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r0.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r1.pt",
+          "video": true,
+          "audio": true
+        },
+        {
+          "file": "sample-4-r2.pt",
+          "video": true,
+          "audio": true
+        }
+      ],
+      "configurations": [
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        },
+        {
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
+          "steps": 8,
+          "executed_steps": 8,
+          "sampler": "Euler, independent video/audio grids, shifts 12/3",
+          "cfg": 1.0,
+          "attention": {
+            "backend": "sol-vc",
+            "sol_tau": 1.0,
+            "sol_end_step": 6
+          },
+          "pdd": {
+            "pdd_num_steps": 32,
+            "pdd_block_size": 4,
+            "lora_rank": 64,
+            "nfe": 8,
+            "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+            "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+          },
+          "layout": "sp7",
+          "transport": "int8_ipc_events",
+          "world_size": 7,
+          "stable_lowrank": true,
+          "projection_precision_counts": {
+            "CalibratedLinear": 200
+          },
+          "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+          "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+          "nccl_environment": {
+            "NCCL_P2P_READ_ENABLE": "1",
+            "NCCL_MIN_NCHANNELS": "1",
+            "NCCL_P2P_LEVEL": "SYS",
+            "NCCL_MAX_NCHANNELS": "1"
+          },
+          "runtime_options": {
+            "H3_ATTENTION_PIPELINE": "overlap",
+            "H3_HEAD_CHUNK": "4",
+            "H3_OVERLAP_COPY": "peer_enabled",
+            "H3_PIPELINE_SCHEDULE": "grouped",
+            "H3_IPC_PARALLEL": "0",
+            "H3_IPC_COPY": "torch",
+            "H3_IPC_HOST_BARRIER": "posix",
+            "H3_IPC_ALLGATHER": "1",
+            "H3_VC_GROUPING": "deterministic",
+            "H3_VC_PREPROCESS": "three"
+          }
+        }
+      ],
+      "requests_detail": [
+        {
+          "repeat": 0,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.27776473900303245,
+            "conditioning_broadcast": 0.0033019649563357234,
+            "denoise_invocation": 7.6673136570025235,
+            "video_vae_distributed": 1.4807074529817328,
+            "video_postprocess": 3.81499994546175e-05,
+            "audio_vae_resident": 0.22203408798668534,
+            "mp4_export": 0.9256225449498743
+          },
+          "to_decoded_av_seconds": 9.651304983068258,
+          "to_mp4_seconds": 10.578195729991421,
+          "component_construction_seconds": 10.102628162014298,
+          "denoise_seconds": 7.622837667935528,
+          "peak_memory_bytes": 18885802496,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cuda:0"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "nvenc",
+          "export_details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 10631986,
+            "frames": 124,
+            "encode_seconds": 0.4972264049574733,
+            "mux_audio_seconds": 0.3673624669900164,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "pixel_device": "cuda:0",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 1,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20007436303421855,
+            "conditioning_broadcast": 0.0038579259999096394,
+            "denoise_invocation": 7.653875018935651,
+            "video_vae_distributed": 1.023861209047027,
+            "video_postprocess": 4.945998080074787e-05,
+            "audio_vae_resident": 0.06112089101225138,
+            "mp4_export": 0.8576825190102682
+          },
+          "to_decoded_av_seconds": 8.942999868071638,
+          "to_mp4_seconds": 9.801073927083053,
+          "component_construction_seconds": 10.102628162014298,
+          "denoise_seconds": 7.613415868021548,
+          "peak_memory_bytes": 18885803008,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cuda:0"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "nvenc",
+          "export_details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 10631986,
+            "frames": 124,
+            "encode_seconds": 0.500769566046074,
+            "mux_audio_seconds": 0.35567705996800214,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "pixel_device": "cuda:0",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 2,
+          "seed": 1003,
+          "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20058410905767232,
+            "conditioning_broadcast": 0.0029513139743357897,
+            "denoise_invocation": 7.680083438986912,
+            "video_vae_distributed": 1.0304476210149005,
+            "video_postprocess": 4.8470101319253445e-05,
+            "audio_vae_resident": 0.06341084302403033,
+            "mp4_export": 0.8611197900027037
+          },
+          "to_decoded_av_seconds": 8.97767032601405,
+          "to_mp4_seconds": 9.85718990303576,
+          "component_construction_seconds": 10.102628162014298,
+          "denoise_seconds": 7.647662441013381,
+          "peak_memory_bytes": 18885803008,
+          "aux_peak_memory_bytes": 16871186944,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cuda:0"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "nvenc",
+          "export_details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 10631986,
+            "frames": 124,
+            "encode_seconds": 0.4975406880257651,
+            "mux_audio_seconds": 0.36294965096749365,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "pixel_device": "cuda:0",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 3,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20044082298409194,
+            "conditioning_broadcast": 0.0029211739310994744,
+            "denoise_invocation": 7.694847133010626,
+            "video_vae_distributed": 1.0333157469285652,
+            "video_postprocess": 4.8290006816387177e-05,
+            "audio_vae_resident": 0.06129610899370164,
+            "mp4_export": 0.7150743480306119
+          },
+          "to_decoded_av_seconds": 8.993023665971123,
+          "to_mp4_seconds": 9.708489764016122,
+          "component_construction_seconds": 10.102628162014298,
+          "denoise_seconds": 7.662280644988641,
+          "peak_memory_bytes": 18885803008,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cuda:0"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "nvenc",
+          "export_details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 4239153,
+            "frames": 124,
+            "encode_seconds": 0.5068632189650089,
+            "mux_audio_seconds": 0.20761360798496753,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "pixel_device": "cuda:0",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 4,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.20008302794303745,
+            "conditioning_broadcast": 0.007806041045114398,
+            "denoise_invocation": 7.692088078940287,
+            "video_vae_distributed": 1.0361773750046268,
+            "video_postprocess": 4.93399566039443e-05,
+            "audio_vae_resident": 0.062128177960403264,
+            "mp4_export": 0.704679504968226
+          },
+          "to_decoded_av_seconds": 8.99848102091346,
+          "to_mp4_seconds": 9.70354676595889,
+          "component_construction_seconds": 10.102628162014298,
+          "denoise_seconds": 7.664490150054917,
+          "peak_memory_bytes": 18885803008,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cuda:0"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "nvenc",
+          "export_details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 4239153,
+            "frames": 124,
+            "encode_seconds": 0.4997459560399875,
+            "mux_audio_seconds": 0.20430111791938543,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "pixel_device": "cuda:0",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        },
+        {
+          "repeat": 5,
+          "seed": 1004,
+          "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+          "stages_seconds": {
+            "text_encode_resident": 0.19939942995551974,
+            "conditioning_broadcast": 0.005828759050928056,
+            "denoise_invocation": 7.702711337944493,
+            "video_vae_distributed": 1.0400309739634395,
+            "video_postprocess": 4.8909918405115604e-05,
+            "audio_vae_resident": 0.06413921900093555,
+            "mp4_export": 0.7062797580147162
+          },
+          "to_decoded_av_seconds": 9.01230553991627,
+          "to_mp4_seconds": 9.727523870998994,
+          "component_construction_seconds": 10.102628162014298,
+          "denoise_seconds": 7.6745354880113155,
+          "peak_memory_bytes": 18885803008,
+          "aux_peak_memory_bytes": 16871123968,
+          "aux_gpu": 7,
+          "dit_gpus": 7,
+          "total_gpus": 8,
+          "auxiliary_shares_dit_gpu": false,
+          "decoder": {
+            "chunks": 7,
+            "workers": 7,
+            "received_raw_bytes": 1040449536,
+            "output_device": "cuda:0"
+          },
+          "pixel_conversion": "gpu_uint8_exact",
+          "export_backend": "nvenc",
+          "export_details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 4239153,
+            "frames": 124,
+            "encode_seconds": 0.49321961298119277,
+            "mux_audio_seconds": 0.21244108502287418,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "pixel_device": "cuda:0",
+          "video_shape": [
+            124,
+            768,
+            1344,
+            3
+          ],
+          "audio_shape": [
+            2,
+            165600
+          ],
+          "calibrated_decoder": "/mnt/nvme0/h3-svdquant-20261211/models/h3-decoder-full-svdq-r32",
+          "stable_lowrank": true
+        }
+      ]
+    }
+  },
+  "media": [
+    {
+      "seed": 1003,
+      "raw_pixels_identical": true,
+      "decoded_aac_identical": true,
+      "nvenc": {
+        "width": 1344,
+        "height": 768,
+        "rate": "24",
+        "color_space": 1,
+        "color_range": 2,
+        "audio_rate": 32000,
+        "audio_channels": 2,
+        "frames": 124,
+        "timestamps_exact": true,
+        "rgb_psnr_db": 42.14172471012183,
+        "bytes": 10719131,
+        "picture_types": [
+          "1",
+          "2"
+        ],
+        "audio_samples": 165888,
+        "audio_finite": true
+      },
+      "libx264": {
+        "width": 1344,
+        "height": 768,
+        "rate": "24",
+        "color_space": 2,
+        "color_range": 0,
+        "audio_rate": 32000,
+        "audio_channels": 2,
+        "frames": 124,
+        "timestamps_exact": true,
+        "rgb_psnr_db": 38.80373027312573,
+        "bytes": 5268914,
+        "picture_types": [
+          "1",
+          "2",
+          "3"
+        ],
+        "audio_samples": 165888,
+        "audio_finite": true
+      }
+    },
+    {
+      "seed": 1004,
+      "raw_pixels_identical": true,
+      "decoded_aac_identical": true,
+      "nvenc": {
+        "width": 1344,
+        "height": 768,
+        "rate": "24",
+        "color_space": 1,
+        "color_range": 2,
+        "audio_rate": 32000,
+        "audio_channels": 2,
+        "frames": 124,
+        "timestamps_exact": true,
+        "rgb_psnr_db": 43.589742442848014,
+        "bytes": 4329849,
+        "picture_types": [
+          "1",
+          "2"
+        ],
+        "audio_samples": 165888,
+        "audio_finite": true
+      },
+      "libx264": {
+        "width": 1344,
+        "height": 768,
+        "rate": "24",
+        "color_space": 2,
+        "color_range": 0,
+        "audio_rate": 32000,
+        "audio_channels": 2,
+        "frames": 124,
+        "timestamps_exact": true,
+        "rgb_psnr_db": 41.172074639073024,
+        "bytes": 2701851,
+        "picture_types": [
+          "1",
+          "2",
+          "3"
+        ],
+        "audio_samples": 165888,
+        "audio_finite": true
+      }
+    }
+  ],
+  "source_sha256": {
+    "attention_pipeline.py": "de5389fe5efe49cd6d2bcb90715c7a084a9dc8da12e8b99b00db4ecc0fc84673",
+    "sequence_parallel.py": "178c2b17df644ee10cb05d7e2bb7fea84476deaba9ccb23787aecf13c938709f",
+    "ipc_transport.py": "18509e254d8050cca7824e66f2fd54fdc23374438cd3bf8a4802c234c143d41c",
+    "peer_mapping.py": "a13bdefa636e81220df8d250213d8a00e92abd34c901f8a8cddf925a3864f1cd",
+    "transport_kernels.py": "aac4dff25b92871d90ca440fb7dcbd38a29a0603375df4c9678a28517c878aeb",
+    "attention.py": "dea670b951998c8ab62bcd5168707f02c8044047686d918ad7e183cf76f55f12",
+    "distributed_decoder.py": "9ec2bd34b31207071d4564ebf7682f0d1fc68c30a5f890db81b8a45825900672",
+    "nvenc_export.py": "db09420c03e2441ccdc29e8a916b0754b9c02f874693e35e43924e20b0408a5b",
+    "benchmark_layout.py": "c6ea82fd3a6ab4e471b41e07c9e6d8ec4b293158f6402ef4e40377005fd12b56",
+    "benchmark_resident_pipeline.py": "dee89704b7aa56dbb44597993c87e1e0f944ccfdc706dd236f1b5cc13b49f064",
+    "run_nunchux_fast.sh": "727af66533d8a16dde9749dd1653cb1e2cb25d61a37810f2ccca794ec8dd0a39"
+  },
+  "note": "Source hashes identify the final audited checkout, not earlier arm revisions.",
+  "operator_per_chunk": [
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.3991360794752836,
+      "samples_seconds": [
+        0.0029081949032843113,
+        0.001916496898047626,
+        0.0023991360794752836,
+        0.0016268169274553657,
+        0.006985907908529043
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.367839872837067,
+      "samples_seconds": [
+        0.009450173936784267,
+        0.00677418801933527,
+        0.006367839872837067,
+        0.006000259891152382,
+        0.0032315338030457497
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 4.356943070888519,
+      "samples_seconds": [
+        0.00390885304659605,
+        0.00313159404322505,
+        0.008747315034270287,
+        0.006036309991031885,
+        0.004356943070888519
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.341549102216959,
+      "samples_seconds": [
+        0.005902949720621109,
+        0.006341549102216959,
+        0.006043630186468363,
+        0.009413523599505424,
+        0.007190919015556574
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.725619081407785,
+      "samples_seconds": [
+        0.006725619081407785,
+        0.011982209980487823,
+        0.006752778775990009,
+        0.006328079849481583,
+        0.006132109090685844
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.8883651830255985,
+      "samples_seconds": [
+        0.0030059651471674442,
+        0.0030775549821555614,
+        0.0028883651830255985,
+        0.0027797059156000614,
+        0.002091705799102783
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.01191196963191,
+      "samples_seconds": [
+        0.004827782046049833,
+        0.005525020882487297,
+        0.00501191196963191,
+        0.007516938261687756,
+        0.004714681766927242
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 7.236388046294451,
+      "samples_seconds": [
+        0.007236388046294451,
+        0.00809035636484623,
+        0.006709149107336998,
+        0.006881099194288254,
+        0.0077691469341516495
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 8.54820478707552,
+      "samples_seconds": [
+        0.020270856097340584,
+        0.008143575862050056,
+        0.008564566262066364,
+        0.00854820478707552,
+        0.006493079010397196
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 7.0669581182301044,
+      "samples_seconds": [
+        0.006801838055253029,
+        0.0070669581182301044,
+        0.010641111992299557,
+        0.0066972291097044945,
+        0.008367355912923813
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.9726449865847826,
+      "samples_seconds": [
+        0.0029726449865847826,
+        0.0029599149711430073,
+        0.0030993649270385504,
+        0.002617575926706195,
+        0.0030762250535190105
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 3.7602640222758055,
+      "samples_seconds": [
+        0.008283305913209915,
+        0.006148369982838631,
+        0.0037602640222758055,
+        0.0033015739172697067,
+        0.0031431049574166536
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.763598881661892,
+      "samples_seconds": [
+        0.0038300040178000927,
+        0.003158165141940117,
+        0.009293255396187305,
+        0.006763598881661892,
+        0.009711794555187225
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.927119869738817,
+      "samples_seconds": [
+        0.005292272195219994,
+        0.007364877965301275,
+        0.005927119869738817,
+        0.0060061500407755375,
+        0.005778050981462002
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 10.20293403416872,
+      "samples_seconds": [
+        0.007058928720653057,
+        0.012707369402050972,
+        0.01404888741672039,
+        0.01020293403416872,
+        0.006412399001419544
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.0719971507787704,
+      "samples_seconds": [
+        0.0020719971507787704,
+        0.0021656458266079426,
+        0.0034410939551889896,
+        0.001902456977404654,
+        0.002045086119323969
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.0352301225066185,
+      "samples_seconds": [
+        0.00940315518528223,
+        0.0060352301225066185,
+        0.01070341281592846,
+        0.005125951953232288,
+        0.005809229798614979
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 3.7606628611683846,
+      "samples_seconds": [
+        0.004042802844196558,
+        0.004331931937485933,
+        0.0033218450844287872,
+        0.0037606628611683846,
+        0.0033959350548684597
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 9.592815302312374,
+      "samples_seconds": [
+        0.009681614115834236,
+        0.006943287793546915,
+        0.014710095711052418,
+        0.007073129061609507,
+        0.009592815302312374
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.722508929669857,
+      "samples_seconds": [
+        0.006722508929669857,
+        0.006459500174969435,
+        0.007461037021130323,
+        0.006658618804067373,
+        0.007996156811714172
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 15.005946159362793,
+      "samples_seconds": [
+        0.015005946159362793,
+        0.013584258034825325,
+        0.014098317362368107,
+        0.018902288749814034,
+        0.015899794176220894
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 14.3174072727561,
+      "samples_seconds": [
+        0.014714515767991543,
+        0.013964487239718437,
+        0.014771335758268833,
+        0.0143174072727561,
+        0.013967867009341717
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 11.869081296026707,
+      "samples_seconds": [
+        0.01647818461060524,
+        0.012180689722299576,
+        0.011869081296026707,
+        0.011050142347812653,
+        0.011329001747071743
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 16.59112237393856,
+      "samples_seconds": [
+        0.01781173050403595,
+        0.01659112237393856,
+        0.01756662130355835,
+        0.016251252964138985,
+        0.016292544081807137
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 12.464700266718864,
+      "samples_seconds": [
+        0.012049349956214428,
+        0.011618860997259617,
+        0.012464700266718864,
+        0.013560088351368904,
+        0.012567739933729172
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 21.83588594198227,
+      "samples_seconds": [
+        0.02183588594198227,
+        0.022440893575549126,
+        0.020811475813388824,
+        0.02185121551156044,
+        0.020264677703380585
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 20.817626267671585,
+      "samples_seconds": [
+        0.020983025431632996,
+        0.020817626267671585,
+        0.020513447001576424,
+        0.02056630700826645,
+        0.020997226238250732
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 16.274763271212578,
+      "samples_seconds": [
+        0.016006793826818466,
+        0.016274763271212578,
+        0.018041040748357773,
+        0.019564617425203323,
+        0.015997784212231636
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 22.113803774118423,
+      "samples_seconds": [
+        0.02415493130683899,
+        0.023447491228580475,
+        0.021762805059552193,
+        0.022113803774118423,
+        0.022029774263501167
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 15.679165720939636,
+      "samples_seconds": [
+        0.01552005484700203,
+        0.016032684594392776,
+        0.015679165720939636,
+        0.018625788390636444,
+        0.01524815522134304
+      ],
+      "copy_method": "peer_enabled"
+    },
+    {
+      "mode": "asynchronous_reuse_and_eviction",
+      "generations_per_reference_case": 20,
+      "cache_shapes": 3,
+      "passed": true
+    }
+  ],
+  "operator_grouped": [
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 4.377588164061308,
+      "samples_seconds": [
+        0.004377588164061308,
+        0.0025471090339124203,
+        0.006425546016544104,
+        0.0046869078651070595,
+        0.0033686889801174402
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.468887949362397,
+      "samples_seconds": [
+        0.002468887949362397,
+        0.002207038924098015,
+        0.0027555888518691063,
+        0.004875676706433296,
+        0.0023642389569431543
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.4929489009082317,
+      "samples_seconds": [
+        0.0025683490093797445,
+        0.0022474180441349745,
+        0.0024487790651619434,
+        0.0057315281592309475,
+        0.0024929489009082317
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.160066928714514,
+      "samples_seconds": [
+        0.006160066928714514,
+        0.004775257781147957,
+        0.010334654711186886,
+        0.009326665662229061,
+        0.005048227962106466
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.310706794261932,
+      "samples_seconds": [
+        0.009034166112542152,
+        0.005310706794261932,
+        0.00579596683382988,
+        0.004480218049138784,
+        0.00463009811937809
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.492665968835354,
+      "samples_seconds": [
+        0.012621143832802773,
+        0.008434305898845196,
+        0.003887058002874255,
+        0.005348998121917248,
+        0.006492665968835354
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 3.065538126975298,
+      "samples_seconds": [
+        0.0033141281455755234,
+        0.002943598199635744,
+        0.003065538126975298,
+        0.0029161078855395317,
+        0.007274895906448364
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.155947223305702,
+      "samples_seconds": [
+        0.006813296116888523,
+        0.006155947223305702,
+        0.005308317951858044,
+        0.005133857950568199,
+        0.0076976059935987
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.929016973823309,
+      "samples_seconds": [
+        0.005535337142646313,
+        0.006395257078111172,
+        0.005929016973823309,
+        0.005263917148113251,
+        0.007985237054526806
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 513,
+      "reference_rows": 64,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.933026015758514,
+      "samples_seconds": [
+        0.006933026015758514,
+        0.0071668559685349464,
+        0.0055367969907820225,
+        0.006782416254281998,
+        0.007544335909187794
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 2.2188788279891014,
+      "samples_seconds": [
+        0.004327758215367794,
+        0.0035147289745509624,
+        0.0022188788279891014,
+        0.0016611390747129917,
+        0.0017261989414691925
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.933327134698629,
+      "samples_seconds": [
+        0.0031288480386137962,
+        0.004575417842715979,
+        0.009152325801551342,
+        0.008248426020145416,
+        0.005933327134698629
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.562867037951946,
+      "samples_seconds": [
+        0.005665067117661238,
+        0.0051305280067026615,
+        0.0052014971151947975,
+        0.005562867037951946,
+        0.007110487204045057
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 21.90258912742138,
+      "samples_seconds": [
+        0.00800037570297718,
+        0.021182959899306297,
+        0.02190258912742138,
+        0.025931596755981445,
+        0.03198062255978584
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 4.584807902574539,
+      "samples_seconds": [
+        0.005384188145399094,
+        0.004584807902574539,
+        0.003705238923430443,
+        0.004408977925777435,
+        0.017871450632810593
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 1.9970489665865898,
+      "samples_seconds": [
+        0.0016787000931799412,
+        0.002010309137403965,
+        0.0022420589812099934,
+        0.00199704896658659,
+        0.001886140089482069
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.382186733186245,
+      "samples_seconds": [
+        0.0057014478370547295,
+        0.003110619029030204,
+        0.005382186733186245,
+        0.006824126001447439,
+        0.0046674879267811775
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 5.024108104407787,
+      "samples_seconds": [
+        0.007919816300272942,
+        0.005379147827625275,
+        0.005024108104407787,
+        0.0030443291179835796,
+        0.0030311690643429756
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 6.087777204811573,
+      "samples_seconds": [
+        0.005704226903617382,
+        0.007967576384544373,
+        0.00980528537184,
+        0.005809216760098934,
+        0.006087777204811573
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 777,
+      "reference_rows": 192,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 8.935355581343174,
+      "samples_seconds": [
+        0.011351424269378185,
+        0.006269725970923901,
+        0.008935355581343174,
+        0.007564756087958813,
+        0.011195275001227856
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 15.74741117656231,
+      "samples_seconds": [
+        0.015232322737574577,
+        0.01574741117656231,
+        0.01593587175011635,
+        0.01580626145005226,
+        0.015631182119250298
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 14.429503120481968,
+      "samples_seconds": [
+        0.015531012788414955,
+        0.01536870189011097,
+        0.014429503120481968,
+        0.014398721978068352,
+        0.013932673260569572
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 11.167755350470543,
+      "samples_seconds": [
+        0.013424193486571312,
+        0.011120365001261234,
+        0.011167755350470543,
+        0.011462774127721786,
+        0.011027374304831028
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 16.113752499222755,
+      "samples_seconds": [
+        0.015880022197961807,
+        0.016379762440919876,
+        0.016515621915459633,
+        0.016113752499222755,
+        0.015804842114448547
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 0,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 11.547774076461792,
+      "samples_seconds": [
+        0.015603582374751568,
+        0.01125667430460453,
+        0.011499053798615932,
+        0.011547774076461792,
+        0.012366433627903461
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "baseline",
+      "chunk_heads": 0,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 21.556278690695763,
+      "samples_seconds": [
+        0.02093793824315071,
+        0.02198476903140545,
+        0.021791178733110428,
+        0.021556278690695763,
+        0.02101076953113079
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 20.438309758901596,
+      "samples_seconds": [
+        0.020438309758901596,
+        0.020442800596356392,
+        0.02040502056479454,
+        0.024468926712870598,
+        0.020222049206495285
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 4,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 16.21794141829014,
+      "samples_seconds": [
+        0.015873581171035767,
+        0.016217941418290138,
+        0.019139310345053673,
+        0.01843760907649994,
+        0.01595759205520153
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "serial_chunks",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 22.4798284471035,
+      "samples_seconds": [
+        0.02227073907852173,
+        0.021845169365406036,
+        0.023167947307229042,
+        0.0224798284471035,
+        0.023137537762522697
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "overlap",
+      "chunk_heads": 2,
+      "world": 7,
+      "total_tokens": 37749,
+      "reference_rows": 0,
+      "step": 7,
+      "exact": true,
+      "max_absolute_error": 0.0,
+      "median_ms": 15.38139209151268,
+      "samples_seconds": [
+        0.01677059195935726,
+        0.015085672959685326,
+        0.015580791980028152,
+        0.015267781913280487,
+        0.01538139209151268
+      ],
+      "copy_method": "peer_enabled",
+      "schedule": "grouped"
+    },
+    {
+      "mode": "asynchronous_reuse_and_eviction",
+      "generations_per_reference_case": 20,
+      "cache_shapes": 3,
+      "passed": true
+    }
+  ],
+  "reference_guards": {
+    "checks": [
+      {
+        "reference_shapes": [
+          [
+            16,
+            16
+          ]
+        ],
+        "reference_rows": 64,
+        "generated_rows": 1792,
+        "references_excluded_from_permutation": true,
+        "reference_positions_unchanged": true,
+        "vdn_references_remain_global": true,
+        "vdn_references_outside_linear_video_span": true
+      },
+      {
+        "reference_shapes": [
+          [
+            16,
+            24
+          ],
+          [
+            24,
+            16
+          ]
+        ],
+        "reference_rows": 192,
+        "generated_rows": 1792,
+        "references_excluded_from_permutation": true,
+        "reference_positions_unchanged": true,
+        "vdn_references_remain_global": true,
+        "vdn_references_outside_linear_video_span": true
+      }
+    ],
+    "dedicated_checkpoint": {
+      "path": "/mnt/nvme2/comfyui/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "size": 20970379616,
+      "header_sha256": "c1a65ff59085cbed8a6ea7c935ae7e58b1d2f870239df54c58a68fb7989e1cd8"
+    },
+    "vdn_source_sha256": {
+      "src/models/sequence_layout.py": "b19731f1eca2f2d4f4bdf34a3a37d93edc7a00321172dc659cd5a9c32513a236",
+      "src/inference/utils/prompt_cache.py": "7806e35e013f484bf1ffc78e12882f9eeb4d2f2b550f6b48a0cd71f2fc790a75"
+    },
+    "end_to_end_reference_validated": false,
+    "vdn_attention_replaced": false,
+    "dedicated_pdd_adapter_applied": false,
+    "limitation": "Geometry/route checks only. Dedicated Ref2VA and VDN retain their separate weights and supported schedules; full-model reference fidelity and latency remain unmeasured."
+  },
+  "gpu_decoder": [
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/overlap-nvenc/baseline/sample-3-r1.pt",
+      "baseline_seconds": [
+        6.190074575017206,
+        6.247324590920471
+      ],
+      "distributed_seconds": [
+        0.8241319669177756,
+        0.8355412039672956,
+        0.8361090139951557
+      ],
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "serial_repeat_mse": 0.0,
+      "serial_repeat_relative_rmse": 0.0,
+      "max_absolute": 0.0,
+      "output_dtype": "torch.uint8",
+      "output_device": "cuda:0",
+      "shape": [
+        1,
+        124,
+        768,
+        1344,
+        3
+      ],
+      "dispatch": {
+        "chunks": 7,
+        "workers": 7,
+        "received_raw_bytes": 1040449536,
+        "output_device": "cuda:0"
+      }
+    },
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/overlap-nvenc/baseline/sample-4-r1.pt",
+      "baseline_seconds": [
+        6.2936823311029,
+        6.322202804964036
+      ],
+      "distributed_seconds": [
+        0.8469526079716161,
+        0.8480213969014585,
+        0.8443394080968574
+      ],
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "serial_repeat_mse": 0.0,
+      "serial_repeat_relative_rmse": 0.0,
+      "max_absolute": 0.0,
+      "output_dtype": "torch.uint8",
+      "output_device": "cuda:0",
+      "shape": [
+        1,
+        124,
+        768,
+        1344,
+        3
+      ],
+      "dispatch": {
+        "chunks": 7,
+        "workers": 7,
+        "received_raw_bytes": 1040449536,
+        "output_device": "cuda:0"
+      }
+    }
+  ],
+  "codec_fixtures": [
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/peer-vc-fusion/vc-stable/decoded-1.pt",
+      "encoders": {
+        "libx264": {
+          "seconds": [
+            5.844989474979229,
+            5.824461115989834
+          ],
+          "median_seconds": 5.834725295484532,
+          "details": null,
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 2,
+          "color_range": 0,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 38.79929303679312,
+          "bytes": 5226799,
+          "picture_types": [
+            "1",
+            "2",
+            "3"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        "nvenc": {
+          "seconds": [
+            0.7941721879178658,
+            0.785641590016894
+          ],
+          "median_seconds": 0.7899068889673799,
+          "details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 10508515,
+            "frames": 124,
+            "encode_seconds": 0.4193750499980524,
+            "mux_audio_seconds": 0.36572025902569294,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 41.98944237949715,
+          "bytes": 10595702,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        }
+      },
+      "decoded_aac_identical": true
+    },
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/peer-vc-fusion/vc-stable/decoded-4.pt",
+      "encoders": {
+        "libx264": {
+          "seconds": [
+            5.475929636042565,
+            5.447910854942165
+          ],
+          "median_seconds": 5.461920245492365,
+          "details": null,
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 2,
+          "color_range": 0,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 40.95306232528509,
+          "bytes": 2703857,
+          "picture_types": [
+            "1",
+            "2",
+            "3"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        "nvenc": {
+          "seconds": [
+            0.6749321779934689,
+            0.6567356430459768
+          ],
+          "median_seconds": 0.6658339105197228,
+          "details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 4414629,
+            "frames": 124,
+            "encode_seconds": 0.41952883603516966,
+            "mux_audio_seconds": 0.23646875598933548,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 43.472625327735386,
+          "bytes": 4501806,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        }
+      },
+      "decoded_aac_identical": true
+    }
+  ],
+  "codec_selected_trace": [
+    {
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/overlap-nvenc/final-nvenc/decoded-1.pt",
+      "encoders": {
+        "libx264": {
+          "seconds": [
+            5.7948558669304475,
+            5.757300770026632
+          ],
+          "median_seconds": 5.77607831847854,
+          "details": null,
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 2,
+          "color_range": 0,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 38.80373027312573,
+          "bytes": 5268914,
+          "picture_types": [
+            "1",
+            "2",
+            "3"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        },
+        "nvenc": {
+          "seconds": [
+            0.8124302899232134,
+            0.8386874969583005
+          ],
+          "median_seconds": 0.825558893440757,
+          "details": {
+            "backend": "pynvvideocodec_nvenc",
+            "version": "3.0.0",
+            "codec": "h264",
+            "preset": "P5",
+            "qp": 18,
+            "input_format": "ABGR",
+            "input_device": "cuda:0",
+            "input_conversion_option": "bt601",
+            "color_matrix": "bt709",
+            "color_range": "full",
+            "host_raw_video_bytes": 0,
+            "compressed_video_bytes": 10631986,
+            "frames": 124,
+            "encode_seconds": 0.46269517997279763,
+            "mux_audio_seconds": 0.37534440599847585,
+            "note": "No host pixel staging; GPU surface packing and encoder-internal copies/conversion remain possible."
+          },
+          "width": 1344,
+          "height": 768,
+          "rate": "24",
+          "color_space": 1,
+          "color_range": 2,
+          "audio_rate": 32000,
+          "audio_channels": 2,
+          "frames": 124,
+          "timestamps_exact": true,
+          "rgb_psnr_db": 42.14172471012183,
+          "bytes": 10719131,
+          "picture_types": [
+            "1",
+            "2"
+          ],
+          "audio_samples": 165888,
+          "audio_finite": true
+        }
+      },
+      "decoded_aac_identical": true
+    }
+  ],
+  "denoise_profile": {
+    "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/overlap-nvenc/selected-profile.sqlite",
+    "component": "dit",
+    "window_seconds": 7.871716635,
+    "activity_launch_annotations_matched": 54112,
+    "activity_launch_annotations_missing": 0,
+    "disjoint_device_seconds": {
+      "0": {
+        "idle / host gaps": 2.582539204,
+        "attention and its preprocessing": 2.335992038,
+        "FP4 projections (including low-rank branch)": 1.97321305,
+        "other block work (activation/layout)": 0.379796851,
+        "normalization, modulation, RoPE": 0.205455296,
+        "transport quantization/packing/unpacking": 0.17319009,
+        "overlap: attention and its preprocessing + other block work (activation/layout)": 0.078832355,
+        "overlap: attention and its preprocessing + transport quantization/packing/unpacking": 0.037577746,
+        "output heads": 0.03309101,
+        "device memory copies": 0.025842213,
+        "embedding, sampler, other": 0.01746621,
+        "overlap: IPC peer exchange and staging copies + transport quantization/packing/unpacking": 0.011849536,
+        "overlap: IPC peer exchange and staging copies + attention and its preprocessing": 0.009499069,
+        "IPC peer exchange and staging copies": 0.007361823,
+        "NCCL (transfer and peer wait)": 1.0144e-05
+      },
+      "1": {
+        "idle / host gaps": 7.520960528,
+        "IPC peer exchange and staging copies": 0.350756107
+      },
+      "2": {
+        "idle / host gaps": 7.256418422,
+        "IPC peer exchange and staging copies": 0.615298213
+      },
+      "3": {
+        "idle / host gaps": 7.213226451,
+        "IPC peer exchange and staging copies": 0.658490184
+      },
+      "4": {
+        "idle / host gaps": 7.211781552,
+        "IPC peer exchange and staging copies": 0.659935083
+      },
+      "5": {
+        "idle / host gaps": 7.177624259,
+        "IPC peer exchange and staging copies": 0.694092376
+      },
+      "6": {
+        "idle / host gaps": 7.489251074,
+        "IPC peer exchange and staging copies": 0.382465561
+      }
+    },
+    "disjoint_all_contexts_seconds": {
+      "IPC peer exchange and staging copies": 2.091546708,
+      "FP4 projections (including low-rank branch)": 1.97321305,
+      "overlap: IPC peer exchange and staging copies + attention and its preprocessing": 1.278610547,
+      "attention and its preprocessing": 1.06688056,
+      "idle / host gaps": 0.498354319,
+      "other block work (activation/layout)": 0.377580001,
+      "normalization, modulation, RoPE": 0.205455296,
+      "transport quantization/packing/unpacking": 0.170897977,
+      "overlap: attention and its preprocessing + other block work (activation/layout)": 0.078832355,
+      "overlap: attention and its preprocessing + transport quantization/packing/unpacking": 0.037577746,
+      "output heads": 0.03309101,
+      "device memory copies": 0.022610015,
+      "embedding, sampler, other": 0.01746621,
+      "overlap: IPC peer exchange and staging copies + transport quantization/packing/unpacking": 0.014141649,
+      "overlap: IPC peer exchange and staging copies + device memory copies": 0.003232198,
+      "overlap: IPC peer exchange and staging copies + other block work (activation/layout)": 0.00221685,
+      "NCCL (transfer and peer wait)": 1.0144e-05
+    },
+    "kernel_work": [
+      {
+        "category": "IPC peer exchange and staging copies",
+        "name": "memcpy:10",
+        "count": 9648,
+        "summed_seconds": 3.361037524
+      },
+      {
+        "category": "FP4 projections (including low-rank branch)",
+        "name": "invoke_kernel",
+        "count": 3200,
+        "summed_seconds": 1.883177388
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "sol_exact_kernel",
+        "count": 600,
+        "summed_seconds": 1.24099997
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "compute_attn_ws",
+        "count": 200,
+        "summed_seconds": 0.95859621
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "elementwise_kernel",
+        "count": 2554,
+        "summed_seconds": 0.338526132
+      },
+      {
+        "category": "normalization, modulation, RoPE",
+        "name": "elementwise_kernel",
+        "count": 7204,
+        "summed_seconds": 0.161566818
+      },
+      {
+        "category": "transport quantization/packing/unpacking",
+        "name": "_unpack",
+        "count": 1600,
+        "summed_seconds": 0.131904411
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "rope_kernel",
+        "count": 400,
+        "summed_seconds": 0.09307739
+      },
+      {
+        "category": "transport quantization/packing/unpacking",
+        "name": "_pack",
+        "count": 1600,
+        "summed_seconds": 0.090712961
+      },
+      {
+        "category": "FP4 projections (including low-rank branch)",
+        "name": "_lowrank",
+        "count": 1600,
+        "summed_seconds": 0.087366276
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "_prepare_kv",
+        "count": 200,
+        "summed_seconds": 0.049509145
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "sol_route_kernel",
+        "count": 600,
+        "summed_seconds": 0.044043912
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "elementwise_kernel",
+        "count": 800,
+        "summed_seconds": 0.041214088
+      },
+      {
+        "category": "normalization, modulation, RoPE",
+        "name": "vectorized_layer_norm_kernel",
+        "count": 809,
+        "summed_seconds": 0.033421408
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "prep_reduce_kv",
+        "count": 600,
+        "summed_seconds": 0.029116563
+      },
+      {
+        "category": "IPC peer exchange and staging copies",
+        "name": "memcpy:8",
+        "count": 1616,
+        "summed_seconds": 0.028710428
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "prep_k",
+        "count": 600,
+        "summed_seconds": 0.025205319
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "prep_q",
+        "count": 600,
+        "summed_seconds": 0.023309848
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "vquant_transpose",
+        "count": 600,
+        "summed_seconds": 0.021807178
+      },
+      {
+        "category": "device memory copies",
+        "name": "memcpy:8",
+        "count": 648,
+        "summed_seconds": 0.018237698
+      },
+      {
+        "category": "output heads",
+        "name": "elementwise_kernel",
+        "count": 40,
+        "summed_seconds": 0.015223858
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "_key_mean",
+        "count": 200,
+        "summed_seconds": 0.013753642
+      },
+      {
+        "category": "output heads",
+        "name": "magma_sgemmEx_kernel",
+        "count": 8,
+        "summed_seconds": 0.012999493
+      },
+      {
+        "category": "normalization, modulation, RoPE",
+        "name": "vectorized_elementwise_kernel",
+        "count": 9600,
+        "summed_seconds": 0.01046707
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "vectorized_elementwise_kernel",
+        "count": 1254,
+        "summed_seconds": 0.010053832
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "Kernel2",
+        "count": 750,
+        "summed_seconds": 0.009960166
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "Kernel2",
+        "count": 17,
+        "summed_seconds": 0.009146124
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "vectorized_elementwise_kernel",
+        "count": 287,
+        "summed_seconds": 0.006700898
+      },
+      {
+        "category": "device memory copies",
+        "name": "memcpy:2",
+        "count": 586,
+        "summed_seconds": 0.006238482
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "_quantize_qk",
+        "count": 200,
+        "summed_seconds": 0.005976057
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "prep_pooled_stats",
+        "count": 600,
+        "summed_seconds": 0.005404473
+      },
+      {
+        "category": "output heads",
+        "name": "vectorized_layer_norm_kernel",
+        "count": 16,
+        "summed_seconds": 0.004022486
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "unrolled_elementwise_kernel",
+        "count": 1200,
+        "summed_seconds": 0.003362953
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "gemmSN_TN_kernel",
+        "count": 350,
+        "summed_seconds": 0.003258304
+      },
+      {
+        "category": "FP4 projections (including low-rank branch)",
+        "name": "memset",
+        "count": 1602,
+        "summed_seconds": 0.001642295
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "memset",
+        "count": 600,
+        "summed_seconds": 0.001515698
+      },
+      {
+        "category": "attention and its preprocessing",
+        "name": "prep_pooled_quant",
+        "count": 600,
+        "summed_seconds": 0.001449105
+      },
+      {
+        "category": "device memory copies",
+        "name": "memcpy:1",
+        "count": 60,
+        "summed_seconds": 0.001366033
+      },
+      {
+        "category": "FP4 projections (including low-rank branch)",
+        "name": "Kernel2",
+        "count": 8,
+        "summed_seconds": 0.001019507
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "CatArrayBatchedCopy_alignedK_contig",
+        "count": 8,
+        "summed_seconds": 0.000549499
+      },
+      {
+        "category": "output heads",
+        "name": "Kernel2",
+        "count": 8,
+        "summed_seconds": 0.000533787
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "gemmSN_TN_kernel",
+        "count": 14,
+        "summed_seconds": 0.000470972
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "kernel",
+        "count": 100,
+        "summed_seconds": 0.000369501
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "elementwise_kernel",
+        "count": 64,
+        "summed_seconds": 0.000364351
+      },
+      {
+        "category": "output heads",
+        "name": "vectorized_elementwise_kernel",
+        "count": 72,
+        "summed_seconds": 9.6253e-05
+      },
+      {
+        "category": "output heads",
+        "name": "gemv2N_kernel",
+        "count": 16,
+        "summed_seconds": 8.8127e-05
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "CatArrayBatchedCopy_vectorized",
+        "count": 24,
+        "summed_seconds": 5.8719e-05
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "kernel",
+        "count": 2,
+        "summed_seconds": 4.8352e-05
+      },
+      {
+        "category": "output heads",
+        "name": "unrolled_elementwise_kernel",
+        "count": 16,
+        "summed_seconds": 4.5984e-05
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "CatArrayBatchedCopy",
+        "count": 8,
+        "summed_seconds": 3.6256e-05
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "unrolled_elementwise_kernel",
+        "count": 36,
+        "summed_seconds": 3.4975e-05
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "reduce_kernel",
+        "count": 8,
+        "summed_seconds": 3.024e-05
+      },
+      {
+        "category": "output heads",
+        "name": "kernel",
+        "count": 17,
+        "summed_seconds": 2.9631e-05
+      },
+      {
+        "category": "other block work (activation/layout)",
+        "name": "flash_fwd_kernel",
+        "count": 2,
+        "summed_seconds": 2.0928e-05
+      },
+      {
+        "category": "output heads",
+        "name": "reduce_kernel",
+        "count": 8,
+        "summed_seconds": 1.9616e-05
+      },
+      {
+        "category": "output heads",
+        "name": "gemmSN_TN_kernel",
+        "count": 7,
+        "summed_seconds": 1.5423e-05
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "vectorized_gather_kernel",
+        "count": 14,
+        "summed_seconds": 1.5296e-05
+      },
+      {
+        "category": "output heads",
+        "name": "splitKreduce_kernel",
+        "count": 9,
+        "summed_seconds": 1.4496e-05
+      },
+      {
+        "category": "NCCL (transfer and peer wait)",
+        "name": "ncclDevKernel_AllReduce_Sum_f32_RING_LL",
+        "count": 1,
+        "summed_seconds": 1.0144e-05
+      },
+      {
+        "category": "FP4 projections (including low-rank branch)",
+        "name": "splitKreduce_kernel",
+        "count": 4,
+        "summed_seconds": 7.584e-06
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "elementwise_kernel_with_index",
+        "count": 9,
+        "summed_seconds": 4.832e-06
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "index_elementwise_kernel",
+        "count": 2,
+        "summed_seconds": 4.288e-06
+      },
+      {
+        "category": "output heads",
+        "name": "globalKernel",
+        "count": 1,
+        "summed_seconds": 1.856e-06
+      },
+      {
+        "category": "embedding, sampler, other",
+        "name": "memset",
+        "count": 5,
+        "summed_seconds": 1.408e-06
+      }
+    ],
+    "top_modules_summed_seconds": {
+      "module:model:MiniMaxH3Model": 0.181157465,
+      "module:blocks.41.attn:Attention": 0.125285891,
+      "module:blocks.31.attn:Attention": 0.124797133,
+      "module:blocks.3.attn:Attention": 0.124744956,
+      "module:blocks.44.attn:Attention": 0.124618065,
+      "module:blocks.48.attn:Attention": 0.124564617,
+      "module:blocks.29.attn:Attention": 0.124434781,
+      "module:blocks.49.attn:Attention": 0.124422119,
+      "module:blocks.23.attn:Attention": 0.124264562,
+      "module:blocks.11.attn:Attention": 0.124230804,
+      "module:blocks.34.attn:Attention": 0.124228638,
+      "module:blocks.28.attn:Attention": 0.124098902,
+      "module:blocks.24.attn:Attention": 0.124061215,
+      "module:blocks.25.attn:Attention": 0.123996534,
+      "module:blocks.37.attn:Attention": 0.123898849,
+      "module:blocks.21.attn:Attention": 0.123844949,
+      "module:blocks.38.attn:Attention": 0.123833719,
+      "module:blocks.42.attn:Attention": 0.123785877,
+      "module:blocks.36.attn:Attention": 0.123771598,
+      "module:blocks.17.attn:Attention": 0.123643188,
+      "module:blocks.14.attn:Attention": 0.123522932,
+      "module:blocks.26.attn:Attention": 0.123376284,
+      "module:blocks.18.attn:Attention": 0.123376128,
+      "module:blocks.33.attn:Attention": 0.123249271,
+      "module:blocks.47.attn:Attention": 0.123233095,
+      "module:blocks.32.attn:Attention": 0.123141047,
+      "module:blocks.1.attn:Attention": 0.123017337,
+      "module:blocks.46.attn:Attention": 0.12299664,
+      "module:blocks.19.attn:Attention": 0.122975804,
+      "module:blocks.12.attn:Attention": 0.122968164,
+      "module:blocks.30.attn:Attention": 0.122941429,
+      "module:blocks.20.attn:Attention": 0.122739483,
+      "module:blocks.8.attn:Attention": 0.12265951,
+      "module:blocks.27.attn:Attention": 0.122656981,
+      "module:blocks.40.attn:Attention": 0.122647797,
+      "module:blocks.9.attn:Attention": 0.12263103,
+      "module:blocks.43.attn:Attention": 0.122530589,
+      "module:blocks.22.attn:Attention": 0.122517933,
+      "module:blocks.15.attn:Attention": 0.122478303,
+      "module:blocks.4.attn:Attention": 0.122426324,
+      "module:blocks.45.attn:Attention": 0.122287132,
+      "module:blocks.13.attn:Attention": 0.122145316,
+      "module:blocks.6.attn:Attention": 0.122005207,
+      "module:blocks.35.attn:Attention": 0.121963724,
+      "module:blocks.0.attn:Attention": 0.121522124,
+      "module:blocks.39.attn:Attention": 0.121213832,
+      "module:blocks.16.attn:Attention": 0.121185299,
+      "module:blocks.10.attn:Attention": 0.121155981,
+      "module:blocks.5.attn:Attention": 0.12111245,
+      "module:blocks.7.attn:Attention": 0.12012295
+    },
+    "cuda_api": {
+      "cudaLaunchKernel_v7000": {
+        "count": 32950,
+        "summed_host_seconds": 2.358731928
+      },
+      "cudaStreamSynchronize_v3020": {
+        "count": 647,
+        "summed_host_seconds": 1.620221977
+      },
+      "cuLaunchKernelEx": {
+        "count": 5401,
+        "summed_host_seconds": 0.71551228
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "count": 18610,
+        "summed_host_seconds": 0.208372045
+      },
+      "cudaMemcpyPeerAsync_v4000": {
+        "count": 11200,
+        "summed_host_seconds": 0.163954504
+      },
+      "cudaEventQuery_v3020": {
+        "count": 29273,
+        "summed_host_seconds": 0.05292487
+      },
+      "cudaMemsetAsync_v3020": {
+        "count": 2223,
+        "summed_host_seconds": 0.030318985
+      },
+      "cudaMemcpyAsync_v3020": {
+        "count": 1358,
+        "summed_host_seconds": 0.027736336
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "count": 3713,
+        "summed_host_seconds": 0.025398803
+      },
+      "cudaStreamIsCapturing_v10000": {
+        "count": 22392,
+        "summed_host_seconds": 0.017358784
+      },
+      "cuKernelGetName": {
+        "count": 32950,
+        "summed_host_seconds": 0.013114557
+      },
+      "cuLaunchKernel": {
+        "count": 783,
+        "summed_host_seconds": 0.006204328
+      },
+      "cudaLaunchKernelExC_v11060": {
+        "count": 213,
+        "summed_host_seconds": 0.002427339
+      },
+      "cudaEventCreateWithFlags_v3020": {
+        "count": 801,
+        "summed_host_seconds": 0.00241223
+      },
+      "cudaEventRecord_v3020": {
+        "count": 803,
+        "summed_host_seconds": 0.00208473
+      },
+      "cudaEventDestroy_v3020": {
+        "count": 801,
+        "summed_host_seconds": 0.00164332
+      },
+      "cudaGetDriverEntryPointByVersion_v12050": {
+        "count": 1600,
+        "summed_host_seconds": 0.00093091
+      },
+      "cuKernelGetFunction": {
+        "count": 783,
+        "summed_host_seconds": 0.00082934
+      },
+      "cuTensorMapEncodeTiled": {
+        "count": 1600,
+        "summed_host_seconds": 0.00069185
+      },
+      "cudaThreadExchangeStreamCaptureMode_v10010": {
+        "count": 2,
+        "summed_host_seconds": 0.00029838
+      },
+      "cudaDeviceSynchronize_v3020": {
+        "count": 6,
+        "summed_host_seconds": 0.00012776
+      },
+      "cudaGetFuncBySymbol_v11000": {
+        "count": 1,
+        "summed_host_seconds": 2.49e-06
+      },
+      "cudaStreamGetCaptureInfo_v12030": {
+        "count": 1,
+        "summed_host_seconds": 1.81e-06
+      }
+    },
+    "note": "One traced rank/process. Disjoint timeline bins sum to the captured stage wall time. The all-context union includes this process's peer-device copies, not other ranks' compute. Uncovered intervals can include host gaps, event waits or untraced peer activity. Kernel/module/API sums are work totals, not additive latency; NCCL includes peer waits."
+  },
+  "export_transfer": {
+    "raw_clip_bytes": 383975424,
+    "kernels": 249,
+    "copy_activity": [
+      {
+        "kind": "Device-to-Device",
+        "count": 124,
+        "bytes": 511967232
+      }
+    ],
+    "diagnostics": [
+      "Installed CUDA driver version (13.4) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 13.3"
+    ],
+    "note": "Software CUDA trace of GPU NVENC export only. Host compressed bitstream and CPU audio/muxing are not raw-pixel staging. The earlier short hardware trace dropped incomplete events and was rejected."
+  },
+  "gpu_regression_tests": {
+    "passed": 17,
+    "log": ".................                                                        [100%]\n=============================== warnings summary ===============================\ntests/test_h3_stable_lowrank.py::test_fixed_order_lowrank[17-dtype0]\ntests/test_h3_stable_lowrank.py::test_fixed_order_lowrank[17-dtype1]\ntests/test_h3_stable_lowrank.py::test_fixed_order_lowrank[529-dtype0]\ntests/test_h3_stable_lowrank.py::test_fixed_order_lowrank[529-dtype1]\n  /mnt/nvme0/h3-svdquant-20261211/nunchaku/nunchaku/lora/flux/utils.py:93: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)\n    result[[slice(0, extent) for extent in tensor.shape]] = tensor\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n17 passed, 4 warnings in 15.48s\n"
+  },
+  "visual_review": {
+    "sampling": "One-second intervals, six frames per clip, 384 px short side",
+    "clips": [
+      "final-nvenc/pipeline-1.mp4",
+      "final-nvenc/pipeline-4.mp4"
+    ],
+    "observations": [
+      "Violinist and bow remain coherent as the camera moves closer across the courtyard.",
+      "Man opens the box, smiles, and the clip cuts to a pocket-watch close-up."
+    ],
+    "audio_review": "Not listened to; decoded AAC identity and numerical checks only.",
+    "full_perceptual_acceptance": false
+  },
+  "rejected_attempts": [
+    {
+      "attempt": "Serial four-head chunks",
+      "reason": "Slower than prior path: 13.788 s decoded AV."
+    },
+    {
+      "attempt": "NVENC without color tags",
+      "reason": "Incorrect range/matrix interpretation; 27.87 dB codec PSNR on first fixture."
+    },
+    {
+      "attempt": "NVENC default input conversion with output tags",
+      "reason": "Fails pixel-error threshold; retain explicit pinned conversion option."
+    },
+    {
+      "attempt": "Short hardware CUDA export trace",
+      "reason": "Incomplete events dropped; replaced by complete software trace."
+    }
+  ],
+  "environment": {
+    "date": "2026-12-12",
+    "host": "10.101.8.137",
+    "gpus": "8x RTX 5090",
+    "layout": "7 denoiser/decoder + 1 resident auxiliary",
+    "torch": "2.11.0+cu130",
+    "pynvvideocodec": "3.0.0",
+    "pyav": "17.1.0",
+    "raw_artifacts": "/mnt/nvme0/h3-svdquant-20261211/artifacts/overlap-nvenc"
+  }
+}

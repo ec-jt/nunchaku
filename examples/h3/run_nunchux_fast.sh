@@ -6,4 +6,7 @@ export H3_VC_BUILD="${H3_VC_BUILD:-$root/work/h3-vc-sm120-v5}"
 export H3_VC_GROUPING=deterministic H3_VC_PREPROCESS=three
 export H3_STABLE_LOWRANK=1 H3_TRANSPORT=int8_ipc_events H3_ATTENTION=sol-vc
 export H3_IPC_HOST_BARRIER=posix H3_IPC_ALLGATHER=1 H3_IPC_PARALLEL=0
+export H3_ATTENTION_PIPELINE="${H3_ATTENTION_PIPELINE:-overlap}"
+export H3_HEAD_CHUNK="${H3_HEAD_CHUNK:-4}" H3_PIPELINE_SCHEDULE="${H3_PIPELINE_SCHEDULE:-grouped}"
+export H3_OVERLAP_COPY="${H3_OVERLAP_COPY:-peer_enabled}" H3_EXPORT="${H3_EXPORT:-nvenc}"
 exec bash "$(dirname "$0")/run_runtime_comparison.sh" sp7 768 resident "${1:?new output directory}"
