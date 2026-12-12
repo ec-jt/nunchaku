@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--diagnostic", action="store_true", help="Record discrepancies without accepting the path")
     parser.add_argument("--uint8", action="store_true", help="Quantize display pixels before copying them to CPU")
+    parser.add_argument("--output-device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
     root, output = Path(args.root), Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
@@ -63,12 +64,18 @@ def main():
         for repeat in range(4):
             torch.cuda.synchronize()
             started = time.perf_counter()
-            candidate = decoder.decode(sample["video"], uint8=args.uint8)
+            candidate = decoder.decode(
+                sample["video"],
+                uint8=args.uint8,
+                output_device=torch.device("cuda", rank) if args.output_device == "cuda" else "cpu",
+            )
             torch.cuda.synchronize()
             if repeat:
                 parallel_times.append(time.perf_counter() - started)
             dist.barrier(group=cpu_group)
         if rank == 0:
+            output_device = str(candidate.device)
+            candidate = candidate.cpu()
             assert candidate.shape == baseline.shape
             assert torch.isfinite(candidate).all()
             reference = (baseline * 255).round().to(torch.uint8) if args.uint8 else baseline
@@ -84,6 +91,7 @@ def main():
                 serial_repeat_relative_rmse=(serial_repeat_mse / float(baseline.square().mean())) ** 0.5,
                 max_absolute=float((candidate.float() - reference.float()).abs().max()),
                 output_dtype=str(candidate.dtype),
+                output_device=output_device,
                 shape=list(candidate.shape),
                 dispatch=decoder.last_record,
             )

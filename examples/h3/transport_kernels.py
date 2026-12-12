@@ -60,13 +60,21 @@ def _unpack(P, Y, ROWS: tl.constexpr, D: tl.constexpr, PACKET: tl.constexpr, BLO
     tl.store(Y + dest * ROWS * D + element, code * scale, mask)
 
 
-def pack_int8(send):
+def pack_int8(send, packet=None):
     if send.ndim < 3 or send.shape[-1] % 4 or send.dtype not in (torch.bfloat16, torch.float16):
         raise ValueError("Expected a half-precision destination/rows/channels tensor, channels divisible by four")
     world, channels = send.shape[0], send.shape[-1]
     rows = math.prod(send.shape[1:-1])
     size = triton.cdiv(rows * (channels + 4), 256) * 256
-    packet = torch.empty((world, size), dtype=torch.uint8, device=send.device)
+    if packet is None:
+        packet = torch.empty((world, size), dtype=torch.uint8, device=send.device)
+    elif (
+        tuple(packet.shape) != (world, size)
+        or packet.dtype != torch.uint8
+        or packet.device != send.device
+        or not packet.is_contiguous()
+    ):
+        raise ValueError("Provided packet must be contiguous bytes with the exact packed shape on the input device")
     # SP2 at 768p exceeds grid.y's 65,535-block limit. Put the unbounded
     # row-tile dimension on grid.x; destination count stays small on grid.y.
     _pack[(triton.cdiv(rows, 8), world)](

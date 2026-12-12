@@ -24,6 +24,9 @@ def main():
     if (aux.index < world and not shared) or aux.index >= torch.cuda.device_count():
         raise ValueError("Reserve a visible auxiliary GPU outside the DiT rank devices")
     local = torch.device("cuda", int(os.environ.get("LOCAL_RANK", 0)))
+    export_backend = os.environ.get("H3_EXPORT", "libx264")
+    if export_backend not in ("libx264", "nvenc"):
+        raise ValueError("Unknown video export backend")
     output = Path(sys.argv[sys.argv.index("--output") + 1])
     original_sample = benchmark.sample
     state = {"calls": 0}
@@ -98,7 +101,11 @@ def main():
         if group is not None:
             _, stages["conditioning_broadcast"] = timed(lambda: dist.broadcast_object_list(payload, src=0, group=group))
         result, stages["denoise_invocation"] = timed(lambda: original_sample(model, payload[0], *args, **kwargs))
-        frames, stages["video_vae_distributed"] = timed(lambda: state["decoder"].decode(result["video"], uint8=True))
+        frames, stages["video_vae_distributed"] = timed(
+            lambda: state["decoder"].decode(
+                result["video"], uint8=True, output_device=local if export_backend == "nvenc" else "cpu"
+            )
+        )
         if rank == 0:
             torch.set_num_threads(8)
             frames, stages["video_postprocess"] = timed(lambda: frames.flatten(0, 1)[: result["frames"]])
@@ -114,8 +121,11 @@ def main():
             rate = getattr(
                 state["audio"], "audio_sample_rate_output", getattr(state["audio"], "audio_sample_rate", 32000)
             )
-            _, stages["mp4_export"] = timed(
-                lambda: export_mp4(frames, audio, rate, output / f"pipeline-{state['calls']}.mp4")
+            exporter = export_mp4
+            if export_backend == "nvenc":
+                from nvenc_export import export_mp4 as exporter
+            export_record, stages["mp4_export"] = timed(
+                lambda: exporter(frames, audio, rate, output / f"pipeline-{state['calls']}.mp4")
             )
             record = dict(
                 repeat=state["calls"],
@@ -134,6 +144,9 @@ def main():
                 auxiliary_shares_dit_gpu=shared,
                 decoder=state["decoder"].last_record,
                 pixel_conversion="gpu_uint8_exact",
+                export_backend=export_backend,
+                export_details=export_record,
+                pixel_device=str(frames.device),
                 video_shape=list(frames.shape),
                 audio_shape=list(audio.shape),
                 calibrated_decoder=os.environ["H3_SVDQ_DECODER"],
