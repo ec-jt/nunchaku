@@ -1,5 +1,49 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed follow-up: peer transfers and repeatable fused VC
+
+User authorization: benchmark against the 11.901 s path, retain eight PDD
+steps and preserve dedicated Ref2VA and VDN Ref2VA-like as distinct routes.
+Branch `codex/h3-peer-vc-fusion`, starting at `bbfb030`; outputs isolated under
+`artifacts/peer-vc-fusion`. The new selected preset uses Sol for six
+evaluations and fused VC for the last two, with local barriers and IPC hidden-state gathers. Matched warm
+latency is **11.111 s**, versus 11.901 s previously and 11.962 s on the fresh
+control. Transfer-only Sol/INT8 is 11.338 s and retains exact control latents.
+Details are in [PEER_VC_FUSION.md](PEER_VC_FUSION.md).
+
+- [x] Test native peer reads, direct pushes and concurrent copy streams. All
+  preserve bytes but are slower; keep copy-engine pulls. A local process-shared
+  barrier improves the SP7 packet exchange from 8.927 to 6.991 ms. Stress
+  tests cover asynchronous reuse and cache eviction.
+- [x] Implement exact-byte hidden-state IPC all-gather: 405.9 MB takes 22.095 ms
+  versus NCCL 92.306 ms; asynchronous reuse checks pass. Full-request adoption
+  passes matched latency and exact video/audio latent equality on both prompts.
+- [x] Isolate VC variation to grouping: repeated permutations differ at about
+  36,000 positions, while attention on a fixed permutation repeats exactly.
+  Native fixed-order centroid reductions remove operator variation.
+- [x] Verify complete VC and Sol+VC video/audio trajectories repeat exactly,
+  with three requests per held-out prompt. Full VC with the same fast transport
+  takes 13.597 s; select the 11.111 s hybrid instead.
+- [x] Complete three-pass post-RoPE FP4 preparation with combined K/V gather,
+  quantization and score correction. Six new tests pass. Real 124/243-frame,
+  seven/full-56-head operator cases pass with matched sampled attention error.
+  Late-step 124-frame VC is 8.684 ms versus 8.797 ms for the prior fused-Q/K path.
+- [x] Check reference-token invariants for one and multiple mixed-aspect images
+  against installed Comfy and pinned VDN layouts. Preserve both checkpoint
+  routes and supported schedules. These are geometry guards; complete reference
+  inference/fidelity/latency remain open below.
+- [x] Run matched complete requests and 26 passing GPU tests. Promote the
+  measured hybrid; keep the byte-preserving transfer-only option available.
+- [x] Finish selected-path profile/audio audit: 30 exact video/audio equality
+  checks pass; offline ASR recovers both dialogue clips. The final preset
+  confirmation is 11.173 s. Its 9.924 s traced denoise contains 3.462 s IPC,
+  2.328 s attention and 1.968 s FP4/low-rank, with negligible NCCL.
+- [x] Package the preset, rollback commands, benchmark report and
+  [machine-readable evidence](PEER_VC_FUSION_RESULTS.json).
+- [x] Publish [draft PR #7](https://github.com/ec-jt/nunchaku/pull/7), stacked
+  on #6. Implementation/evidence commit: `03808d4`; local and GPU source hashes
+  match the benchmark audit. Both complete reference-mode gates remain open.
+
 ## Current priority: reproduce the disclosed Nunchux stack
 
 User steering, 2026-12-12: focus on achieving Nunchux's setup. Keep the reference
@@ -57,7 +101,7 @@ specify a complete W6A6 H3 recipe for RTX 5090. The public posts also do not
 establish VDN, DeltaQuant, FourTune, DWD or a particular caching algorithm in
 their H3 deployment. Use those only as explicitly separate hypotheses.
 
-### Active implementation checkpoint
+### Previous implementation checkpoint
 
 Branch `codex/h3-nunchux-runtime`, based on `313772c`. Outputs are isolated in
 `artifacts/nunchux-runtime` on server37; implementation and acceptance remain
@@ -104,11 +148,12 @@ and [the machine-readable evidence](NUNCHUX_RUNTIME_RESULTS.json).
   host/event/peer gaps. Per-device and all-context interval unions are retained.
 - [x] Package the validated preset, benchmark report and raw summary.
 
-Remaining work is not claimed complete: finish the paper's preparation fusion
-and grouping optimization; investigate full-VC repeatability; validate both
-reference routes and broader video/audio quality; investigate remaining peer
-traffic and synchronization. The private Nunchux kernel/precision map and
-MI355X interconnect are not reproduced. The 1.33 s target remains unmet.
+The peer/VC follow-up above completes three-pass post-RoPE preparation and
+full-trajectory repeatability, and reduces peer-transfer cost. Remaining work
+is not claimed complete: full reference-route validation, broader video/audio
+quality, fusion across RoPE/collectives, removal of the correction matrix and
+further peer scheduling. The private Nunchux kernel/precision map and MI355X
+interconnect are not reproduced. The 1.33 s target remains unmet.
 
 The laptop HTML
 and extracted table are saved in local `work/research-evidence/` with the
