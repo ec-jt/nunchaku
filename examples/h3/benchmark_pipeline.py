@@ -1,4 +1,4 @@
-"""Actual text-to-MP4 SP8 wall time with resident DiT and staged encoder/VAEs.
+"""Actual text-to-MP4 wall time with resident DiT and staged encoder/VAEs.
 
 Accepts benchmark_layout arguments. Use a full DiT warmup and at least two
 repeats: the first pipeline call warms component kernels. The encoder is moved
@@ -34,7 +34,7 @@ def main():
         import comfy.utils
 
         if "group" not in state:
-            state["group"] = dist.new_group(backend="gloo")
+            state["group"] = dist.new_group(backend="gloo") if dist.is_initialized() else None
             if rank == 0:
                 started = time.perf_counter()
                 # These are the same checkpoints used by prepare_conditioning/decode.
@@ -52,7 +52,8 @@ def main():
                 state["audio"] = comfy.sd.VAE(sd=comfy.utils.load_torch_file(os.environ["H3_AUDIO_VAE"]))
                 state["component_construction_seconds"] = time.perf_counter() - started
         group = state["group"]
-        dist.barrier(group=group)
+        if group is not None:
+            dist.barrier(group=group)
         stages = {}
         pipeline_start = time.perf_counter()
         payload = [None]
@@ -69,7 +70,8 @@ def main():
             del encoded, context, extras
             torch.set_num_threads(1)
         started = time.perf_counter()
-        dist.broadcast_object_list(payload, src=0, group=group)
+        if group is not None:
+            dist.broadcast_object_list(payload, src=0, group=group)
         stages["conditioning_broadcast"] = time.perf_counter() - started
         result, stages["denoise_invocation"] = timed(lambda: original_sample(model, payload[0], *args, **kwargs))
         if rank == 0:
@@ -112,7 +114,8 @@ def main():
             (output / f"pipeline-{state['calls']}.json").write_text(json.dumps(record, indent=2))
             print(json.dumps({"pipeline": record}), flush=True)
             torch.set_num_threads(1)
-        dist.barrier(group=group)
+        if group is not None:
+            dist.barrier(group=group)
         state["calls"] += 1
         return result
 

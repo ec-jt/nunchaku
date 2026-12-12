@@ -1,5 +1,26 @@
 # H3 on eight RTX 5090s — active plan
 
+## Hard requirement: retain both reference modes
+
+User clarified on 2026-12-12 that **dedicated MiniMax Ref2VA and VDN's
+FL2VA-based Ref2VA-like mode must both remain available**. Evaluate VDN at
+the existing eight-evaluation budget. Do not substitute the FourTune four-step
+pilot for this work, conflate the two reference modes, or apply FL2VA adapters
+to the dedicated Ref2VA checkpoint without validation.
+
+The dedicated INT8 checkpoint is present on the server. Current Nunchaku timing
+and quality fixtures are T2VA-only, so reference compatibility is an outstanding
+gate. Pinned research, assembly constraints and the separate validation matrix
+are in [the VDN/reference plan](VDN_REFERENCE_PLAN.md).
+
+- [x] Inspect the released architecture, SM120 paths, reference conditioning,
+  adapter merge order, memory requirements and Ulysses communication.
+- [x] Locate the existing dedicated Ref2VA checkpoint; preserve it and its route.
+- [ ] Validate both reference modes independently before adopting an optimized
+  reference path. Retain each model's supported sampling schedule.
+- [ ] Benchmark VDN at eight evaluations on the same workload, then calibrate
+  the correct merged VDN model for FP4 and compare suitable layouts.
+
 ## Active follow-up: DeltaQuant, FourTune and VC
 
 Authorized 2026-12-12 after the completed calibration comparison. Development
