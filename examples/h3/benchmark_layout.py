@@ -35,7 +35,9 @@ def main():
     p.add_argument("--fp6-blocks", default="1,31,32,33,34,35,36,37", help="Comma-separated indices or all")
     p.add_argument("--fp6-variant", type=int, choices=[0, 1], default=0)
     p.add_argument("--capture-linear-inputs", help="Save fallback-layer inputs from the untimed warmup on rank zero")
-    p.add_argument("--attention", choices=["bf16", "int8", "sol", "sage3", "sage3-hybrid"], default="bf16")
+    p.add_argument(
+        "--attention", choices=["bf16", "int8", "sol", "sage3", "sage3-hybrid", "vc", "sol-vc"], default="bf16"
+    )
     p.add_argument("--sol-tau", type=float, default=1.0)
     p.add_argument("--sol-end-step", type=int, default=6, help="Use dense INT8 attention after this step")
     p.add_argument("--transport", choices=["bf16", "fp8", "int8", "int8_packed"], default="bf16")

@@ -21,14 +21,29 @@ def main():
     p.add_argument("--reference-decoded", required=True)
     p.add_argument("--candidate-decoded", required=True)
     p.add_argument("--output", required=True)
+    p.add_argument(
+        "--allow-student-schedule", action="store_true", help="Explicitly compare the declared 8-to-4 FourTune pilot"
+    )
     args = p.parse_args()
     torch.set_num_threads(8)
     ref_l = torch.load(args.reference_latents, weights_only=True)
     cand_l = torch.load(args.candidate_latents, weights_only=True)
-    for key in ("width", "height", "frames", "steps", "seed", "prompt", "sampler", "cfg"):
+    for key in ("width", "height", "frames", "seed", "prompt", "sampler", "cfg"):
         if ref_l[key] != cand_l[key]:
             raise ValueError(f"Comparison is not paired: {key} differs")
-    if ref_l.get("pdd") != cand_l.get("pdd"):
+    if args.allow_student_schedule:
+        reference, candidate = ref_l.get("pdd", {}), cand_l.get("pdd", {})
+        for key in ("adapter_sha256", "time_embedder_sha256"):
+            if not reference.get(key) or reference.get(key) != candidate.get(key):
+                raise ValueError("Student and reference must share the original PDD checkpoint")
+        if not any(v.get("student_scope") for v in (reference, candidate)):
+            raise ValueError("No declared student checkpoint in this comparison")
+        for sample, config in ((ref_l, reference), (cand_l, candidate)):
+            if sample["steps"] != config.get("nfe") or sample["steps"] not in (4, 8):
+                raise ValueError("Unexpected student/reference schedule")
+            if sample["steps"] == 4 and config.get("teacher_nfe") != 8:
+                raise ValueError("Missing eight-step teacher declaration")
+    elif ref_l["steps"] != cand_l["steps"] or ref_l.get("pdd") != cand_l.get("pdd"):
         raise ValueError("Comparison is not paired: distilled adapter or schedule differs")
     ref = torch.load(args.reference_decoded, weights_only=True)
     cand = torch.load(args.candidate_decoded, weights_only=True)
@@ -65,6 +80,9 @@ def main():
         for z in (a, b)
     ]
     row = {
+        "reference_steps": ref_l["steps"],
+        "candidate_steps": cand_l["steps"],
+        "declared_student_comparison": args.allow_student_schedule,
         "latent_video_relative_rmse": relative_rmse(cand_l["video"], ref_l["video"]),
         "latent_audio_relative_rmse": relative_rmse(cand_l["audio"], ref_l["audio"]),
         "video_psnr_db": -10 * math.log10(max(sum(errors) / len(errors), 1e-30)),

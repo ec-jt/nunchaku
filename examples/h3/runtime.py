@@ -147,7 +147,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
     if width % 32 or height % 32 or frames % 17 != 5:
         raise ValueError("H3 requires multiples of 32 pixels and 17k+5 frames")
     if hasattr(model, "pdd_config") and steps != model.pdd_config["nfe"]:
-        raise ValueError("This PDD adapter requires its trained eight-evaluation schedule")
+        raise ValueError(f"This checkpoint requires its declared {model.pdd_config['nfe']}-evaluation schedule")
     latent_t = 2 if frames <= 5 else (frames - 5) // 17 * 5 + 2
     generator = torch.Generator(device="cpu").manual_seed(seed)
     video = torch.randn((1, 24, latent_t, height // 16, width // 16), generator=generator).to(devices[0])
