@@ -27,6 +27,11 @@ def main():
     export_backend = os.environ.get("H3_EXPORT", "libx264")
     if export_backend not in ("libx264", "nvenc"):
         raise ValueError("Unknown video export backend")
+    postprocess_mode = os.environ.get("H3_POSTPROCESS", "off")
+    if postprocess_mode not in ("off", "video", "av"):
+        raise ValueError("Unknown post-denoising schedule")
+    if postprocess_mode != "off" and (export_backend != "nvenc" or shared):
+        raise ValueError("Streaming requires NVENC and a separate resident auxiliary GPU")
     output = Path(sys.argv[sys.argv.index("--output") + 1])
     original_sample = benchmark.sample
     state = {"calls": 0}
@@ -101,32 +106,58 @@ def main():
         if group is not None:
             _, stages["conditioning_broadcast"] = timed(lambda: dist.broadcast_object_list(payload, src=0, group=group))
         result, stages["denoise_invocation"] = timed(lambda: original_sample(model, payload[0], *args, **kwargs))
-        frames, stages["video_vae_distributed"] = timed(
-            lambda: state["decoder"].decode(
-                result["video"], uint8=True, output_device=local if export_backend == "nvenc" else "cpu"
-            )
-        )
+        capture_post = rank == 0 and os.environ.get("H3_PROFILE_POSTDECODE") == "1" and state["calls"] == 1
+        if capture_post:
+            torch.cuda.cudart().cudaProfilerStart()
+            torch.cuda.nvtx.range_push("stage:post_denoise")
+
+        def decode_audio():
+            with torch.cuda.device(aux):
+                return state["audio"].decode(result["audio"]).movedim(-1, 1)[0].float().cpu()
+
         if rank == 0:
-            torch.set_num_threads(8)
-            frames, stages["video_postprocess"] = timed(lambda: frames.flatten(0, 1)[: result["frames"]])
-
-            def decode_audio():
-                with torch.cuda.device(aux):
-                    return state["audio"].decode(result["audio"]).movedim(-1, 1)[0].float().cpu()
-
-            audio, stages["audio_vae_resident"] = timed(decode_audio)
-            before_export = time.perf_counter() - start
-            if not torch.isfinite(audio).all():
-                raise RuntimeError("Non-finite decoded audio")
             rate = getattr(
                 state["audio"], "audio_sample_rate_output", getattr(state["audio"], "audio_sample_rate", 32000)
             )
-            exporter = export_mp4
-            if export_backend == "nvenc":
-                from nvenc_export import export_mp4 as exporter
-            export_record, stages["mp4_export"] = timed(
-                lambda: exporter(frames, audio, rate, output / f"pipeline-{state['calls']}.mp4")
+        if postprocess_mode != "off" and rank == 0:
+            from streaming_export import run_postprocess
+
+            torch.set_num_threads(8)
+            frames, audio, decoded_ready, post_stages, export_record = run_postprocess(
+                state["decoder"],
+                result["video"],
+                decode_audio,
+                rate,
+                result,
+                output / f"pipeline-{state['calls']}.mp4",
+                local,
+                overlap_audio=postprocess_mode == "av",
             )
+            before_export = decoded_ready - start
+            stages.update(post_stages)
+        else:
+            frames, stages["video_vae_distributed"] = timed(
+                lambda: state["decoder"].decode(
+                    result["video"], uint8=True, output_device=local if export_backend == "nvenc" else "cpu"
+                )
+            )
+            if rank == 0:
+                torch.set_num_threads(8)
+                frames, stages["video_postprocess"] = timed(lambda: frames.flatten(0, 1)[: result["frames"]])
+                audio, stages["audio_vae_resident"] = timed(decode_audio)
+                before_export = time.perf_counter() - start
+                if not torch.isfinite(audio).all():
+                    raise RuntimeError("Non-finite decoded audio")
+                exporter = export_mp4
+                if export_backend == "nvenc":
+                    from nvenc_export import export_mp4 as exporter
+                export_record, stages["mp4_export"] = timed(
+                    lambda: exporter(frames, audio, rate, output / f"pipeline-{state['calls']}.mp4")
+                )
+        if rank == 0:
+            if capture_post:
+                torch.cuda.nvtx.range_pop()
+                torch.cuda.cudart().cudaProfilerStop()
             record = dict(
                 repeat=state["calls"],
                 seed=result["seed"],
@@ -145,6 +176,12 @@ def main():
                 decoder=state["decoder"].last_record,
                 pixel_conversion="gpu_uint8_exact",
                 export_backend=export_backend,
+                postprocess_mode=postprocess_mode,
+                timing_note=(
+                    "Streaming stage intervals overlap; decoded AV is readiness while export is in progress."
+                    if postprocess_mode != "off"
+                    else "Sequential decode and export stages."
+                ),
                 export_details=export_record,
                 pixel_device=str(frames.device),
                 video_shape=list(frames.shape),

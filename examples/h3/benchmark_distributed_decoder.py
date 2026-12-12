@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--diagnostic", action="store_true", help="Record discrepancies without accepting the path")
     parser.add_argument("--uint8", action="store_true", help="Quantize display pixels before copying them to CPU")
     parser.add_argument("--output-device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--stream", action="store_true", help="Check every finalized frame batch against stock output")
     args = parser.parse_args()
     root, output = Path(args.root), Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
@@ -62,12 +63,19 @@ def main():
                 del previous
         dist.barrier(group=cpu_group)
         for repeat in range(4):
+            emitted = []
+
+            def collect(frames, start):
+                # Clone on the producer stream; inspect only after decode completes.
+                emitted.append((start, frames.clone()))
+
             torch.cuda.synchronize()
             started = time.perf_counter()
             candidate = decoder.decode(
                 sample["video"],
                 uint8=args.uint8,
                 output_device=torch.device("cuda", rank) if args.output_device == "cuda" else "cpu",
+                on_frames=collect if args.stream and rank == 0 else None,
             )
             torch.cuda.synchronize()
             if repeat:
@@ -79,6 +87,13 @@ def main():
             assert candidate.shape == baseline.shape
             assert torch.isfinite(candidate).all()
             reference = (baseline * 255).round().to(torch.uint8) if args.uint8 else baseline
+            if args.stream:
+                position = 0
+                for first, frames in emitted:
+                    assert first == position
+                    position += len(frames)
+                assert position == candidate.shape[1]
+                assert torch.equal(torch.cat([x.cpu() for _, x in emitted]), reference.flatten(0, 1))
             mse = float((candidate.float() - reference.float()).square().mean())
             relative = (mse / float(reference.float().square().mean())) ** 0.5
             record = dict(
@@ -94,6 +109,7 @@ def main():
                 output_device=output_device,
                 shape=list(candidate.shape),
                 dispatch=decoder.last_record,
+                finalized_batches=[dict(start=start, frames=len(frames)) for start, frames in emitted],
             )
             records.append(record)
             print(json.dumps(record), flush=True)

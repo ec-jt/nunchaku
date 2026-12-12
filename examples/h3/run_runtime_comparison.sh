@@ -4,7 +4,7 @@ set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
 layout="${1:?sp1, sp2, sp4, sp7, or sp8}"
 resolution="${2:?480 or 768}"
-mode="${3:?denoise, pipeline, resident, resident-single, or profile}"
+mode="${3:?denoise, pipeline, resident, resident-single, profile, or post-profile}"
 output="${4:?new output directory}"
 cd "$root/nunchaku"
 export PATH="$root/.venv/bin:$PATH" PYTHONPATH=.
@@ -37,6 +37,14 @@ case "$mode" in
     test "$world" -lt 8
     entrypoint=benchmark_resident_pipeline.py
     export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 H3_AUX_DEVICE="$world"
+    ;;
+  post-profile)
+    test "$world" -lt 8
+    entrypoint=benchmark_resident_pipeline.py
+    export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 H3_AUX_DEVICE="$world"
+    export H3_PROFILE_POSTDECODE=1 H3_PROFILE_OUTPUT="$output/trace"
+    launcher+=(--no-python bash examples/h3/profile_post_rank.sh)
+    repeats=2; indices=3
     ;;
   resident-single)
     test "$world" -eq 1

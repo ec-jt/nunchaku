@@ -9,4 +9,9 @@ export H3_IPC_HOST_BARRIER=posix H3_IPC_ALLGATHER=1 H3_IPC_PARALLEL=0
 export H3_ATTENTION_PIPELINE="${H3_ATTENTION_PIPELINE:-overlap}"
 export H3_HEAD_CHUNK="${H3_HEAD_CHUNK:-4}" H3_PIPELINE_SCHEDULE="${H3_PIPELINE_SCHEDULE:-grouped}"
 export H3_OVERLAP_COPY="${H3_OVERLAP_COPY:-peer_enabled}" H3_EXPORT="${H3_EXPORT:-nvenc}"
+if [[ "$H3_EXPORT" == nvenc ]]; then
+  export H3_POSTPROCESS="${H3_POSTPROCESS:-av}"
+else
+  export H3_POSTPROCESS="${H3_POSTPROCESS:-off}"
+fi
 exec bash "$(dirname "$0")/run_runtime_comparison.sh" sp7 768 resident "${1:?new output directory}"

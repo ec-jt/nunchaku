@@ -1,5 +1,35 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed implementation: stream decoder frames into NVENC and overlap audio
+
+Branch `codex/h3-streaming-av`, based on `7227090`; artifacts under
+`artifacts/streaming-av`. Keep eight evaluations, model weights, both
+reference routes and the 1344x768/124-frame stereo workload unchanged.
+
+- [x] Refresh the matched control: 9.765 s MP4 / 8.969 s decoded AV.
+- [x] Reuse stock temporal blending and submit only finalized frames to an
+  independent NVENC worker. Bound queues and protect GPU buffer lifetimes.
+  Stock serial pixels and every finalized batch match exactly on both latents.
+- [x] Decode audio on the auxiliary GPU and encode AAC concurrently with
+  video decoding/encoding; preserve audio normalization and timestamps.
+  Four GPU tests pass, including asynchronous input and failure cleanup.
+- [x] Compare serial, streaming-video-only and streaming-video-plus-audio
+  full requests; validate exact latents, pixels, decoded video and audio.
+  MP4 medians: 9.765 / 9.538 / 9.318 s. All 18 complete requests pass exact
+  latent, raw-pixel/audio, decoded-video/AAC and timestamp checks.
+- [x] Trace post-denoising overlap, test chunk boundaries/repeated requests,
+  and select only a measured whole-clip improvement.
+  Select concurrent video/audio: 4.6% less MP4 latency and 24.3% less work
+  after denoising. Decoded AV readiness is 0.202 s later; preserve the serial
+  option for that timing boundary. Keep eight evaluations and both routes.
+  CUDA tracing observes audio/video overlap; NVENC hardware occupancy is
+  unavailable on these cards and profiler event-coverage warnings are retained.
+- [ ] Publish code, evidence, reproduction/rollback commands and updated plan.
+  [Report](STREAMING_AV.md), [evidence](STREAMING_AV_RESULTS.json).
+  Reference guards pass again. Full-model acceptance for both reference modes
+  remains separately open. Default NVENC uses `H3_POSTPROCESS=av`; `off`
+  restores serial export and `video` isolates video streaming.
+
 ## Completed follow-up: overlap peer transfers with attention and GPU video export
 
 User authorization: implement and benchmark against the 11.2 s path, keep
