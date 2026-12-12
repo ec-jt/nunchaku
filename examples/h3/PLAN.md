@@ -56,16 +56,23 @@ Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/delta-fourtune-vc`.
   prompts 0–3, four coarse intervals per prompt. Prompts 0–2 train; prompt 3 is
   held out. Capture command from the remote repo:
   `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode capture`.
-- **Current training:** PID 3363041 (verify command identity before signaling),
-  32 optimizer iterations at ~69 s/update. All 200 projections receive adapter
-  gradients through 1,100 native FP4 backward calls/update. More than half the
-  updates are complete with finite gradients. Original BF16 weights and PDD
-  are merged before transposable block quantization. Command:
-  `PYTHONPATH=. ../.venv/bin/python examples/h3/train_fourtune.py --root /mnt/nvme0/h3-svdquant-20261211 --mode train --iterations 32`.
-  Logs: `distillation-train.log`, `distillation/training.jsonl`.
-  `distillation/adapters-latest.pt` is a trainable-factor snapshot every eight
-  updates, not an optimizer-resume state. Do not time inference during training.
-- **Next:** finish training, derive the untrained control, validate all 200
+- **Training completed:** all 32 full-model optimizer updates and 35,200 native
+  FP4 backward calls completed with finite gradients. Mean held-out normalized
+  endpoint loss decreased from 0.0658351 to 0.0646027 (1.87%); the last interval
+  worsened slightly. This single pilot evaluation is not a clip-quality approval.
+  The exported student is `models/h3-fourtune-pilot-4step`; the adapter snapshot
+  is `distillation/adapters-latest.pt`. Logs: `distillation-train.log` and
+  `distillation/training.jsonl`. The snapshot is not an optimizer-resume state.
+  Original BF16 weights and PDD were merged before transposable quantization.
+- **Native VC conversion:** a fourth isolated build at `work/h3-vc-sm120-v4`
+  replaces scalar E2M1 rounding with paired hardware FP4 conversion and exact
+  register expansion for probability-mass normalization. All six attention
+  tests pass on this build. v3 and v4 timing remain separate measurements.
+- **Running validation:** `artifacts/delta-fourtune-vc/run-followup.sh` performs
+  export auditing, v3 operator timing, and serial baseline/student/control
+  layout comparisons. Its progress is in `followup.log`; no timing overlaps
+  training. The v4 timing comparison follows without concurrent GPU work.
+- **Next:** derive the untrained control, validate all 200
   exports plus fused-adapter equivalence, retime VC, run layout and quality
   comparisons. No four-step inference speedup or quality acceptance is claimed yet.
 

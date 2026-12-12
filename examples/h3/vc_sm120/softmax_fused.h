@@ -58,23 +58,32 @@ struct SoftmaxFused {
                 // ExpCast scale bytes are positive normal E4M3 (byte >= 8).
                 float scale       = __int_as_float(((120 + (byte >> 3)) << 23) | ((byte & 7) << 20));
                 scales(mi, group) = scale;
-                int mass_twice    = 0;
+                float mass        = 0.f;
+                static_assert(size<1, 0>(rows) % 2 == 0);
                 CUTLASS_PRAGMA_UNROLL
-                for (int ei = 0; ei < size<1, 0>(rows); ++ei) {
-                    float score = rows(mi, make_coord(ei, group));
-                    int t       = max(0, __float2int_rn(fmaf(score, encoding_scale, encoding_offset)));
-                    // Round the positive binary16 bit pattern directly to E2M1.
-                    // CUTLASS's scalar E2M1 round trip uses its generic software
-                    // conversion; it dominates this inner loop on SM120.
-                    int bits                        = t > 0 ? 32 * t + 14336 - 128 * byte : 0;
-                    float normalized                = __half2float(__ushort_as_half(static_cast<unsigned short>(bits)));
-                    int code                        = bits < 0x3c00 ? __float2int_rn(normalized * 2.f)
-                                                                    : min(7, ((bits + 255 + ((bits >> 9) & 1)) >> 9) - 28);
-                    int twice                       = code < 4 ? code : (2 + (code & 1)) << ((code >> 1) - 1);
-                    rows(mi, make_coord(ei, group)) = twice * 0.5f;
-                    mass_twice += twice;
+                for (int ei = 0; ei < size<1, 0>(rows); ei += 2) {
+                    int t0 =
+                        max(0, __float2int_rn(fmaf(rows(mi, make_coord(ei, group)), encoding_scale, encoding_offset)));
+                    int t1 = max(
+                        0, __float2int_rn(fmaf(rows(mi, make_coord(ei + 1, group)), encoding_scale, encoding_offset)));
+                    unsigned lo         = t0 > 0 ? 32 * t0 + 14336 - 128 * byte : 0;
+                    unsigned hi         = t1 > 0 ? 32 * t1 + 14336 - 128 * byte : 0;
+                    unsigned normalized = (hi << 16) | lo;
+                    unsigned rounded;
+                    // Native paired FP4 conversion and exact register-only
+                    // expansion supply the quantized mass used to normalize.
+                    asm volatile("{ .reg .b8 pair;\n"
+                                 "cvt.rn.satfinite.e2m1x2.f16x2 pair, %1;\n"
+                                 "cvt.rn.f16x2.e2m1x2 %0, pair;\n}"
+                                 : "=r"(rounded)
+                                 : "r"(normalized));
+                    float a = __half2float(__ushort_as_half(static_cast<unsigned short>(rounded)));
+                    float b = __half2float(__ushort_as_half(static_cast<unsigned short>(rounded >> 16)));
+                    rows(mi, make_coord(ei, group))     = a;
+                    rows(mi, make_coord(ei + 1, group)) = b;
+                    mass += a + b;
                 }
-                tile_sum(mi) += mass_twice * (scale * 0.5f);
+                tile_sum(mi) += mass * scale;
             }
             row_sum(mi) += tile_sum(mi);
         }

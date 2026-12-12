@@ -107,8 +107,9 @@ the paper's fused preprocessing implementation.
 The initial scalar conversion implementation took about 90 ms per captured
 attention call. Replacing it with direct bit arithmetic reduced that to about
 20 ms, but the comparable dense INT8 path took about 10.24 ms and Sage3 about
-8.45 ms. A further inner-loop build is under validation. No VC speedup has been
-established on H3/SM120.
+8.45 ms. A fourth build uses paired hardware FP4 conversion and register-only expansion
+for the quantized probability mass; it passes all six attention tests. Its
+uncontended timing is pending. No VC speedup has been established on H3/SM120.
 
 ## Reproduce and inspect
 
