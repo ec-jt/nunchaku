@@ -1,0 +1,604 @@
+{
+  "date": "2026-12-12",
+  "implementation_commit": "44b51136910982450dc8f16af2912c78375d1715",
+  "comparison": {
+    "baseline": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warmup_rule": "Drop the first full request of each prompt after the separate DiT warmup.",
+      "per_seed_warm_medians": {
+        "1003": {
+          "denoise_seconds": 30.208526036003605,
+          "to_decoded_av_seconds": 55.77427393256221,
+          "to_mp4_seconds": 61.55519262701273
+        },
+        "1004": {
+          "denoise_seconds": 30.21966198796872,
+          "to_decoded_av_seconds": 53.87533332000021,
+          "to_mp4_seconds": 59.20525790494867
+        }
+      },
+      "warm_medians": {
+        "denoise_seconds": 30.215324870485347,
+        "to_decoded_av_seconds": 54.687303469982,
+        "to_mp4_seconds": 60.166650871455204,
+        "peak_memory_bytes": 31436212480.0
+      },
+      "stage_warm_medians": {
+        "text_encode_including_gpu_load": 4.181555245013442,
+        "encoder_and_prior_vae_offload": 5.494131041516084,
+        "conditioning_broadcast": 0.0030499600106850266,
+        "denoise_invocation": 30.248998036957346,
+        "video_vae_including_gpu_load": 13.26810993097024,
+        "video_postprocess": 0.7142842990579084,
+        "audio_vae_including_gpu_load": 0.18635472655296326,
+        "mp4_export": 5.570806994510349
+      },
+      "same_seed_repeat_relative_rmse": {
+        "1003": [
+          {
+            "reference": "sample-3-r0.pt",
+            "candidate": "sample-3-r1.pt",
+            "video": 0.5609721541404724,
+            "audio": 0.22692164778709412
+          },
+          {
+            "reference": "sample-3-r1.pt",
+            "candidate": "sample-3-r2.pt",
+            "video": 0.6247348785400391,
+            "audio": 0.2574531137943268
+          }
+        ],
+        "1004": [
+          {
+            "reference": "sample-4-r0.pt",
+            "candidate": "sample-4-r1.pt",
+            "video": 0.5738283395767212,
+            "audio": 0.19649723172187805
+          },
+          {
+            "reference": "sample-4-r1.pt",
+            "candidate": "sample-4-r2.pt",
+            "video": 0.611656129360199,
+            "audio": 0.1721602976322174
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warmup_rule": "Drop the first full request of each prompt after the separate DiT warmup.",
+      "per_seed_warm_medians": {
+        "1003": {
+          "denoise_seconds": 29.77760849701008,
+          "to_decoded_av_seconds": 50.48877240152797,
+          "to_mp4_seconds": 56.24199639051221
+        },
+        "1004": {
+          "denoise_seconds": 29.729750267521013,
+          "to_decoded_av_seconds": 49.14387866598554,
+          "to_mp4_seconds": 54.43497252650559
+        }
+      },
+      "warm_medians": {
+        "denoise_seconds": 29.77760849701008,
+        "to_decoded_av_seconds": 49.709100648527965,
+        "to_mp4_seconds": 55.2145111815189,
+        "peak_memory_bytes": 30197625600.0
+      },
+      "stage_warm_medians": {
+        "text_encode_including_gpu_load": 5.949297405488323,
+        "encoder_and_prior_vae_offload": 6.2951659904792905,
+        "conditioning_broadcast": 0.0030201624613255262,
+        "denoise_invocation": 29.809380254533608,
+        "video_vae_including_gpu_load": 6.25424690550426,
+        "video_postprocess": 0.6945638454635628,
+        "audio_vae_including_gpu_load": 0.18845284450799227,
+        "mp4_export": 5.531020818976685
+      },
+      "same_seed_repeat_relative_rmse": {
+        "1003": [
+          {
+            "reference": "sample-3-r0.pt",
+            "candidate": "sample-3-r1.pt",
+            "video": 0.40228256583213806,
+            "audio": 0.2501804232597351
+          },
+          {
+            "reference": "sample-3-r1.pt",
+            "candidate": "sample-3-r2.pt",
+            "video": 0.48240792751312256,
+            "audio": 0.20981596410274506
+          }
+        ],
+        "1004": [
+          {
+            "reference": "sample-4-r0.pt",
+            "candidate": "sample-4-r1.pt",
+            "video": 0.398390531539917,
+            "audio": 0.461892694234848
+          },
+          {
+            "reference": "sample-4-r1.pt",
+            "candidate": "sample-4-r2.pt",
+            "video": 0.6052896976470947,
+            "audio": 0.48668038845062256
+          }
+        ]
+      }
+    },
+    "baseline_over_calibrated_speedup": {
+      "denoise_seconds": 1.0146995140163528,
+      "to_decoded_av_seconds": 1.1001467086812293,
+      "to_mp4_seconds": 1.0896890977383833
+    }
+  },
+  "provenance": {
+    "baseline": {
+      "denoise_seconds": 30.22374280099757,
+      "width": 1344,
+      "height": 768,
+      "frames": 124,
+      "steps": 8,
+      "executed_steps": 8,
+      "seed": 1003,
+      "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+      "sampler": "Euler, independent video/audio grids, shifts 12/3",
+      "attention": {
+        "backend": "sol",
+        "sol_tau": 1.0,
+        "sol_end_step": 6
+      },
+      "pdd": {
+        "pdd_num_steps": 32,
+        "pdd_block_size": 4,
+        "lora_rank": 64,
+        "nfe": 8,
+        "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+        "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+      },
+      "cfg": 1.0,
+      "progress": [
+        {
+          "step": 1,
+          "steps": 8,
+          "seconds": 3.673987108981237,
+          "video_rms": 0.9883732795715332,
+          "audio_rms": 0.9470614790916443
+        },
+        {
+          "step": 6,
+          "steps": 8,
+          "seconds": 22.21217092499137,
+          "video_rms": 0.8194343447685242,
+          "audio_rms": 0.5572317242622375
+        },
+        {
+          "step": 8,
+          "steps": 8,
+          "seconds": 30.223431190941483,
+          "video_rms": 1.0091118812561035,
+          "audio_rms": 0.5099214911460876
+        }
+      ],
+      "peak_memory_bytes_max_rank": 31436243968,
+      "layout": "sp8",
+      "transport": "int8_packed",
+      "world_size": 8,
+      "repeat": 1,
+      "warmup_steps": 8,
+      "keep_bf16_blocks": [],
+      "fp6": {
+        "blocks": [
+          1,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "rank": 0,
+        "variant": 1,
+        "manifest_sha256": "341973ef10f23b4822c6a9c683ceccfa943f59137d3d114be9e191a9bdd44d21"
+      },
+      "projection_precision_counts": {
+        "SVDQW4A4Linear": 168,
+        "MXFP6Linear": 32
+      },
+      "quant_manifest_sha256": "2fe8ce906d57c9fb5a1ca107e85e48582842a295f8817b072d33f03f93568f49",
+      "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+      "nccl_environment": {
+        "NCCL_P2P_READ_ENABLE": "1",
+        "NCCL_MIN_NCHANNELS": "1",
+        "NCCL_P2P_LEVEL": "SYS",
+        "NCCL_MAX_NCHANNELS": "1"
+      }
+    },
+    "calibrated": {
+      "denoise_seconds": 29.79181232897099,
+      "width": 1344,
+      "height": 768,
+      "frames": 124,
+      "steps": 8,
+      "executed_steps": 8,
+      "seed": 1003,
+      "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+      "sampler": "Euler, independent video/audio grids, shifts 12/3",
+      "attention": {
+        "backend": "sol",
+        "sol_tau": 1.0,
+        "sol_end_step": 6
+      },
+      "pdd": {
+        "pdd_num_steps": 32,
+        "pdd_block_size": 4,
+        "lora_rank": 64,
+        "nfe": 8,
+        "adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+        "time_embedder_sha256": "89566be18f8d0cabd5cf9c8bb5adbe4a681314d0239dfce5d0a001dbd8156a1d"
+      },
+      "cfg": 1.0,
+      "progress": [
+        {
+          "step": 1,
+          "steps": 8,
+          "seconds": 3.601448519038968,
+          "video_rms": 0.9885531067848206,
+          "audio_rms": 0.947084903717041
+        },
+        {
+          "step": 6,
+          "steps": 8,
+          "seconds": 21.76856084098108,
+          "video_rms": 0.8208936452865601,
+          "audio_rms": 0.5518261790275574
+        },
+        {
+          "step": 8,
+          "steps": 8,
+          "seconds": 29.791546529042535,
+          "video_rms": 1.0050641298294067,
+          "audio_rms": 0.5016425848007202
+        }
+      ],
+      "peak_memory_bytes_max_rank": 30197708288,
+      "layout": "sp8",
+      "transport": "int8_packed",
+      "world_size": 8,
+      "repeat": 1,
+      "warmup_steps": 8,
+      "keep_bf16_blocks": [],
+      "fp6": null,
+      "projection_precision_counts": {
+        "SVDQW4A4Linear": 200
+      },
+      "quant_manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+      "conditioning_sha256": "2bbaf1b9747f098851b0371bb8255dbc78a0bb26987732895b79ee79bda06e3d",
+      "nccl_environment": {
+        "NCCL_P2P_READ_ENABLE": "1",
+        "NCCL_MIN_NCHANNELS": "1",
+        "NCCL_P2P_LEVEL": "SYS",
+        "NCCL_MAX_NCHANNELS": "1"
+      }
+    },
+    "h3-pdd-full-svdq-r32": {
+      "manifest_sha256": "839dc5d4459b6b153172e0b1964b9945975cd5499031494a5af598089f93ed71",
+      "stage": "dit",
+      "format": "h3_deepcompressor_svdquant_v1",
+      "pdd_merged_before_quantization": true,
+      "source_sha256": "a32572fb90b5508b201ec7c2eddcc184b13ddfd3c6f6d2cf06a0b46535d541b4",
+      "deepcompressor_commit": "69f3473f5e1c1504bae35cc50c7858ef900a9b17",
+      "pdd_adapter_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196"
+    },
+    "h3-decoder-full-svdq-r32": {
+      "manifest_sha256": "5596a38b7ec0450871404ec9713a401464f6564bb67a9f40afc42ce2580f4f83",
+      "stage": "decoder",
+      "format": "h3_deepcompressor_svdquant_v1",
+      "pdd_merged_before_quantization": false,
+      "source_sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+      "deepcompressor_commit": "69f3473f5e1c1504bae35cc50c7858ef900a9b17",
+      "pdd_adapter_sha256": null
+    }
+  },
+  "calibration": {
+    "dit": {
+      "layers": 200,
+      "grid_candidates": [
+        39
+      ],
+      "max_iterations": 43,
+      "max_packing_relative_rmse": 0.007172212470322847,
+      "median_linear_relative_rmse": 0.10145190730690956,
+      "explicit_global_scale_layers": 31,
+      "legacy_uniform_scale_layers": 169
+    },
+    "decoder": {
+      "layers": 144,
+      "grid_candidates": [
+        39
+      ],
+      "max_iterations": 41,
+      "max_packing_relative_rmse": 0.0032082353718578815,
+      "median_linear_relative_rmse": 0.06497694924473763,
+      "explicit_global_scale_layers": 31,
+      "legacy_uniform_scale_layers": 113
+    }
+  },
+  "decoder_benchmark": [
+    {
+      "precision": "fp16",
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/full-svdquant/benchmark-baseline/sample-3-r1.pt",
+      "seed": 1003,
+      "calls": [
+        {
+          "seconds": 13.236857704003341,
+          "peak_memory_bytes": 5942580736
+        },
+        {
+          "seconds": 13.265855969046243,
+          "peak_memory_bytes": 5942580736
+        },
+        {
+          "seconds": 13.298396355006844,
+          "peak_memory_bytes": 5942580736
+        }
+      ],
+      "median_seconds": 13.265855969046243,
+      "quantized_layers_executed": 0,
+      "quantized_calls_per_layer_min": 0,
+      "quantized_calls_per_layer_max": 0
+    },
+    {
+      "precision": "fp16",
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/full-svdquant/benchmark-baseline/sample-4-r1.pt",
+      "seed": 1004,
+      "calls": [
+        {
+          "seconds": 13.337426500045694,
+          "peak_memory_bytes": 5942580736
+        },
+        {
+          "seconds": 13.305600647930987,
+          "peak_memory_bytes": 5942580736
+        },
+        {
+          "seconds": 13.305344477994367,
+          "peak_memory_bytes": 5942580736
+        }
+      ],
+      "median_seconds": 13.305600647930987,
+      "quantized_layers_executed": 0,
+      "quantized_calls_per_layer_min": 0,
+      "quantized_calls_per_layer_max": 0
+    },
+    {
+      "precision": "svdquant_fp4",
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/full-svdquant/benchmark-baseline/sample-3-r1.pt",
+      "seed": 1003,
+      "calls": [
+        {
+          "seconds": 6.072002921020612,
+          "peak_memory_bytes": 2604561408
+        },
+        {
+          "seconds": 6.05633198202122,
+          "peak_memory_bytes": 2604561408
+        },
+        {
+          "seconds": 6.062567638000473,
+          "peak_memory_bytes": 2604561408
+        }
+      ],
+      "median_seconds": 6.062567638000473,
+      "quantized_layers_executed": 144,
+      "quantized_calls_per_layer_min": 56,
+      "quantized_calls_per_layer_max": 56
+    },
+    {
+      "precision": "svdquant_fp4",
+      "sample": "/mnt/nvme0/h3-svdquant-20261211/artifacts/full-svdquant/benchmark-baseline/sample-4-r1.pt",
+      "seed": 1004,
+      "calls": [
+        {
+          "seconds": 6.083493274985813,
+          "peak_memory_bytes": 2604561408
+        },
+        {
+          "seconds": 6.077410261030309,
+          "peak_memory_bytes": 2604561408
+        },
+        {
+          "seconds": 6.046391852083616,
+          "peak_memory_bytes": 2604561408
+        }
+      ],
+      "median_seconds": 6.077410261030309,
+      "quantized_layers_executed": 144,
+      "quantized_calls_per_layer_min": 56,
+      "quantized_calls_per_layer_max": 56
+    }
+  ],
+  "decoder_quality": [
+    {
+      "seed": 1003,
+      "video_psnr_db": 42.89187712966577,
+      "video_ssim_mean": 0.9908002283303968,
+      "video_ssim_min_frame": 0.9877809882164001,
+      "frames": 124,
+      "note": "Identical baseline latents; only video decoder precision differs."
+    },
+    {
+      "seed": 1004,
+      "video_psnr_db": 48.29597984278636,
+      "video_ssim_mean": 0.9945471132955244,
+      "video_ssim_min_frame": 0.9909271001815796,
+      "frames": 124,
+      "note": "Identical baseline latents; only video decoder precision differs."
+    }
+  ],
+  "paired_reference_differences": {
+    "baseline-3": {
+      "latent_video_relative_rmse": 0.7487595081329346,
+      "latent_audio_relative_rmse": 0.5255443453788757,
+      "video_psnr_db": 13.493342309745163,
+      "video_ssim_mean": 0.5130280249061123,
+      "video_ssim_min_frame": 0.4673291742801666,
+      "video_temporal_difference_rmse": 0.1302764498643464,
+      "audio_snr_db": 1.606155864240927,
+      "audio_relative_rmse": 0.8311744928359985,
+      "audio_log_spectral_rmse": 1.2704544067382812,
+      "audio_candidate_rms": 0.08737334609031677,
+      "audio_reference_rms": 0.14432957768440247,
+      "audio_candidate_clipping_fraction": 0.0,
+      "note": "Reference similarity metrics; perceptual acceptability requires video/audio review."
+    },
+    "baseline-4": {
+      "latent_video_relative_rmse": 0.7879735827445984,
+      "latent_audio_relative_rmse": 0.5576502680778503,
+      "video_psnr_db": 12.472962887714697,
+      "video_ssim_mean": 0.4860575151058935,
+      "video_ssim_min_frame": 0.4431575536727905,
+      "video_temporal_difference_rmse": 0.07090755957558398,
+      "audio_snr_db": -2.480395271983469,
+      "audio_relative_rmse": 1.3305150270462036,
+      "audio_log_spectral_rmse": 1.6945692300796509,
+      "audio_candidate_rms": 0.007989431731402874,
+      "audio_reference_rms": 0.008899779058992863,
+      "audio_candidate_clipping_fraction": 0.0,
+      "note": "Reference similarity metrics; perceptual acceptability requires video/audio review."
+    },
+    "calibrated-3": {
+      "latent_video_relative_rmse": 0.820299506187439,
+      "latent_audio_relative_rmse": 0.7449184060096741,
+      "video_psnr_db": 12.523128094165454,
+      "video_ssim_mean": 0.48408264378386157,
+      "video_ssim_min_frame": 0.45840734243392944,
+      "video_temporal_difference_rmse": 0.12726805166667185,
+      "audio_snr_db": -0.10938046136001585,
+      "audio_relative_rmse": 1.0126725435256958,
+      "audio_log_spectral_rmse": 1.6306992769241333,
+      "audio_candidate_rms": 0.09357757866382599,
+      "audio_reference_rms": 0.14432957768440247,
+      "audio_candidate_clipping_fraction": 0.0,
+      "note": "Reference similarity metrics; perceptual acceptability requires video/audio review."
+    },
+    "calibrated-4": {
+      "latent_video_relative_rmse": 0.7209567427635193,
+      "latent_audio_relative_rmse": 0.417436808347702,
+      "video_psnr_db": 13.071138754626077,
+      "video_ssim_mean": 0.5373001213996641,
+      "video_ssim_min_frame": 0.4958140552043915,
+      "video_temporal_difference_rmse": 0.06660837204017692,
+      "audio_snr_db": -0.20228558959508408,
+      "audio_relative_rmse": 1.0235623121261597,
+      "audio_log_spectral_rmse": 1.1643096208572388,
+      "audio_candidate_rms": 0.00918035302311182,
+      "audio_reference_rms": 0.008899779058992863,
+      "audio_candidate_clipping_fraction": 0.0,
+      "note": "Reference similarity metrics; perceptual acceptability requires video/audio review."
+    }
+  },
+  "audio_sanity": [
+    {
+      "arm": "baseline",
+      "index": 3,
+      "keys": [
+        "video",
+        "audio",
+        "sample_rate"
+      ],
+      "shape": [
+        2,
+        165600
+      ],
+      "finite": true,
+      "peak": 0.4607294201850891,
+      "rms": 0.08737334609031677,
+      "clipping_fraction": 0.0
+    },
+    {
+      "arm": "baseline",
+      "index": 4,
+      "keys": [
+        "video",
+        "audio",
+        "sample_rate"
+      ],
+      "shape": [
+        2,
+        165600
+      ],
+      "finite": true,
+      "peak": 0.2183830440044403,
+      "rms": 0.007989431731402874,
+      "clipping_fraction": 0.0
+    },
+    {
+      "arm": "calibrated",
+      "index": 3,
+      "keys": [
+        "video",
+        "audio",
+        "sample_rate"
+      ],
+      "shape": [
+        2,
+        165600
+      ],
+      "finite": true,
+      "peak": 0.4640940725803375,
+      "rms": 0.09357757866382599,
+      "clipping_fraction": 0.0
+    },
+    {
+      "arm": "calibrated",
+      "index": 4,
+      "keys": [
+        "video",
+        "audio",
+        "sample_rate"
+      ],
+      "shape": [
+        2,
+        165600
+      ],
+      "finite": true,
+      "peak": 0.12823086977005005,
+      "rms": 0.009180351160466671,
+      "clipping_fraction": 0.0
+    }
+  ],
+  "dialogue_asr": [
+    {
+      "arm": "baseline",
+      "transcript": " Look what I found.",
+      "asr_gain": 12.647558811154578,
+      "model": "openai/whisper-small",
+      "expected_text_supplied": false,
+      "note": "ASR only: mono 16kHz normalized to RMS 0.1. Not a listening or synchronization review."
+    },
+    {
+      "arm": "calibrated",
+      "transcript": " Look what I found!",
+      "asr_gain": 11.099205730138447,
+      "model": "openai/whisper-small",
+      "expected_text_supplied": false,
+      "note": "ASR only: mono 16kHz normalized to RMS 0.1. Not a listening or synchronization review."
+    }
+  ],
+  "pcie_under_load": {
+    "timestamp": "2026-12-12T11:02:48.778836+00:00",
+    "stage": "baseline SP8 warmup/request",
+    "query": "index, name, pci.bus_id, utilization.gpu [%], pcie.link.gen.current, pcie.link.width.current\n0, NVIDIA GeForce RTX 5090, 00000000:05:00.0, 100 %, 4, 16\n1, NVIDIA GeForce RTX 5090, 00000000:06:00.0, 100 %, 4, 16\n2, NVIDIA GeForce RTX 5090, 00000000:43:00.0, 100 %, 4, 16\n3, NVIDIA GeForce RTX 5090, 00000000:44:00.0, 100 %, 4, 16\n4, NVIDIA GeForce RTX 5090, 00000000:88:00.0, 100 %, 4, 16\n5, NVIDIA GeForce RTX 5090, 00000000:89:00.0, 100 %, 4, 16\n6, NVIDIA GeForce RTX 5090, 00000000:C3:00.0, 100 %, 4, 16\n7, NVIDIA GeForce RTX 5090, 00000000:C4:00.0, 100 %, 4, 16\n"
+  },
+  "limits": [
+    "Two held-out prompts; four warm full requests per arm.",
+    "Reference similarity is not perceptual quality.",
+    "Substantial same-seed variation in both FP4 paths remains unresolved.",
+    "Representative frames reviewed; no audio listening or audiovisual synchronization acceptance.",
+    "No private Nunchux optimizer reproduction or latency equivalence claimed."
+  ]
+}

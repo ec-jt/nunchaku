@@ -45,6 +45,10 @@ def main():
                     model_options={"load_device": torch.device("cuda:0"), "offload_device": torch.device("cpu")},
                 )
                 state["video"] = comfy.sd.VAE(sd=comfy.utils.load_torch_file(os.environ["H3_VIDEO_VAE"]))
+                if os.environ.get("H3_SVDQ_DECODER"):
+                    from calibrated_runtime import apply_calibrated_decoder
+
+                    apply_calibrated_decoder(state["video"], os.environ["H3_SVDQ_DECODER"])
                 state["audio"] = comfy.sd.VAE(sd=comfy.utils.load_torch_file(os.environ["H3_AUDIO_VAE"]))
                 state["component_construction_seconds"] = time.perf_counter() - started
         group = state["group"]
@@ -71,6 +75,8 @@ def main():
         if rank == 0:
             torch.set_num_threads(8)
             frames, stages["video_vae_including_gpu_load"] = timed(lambda: state["video"].decode(result["video"]))
+            if not torch.isfinite(frames).all():
+                raise RuntimeError("Non-finite decoded video")
             if frames.ndim == 5:
                 frames = frames.flatten(0, 1)
             frames, stages["video_postprocess"] = timed(
@@ -90,6 +96,8 @@ def main():
             )
             record = dict(
                 repeat=state["calls"],
+                seed=result["seed"],
+                prompt=result["prompt"],
                 stages_seconds=stages,
                 to_decoded_av_seconds=before_export,
                 to_mp4_seconds=time.perf_counter() - pipeline_start,
@@ -99,6 +107,7 @@ def main():
                 video_shape=list(frames.shape),
                 audio_shape=list(audio.shape),
                 root=str(root),
+                calibrated_decoder=os.environ.get("H3_SVDQ_DECODER"),
             )
             (output / f"pipeline-{state['calls']}.json").write_text(json.dumps(record, indent=2))
             print(json.dumps({"pipeline": record}), flush=True)

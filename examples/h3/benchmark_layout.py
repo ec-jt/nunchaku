@@ -31,6 +31,7 @@ def main():
     p.add_argument("--pdd-adapter")
     p.add_argument("--pdd-time-embedder")
     p.add_argument("--fp6-dir")
+    p.add_argument("--svdq-dir", help="Calibrated, premerged PDD FP4 overlay")
     p.add_argument("--fp6-blocks", default="1,31,32,33,34,35,36,37", help="Comma-separated indices or all")
     p.add_argument("--fp6-variant", type=int, choices=[0, 1], default=0)
     p.add_argument("--capture-linear-inputs", help="Save fallback-layer inputs from the untimed warmup on rank zero")
@@ -74,6 +75,7 @@ def main():
             args.fp6_dir,
             fp6_blocks,
             args.fp6_variant,
+            args.svdq_dir,
         )
         shard_model(model, groups)
         model.to(device)
@@ -88,6 +90,7 @@ def main():
             args.fp6_dir,
             fp6_blocks,
             args.fp6_variant,
+            args.svdq_dir,
         )
         if args.layout in ("sp2", "sp4", "sp8"):
             from sequence_parallel import enable_sequence_parallel
@@ -158,10 +161,13 @@ def main():
                 world_size=expected_world,
                 repeat=repeat,
                 warmup_steps=args.warmup_steps,
-                keep_bf16_blocks=sorted(keep - fp6_blocks if args.fp6_dir else keep),
+                keep_bf16_blocks=[] if args.svdq_dir else sorted(keep - fp6_blocks if args.fp6_dir else keep),
                 fp6=getattr(model, "h3_fp6_config", None),
+                svdquant=getattr(model, "h3_svdquant_config", None),
                 projection_precision_counts=projection_counts,
-                quant_manifest_sha256=hashlib.sha256((Path(args.quant_dir) / "manifest.json").read_bytes()).hexdigest(),
+                quant_manifest_sha256=hashlib.sha256(
+                    (Path(args.svdq_dir or args.quant_dir) / "manifest.json").read_bytes()
+                ).hexdigest(),
                 conditioning_sha256=hashlib.sha256(Path(args.conditioning).read_bytes()).hexdigest(),
                 nccl_environment={k: v for k, v in os.environ.items() if k.startswith("NCCL_")},
             )

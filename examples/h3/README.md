@@ -1,5 +1,13 @@
 # Experimental H3 SVDQuant-style NVFP4
 
+The [active plan](PLAN.md) tracks current work, benchmarks and recovery details.
+The [full PDD/decoder calibration](FULL_SVDQUANT.md) extends the original
+converter below with the published DeepCompressor search and refinement.
+Its [matched results](FULL_SVDQUANT_RESULTS.md) show 54.69 to 49.71 seconds
+to decoded AV, with a 2.19x isolated decoder speedup and explicit quality limits.
+[Related-author research](AUTHOR_RESEARCH.md) separates public implementation
+leads from hypotheses about Nunchux's private H3 stack.
+
 This directory converts the four large linear modules in each MiniMax-H3
 FL2VA denoiser block to NVFP4 with a BF16 low-rank branch. It reuses Nunchaku's
 fused activation/low-rank and GEMM kernels. It is an experimental calibration
