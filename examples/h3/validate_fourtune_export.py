@@ -68,7 +68,15 @@ def main():
             rows.append(dict(layer=name, step=step, relative_rmse=error))
             del x, separate, combined
         del fused, baseline, down, up
-    report = dict(validated_layers=200, adapter_tensors=400, fused_adapter_comparisons=rows)
+    report = dict(
+        validated_layers=200,
+        adapter_tensors=400,
+        fused_adapter_comparisons=rows,
+        student_manifest_sha256=sha256(trained / "manifest.json"),
+        control_manifest_sha256=sha256(control / "manifest.json"),
+        adapter_snapshot_sha256=sha256(artifact / "distillation/adapters-latest.pt"),
+        training_log_sha256=sha256(artifact / "distillation/training.jsonl"),
+    )
     (artifact / "export-validation.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
 
