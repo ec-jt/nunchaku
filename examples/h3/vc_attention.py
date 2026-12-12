@@ -46,7 +46,7 @@ def video_permutation(values, start, stop, iterations=10):
 
 
 @torch.no_grad()
-def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=False):
+def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=False, fused_qk=False):
     """Contiguous BHND input/output, equal heads, d=128, dense noncausal only."""
     from sageattn3.api import (
         preprocess_qkv,
@@ -64,14 +64,25 @@ def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=Fa
     qn, kn = q.shape[2], k.shape[2]
     if min(qn, kn) == 0:
         raise ValueError("Empty attention sequence")
+    correction_elements = q.shape[0] * q.shape[1] * ((qn + 127) // 128) * ((kn + 127) // 128 * 128)
+    if correction_elements >= 2**31 and not getattr(extension(), "supports_64bit_correction", False):
+        raise RuntimeError("This head/sequence shape requires the rebuilt VC v5 64-bit correction layout")
     if permutation is not None:
         if permutation.shape != k.shape[:3]:
             raise ValueError("Incorrect permutation shape")
         index = permutation.unsqueeze(-1).expand_as(k)
-        k = k.gather(2, index)
+        if not fused_qk:
+            k = k.gather(2, index)
         if not native_preprocess:
             v = v.gather(2, index)
-    if native_preprocess:
+    if fused_qk:
+        if not native_preprocess:
+            raise ValueError("Fused Q/K requires native preprocessing")
+        from vc_preprocess import quantize_qk, quantize_v
+
+        q4, qs, k4, ks, delta = quantize_qk(q, k, permutation)
+        v4, vs, means = quantize_v(v, smooth, permutation)
+    elif native_preprocess:
         from sageattn3.api import triton_group_mean
         from vc_preprocess import quantize_v
 
@@ -100,8 +111,9 @@ def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=Fa
                 else torch.zeros(b, h, padded // 128, d, device=v.device, dtype=torch.float32)
             )
         v4, vs = scale_and_quant_fp4_transpose(vp.contiguous())
-    q4, qs = scale_and_quant_fp4(qp)
-    k4, ks = scale_and_quant_fp4_permute(kp)
+    if not fused_qk:
+        q4, qs = scale_and_quant_fp4(qp)
+        k4, ks = scale_and_quant_fp4_permute(kp)
     out = extension().fwd(
         q4, k4, v4, qs, ks, vs, delta, kn, None, 128**-0.5, False, True, q.dtype == torch.bfloat16, means.contiguous()
     )[0]

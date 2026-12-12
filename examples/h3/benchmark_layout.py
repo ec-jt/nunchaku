@@ -14,7 +14,7 @@ from runtime import load_model, sample
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--layout", choices=["sp1", "sp2", "sp4", "tp2sp4", "sp8"], required=True)
+    p.add_argument("--layout", choices=["sp1", "sp2", "sp4", "sp7", "tp2sp4", "sp8"], required=True)
     p.add_argument("--comfy", required=True)
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--quant-dir", required=True)
@@ -40,7 +40,11 @@ def main():
     )
     p.add_argument("--sol-tau", type=float, default=1.0)
     p.add_argument("--sol-end-step", type=int, default=6, help="Use dense INT8 attention after this step")
-    p.add_argument("--transport", choices=["bf16", "fp8", "int8", "int8_packed"], default="bf16")
+    p.add_argument(
+        "--transport",
+        choices=["bf16", "fp8", "int8", "int8_packed", "int8_native", "int8_ipc", "int8_ipc_events"],
+        default="bf16",
+    )
     args = p.parse_args()
     if args.repeats < 1 or not 0 <= args.warmup_steps <= args.steps:
         raise ValueError("Invalid repetition or warmup count")
@@ -51,7 +55,7 @@ def main():
     local_rank = int(os.environ.get("LOCAL_RANK", 0))
     device = torch.device("cuda", local_rank)
     torch.cuda.set_device(device)
-    expected_world = {"sp1": 1, "sp2": 2, "sp4": 4, "tp2sp4": 8, "sp8": 8}[args.layout]
+    expected_world = {"sp1": 1, "sp2": 2, "sp4": 4, "sp7": 7, "tp2sp4": 8, "sp8": 8}[args.layout]
     if int(os.environ.get("WORLD_SIZE", 1)) != expected_world:
         raise ValueError(f"{args.layout} requires {expected_world} processes")
     if expected_world > 1:
@@ -94,7 +98,7 @@ def main():
             args.fp6_variant,
             args.svdq_dir,
         )
-        if args.layout in ("sp2", "sp4", "sp8"):
+        if args.layout in ("sp2", "sp4", "sp7", "sp8"):
             from sequence_parallel import enable_sequence_parallel
 
             enable_sequence_parallel(model)
@@ -167,6 +171,7 @@ def main():
                 fp6=getattr(model, "h3_fp6_config", None),
                 svdquant=getattr(model, "h3_svdquant_config", None),
                 projection_precision_counts=projection_counts,
+                stable_lowrank=os.environ.get("H3_STABLE_LOWRANK") == "1",
                 quant_manifest_sha256=hashlib.sha256(
                     (Path(args.svdq_dir or args.quant_dir) / "manifest.json").read_bytes()
                 ).hexdigest(),
@@ -189,6 +194,10 @@ def main():
                 flush=True,
             )
     if expected_world > 1:
+        if args.transport.startswith("int8_ipc"):
+            from ipc_transport import close_all
+
+            close_all()
         dist.destroy_process_group()
 
 

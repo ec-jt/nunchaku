@@ -14,6 +14,18 @@ import torch.distributed as dist
 
 def exchange_tokens(send, group, precision="bf16"):
     """Optional per-token/head eight-bit transport; NCCL moves payload bytes."""
+    if precision in ("int8_native", "int8_ipc", "int8_ipc_events"):
+        from transport_kernels import pack_int8, unpack_int8
+
+        packet = pack_int8(send)
+        if precision.startswith("int8_ipc"):
+            from ipc_transport import exchange
+
+            packet_out = exchange(packet, group, events=precision == "int8_ipc_events")
+        else:
+            packet_out = torch.empty_like(packet)
+            dist.all_to_all_single(packet_out, packet, group=group)
+        return unpack_int8(packet_out, send.shape, send.dtype)
     received = torch.empty_like(send)
     if precision == "bf16":
         dist.all_to_all_single(received, send, group=group)
@@ -72,8 +84,10 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
         rot_dim=rope_freqs.shape[-3] * 2,
     )
     local_heads = heads // world
-    send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4).contiguous()
     precision = getattr(self, "h3_transport", "bf16")
+    send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4)
+    if precision not in ("int8_native", "int8_ipc", "int8_ipc_events"):
+        send = send.contiguous()
     received = exchange_tokens(send, group, precision)
     total = transformer_options["h3_sp_tokens"]
     gathered = received.reshape(world * tokens, 3, local_heads, dim)[:total]

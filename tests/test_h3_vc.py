@@ -75,3 +75,31 @@ def test_fused_v_quantization_matches_native_transpose(smooth):
     eager = vc_attention(q_input, k, v, smooth=smooth, permutation=permutation)
     native = vc_attention(q_input, k, v, smooth=smooth, permutation=permutation, native_preprocess=True)
     torch.testing.assert_close(native, eager, rtol=0.01, atol=0.003)
+
+
+@pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float16])
+@pytest.mark.parametrize("grouped", [False, True])
+def test_fused_qk_packing_and_correction(dtype, grouped):
+    from sageattn3.api import scale_and_quant_fp4, scale_and_quant_fp4_permute, triton_group_mean
+    from vc_preprocess import quantize_qk
+
+    torch.manual_seed(29)
+    q = (torch.randint(-32, 32, (1, 2, 257, 128), device="cuda").to(dtype) / 16).contiguous()
+    k = (torch.randint(-32, 32, (1, 2, 513, 128), device="cuda").to(dtype) / 16).contiguous()
+    permutation = torch.randperm(513, device="cuda").expand(1, 2, 513).contiguous() if grouped else None
+    ordered = k if permutation is None else k.gather(2, permutation.unsqueeze(-1).expand_as(k))
+    kp = F.pad(ordered - ordered.mean(-2, keepdim=True), (0, 0, 0, 127)).contiguous()
+    qp, qm = triton_group_mean(F.pad(q, (0, 0, 0, 127)).contiguous())
+    expected_q, expected_qs = scale_and_quant_fp4(qp)
+    expected_k, expected_ks = scale_and_quant_fp4_permute(kp)
+    expected_delta = (qm @ kp.transpose(-2, -1)).float()
+    q4, qs, k4, ks, delta = quantize_qk(q, k, permutation)
+    assert torch.equal(q4, expected_q)
+    assert torch.equal(qs.view(torch.uint8), expected_qs.view(torch.uint8))
+    assert torch.equal(k4, expected_k)
+    assert torch.equal(ks.view(torch.uint8), expected_ks.view(torch.uint8))
+    torch.testing.assert_close(delta, expected_delta, atol=0.002, rtol=0.01)
+    v = torch.randn_like(k) * 0.4
+    old = vc_attention(q, k, v, permutation=permutation, native_preprocess=True)
+    new = vc_attention(q, k, v, permutation=permutation, native_preprocess=True, fused_qk=True)
+    torch.testing.assert_close(new, old, atol=0.003, rtol=0.01)
