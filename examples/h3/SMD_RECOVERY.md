@@ -1,0 +1,104 @@
+# SMD8 serving isolation and native50-supervised recovery
+
+Active experiment, 2026-12-13. Transport isolation is complete; training and
+acceptance are pending. Keep the existing serving preset until the candidate
+has passed quality and latency
+comparisons. This does not claim to reproduce Nunchux's undisclosed H3 training.
+
+## Research boundary
+
+[SVDQuant](https://hanlab.mit.edu/projects/svdquant) is post-training
+quantization: smoothing and a high-precision low-rank branch make W4A4
+inference viable; Nunchaku fuses that branch with the quantized computation.
+The RTX 5090 already runs our native FP4 kernels. Hardware support is not
+the missing component.
+
+[FourTune](https://arxiv.org/html/2607.05711) is a separate training method:
+a frozen numerical stabilizer, trainable adapters, and quantized backward
+computation. The older H3 8-to-4 pilot changed the residual quantization to
+square blocks and used dense BF16 attention. It is not an adequate test of
+quality recovery for the selected eight-step FP4/VC serving path.
+
+## Matched transport control
+
+`run_smd_transport_phase.sh` holds the SMD checkpoint, exact AdaLN, native
+residual/QK arithmetic, all-eight-step VC, head chunks, SP7 placement, fused
+MLP, FP4 decoder, NVENC and audio pipeline fixed. Only QKV and return packet
+precision changes. Primary INT8 opening/closing controls bracket lossless
+primary and secondary seeds; the previous exact secondary INT8 control is
+also retained. `audit_smd_transport.py` checks all non-packet configuration,
+repeatable latents, raw media, encoded streams and previous INT8 outputs.
+
+Completed controls: 48 requests, 32 warm requests, exact within-arm latent,
+raw-media and encoded-stream repeats. Both fresh INT8 controls exactly match
+the previous SMD serving latents. All non-packet configuration fields match.
+
+| Arm | Warm complete MP4 | Denoising |
+| --- | ---: | ---: |
+| INT8 opening, primary seeds | 11.380 s | 9.731 s |
+| Lossless, primary seeds | 15.682 s | 14.027 s |
+| Lossless, secondary seeds | 15.669 s | 14.051 s |
+| INT8 closing, primary seeds | 11.210 s | 9.586 s |
+
+Crucially, lossless SP7 reproduces the previous lossless FP4 capacity control's
+video **and audio latents exactly for all four primary scenes**. For those
+cases, packet quantization accounts for the additional numerical change from
+capacity execution to serving. This does not prove every packet-induced
+change is perceptually worse or that lossless FP4 reaches native50 quality.
+The inspected lossless violin clip still has moving-hand blur; pose/timing also
+change, so a single aligned frame cannot establish a general quality ranking.
+
+## Recovery implementation
+
+- Six new prompts: four training scenes (piano, pottery, reading/speech,
+  drums), two validation scenes (chopping, waving/speech). The existing face,
+  guitar, violin and watch review prompts are excluded from training.
+- The native modular BF16 base performs 50 evaluations with seed 5100+index.
+  Capture every pre-step latent and the final state. Verify that unpacked
+  initial video/audio states equal the explicitly generated input noise.
+- Independently interpolate the native Euler trajectory on the **exact**
+  released SMD8 video/audio sigma grids. Supervise each eight-step interval's
+  average velocity. This is offline trajectory matching, not on-policy
+  teacher continuations, DMD, or full-rollout differentiation.
+- Keep packed FP4 residual weights, microscaling, channel scaling and
+  smoothing fixed. Fine-tune the existing rank-32 factors. FP32 optimizer
+  parameters round to the same BF16 packed factors used in inference. No
+  extra inference branch, increased rank or increased evaluation count.
+- Training forwards use native calibrated W4A4 GEMMs, native fused SwiGLU,
+  native QK/RoPE rounding, VC and actual packet pack/unpack. Capacity placement
+  emulates seven token shards and four-head chunks. Physical PCIe transfers
+  are replaced by local packet round trips; compare the full eight-step
+  zero-update rollout with SP7 before permitting training.
+- Backward is explicitly a surrogate: BF16 reconstructed residual weights,
+  FP32 factor gradients, dense BF16 attention gradients, and identity packet
+  STE. This is **not** FourTune W4A4G4. Recompute early-step grouping from the
+  corresponding step-zero forward, rather than reusing another prompt's cache.
+- Initial pilot: 32 updates, normalized video/audio velocity losses weighted
+  equally, AdamW 2e-4, gradient clipping. Validation at 0/16/32 uses only the
+  two separate validation scenes. Export both trained checkpoints, retaining
+  the unmodified source checkpoint and all optimizer/identity receipts.
+
+## Acceptance
+
+Ten native operator checks pass: four projection families, fused SwiGLU,
+INT8/lossless packets, native QK/RoPE and smoothed/unsmoothed VC. All tested
+forwards match the runtime exactly; factor updates match packed execution and
+the declared surrogate gradients are finite/nonzero. Thirteen CPU trajectory,
+schedule and identity checks pass. Full-rollout parity remains pending.
+
+Native-kernel forward/export and finite-gradient checks precede training.
+The full zero-update rollout must match SP7 within a recorded strict numeric
+tolerance; otherwise fix or explicitly isolate the mismatch before training.
+
+Validation loss alone cannot establish motion improvement. Render the original
+four review prompts at both seed sets; compare native50, native BF16 SMD8,
+unchanged FP4 SMD8 and the recovery candidate. Benchmark full-clip latency
+with the same SP7 preset and opening/closing controls. A regression or null
+result remains reportable; do not promote it.
+
+Both reference routes remain separate: dedicated native Ref2VA SMD8 and the
+FL2VA-derived VDN DMD8 Ref2VA-like route. A T2VA recovery export must continue
+rejecting reference payloads. Retaining those routes is not a claim that the
+T2VA FP4 weights or its approximately 11-second latency support references.
+
+Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat`.

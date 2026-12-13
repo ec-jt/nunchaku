@@ -64,7 +64,10 @@ def main():
     p.add_argument("--export-transformer", help="Save the fused SMD transformer for subsequent calibration")
     p.add_argument("--devices", type=int, default=4)
     p.add_argument("--output", required=True)
+    p.add_argument("--capture-eight-step-targets", action="store_true")
     a = p.parse_args()
+    if a.capture_eight_step_targets and (a.arm != "native50" or a.task != "t2va"):
+        p.error("Trajectory capture requires native50 T2VA")
     if a.task == "ref2va" and a.arm == "pdd8":
         p.error("The FL2VA PDD adapter is not a dedicated Ref2VA student")
     if a.fixed_seed is not None and (a.task != "ref2va" or a.seed_bases):
@@ -163,6 +166,12 @@ def main():
     def before_forward(module, args, kwargs):
         if state["calls"] == 0:
             state["first_inputs"] = {k: digest(v) for k, v in kwargs.items() if isinstance(v, torch.Tensor)}
+        if a.capture_eight_step_targets:
+            from recovery_targets import unpack_native
+
+            state["trajectory"].append(
+                unpack_native(kwargs["hidden_states"], kwargs["audio_hidden_states"], pipe.patch_size)
+            )
 
     def after_forward(module, args, result):
         state["calls"] += 1
@@ -193,7 +202,7 @@ def main():
             )
         for device in range(a.devices):
             torch.cuda.synchronize(device)
-        state.update(index=index, calls=0, progress=[], start=time.perf_counter())
+        state.update(index=index, calls=0, progress=[], trajectory=[], start=time.perf_counter())
         result = pipe(
             prompt_embeds=condition["context"].to("cuda:0", torch.bfloat16),
             text_token_tags=condition["tags"].flatten().cpu(),
@@ -246,6 +255,17 @@ def main():
             )
         name = f"sample-{index}-seed-{seed}" if len(seed_bases) > 1 else f"sample-{index}"
         torch.save(dict(video=video, audio=audio, **receipt), out / f"{name}.pt")
+        if a.capture_eight_step_targets:
+            from recovery_targets import make_targets
+
+            assert torch.equal(state["trajectory"][0][0], video_noise)
+            assert torch.equal(state["trajectory"][0][1], audio_noise)
+            receipt["timing_scope"] = "Instrumented trajectory capture; not a latency benchmark"
+            targets = make_targets(
+                state["trajectory"], (video, audio), pipe.scheduler.sigmas, pipe.audio_scheduler.sigmas, receipt
+            )
+            torch.save(targets, out / f"{name}-targets.pt")
+            state["trajectory"].clear()
         (out / f"{name}.json").write_text(json.dumps(receipt, indent=2) + "\n")
         print(json.dumps({"saved": index, "seconds": elapsed}), flush=True)
 
