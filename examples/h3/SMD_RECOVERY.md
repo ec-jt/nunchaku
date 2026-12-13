@@ -100,8 +100,10 @@ change, so a single aligned frame cannot establish a general quality ranking.
   normalized-coordinate update mapped back to the original factors; the native
   forward, fixed rank, and packed export remain unchanged. Record every group's
   scale and effective rate. Video/audio normalized velocity losses remain
-  equally weighted. Validation at 0/1/4/8/16/32 uses only the two validation
-  scenes; export each validated checkpoint.
+  equally weighted. The four clips provide 32 interval examples: all eight
+  steps per clip, visited once in shuffled order. Validation at 0/1/4/8/16/32
+  evaluates steps 0, 2, 4, 6 and 7 on each of the two validation scenes; export
+  each validated checkpoint. Final served review clips execute all eight steps.
 - Repack factors only when parameter versions change. Updated-weight native
   checks and the full eight-step parity/export gate pass after this optimization.
   Backward CUDA reductions are not forced to be bitwise deterministic;
@@ -142,5 +144,10 @@ Both reference routes remain separate: dedicated native Ref2VA SMD8 and the
 FL2VA-derived VDN DMD8 Ref2VA-like route. A T2VA recovery export must continue
 rejecting reference payloads. Retaining those routes is not a claim that the
 T2VA FP4 weights or its approximately 11-second latency support references.
+
+The acceptance phase also decodes all six native50 endpoints into a separate
+teacher-data gallery, with training/validation labels, prompts and seeds.
+Inspect these pseudolabels as well as the held-out outputs; teacher generation
+is not a guarantee that every hand, detail or spoken word is correct.
 
 Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat`.

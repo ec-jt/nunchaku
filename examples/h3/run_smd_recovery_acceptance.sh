@@ -7,6 +7,7 @@ training="${H3_RECOVERY_TRAINING:-$study/training-int8}"
 test -f "$study/recovery-benchmark-complete"
 test -f "$study/references-complete"
 cd "$root/nunchaku"
+bash examples/h3/run_smd_teacher_review.sh
 export PYTHONPATH=. CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 HF_HUB_OFFLINE=1
 python="$root/.venv/bin/python"
 "$python" examples/h3/audit_recovery_targets.py --root "$root" --output "$study/targets-audit.json"
@@ -25,6 +26,8 @@ done
 for count in 1 2; do
   clips+=("$study/smd8-ref2va/decoded-$count/video.mp4" "$study/vdn-ref2va-like/refs-$count.mp4")
 done
+for index in 0 1 2 3 4 5; do clips+=("$study/teacher-decodes/decoded-$index/video.mp4"); done
+for index in 2 5; do speech+=("$study/teacher-decodes/decoded-$index/video.mp4"); done
 "$python" examples/h3/audit_media_acceptance.py --videos "${clips[@]}" --output "$study/recovery-media.json"
 "$python" examples/h3/audit_media_acceptance.py --videos "${speech[@]}" --asr \
   --cache "$root/work/hf-cache/hub" --output "$study/recovery-speech.json" > "$study/recovery-speech.log" 2>&1 &

@@ -18,13 +18,14 @@ reference routes and the existing full-clip latency comparison.
   the exact forward/backward boundary; ten native operator checks pass.
 - [x] Capture native50-supervised eight-step targets on training scenes
   separate from the four review prompts; retain an independent validation
-  split and native BF16 SMD recovery controls. All six new native50 trajectories
+  split and the existing native BF16 SMD8 comparison clips. All six new native50 trajectories
   pass independent noise, endpoint, schedule, finiteness and data-split audits.
 - [ ] Train and export an eight-step recovery candidate with deployed
   quantization in its forward path, and document any surrogate gradient.
   Keep the existing quantized weights and packed execution auditable.
 - [ ] Benchmark the candidate against the unchanged SMD/PDD controls;
-  review motion, hands, faces, audio and both reference routes. Promote only
+  review motion, hands, faces, audio and both reference routes. Decode the six
+  saved native50 endpoints so the supervision itself can be inspected. Promote only
   if measured quality improves within the latency target.
 - [ ] Publish reproducible evidence, the updated review and a stacked draft PR.
 
@@ -38,7 +39,10 @@ validation 4–5, with all four existing review scenes excluded. The first
 training test uses offline native50 trajectory intervals, not on-policy teacher
 continuations. Full-model INT8 SP7 video/audio rollout parity and all 200
 zero-update exports are exact. Training is now running; quality recovery and
-final acceptance remain unchecked.
+final acceptance remain unchecked. Two absolute-learning-rate attempts are
+retained after overshoot; the active run uses initial-factor-RMS coordinates
+for gradients and updates. It is stable, but validation through update 16
+does not beat the unchanged checkpoint.
 
 ## Research follow-up: model/runtime co-design
 
@@ -47,9 +51,10 @@ supports post-training and hardware-specific precision choices as leads, not
 a disclosed H3 reproduction recipe. The active work above now executes the
 transport and quantized-training leads. Further research remains conditional:
 
-- [ ] If the identical-SP7 packet controls do not explain the remaining loss,
-  isolate other arithmetic boundaries. Capacity-versus-serving comparisons
-  alone cannot assign causality to packets.
+- [x] Isolate the extra serving arithmetic difference with identical-SP7
+  packet controls. Lossless transfers reproduce the earlier capacity output
+  exactly on all four primary scenes; further non-packet arithmetic work is
+  not indicated by this comparison. Perceptual student/quantization gaps remain.
 - [ ] If offline native50 trajectory recovery leaves rollout drift, evaluate
   native50 teacher continuations from student states. Retain native BF16 SMD
   as a separate control; do not equate the old three-prompt 8-to-4 PDD pilot

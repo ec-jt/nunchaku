@@ -1,5 +1,5 @@
 {
-  "status": "RMS-coordinate recovery training active; no validation improvement through update 8; benchmark and reference acceptance queued",
+  "status": "RMS-coordinate training active; no validation improvement through update 16; benchmark and reference acceptance queued",
   "workload": {
     "gpus": "8 x RTX 5090",
     "layout": "SP7 + auxiliary GPU",
@@ -203,7 +203,20 @@
       {
         "iteration": 8,
         "mean": 0.06503195371478795
+      },
+      {
+        "iteration": 16,
+        "mean": 0.06554172951728106
       }
+    ],
+    "training_interval_examples": 32,
+    "training_passes": 1,
+    "validation_steps": [
+      0,
+      2,
+      4,
+      6,
+      7
     ]
   },
   "review": {
