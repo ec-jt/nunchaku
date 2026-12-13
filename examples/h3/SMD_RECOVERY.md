@@ -89,14 +89,24 @@ change, so a single aligned frame cannot establish a general quality ranking.
   FP32 factor gradients, dense BF16 attention gradients, and identity packet
   STE. This is **not** FourTune W4A4G4. Recompute early-step grouping from the
   corresponding step-zero forward, rather than reusing another prompt's cache.
-- Initial 2e-4 pilot was interrupted after a sharp second-update loss jump;
-  its logs are retained. The restarted pilot uses 32 updates, normalized
-  video/audio velocity losses weighted equally, AdamW 1e-5 and gradient
-  clipping. Validation at 0/1/4/8/16/32 uses only the two separate validation
-  scenes. Export every validated checkpoint, retaining the unmodified source
-  checkpoint and all optimizer/identity receipts. Repack low-rank factors
-  only when parameter versions change; forward/update checks and the full
-  eight-step parity/export gate must pass again after this optimization.
+- Two absolute-rate pilots were interrupted and retained: 2e-4 produced a
+  sharp loss jump, and 1e-5 increased independent validation from 0.05814 to
+  0.37905 after one update. The scale diagnostic explains why raw-coordinate
+  AdamW was unsuitable: one MLP down factor has RMS 0.000416 while its up
+  factor has RMS 13.32. A 1e-5 update changed that down factor by 2.4%.
+- The corrected 32-update pilot uses **initial-factor-RMS coordinates**.
+  Multiply each factor gradient by its initial RMS, clip in those coordinates,
+  and use AdamW with effective parameter LR `2e-4 * initial_rms`. This is the
+  normalized-coordinate update mapped back to the original factors; the native
+  forward, fixed rank, and packed export remain unchanged. Record every group's
+  scale and effective rate. Video/audio normalized velocity losses remain
+  equally weighted. Validation at 0/1/4/8/16/32 uses only the two validation
+  scenes; export each validated checkpoint.
+- Repack factors only when parameter versions change. Updated-weight native
+  checks and the full eight-step parity/export gate pass after this optimization.
+  Backward CUDA reductions are not forced to be bitwise deterministic;
+  inference repeatability is audited separately for each exported checkpoint.
+
 
 ## Acceptance
 

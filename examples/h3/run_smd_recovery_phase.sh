@@ -25,6 +25,7 @@ receipt = json.load(open(sys.argv[1]))
 assert all(row["relative_l2"] < 1e-5 for row in receipt.values()), receipt
 PY
 "$root/.venv/bin/python" examples/h3/train_smd_recovery.py --root "$root" \
-  --mode train --packet-precision int8 --iterations 32 --lr "${H3_RECOVERY_LR:-0.00001}" --output "$training" \
+  --mode train --packet-precision int8 --iterations 32 --lr "${H3_RECOVERY_LR:-0.0002}" \
+  --lr-mode "${H3_RECOVERY_LR_MODE:-relative-rms}" --output "$training" \
   > "$training.log" 2>&1
 touch "$study/training-complete"

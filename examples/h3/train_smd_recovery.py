@@ -102,7 +102,8 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--packet-precision", choices=("int8", "bf16"), default="int8")
     p.add_argument("--iterations", type=int, default=32)
-    p.add_argument("--lr", type=float, default=1e-5)
+    p.add_argument("--lr", type=float, default=2e-4)
+    p.add_argument("--lr-mode", choices=("absolute", "relative-rms"), default="relative-rms")
     p.add_argument("--devices", type=int, default=8)
     p.add_argument("--mode", choices=("contract", "train"), default="train")
     a = p.parse_args()
@@ -189,8 +190,15 @@ def main():
     with torch.no_grad():
         for index, condition in enumerate(conditions):
             contexts[index] = model.preprocess_text_embeds(condition["context"].to(devices[0], torch.bfloat16))
-    params = [p for p in model.parameters() if p.requires_grad]
-    optimizer = torch.optim.AdamW(params, lr=a.lr, weight_decay=0)
+    named_params = [(name, value) for name, value in model.named_parameters() if value.requires_grad]
+    params = [value for _, value in named_params]
+    optimizer_groups, group_metadata = [], []
+    for name, value in named_params:
+        rms = float(value.detach().square().mean().sqrt())
+        rate = a.lr * max(rms, 1e-12) if a.lr_mode == "relative-rms" else a.lr
+        optimizer_groups.append(dict(params=[value], lr=rate))
+        group_metadata.append(dict(name=name, initial_rms=rms, effective_lr=rate))
+    optimizer = torch.optim.AdamW(optimizer_groups, weight_decay=0)
     metadata = dict(
         objective="Native50 offline trajectory interval velocity at the exact eight SMD video/audio sigmas",
         training_indices=[0, 1, 2, 3],
@@ -208,6 +216,11 @@ def main():
         nfe=8,
         parameter_count=sum(p.numel() for p in params),
         lr=a.lr,
+        lr_mode=a.lr_mode,
+        optimizer_groups=group_metadata,
+        optimizer_coordinates=(
+            "Initial-factor-RMS normalized gradients and updates" if a.lr_mode == "relative-rms" else "Raw factors"
+        ),
         iterations=a.iterations,
         source_sha256=source_hashes,
         gradient_clipping="Per-device parameter groups, norm 1; fail on nonfinite gradients",
@@ -266,6 +279,11 @@ def main():
         if not torch.isfinite(loss):
             raise RuntimeError("Nonfinite training loss")
         loss.backward()
+        if a.lr_mode == "relative-rms":
+            # theta = factor / initial_rms: accumulate Adam moments and clip
+            # gradients in theta coordinates; group LR maps its update back.
+            for value, group in zip(params, group_metadata):
+                value.grad.mul_(max(group["initial_rms"], 1e-12))
         norms = []
         for device in devices:
             group = [p for p in params if p.device == device]

@@ -1,5 +1,5 @@
 {
-  "status": "initial 2e-4 pilot interrupted after loss jump; smaller-update restart through parity gates",
+  "status": "RMS-coordinate recovery retry running through parity gates; two interrupted absolute-rate pilots retained",
   "workload": {
     "gpus": "8 x RTX 5090",
     "layout": "SP7 + auxiliary GPU",
@@ -48,7 +48,12 @@
       "zero_update_export_exact_layers": 200,
       "scales_and_rank_exact": true
     },
-    "cpu_skipped": 1
+    "cpu_skipped": 1,
+    "repeated_after_packing_cache": {
+      "native_checks_pass": 5,
+      "video_audio_exact": true,
+      "zero_export_exact_layers": 200
+    }
   },
   "media": {
     "new_clips": 8,
@@ -152,7 +157,7 @@
     "teachers_complete": 6,
     "all_target_audits_pass": true,
     "initial_lr": 0.0002,
-    "restart_lr": 1e-05,
+    "restart_lr": 0.0002,
     "validation_iterations": [
       0,
       1,
@@ -160,7 +165,26 @@
       8,
       16,
       32
-    ]
+    ],
+    "interrupted_pilot": {
+      "lr": 0.0002,
+      "completed_updates": 3,
+      "same_case": {
+        "index": 3,
+        "step": 5,
+        "before_loss": 0.023158317431807518,
+        "after_one_update_loss": 1.1858041286468506
+      },
+      "artifact": "training-int8-overshoot-pilot"
+    },
+    "baseline_validation_mean": 0.058137792907655236,
+    "restart_lr_mode": "relative-rms: gradient and update in initial-factor-RMS coordinates",
+    "absolute_lr1e5_pilot": {
+      "completed_updates": 2,
+      "baseline_validation_mean": 0.058137792907655236,
+      "validation_after_one_update": 0.37904673218727114,
+      "artifact": "training-int8-absolute-lr1e5"
+    }
   },
   "review": {
     "url": "http://127.0.0.1:8766/smd-recovery/",
