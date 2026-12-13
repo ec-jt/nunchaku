@@ -1,6 +1,6 @@
 # H3 on eight RTX 5090s — active plan
 
-## Active: finish evidence and complete the quality review packet
+## Completed: fusion, reference acceptance and quality review packet
 
 Authorized deeper fusion, attention, peer-transfer and reference acceptance on
 2026-12-12; full matched quality comparisons added 2026-12-13. Branch
@@ -54,9 +54,18 @@ own released checkpoints and schedules.
 - [x] Build the complete offline review: 15 groups and 31 clips, separate audio,
   matched frames, zoom controls and raw similarity metrics. User review follows
   completion of implementation and benchmarks, rather than interrupting them.
-- [ ] Publish final evidence/reproduction commands and a draft PR stacked on #10.
+- [x] Publish final evidence/reproduction commands and a draft PR stacked on #10.
+  [Draft PR #11](https://github.com/ec-jt/nunchaku/pull/11), implementation and
+  evidence commit `ea24580`. All 31 original review clips match their server
+  hashes; local links and HTTP serving pass. Browser automation was unavailable,
+  so interactive playback is left for the supplied user review.
 
 Detailed outcomes and caveats: [fusion acceptance](FUSION_ACCEPTANCE.md).
+
+Remaining work is explicitly separate: user perceptual/audio review of the
+completed packet; optimized FP4 serving for both reference checkpoints;
+isolated INT8 transport-quality controls; and eight-step versus undistilled
+T2VA quality controls. No Nunchux kernel/performance parity is established.
 
 ## Completed follow-up: stream decoder frames into NVENC and overlap audio
 

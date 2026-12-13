@@ -3,6 +3,8 @@
 Work on `codex/h3-fusion-acceptance`, based on `56bb551` / the streaming-AV
 branch. Server artifacts are under
 `/mnt/nvme0/h3-svdquant-20261211/artifacts/fusion-acceptance`.
+Published as [draft PR #11](https://github.com/ec-jt/nunchaku/pull/11), stacked
+on #10. Implementation and numerical evidence commit: `ea24580`.
 
 The final control–candidate–control run measures **9.203 s through MP4** for
 native SwiGLU plus direct return packing, versus **9.314 s** for both controls:
