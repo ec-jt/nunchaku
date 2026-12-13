@@ -21,6 +21,7 @@ def main():
     p.add_argument("--conditioning", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--indices", default="3")
+    p.add_argument("--seed-base", type=int, default=1000)
     p.add_argument("--repeats", type=int, default=2)
     p.add_argument("--warmup-steps", type=int, default=2)
     p.add_argument("--width", type=int, default=1344)
@@ -30,6 +31,7 @@ def main():
     p.add_argument("--keep-bf16-blocks", default="1,31,32,33,34,35,36,37")
     p.add_argument("--pdd-adapter")
     p.add_argument("--pdd-time-embedder")
+    p.add_argument("--smd-root", help="Explicit T2VA SMD adapter and released schedule")
     p.add_argument("--exact-adaln-path", help="Explicit eight-step T2VA AdaLN cache")
     p.add_argument("--arithmetic-mode", choices=("port", "residual", "qk", "both"), default="port")
     p.add_argument("--arithmetic-implementation", choices=("torch", "fused"), default="fused")
@@ -120,6 +122,7 @@ def main():
             bf16_projections_dir=args.bf16_projections_dir,
             bf16_projection_families=args.bf16_projection_families,
             projection_dtype=args.projection_dtype,
+            smd_root=args.smd_root,
         )
         shard_model(model, groups)
         model.to(device)
@@ -141,6 +144,7 @@ def main():
             bf16_projections_dir=args.bf16_projections_dir,
             bf16_projection_families=args.bf16_projection_families,
             projection_dtype=args.projection_dtype,
+            smd_root=args.smd_root,
         )
         if args.layout in ("sp2", "sp4", "sp7", "sp8"):
             from sequence_parallel import enable_sequence_parallel
@@ -183,7 +187,9 @@ def main():
     if args.warmup_steps:
         if rank == 0:
             print(json.dumps({"warmup_steps": args.warmup_steps, "schedule_steps": args.steps}), flush=True)
-        warmup = sample(model, conditions[indices[0]], seed=1000 + indices[0], limit_steps=args.warmup_steps, **common)
+        warmup = sample(
+            model, conditions[indices[0]], seed=args.seed_base + indices[0], limit_steps=args.warmup_steps, **common
+        )
         del warmup
     for handle in handles:
         handle.remove()
@@ -193,7 +199,7 @@ def main():
     for index in indices:
         for repeat in range(args.repeats):
             torch.cuda.reset_peak_memory_stats(device)
-            result = sample(model, conditions[index], seed=1000 + index, **common)
+            result = sample(model, conditions[index], seed=args.seed_base + index, **common)
             peak = torch.cuda.max_memory_allocated(device)
             elapsed = result["denoise_seconds"]
             if expected_world > 1:

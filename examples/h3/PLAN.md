@@ -1,5 +1,60 @@
 # H3 optimization plan
 
+## Active study: native 50-step versus BF16 PDD8 and SMD8
+
+Authorized 2026-12-13 on branch `codex/h3-student-quality`, from `5f39180`.
+Use the same prompts, seeds, explicit initial noise, text conditioning and
+decoder. Fifty steps is a quality reference; serving candidates remain eight
+evaluations. Preserve both dedicated Ref2VA and FL2VA-based Ref2VA-like routes.
+
+- [x] Pin both SMD8 releases and inspect source, tensor inventory and schedule.
+  T2VA revision `dfc34974c134b442d108c408383711033232157a`; dedicated Ref2VA
+  `43c63243aeac06216e1bfb2143c21b0e1679090f`. Both contain 624 LoRA tensors,
+  rank/alpha 128 and no replacement tensors. Their requested base revision
+  differs from our pinned base only in README; all weight/config blobs match.
+- [x] Independently exercise released native modular denoising stages. All
+  four primary PDD8 controls reproduce the previous native video/audio latents
+  exactly. Initial video/audio noise is identical across the three arms.
+- [x] Port the released SMD8 merge and schedule. All 208 main/token-refiner
+  projection weights match the actual native fused export exactly; both sigma
+  grids are exact. CPU PEFT rounds the delta to BF16 before the BF16 base add.
+  Twenty-two schedule, precision-boundary, calibration-identity and existing
+  PDD/projection guard tests pass. The FP4 skeleton also matches all 332 base
+  tensors exactly. SMD's QKV calibration objective uses the same native
+  normalization/rotary rounding as its control; the PDD objective is unchanged.
+- [x] Render and decode both BF16 students on four held-out review prompts at
+  seeds 1000+index and 2000+index (16 clips). All use the same FP16 video / FP32
+  audio decoder; all pass frame-count, geometry, timestamps and stereo checks.
+  Unprompted ASR and CPU SyncNet are diagnostics, not listening acceptance.
+- [x] Render all three BF16 arms on the four existing failure/review prompts
+  at matched seeds, then repeat with held-out seeds. Review motion, faces,
+  hands, fine detail and audio. Do not rank by pixel error to the teacher alone.
+  All 24 native clips are decoded; eight-case input audit passes. New secondary
+  native50 first-forward tensors match both students exactly. Visual inspection
+  covers all eight cases; audio has media/ASR/SyncNet diagnostics, not a claim of
+  listening acceptance. Secondary native50 speech diagnostics follow with serving.
+- [ ] Select the strongest eight-step student from measured quality; apply VC
+  and SVDQuant FP4 separately, with calibration for that student's weights.
+  SMD is the provisional calibration candidate after the primary native50 and
+  two-seed student review. Its violin bow-hand contours improve in inspected
+  frames and guitar/speech content stays closer to the teacher, but fast-finger
+  blur remains and framing differs. Second-seed native50 review is complete:
+  the base retains better guitar-hand detail; SMD is the stronger candidate
+  for the violin ghosting concern, not a universal replacement for 50 steps.
+  Its exact time-conditioning cache checks 816 projection groups. A separate
+  BF16/VC port comparison and fresh three-prompt calibration are queued under
+  the exclusive GPU phase lock. Bracketed full-MP4 serving runs, both-seed SMD
+  repeatability, fixed-latent decoder isolation, dedicated SMD Ref2VA8 and
+  VDN Ref2VA-like DMD8 acceptance follow in queued exclusive phases.
+  [Study method and reproduction](STUDENT_QUALITY.md). No serving default has changed.
+- [ ] Benchmark complete-clip latency against the current VC8/FP4 path on idle
+  GPUs, including repeats and media integrity. Separate capacity-control
+  timings from the optimized serving measurements.
+- [ ] Run both reference routes end to end with unchanged source identities;
+  evaluate dedicated SMD8 Ref2VA separately if it is a candidate replacement.
+- [ ] Publish matched review clips, measured results and limitations, update
+  the plan and draft PR, and promote only a validated candidate.
+
 ## Current priority: resolve native BF16 PDD8 motion artifacts
 
 User review, 2026-12-13: the native 50-step base has acceptable motion, while
@@ -15,12 +70,13 @@ question; quantization calibration is no longer the first repair priority.
   VC evaluates preservation of PDD8 BF16, not 50-step motion recovery. Private
   H3 post-training is unspecified. FourTune supports quantized-training
   feasibility; Pi-squared Flow supplies a trajectory-drift hypothesis.
-- [ ] Audit the native PDD8 invocation against its pinned release example:
+- [x] Audit the native PDD8 invocation against its pinned release example:
   adapter/base identity, application and scaling, time conditioning, video/audio
   sigma grids and noise-interval weighting of prediction heads. Existing helper-hash,
   eight-call and grid-equality checks do not replace a complete recipe audit.
-  A static comparison on 2026-12-13 confirms the helper, eight evaluations on
-  nine grid points and separate 12/3 shifts; independent runtime reproduction remains.
+  The independent native modular pipeline reproduces all four prior primary
+  PDD8 video/audio latents exactly on 2026-12-13. Both implementations use the
+  pinned helper, eight evaluations on nine grid points and separate 12/3 shifts.
 - [ ] Distinguish a PDD integration/sampling error from a limitation of the
   released eight-step distilled model. Use the reviewed 50-step base as the
   motion-quality reference, without changing the eight-step serving target.
@@ -28,7 +84,8 @@ question; quantization calibration is no longer the first repair priority.
   T2VA on the same failing and held-out motion scenes before new training.
   Follow its sampler and replacement-tensor contract. Dedicated SMD Ref2VA
   is a separate candidate; its release does not validate FL2VA Ref2VA-like.
-  Both existing reference routes remain intact. No SMD run has been performed.
+  Both existing reference routes remain intact. Matched SMD8 native renders
+  are now running; no optimized SMD preset has been promoted.
 - [ ] Establish an acceptable native BF16 eight-step baseline, then reintroduce
   VC and FP4 separately to measure their incremental motion-quality effects.
 

@@ -22,10 +22,16 @@ def main():
     base = manifests[0]
     if len(base["layers"]) != 200 or base["stage"] != "dit":
         raise ValueError("Expected all 200 denoiser projections")
+    expected_format = base.get("format")
+    if expected_format not in ("h3_native_up_refit_v1", "h3_smd_svdquant_v1"):
+        raise ValueError("Unknown student refit format")
+    student_key = "student_adapter_sha256" if expected_format == "h3_smd_svdquant_v1" else "pdd_adapter_sha256"
+    if not base.get(student_key) or (expected_format == "h3_smd_svdquant_v1" and base.get("student_nfe") != 8):
+        raise ValueError("Missing or unsupported student identity")
     for m in manifests:
-        if m.get("format") != "h3_native_up_refit_v1" or set(m["layers"]) != set(base["layers"]):
+        if m.get("format") != expected_format or set(m["layers"]) != set(base["layers"]):
             raise ValueError("Incompatible refit manifests")
-        for key in ("source_sha256", "pdd_adapter_sha256", "refit_source_sha256"):
+        for key in ("source_sha256", student_key, "refit_source_sha256"):
             if m[key] != base[key]:
                 raise ValueError("Candidate checkpoint identities differ")
     choices = {}

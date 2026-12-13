@@ -129,7 +129,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--source", required=True)
     p.add_argument("--checkpoint", required=True)
-    p.add_argument("--pdd-adapter", required=True)
+    p.add_argument("--pdd-adapter")
+    p.add_argument("--smd-root")
+    p.add_argument("--smd-fused-transformer")
     p.add_argument("--calibration", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--worker", type=int, default=0)
@@ -140,14 +142,19 @@ def main():
     )
     p.add_argument("--assemble", action="store_true")
     args = p.parse_args()
+    if args.smd_root:
+        if args.pdd_adapter or not args.smd_fused_transformer:
+            p.error("SMD refitting requires its native fused export and excludes PDD")
+    elif not args.pdd_adapter or args.smd_fused_transformer:
+        p.error("Declare either the PDD teacher or the complete SMD teacher")
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32 = False
     os.environ["H3_STABLE_LOWRANK"] = "1"
     source, output, captures = Path(args.source), Path(args.output), Path(args.calibration)
     manifest = json.loads((source / "manifest.json").read_text())
-    if manifest["pdd_adapter_sha256"] != sha256(args.pdd_adapter) or manifest["source_sha256"] != sha256(
-        args.checkpoint
-    ):
+    student_hash = sha256(Path(args.smd_root) / "smd_lora.safetensors") if args.smd_root else sha256(args.pdd_adapter)
+    key = "student_adapter_sha256" if args.smd_root else "pdd_adapter_sha256"
+    if manifest.get(key) != student_hash or manifest["source_sha256"] != sha256(args.checkpoint):
         raise ValueError("Teacher and calibrated source checkpoint identity differ")
     names = sorted(manifest["layers"])
     if args.layers:
@@ -162,14 +169,23 @@ def main():
         manifest["layers"] = {n: json.loads((output / (n + ".json")).read_text()) for n in names}
         if any(e["refit"].get("channel_gain", False) != args.channel_gain for e in manifest["layers"].values()):
             raise ValueError("Assembly would mix refit recipes")
-        manifest.update(format="h3_native_up_refit_v1", refit_source_sha256=sha256(source / "manifest.json"))
+        manifest.update(
+            format="h3_smd_svdquant_v1" if args.smd_root else "h3_native_up_refit_v1",
+            refit_source_sha256=sha256(source / "manifest.json"),
+        )
         (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
         return
     if not 0 <= args.worker < args.workers:
         raise ValueError("Invalid worker assignment")
-    adapter = load_file(args.pdd_adapter)
-    with safe_open(args.pdd_adapter, framework="pt") as f:
-        scale = float(f.metadata()["lora_alpha"]) / int(f.metadata()["lora_rank"])
+    adapter = native_smd = None
+    if args.smd_root:
+        from smd import NativeSMDWeights
+
+        native_smd = NativeSMDWeights(args.smd_fused_transformer)
+    else:
+        adapter = load_file(args.pdd_adapter)
+        with safe_open(args.pdd_adapter, framework="pt") as f:
+            scale = float(f.metadata()["lora_alpha"]) / int(f.metadata()["lora_rank"])
     with safe_open(args.checkpoint, framework="pt") as checkpoint:
         for name in names[args.worker :: args.workers]:
             started = time.perf_counter()
@@ -188,11 +204,17 @@ def main():
                 continue
             print(json.dumps(dict(refitting=name)), flush=True)
             layer = read_layer(source, name, source_entry).cuda()
-            weight = checkpoint.get_tensor(name + ".weight").cuda()
-            _, block, suffix = name.split(".", 2)
-            down, up = pdd_factors(adapter, int(block), suffix, scale)
-            weight = (weight.float() + up.cuda().float() @ down.cuda().float()).to(weight.dtype)
-            bias = checkpoint.get_tensor(name + ".bias").cuda() if name + ".bias" in checkpoint.keys() else None
+            weight = (native_smd.projection(name) if native_smd else checkpoint.get_tensor(name + ".weight")).cuda()
+            down = up = None
+            if adapter is not None:
+                _, block, suffix = name.split(".", 2)
+                down, up = pdd_factors(adapter, int(block), suffix, scale)
+                weight = (weight.float() + up.cuda().float() @ down.cuda().float()).to(weight.dtype)
+            bias = None
+            if name + ".bias" in checkpoint.keys():
+                bias = (
+                    native_smd.projection(name, "bias") if native_smd else checkpoint.get_tensor(name + ".bias")
+                ).cuda()
             capture = torch.load(capture_path, weights_only=True)
             result = refit(layer, weight, bias, capture, channel_gain=args.channel_gain)
             filename = name + ".safetensors"

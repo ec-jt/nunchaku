@@ -34,13 +34,18 @@ def main():
     parser.add_argument("--fixtures", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--route", choices=["dedicated", "vdn"], required=True)
+    parser.add_argument("--devices", type=int, default=7)
+    parser.add_argument("--aux-device", type=int, default=7)
     parser.add_argument("--wait-for-pid", type=int, help="Assemble VDN on CPU, then wait for this preceding GPU job")
     parser.add_argument("--vdn-fp32-statistics", action="store_true", help="Disable TF32 for VDN's SPD Gram matrices")
     args = parser.parse_args()
     root, output = Path(args.root), Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(8)
-    devices = [torch.device(f"cuda:{i}") for i in range(7)]
+    if not 1 <= args.devices <= torch.cuda.device_count() or not 0 <= args.aux_device < torch.cuda.device_count():
+        parser.error("Requested reference devices are unavailable")
+    devices = [torch.device(f"cuda:{i}") for i in range(args.devices)]
+    auxiliary = f"cuda:{args.aux_device}"
     started = time.perf_counter()
     if args.route == "dedicated":
         sys.path.insert(0, str(root / "ComfyUI"))
@@ -82,11 +87,11 @@ def main():
         )
         vae = comfy.sd.VAE(
             sd=comfy.utils.load_torch_file("/mnt/nvme2/comfyui/models/vae/minimax_h3_video_vae_fp16.safetensors"),
-            device=torch.device("cuda:7"),
+            device=torch.device(auxiliary),
         )
         audio_vae = comfy.sd.VAE(
             sd=comfy.utils.load_torch_file("/mnt/nvme2/comfyui/models/vae/minimax_h3_audio_vae_fp32.safetensors"),
-            device=torch.device("cuda:7"),
+            device=torch.device(auxiliary),
         )
     else:
         sys.path.insert(0, str(root / "work/vdn-full-acceptance"))
@@ -127,7 +132,9 @@ def main():
         device_map.update({name: "cuda:0" for name, _ in transformer.named_parameters(recurse=False)})
         device_map.update({name: "cuda:0" for name, _ in transformer.named_buffers(recurse=False)})
         for i in range(len(transformer.transformer_blocks)):
-            device_map[f"transformer_blocks.{i}"] = f"cuda:{min(i * 7 // len(transformer.transformer_blocks), 6)}"
+            device_map[f"transformer_blocks.{i}"] = (
+                f"cuda:{min(i * args.devices // len(transformer.transformer_blocks), args.devices-1)}"
+            )
         dispatch_model(transformer, device_map=device_map, force_hooks=True)
         # Upstream custom kernels may inspect the current device independently
         # of their tensor arguments; Accelerate moves tensors but not this state.
@@ -155,7 +162,7 @@ def main():
         frames=124,
         width=1344,
         height=768,
-        layout="single process, seven devices with consecutive layers; eighth for decode",
+        layout=f"single process, {args.devices} devices with consecutive layers; decode on {auxiliary}",
         numerical_parity_between_routes_claimed=False,
     )
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str) + "\n")
@@ -193,7 +200,7 @@ def main():
             dict(video=video.cpu(), audio=audio.cpu(), frames=124, prompt=data["prompt"]), output / f"refs-{count}.pt"
         )
         started_decode = time.perf_counter()
-        with torch.cuda.device(7):
+        with torch.cuda.device(args.aux_device):
             if args.route == "dedicated":
                 from profile_components import export_mp4
 
@@ -209,12 +216,12 @@ def main():
                 export_mp4(pixels, waveform, rate, output / f"refs-{count}.mp4")
             else:
                 decode_and_save(
-                    video.to("cuda:7"),
-                    audio.to("cuda:7"),
+                    video.to(auxiliary),
+                    audio.to(auxiliary),
                     model.vae,
                     model.audio_vae,
                     str(output / f"refs-{count}.mp4"),
-                    "cuda:7",
+                    auxiliary,
                 )
         record = dict(
             reference_count=count,

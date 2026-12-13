@@ -21,6 +21,14 @@ def main():
     media.mkdir()
     unique = {}
     for group in spec["groups"]:
+        for reference in group.get("references", []):
+            source = Path(reference["source"])
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()
+            if reference.get("sha256", digest) != digest:
+                raise ValueError(f"Reference image identity changed: {source}")
+            name = f"media/reference-{digest[:16]}{source.suffix.lower()}"
+            shutil.copyfile(source, a.output / name)
+            reference.update(file=name, sha256=digest)
         for clip in group["clips"]:
             source = Path(clip["source"])
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -51,9 +59,21 @@ def main():
             '<div class="viewport"><video controls playsinline preload="none"></video></div><a class="original">Open full clip</a></article>'
             for side in ("Left", "Right")
         )
+        references = "".join(
+            f'<figure><img src="{esc(ref["file"])}" alt="{esc(ref["label"])}" style="max-height:220px;max-width:320px">'
+            f'<figcaption>{esc(ref["label"])}</figcaption></figure>'
+            for ref in group.get("references", [])
+        )
+        prompt = (
+            f'<details><summary>Exact prompt</summary><p>{esc(group["prompt"])}</p></details>'
+            if group.get("prompt")
+            else ""
+        )
         sections.append(
             f'<section id="g{number}" data-group="{number}"><h2>{esc(group["title"])}</h2><p>{esc(group["note"])}</p>'
-            '<div class="bar"><button class="play">Play together</button><button class="pause">Pause</button>'
+            + prompt
+            + f'<div class="bar">{references}</div>'
+            + '<div class="bar"><button class="play">Play together</button><button class="pause">Pause</button>'
             '<label>Speed <select class="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>'
             '<label>Sound <select class="sound"><option value="0">Left</option><option value="1">Right</option><option value="-1">Muted</option></select></label>'
             '<label>Zoom <select class="zoom"><option value="1">Full frame</option><option value="2">2×</option><option value="3">3×</option></select></label>'
@@ -67,6 +87,7 @@ def main():
 body{background:#101724;color:#edf2fc;font:16px/1.5 system-ui;margin:0}main{max-width:1700px;margin:auto;padding:28px}h1{font-size:34px}h2{font-size:24px}p{max-width:1250px;color:#bbc9dd}a{color:#9ec7ff}nav,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}nav a{font-size:13px;background:#25324a;padding:6px;border-radius:4px}section{border-top:1px solid #35475f;padding:24px 0}.clips{display:grid;grid-template-columns:1fr 1fr;gap:16px}.viewport{aspect-ratio:1.75;overflow:hidden;background:#000}video{width:100%;height:100%;object-fit:contain}button,select{font:inherit;background:#263954;color:white;border:1px solid #76859a;border-radius:4px;padding:6px}label,.note,.status{font-size:13px}.note{min-height:3em}select.pick{max-width:85%}table{border-collapse:collapse}td,th{text-align:left;padding:8px 16px;border-bottom:1px solid #35475f}.status{color:#ffcb9f}@media(max-width:700px){.clips{grid-template-columns:1fr}main{padding:12px}}
 </style><main><h1>H3 motion ghosting review</h1>"""
     page += "".join(f"<p>{esc(note)}</p>" for note in spec["summary"])
+    page = page.replace("H3 motion ghosting review", esc(spec.get("title", "H3 motion ghosting review")))
     if spec.get("timings"):
         page += "<table><thead><tr><th>Configuration</th><th>Warm complete MP4</th></tr></thead><tbody>"
         page += "".join(

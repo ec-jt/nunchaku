@@ -127,26 +127,42 @@ def tensor_cache(data, api, channels_dim=-1):
 class AttentionOutput(nn.Module):
     """Evaluate QKV quantization through RMS/RoPE, attention and output projection."""
 
-    def __init__(self, linear, out, heads, head_dim, eps, q_weight, k_weight, interleaved=False):
+    def __init__(self, linear, out, heads, head_dim, eps, q_weight, k_weight, interleaved=False, native_qk=False):
         super().__init__()
         self.linear, self.out = linear, out
         self.heads, self.head_dim, self.eps = heads, head_dim, eps
         self.interleaved = interleaved
+        self.native_qk = native_qk
         self.register_buffer("q_weight", q_weight)
         self.register_buffer("k_weight", k_weight)
 
     def forward(self, x, rope):
-        import comfy.quant_ops
-
         b, s, _ = x.shape
         z = self.linear(x)
         if self.interleaved:
             q, k, v = z.view(b, s, self.heads, 3, self.head_dim).unbind(3)
         else:
             q, k, v = z.view(b, s, 3, self.heads, self.head_dim).unbind(2)
-        q, k = comfy.quant_ops.ck.rms_rope_split_half(
-            q, k, rope, self.q_weight, self.k_weight, epsilon=self.eps, rot_dim=rope.shape[-3] * 2
-        )
+        if self.native_qk:
+            # Match the native SMD serving control's BF16 normalization and
+            # separate multiply/add rotary boundaries during QKV selection.
+            half = rope.shape[-3]
+            cos, sin = rope[..., 0, 0].to(q.dtype), rope[..., 1, 0].to(q.dtype)
+
+            def prepare(value, weight):
+                value = F.rms_norm(value, (self.head_dim,), weight, self.eps)
+                first, second = value[..., :half], value[..., half : 2 * half]
+                return torch.cat(
+                    (first * cos + (-second) * sin, second * cos + first * sin, value[..., 2 * half :]), -1
+                )
+
+            q, k = prepare(q, self.q_weight), prepare(k, self.k_weight)
+        else:
+            import comfy.quant_ops
+
+            q, k = comfy.quant_ops.ck.rms_rope_split_half(
+                q, k, rope, self.q_weight, self.k_weight, epsilon=self.eps, rot_dim=rope.shape[-3] * 2
+            )
         result = F.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2))
         return self.out(result.transpose(1, 2).reshape(b, s, -1))
 

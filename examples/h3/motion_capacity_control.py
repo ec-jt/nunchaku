@@ -16,15 +16,20 @@ def chunked_attention(self, x, rope_freqs=None, transformer_options=None):
 
     tokens = x.shape[0]
     qkv = self.qkv_proj(x).reshape(tokens, 3, self.heads, self.head_dim)
-    ck.rms_rope_split_half_(
-        qkv[:, 0][None],
-        qkv[:, 1][None],
-        rope_freqs,
-        self.q_norm.weight,
-        self.k_norm.weight,
-        epsilon=self.q_norm.eps,
-        rot_dim=96,
-    )
+    if getattr(self, "h3_arithmetic_config", {}).get("qk"):
+        from native_arithmetic import prepare_qk
+
+        prepare_qk(self, qkv, rope_freqs)
+    else:
+        ck.rms_rope_split_half_(
+            qkv[:, 0][None],
+            qkv[:, 1][None],
+            rope_freqs,
+            self.q_norm.weight,
+            self.k_norm.weight,
+            epsilon=self.q_norm.eps,
+            rot_dim=96,
+        )
     pieces = []
     if not hasattr(self, "motion_head_modules"):
         self.motion_head_modules = {}
@@ -32,6 +37,7 @@ def chunked_attention(self, x, rope_freqs=None, transformer_options=None):
         stop = min(start + 4, self.heads)
         if start not in self.motion_head_modules:
             self.motion_head_modules[start] = types.SimpleNamespace(h3_attention_config=self.h3_attention_config)
+        self.motion_head_modules[start].h3_attention_config = self.h3_attention_config
         part = attention_kernel(
             self.motion_head_modules[start],
             qkv[:, 0, start:stop],

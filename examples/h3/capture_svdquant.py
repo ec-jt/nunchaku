@@ -95,8 +95,11 @@ def main():
     p.add_argument("--comfy", required=True)
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--conditioning", required=True)
-    p.add_argument("--pdd-adapter", required=True)
-    p.add_argument("--pdd-time-embedder", required=True)
+    p.add_argument("--pdd-adapter")
+    p.add_argument("--pdd-time-embedder")
+    p.add_argument("--smd-root")
+    p.add_argument("--exact-adaln-path")
+    p.add_argument("--devices", default="0,1")
     p.add_argument("--video-vae", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--rows", type=int, default=256)
@@ -114,10 +117,25 @@ def main():
         raise ValueError("Held-out prompts must not enter calibration")
     collector = Capture(output / args.stage, args.rows)
     if args.stage == "dit":
-        devices = [torch.device("cuda:0"), torch.device("cuda:1")]
+        devices = [torch.device("cuda:" + i) for i in args.devices.split(",")]
         model = load_model(
-            args.checkpoint, devices, pdd_adapter=args.pdd_adapter, pdd_time_embedder=args.pdd_time_embedder
+            args.checkpoint,
+            devices,
+            pdd_adapter=args.pdd_adapter,
+            pdd_time_embedder=args.pdd_time_embedder,
+            smd_root=args.smd_root,
+            exact_adaln_path=args.exact_adaln_path,
+            arithmetic_mode="both" if args.smd_root else "port",
         )
+        if args.smd_root:
+            import types
+
+            from attention import enable_fast_attention
+            from motion_capacity_control import chunked_attention
+
+            enable_fast_attention(model, "bf16")
+            for block in model.blocks:
+                block.attn.forward = types.MethodType(chunked_attention, block.attn)
         handles = []
         for i, block in enumerate(model.blocks):
 
@@ -171,7 +189,7 @@ def main():
         width=1344,
         height=768,
         frames=124,
-        model="BF16 with merged PDD adapter",
+        model="BF16 with merged SMD adapter" if args.smd_root else "BF16 with merged PDD adapter",
         layers=len(collector.data),
         calls={k: len(v["inputs"]) for k, v in collector.data.items()},
     )
