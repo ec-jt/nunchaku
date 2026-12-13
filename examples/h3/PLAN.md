@@ -65,8 +65,11 @@ evaluations. Preserve both dedicated Ref2VA and FL2VA-based Ref2VA-like routes.
   eight evaluations. The dedicated one-image repeat is exact in video/audio
   latents and encoded MP4. These remain separate capacity paths, not the
   11-second FP4 T2VA preset.
-- [ ] Publish matched review clips, measured results and limitations, update
-  the plan and draft PR, and promote only a validated candidate.
+- [x] Publish matched review clips, measured results and limitations in
+  [draft PR #17](https://github.com/ec-jt/nunchaku/pull/17), stacked on #16.
+  The [56-clip review](http://127.0.0.1:8766/student-quality/) is local and all
+  116 HTTP assets were verified. The plan and results are saved; SMD remains
+  opt-in because no dependable fast-path ghosting repair is established.
 
 ## Native BF16 PDD8 motion investigation: comparison complete, repair open
 

@@ -224,6 +224,9 @@ architecture.
 
 ## Evidence and disposition
 
+Implementation and measured results are in
+[draft PR #17](https://github.com/ec-jt/nunchaku/pull/17), stacked on #16.
+
 The [56-clip local review](http://127.0.0.1:8766/student-quality/) contains ten
 groups with synchronized players, frame stepping, zoom and reference images.
 Its local files, all media hashes, all 116 HTTP assets and JavaScript syntax
