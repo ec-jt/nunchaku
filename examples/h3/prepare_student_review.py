@@ -111,6 +111,7 @@ def main():
             )
         )
     timings = read(study / "serving-audit.json")
+    timings.update(read(study / "serving-seed2-audit.json"))
     spec = dict(
         title="H3 student quality review",
         summary=[
@@ -118,6 +119,7 @@ def main():
             "BF16 describes the denoiser. The three native arms share cached NVFP4 text conditioning and the same FP16 video / FP32 audio decoders, to isolate student-model and sampling differences.",
             "Primary scenes also isolate the SMD port, VC attention, fresh rank-32 SVDQuant FP4, serving transfers/fusion, and FP4 decoding. Use the selectors, synchronized playback, frame stepping and zoom.",
             "The current PDD8 control reproduces its earlier native output exactly. Neither these examples nor latent/pixel distances establish universal native 50-step quality parity. Reference routes retain separate model identities.",
+            "Native SMD improves the inspected violin bow-hand contours, but fast-path SMD still has moving-hand blur and fine-detail errors. It remains an opt-in comparison; no serving default is promoted. Audio has automatic diagnostics, not listening approval.",
             "Latency below includes text encoding, denoising, video/audio decode and MP4 completion on eight RTX 5090s. Startup and evidence serialization are excluded; first full request per prompt is discarded.",
         ],
         timings=[dict(label=name, seconds=result["warm_median_mp4"]) for name, result in timings.items()],

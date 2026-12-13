@@ -1,0 +1,1768 @@
+{
+  "study": "Native50, BF16 PDD8 and BF16 SMD8; SMD VC/FP4 acceptance",
+  "date": "2026-12-13",
+  "host": "10.101.8.137",
+  "workload": {
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "fps": 24,
+    "audio": "stereo",
+    "prompts": 4,
+    "seeds_per_prompt": 2,
+    "serving_steps": 8
+  },
+  "decision": "SMD is an opt-in candidate. Native violin contours improve, but fast-path motion blur and fine-detail loss remain. No default promotion or universal native50 parity.",
+  "validation": {
+    "cpu_tests_passed": 22,
+    "exact_projection_tensors": 208,
+    "exact_skeleton_tensors": 332,
+    "sigma_grids_exact": true,
+    "source": {
+      "source_files_verified": 29,
+      "all_four_phase_markers_present": true,
+      "receipt_sha256": "95e4b4d4fc2082d03969d53a8e7c9209bc30ed0d914fd0dd139396d9c8aadd21"
+    },
+    "review": {
+      "url": "http://127.0.0.1:8766/student-quality/",
+      "checked_assets": 116,
+      "http_status": 200,
+      "index_sha256": "8a7c50c4483bc71d626a0d5c48991cbc293715aa4eac295cc2ffc6b197ef852f",
+      "browser_interaction_tested": false,
+      "browser_limitation": "CUA browser connection unavailable; HTTP, asset hashes and JavaScript syntax checked."
+    }
+  },
+  "final_source_receipt": {
+    "implementation_commit": "0c271cccdeaded9debe1fb9ae0b426934ce851e4",
+    "base_commit": "5f39180ce75a271cd7494c880dc6b5745f820567",
+    "scope": "Final source hashes for this study. Timed inference code unchanged after measurement; later changes add fresh-conditioning replay and review summaries.",
+    "files": {
+      "examples/h3/audit_smd_port.py": "cc5db4bb745c61c4af215f1b832dd74ef1ea9a8e99c9d5fd91cb9b5bf45a9970",
+      "examples/h3/audit_student_conditioning.py": "1d13991b5e13653a7c19e0371d911e60f4a3c273a79ec30580a499d6e3f6f376",
+      "examples/h3/audit_student_controls.py": "570c661444b1243ab15153a1112c91ed60a2ce7ed667aec8ce5042dfbead3fb1",
+      "examples/h3/audit_student_precision.py": "109dfc2e1d0e30f3fc963caecc207baaebe84ec6eab473ac3fed439c2fcde5c9",
+      "examples/h3/audit_student_serving.py": "1991ebb4eb0e40d2e6433d76e6577682b51996f53d94634a3dc93ec0fe887d19",
+      "examples/h3/benchmark_layout.py": "cb3b9f9525d136ccda23a2ce5ada5f46a09edb2b0d695f19b9c5dd529522eaa7",
+      "examples/h3/benchmark_reference_routes.py": "4af1935d9b0abd28ed2225ae862bd0b860bb3a4aa4c88c05706980bb89223319",
+      "examples/h3/build_motion_review.py": "1ee28e2af9383b2710b39293d2f0af477dce83b2c907d328a6830d34e96f95cc",
+      "examples/h3/calibrate_svdquant.py": "d328d62b8629cc9cd94e76f6ebb87fa27cb39cd60afb4f9531f23a86347c3394",
+      "examples/h3/calibrated_runtime.py": "cc1901ecdbe455c8894dfdfd9eee2210b55b39d4060150512f0b9a15a205e20e",
+      "examples/h3/capture_svdquant.py": "3785e12873fd3a17ce8e83ad1ca71ff8462f35c936b256792dc8cf1c31c3281d",
+      "examples/h3/exact_adaln.py": "4cca98ee123736a7e371f1d5a874cabf1688e4462930170ceb89470e41355b83",
+      "examples/h3/motion_capacity_control.py": "ffb3c9cc9e7c5962cf435d8ae49f75850cb03d1970dda10fa2fcf85d279704d7",
+      "examples/h3/native_arithmetic.py": "b7c5c73f9f65a26d3405377f2762ae584fe5a0acaa87487b942cee2920240d02",
+      "examples/h3/prepare_exact_adaln.py": "1b4d4d3c6e71aed9216eea1af8f14b110ecab8ec21e6b08d2b57073580fd9511",
+      "examples/h3/prepare_student_review.py": "4682c3bfbbf4275717c9cfea6a26d17921db1ce1b1158f29d3f3e0cd123ad92d",
+      "examples/h3/refit_svdquant.py": "63682d41f043625294c5511d9e27b43220db21adbc1cf4c944ee6d1b1ecbefdd",
+      "examples/h3/run_runtime_comparison.sh": "c5ac283425457e5ad6066961ff46fddff9f1b00bd73f39b6338e5f7733a501ac",
+      "examples/h3/run_smd_calibration_phase.sh": "c48e72e9e9bce56a4a4eff3832b0933bcae45deb930a12a96e5219c96af49916",
+      "examples/h3/run_student_acceptance_phase.sh": "e3233c6c13deb5938852a6ad29a852fda1a477faf161a5fd9a546090c354972b",
+      "examples/h3/run_student_audits.sh": "e204aba6f696af885ce7a80eeb14d0f6ef0fc721d4251159f341f3d5ab66a2b3",
+      "examples/h3/run_student_serving_phase.sh": "fdbaf98d57cb1b453d94f1c43761ed544ea622bc5ba32f5937ae3bd5989575cb",
+      "examples/h3/runtime.py": "cf8ee2370474bb1b7e60ab4d828d498c58797a9c0e1e601f5a9c2ec6008a96b0",
+      "examples/h3/select_svdquant_refit.py": "c55b3516bd4bf396606740f57a3e9191f38ce90ee700977ea04cdf1a8867afde",
+      "examples/h3/smd.py": "c749fcf854f162f89105b588cfb87cba5015aa35e521909c3c10481674c8b61a",
+      "examples/h3/student_port_controls.py": "965fa51e5ebc3b475c75cf3928c1cf1598d48b70c842d7d8e349d1f1a0ab0634",
+      "examples/h3/student_quality_control.py": "b1fb6900a866488178f9c1b0278e78f97393d94b62a90b34c140288eb1336986",
+      "nunchaku/quantization/svdq_calibration.py": "2d903ac7126803b48979e1ab0f76833d22dbcab82a9c2d4d2a998a69bd892ef6",
+      "tests/test_h3_smd.py": "9d98cb1857c43f41a6bb2a9b9d65ec3a168564b0eed48491861e10c864507cb8"
+    }
+  },
+  "native_capacity_timing_scope": "Four GPUs holding consecutive layers, cached text, instrumented denoising only. Excludes decode/export; not optimized serving latency.",
+  "native_capacity_timings": {
+    "native50": {
+      "median_seconds": 1006.7902935530292,
+      "range_seconds": [
+        999.0857605531346,
+        1020.9106415270362
+      ],
+      "cases": 8
+    },
+    "pdd8": {
+      "median_seconds": 169.78647068503778,
+      "range_seconds": [
+        169.56711306492798,
+        178.31065359408967
+      ],
+      "cases": 8
+    },
+    "smd8": {
+      "median_seconds": 161.63039322104305,
+      "range_seconds": [
+        161.07195102213882,
+        163.54820149787702
+      ],
+      "cases": 8
+    }
+  },
+  "matched_controls": {
+    "cases": [
+      {
+        "index": 1,
+        "seed": 1001,
+        "prompt": "Close-up of an adult woman facing the camera in a quiet room. She clearly says, \"Please bring me the blue paper bag.\" Her face remains visible throughout; natural mouth movements, a brief pause and a smile. No music or background voices.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": null,
+        "previous_pdd_exact": {
+          "video": true,
+          "audio": true
+        },
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-a",
+        "denoise_quality_control_seconds": {
+          "native50": 1020.9106415270362,
+          "pdd8": 171.5207380161155,
+          "smd8": 163.27325577684678
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 0.5386253595352173,
+            "audio": 0.6897357106208801
+          },
+          "smd8": {
+            "video": 0.46323147416114807,
+            "audio": 0.6275322437286377
+          }
+        }
+      },
+      {
+        "index": 2,
+        "seed": 1002,
+        "prompt": "A close-up of two hands playing a short lively melody on an acoustic guitar. The left fingers change chords while the right hand plucks the strings. Clear acoustic guitar notes accompany the finger movements. One continuous shot with no cuts.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": null,
+        "previous_pdd_exact": {
+          "video": true,
+          "audio": true
+        },
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-a",
+        "denoise_quality_control_seconds": {
+          "native50": 999.0857605531346,
+          "pdd8": 169.5726987440139,
+          "smd8": 161.25134412711486
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 0.9689511060714722,
+            "audio": 0.693290650844574
+          },
+          "smd8": {
+            "video": 0.4571434259414673,
+            "audio": 0.5938159227371216
+          }
+        }
+      },
+      {
+        "index": 3,
+        "seed": 1003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": null,
+        "previous_pdd_exact": {
+          "video": true,
+          "audio": true
+        },
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-b",
+        "denoise_quality_control_seconds": {
+          "native50": 1019.1040783599019,
+          "pdd8": 178.31065359408967,
+          "smd8": 162.65772399818525
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 0.8591809868812561,
+            "audio": 0.39373084902763367
+          },
+          "smd8": {
+            "video": 1.0268627405166626,
+            "audio": 0.5951051712036133
+          }
+        }
+      },
+      {
+        "index": 4,
+        "seed": 1004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": null,
+        "previous_pdd_exact": {
+          "video": true,
+          "audio": true
+        },
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-b",
+        "denoise_quality_control_seconds": {
+          "native50": 1003.6775998480152,
+          "pdd8": 169.5717321150005,
+          "smd8": 161.07195102213882
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 0.9079951643943787,
+            "audio": 0.8033747673034668
+          },
+          "smd8": {
+            "video": 0.8820623755455017,
+            "audio": 0.37563052773475647
+          }
+        }
+      },
+      {
+        "index": 1,
+        "seed": 2001,
+        "prompt": "Close-up of an adult woman facing the camera in a quiet room. She clearly says, \"Please bring me the blue paper bag.\" Her face remains visible throughout; natural mouth movements, a brief pause and a smile. No music or background voices.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": true,
+        "previous_pdd_exact": null,
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-a",
+        "denoise_quality_control_seconds": {
+          "native50": 1017.8013778480235,
+          "pdd8": 171.59267044998705,
+          "smd8": 163.54820149787702
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 0.6583670377731323,
+            "audio": 0.5101298689842224
+          },
+          "smd8": {
+            "video": 0.5446473360061646,
+            "audio": 0.5545978546142578
+          }
+        }
+      },
+      {
+        "index": 2,
+        "seed": 2002,
+        "prompt": "A close-up of two hands playing a short lively melody on an acoustic guitar. The left fingers change chords while the right hand plucks the strings. Clear acoustic guitar notes accompany the finger movements. One continuous shot with no cuts.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": true,
+        "previous_pdd_exact": null,
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-a",
+        "denoise_quality_control_seconds": {
+          "native50": 1003.6246067739557,
+          "pdd8": 169.90159212891012,
+          "smd8": 161.86970472615212
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 1.1797524690628052,
+            "audio": 0.6125640869140625
+          },
+          "smd8": {
+            "video": 0.7529498934745789,
+            "audio": 0.6014360785484314
+          }
+        }
+      },
+      {
+        "index": 3,
+        "seed": 2003,
+        "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": true,
+        "previous_pdd_exact": null,
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-b",
+        "denoise_quality_control_seconds": {
+          "native50": 1008.0630501951091,
+          "pdd8": 169.56711306492798,
+          "smd8": 161.39108171593398
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 0.8486419916152954,
+            "audio": 0.6317718625068665
+          },
+          "smd8": {
+            "video": 1.122133731842041,
+            "audio": 0.6129416227340698
+          }
+        }
+      },
+      {
+        "index": 4,
+        "seed": 2004,
+        "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+        "noise_exact": true,
+        "student_conditioning_exact": true,
+        "native_first_forward_receipt_exact": true,
+        "previous_pdd_exact": null,
+        "teacher_source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-b",
+        "denoise_quality_control_seconds": {
+          "native50": 1005.5175369109493,
+          "pdd8": 169.67134924116544,
+          "smd8": 161.35611037584022
+        },
+        "teacher_latent_relative_l2": {
+          "pdd8": {
+            "video": 1.0516949892044067,
+            "audio": 0.3807055354118347
+          },
+          "smd8": {
+            "video": 1.1220391988754272,
+            "audio": 0.6459874510765076
+          }
+        }
+      }
+    ],
+    "quality_ranking": "Requires motion review; teacher latent error is descriptive, not a perceptual score.",
+    "timing_scope": "Instrumented capacity-sharded native denoising; cached text, decode excluded. Not serving latency."
+  },
+  "serving_scope": "SP7 plus auxiliary GPU 7. VC all eight evaluations, rank32 FP4 denoiser/FP4 video decoder, INT8 IPC, streaming NVENC/audio. Complete MP4 includes fresh text encoding, denoising, decode/export. Startup/evidence serialization excluded.",
+  "serving": {
+    "serving-pdd-opening": {
+      "requests": 12,
+      "warm_requests": 8,
+      "warm_median_decoded_av": 10.919409709982574,
+      "warm_range_decoded_av": [
+        10.803975716931745,
+        10.947120849974453
+      ],
+      "warm_median_mp4": 11.032694824039936,
+      "warm_median_denoise": 9.397978607565165,
+      "median_stages": {
+        "text_encode_resident": 0.2002606550231576,
+        "conditioning_broadcast": 0.0030662500066682696,
+        "denoise_invocation": 9.435596540919505,
+        "post_denoise_streaming": 1.3987836940214038,
+        "video_vae_distributed": 1.2706937260227278,
+        "audio_vae_resident": 0.4979264645371586,
+        "audio_encode_overlapped": 0.2636634554946795,
+        "final_mux": 0.06739502842538059
+      },
+      "peak_memory_bytes": 19195705856,
+      "aux_peak_memory_bytes": 16873928704,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "checks": [
+        {
+          "index": 3,
+          "seed": 1003,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "6ef640f7f8d31010d9c48036c8036e73cd61139dcf04538fe77003c254a715e7"
+        },
+        {
+          "index": 4,
+          "seed": 1004,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "ef9ba29ee79db952e71a48e2fa123975164f765d273b997a1f0e9a9866fe3bae"
+        },
+        {
+          "index": 1,
+          "seed": 1001,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "ad9728deace6da2980a8d64b87caba117b4c45468fc9704582233a2588f9c918"
+        },
+        {
+          "index": 2,
+          "seed": 1002,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "8b368d62d9c967983b40be30fd1ecea7ae6d7453aa6f0b4950ade70ad910dcad"
+        }
+      ]
+    },
+    "serving-smd": {
+      "requests": 12,
+      "warm_requests": 8,
+      "warm_median_decoded_av": 11.120108362170868,
+      "warm_range_decoded_av": [
+        10.953387789893895,
+        11.247141846921295
+      ],
+      "warm_median_mp4": 11.230307101621293,
+      "warm_median_denoise": 9.599963488522917,
+      "median_stages": {
+        "text_encode_resident": 0.20009595260489732,
+        "conditioning_broadcast": 0.003753589582629502,
+        "denoise_invocation": 9.636214463505894,
+        "post_denoise_streaming": 1.4045048139523715,
+        "video_vae_distributed": 1.2843786606099457,
+        "audio_vae_resident": 0.5222337089944631,
+        "audio_encode_overlapped": 0.2762671560049057,
+        "final_mux": 0.05942550639156252
+      },
+      "peak_memory_bytes": 19107905024,
+      "aux_peak_memory_bytes": 16873928704,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "checks": [
+        {
+          "index": 3,
+          "seed": 1003,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "cfc60f7a8ffd77cbf37ebc4626922ec4390398b781666e5dfd6db0fc60470623"
+        },
+        {
+          "index": 4,
+          "seed": 1004,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "35a11c4e9b9ca324499c01f937213fbcef9d8d936ad95e81447e3b4d519ef8ff"
+        },
+        {
+          "index": 1,
+          "seed": 1001,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "3055f6a5a213ad2f5ee27d1608b8c2b1d8ad7f5c121fa832db436d6adfe5d7b7"
+        },
+        {
+          "index": 2,
+          "seed": 1002,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "d5bcd7d33c116a115bb644f3af768e242ee35c2d940d19ee5523c710f1f1dc1b"
+        }
+      ]
+    },
+    "serving-pdd-closing": {
+      "requests": 12,
+      "warm_requests": 8,
+      "warm_median_decoded_av": 10.9706673680339,
+      "warm_range_decoded_av": [
+        10.797982358140871,
+        11.023237866116688
+      ],
+      "warm_median_mp4": 11.08277601993177,
+      "warm_median_denoise": 9.437336398637854,
+      "median_stages": {
+        "text_encode_resident": 0.19986518006771803,
+        "conditioning_broadcast": 0.003971381462179124,
+        "denoise_invocation": 9.474810975487344,
+        "post_denoise_streaming": 1.408458402613178,
+        "video_vae_distributed": 1.2827238261234015,
+        "audio_vae_resident": 0.513148678583093,
+        "audio_encode_overlapped": 0.27221722493413836,
+        "final_mux": 0.06627803656738251
+      },
+      "peak_memory_bytes": 19195675136,
+      "aux_peak_memory_bytes": 16873928704,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "checks": [
+        {
+          "index": 3,
+          "seed": 1003,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "d59bd0ad4900400682525308f3f459c80755589f3db2cc6a43e84a1777ac169c"
+        },
+        {
+          "index": 4,
+          "seed": 1004,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "75a830e75460fe36fac86348a1ff57c42b30887390cb1dafef7a8705f1e9b9c6"
+        },
+        {
+          "index": 1,
+          "seed": 1001,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "8c6f666ba49eec3b33fffc9795e7901bb633bbdf93296ee62aa53f9c8d2ad85f"
+        },
+        {
+          "index": 2,
+          "seed": 1002,
+          "student": "pdd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": true,
+          "sample_sha256": "8ae546928d00a21d5f17c6812cd7feb6a1fddaa3549995ba9f86668c4ccfa668"
+        }
+      ]
+    },
+    "serving-smd-seed2": {
+      "requests": 12,
+      "warm_requests": 8,
+      "warm_median_decoded_av": 11.15666388196405,
+      "warm_range_decoded_av": [
+        10.981026154011488,
+        11.239293948980048
+      ],
+      "warm_median_mp4": 11.278902746969834,
+      "warm_median_denoise": 9.634403425152414,
+      "median_stages": {
+        "text_encode_resident": 0.19992673257365823,
+        "conditioning_broadcast": 0.0036099631106480956,
+        "denoise_invocation": 9.669895952567458,
+        "post_denoise_streaming": 1.4106632979819551,
+        "video_vae_distributed": 1.2833886344451457,
+        "audio_vae_resident": 0.5158305395161733,
+        "audio_encode_overlapped": 0.2442173195304349,
+        "final_mux": 0.06235632696188986
+      },
+      "peak_memory_bytes": 19107444224,
+      "aux_peak_memory_bytes": 16873928704,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "checks": [
+        {
+          "index": 3,
+          "seed": 2003,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "7e2466c77dc1eee6fa8687225c0775785cc6de9d0cc6fee95533fd904f70f163"
+        },
+        {
+          "index": 4,
+          "seed": 2004,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "7c5f95d434a7a47499d5cb30cbc19d124b6bca0ecde95dffd9ed3da97c0d3fc8"
+        },
+        {
+          "index": 1,
+          "seed": 2001,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "4b91fba4dab5adb2fd482d4de3fe21bc98e8dbf5c2e0eef7a247c25a9fbe7f68"
+        },
+        {
+          "index": 2,
+          "seed": 2002,
+          "student": "smd8",
+          "repeats_exact": true,
+          "raw_and_encoded_repeats_exact": true,
+          "previous_control_exact": null,
+          "sample_sha256": "1f92a18e91b5c84f16937998fa4f437f4b56a345d07e1cec5926bf6339888a0b"
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "manifest_sha256": "cc25e8b36c612d7e8d7ed0bf73e1759fd67e791f94fe88933ba27e53cf9c3937",
+    "student_adapter_sha256": "53a8211bf6ff01ad6bca7ad1df85ea7ab9d812e13168e2aeaff447e591f9bf7a",
+    "nfe": 8,
+    "layers": 200,
+    "rank": 32,
+    "selection": {
+      "objective": "calibration prompt 2 mean normalized native layer-output error",
+      "source_manifests": {
+        "/mnt/nvme0/h3-svdquant-20261211/models/h3-smd-native-up-r32": "8fc4d6c1e4c65a0be449222f1256839f7ae17cee07c51414bd137c01855e494c",
+        "/mnt/nvme0/h3-svdquant-20261211/models/h3-smd-native-joint-r32": "a2f31707697092b4b63cda82d04a0de8e854ac926cfe77fb69dcaaa49659947f"
+      },
+      "selected_layer_counts": {
+        "/mnt/nvme0/h3-svdquant-20261211/models/h3-smd-native-up-r32": 0,
+        "/mnt/nvme0/h3-svdquant-20261211/models/h3-smd-native-joint-r32": 200
+      }
+    },
+    "scope": "Calibration layer-output errors only; not perceptual video quality",
+    "families": {
+      "attn.out_proj": {
+        "layers": 50,
+        "changed": 50,
+        "median_validation_nmse_before": 0.011997249152045697,
+        "median_validation_nmse_after": 0.010514765279367566
+      },
+      "attn.qkv_proj": {
+        "layers": 50,
+        "changed": 50,
+        "median_validation_nmse_before": 0.006545684824232012,
+        "median_validation_nmse_after": 0.005718013009754941
+      },
+      "mlp.fc1": {
+        "layers": 50,
+        "changed": 50,
+        "median_validation_nmse_before": 0.011038300639484078,
+        "median_validation_nmse_after": 0.008903735302737914
+      },
+      "mlp.fc2": {
+        "layers": 50,
+        "changed": 50,
+        "median_validation_nmse_before": 0.007699427180341445,
+        "median_validation_nmse_after": 0.007542277860920876
+      }
+    }
+  },
+  "precision": {
+    "interpretation": "Incremental numerical differences only. Different students must be reviewed for motion/content; latent distance is not a quality score.",
+    "records": [
+      {
+        "index": 1,
+        "comparisons": {
+          "native_to_port": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.04584497958421707,
+              "rmse": 0.05240052565932274,
+              "maximum": 1.834364652633667
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.09552320092916489,
+              "rmse": 0.04864148050546646,
+              "maximum": 0.9968620538711548
+            }
+          },
+          "port_to_vc": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.19014522433280945,
+              "rmse": 0.21740859746932983,
+              "maximum": 3.7247955799102783
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.589108407497406,
+              "rmse": 0.2995367646217346,
+              "maximum": 1.957442283630371
+            }
+          },
+          "vc_to_fp4": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.2810449004173279,
+              "rmse": 0.3170495629310608,
+              "maximum": 3.908803939819336
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.3245088458061218,
+              "rmse": 0.1641102433204651,
+              "maximum": 1.2659550905227661
+            }
+          },
+          "fp4_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.11475645750761032,
+              "rmse": 0.13035239279270172,
+              "maximum": 2.565941333770752
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.19946244359016418,
+              "rmse": 0.09610623866319656,
+              "maximum": 1.1770262718200684
+            }
+          },
+          "native_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.2545563876628876,
+              "rmse": 0.29095688462257385,
+              "maximum": 4.11519193649292
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.5708008408546448,
+              "rmse": 0.2906581461429596,
+              "maximum": 1.6401793956756592
+            }
+          }
+        },
+        "fixed_latent_decoder": {
+          "psnr_db": 50.648870357475786,
+          "mae_8bit": 0.4070940769968494,
+          "max_abs_8bit": 35.0,
+          "audio": {
+            "exact": true,
+            "relative_l2": 0.0,
+            "rmse": 0.0,
+            "maximum": 0.0
+          },
+          "note": "Identical serving latents; FP16 stock versus FP4 resident decoder, before encoding."
+        }
+      },
+      {
+        "index": 2,
+        "comparisons": {
+          "native_to_port": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.4176318645477295,
+              "rmse": 0.46938779950141907,
+              "maximum": 4.495644569396973
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.16629354655742645,
+              "rmse": 0.08375043421983719,
+              "maximum": 0.6770145893096924
+            }
+          },
+          "port_to_vc": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.6145671606063843,
+              "rmse": 0.6893099546432495,
+              "maximum": 5.599401473999023
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.3774985373020172,
+              "rmse": 0.18998442590236664,
+              "maximum": 1.224052906036377
+            }
+          },
+          "vc_to_fp4": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.5544509887695312,
+              "rmse": 0.6105058193206787,
+              "maximum": 4.877004146575928
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.5156596899032593,
+              "rmse": 0.25648635625839233,
+              "maximum": 1.6399118900299072
+            }
+          },
+          "fp4_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.5194118022918701,
+              "rmse": 0.5654672980308533,
+              "maximum": 4.547384262084961
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.28177592158317566,
+              "rmse": 0.1379755437374115,
+              "maximum": 0.7737483382225037
+            }
+          },
+          "native_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.6658654808998108,
+              "rmse": 0.7483423352241516,
+              "maximum": 4.794552326202393
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.6283264756202698,
+              "rmse": 0.31644415855407715,
+              "maximum": 1.6800593137741089
+            }
+          }
+        },
+        "fixed_latent_decoder": {
+          "psnr_db": 46.01005837477484,
+          "mae_8bit": 0.5966195990481684,
+          "max_abs_8bit": 74.0,
+          "audio": {
+            "exact": true,
+            "relative_l2": 0.0,
+            "rmse": 0.0,
+            "maximum": 0.0
+          },
+          "note": "Identical serving latents; FP16 stock versus FP4 resident decoder, before encoding."
+        }
+      },
+      {
+        "index": 3,
+        "comparisons": {
+          "native_to_port": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.1576547771692276,
+              "rmse": 0.1701122522354126,
+              "maximum": 5.013277530670166
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.13977012038230896,
+              "rmse": 0.06912316381931305,
+              "maximum": 0.8693780899047852
+            }
+          },
+          "port_to_vc": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.41023313999176025,
+              "rmse": 0.44381871819496155,
+              "maximum": 4.8738250732421875
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.22797279059886932,
+              "rmse": 0.11253467947244644,
+              "maximum": 0.6815464496612549
+            }
+          },
+          "vc_to_fp4": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.5919405221939087,
+              "rmse": 0.6258355379104614,
+              "maximum": 5.407159805297852
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.4061030447483063,
+              "rmse": 0.20210112631320953,
+              "maximum": 1.0899983644485474
+            }
+          },
+          "fp4_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.4678068161010742,
+              "rmse": 0.486301451921463,
+              "maximum": 4.953374862670898
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.3241664171218872,
+              "rmse": 0.15172183513641357,
+              "maximum": 0.8141329288482666
+            }
+          },
+          "native_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.6450974941253662,
+              "rmse": 0.696038544178009,
+              "maximum": 6.272171974182129
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.5262017250061035,
+              "rmse": 0.2602325677871704,
+              "maximum": 1.2760064601898193
+            }
+          }
+        },
+        "fixed_latent_decoder": {
+          "psnr_db": 43.829511796601025,
+          "mae_8bit": 0.9371045760570034,
+          "max_abs_8bit": 90.0,
+          "audio": {
+            "exact": true,
+            "relative_l2": 0.0,
+            "rmse": 0.0,
+            "maximum": 0.0
+          },
+          "note": "Identical serving latents; FP16 stock versus FP4 resident decoder, before encoding."
+        }
+      },
+      {
+        "index": 4,
+        "comparisons": {
+          "native_to_port": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.3583599030971527,
+              "rmse": 0.38112956285476685,
+              "maximum": 4.900391578674316
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.504126250743866,
+              "rmse": 0.23410429060459137,
+              "maximum": 1.3101390600204468
+            }
+          },
+          "port_to_vc": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.6517777442932129,
+              "rmse": 0.6932061314582825,
+              "maximum": 5.325985908508301
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.5058717131614685,
+              "rmse": 0.23697669804096222,
+              "maximum": 1.738142728805542
+            }
+          },
+          "vc_to_fp4": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.579693078994751,
+              "rmse": 0.6092742085456848,
+              "maximum": 4.5255045890808105
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.362253874540329,
+              "rmse": 0.1684911698102951,
+              "maximum": 1.0251296758651733
+            }
+          },
+          "fp4_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.48818323016166687,
+              "rmse": 0.5128071308135986,
+              "maximum": 4.692031383514404
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.1815013736486435,
+              "rmse": 0.08244393020868301,
+              "maximum": 0.6494966149330139
+            }
+          },
+          "native_to_serving": {
+            "video": {
+              "exact": false,
+              "relative_l2": 0.7346512079238892,
+              "rmse": 0.7813023328781128,
+              "maximum": 5.413978099822998
+            },
+            "audio": {
+              "exact": false,
+              "relative_l2": 0.5695886015892029,
+              "rmse": 0.26450344920158386,
+              "maximum": 1.7478022575378418
+            }
+          }
+        },
+        "fixed_latent_decoder": {
+          "psnr_db": 46.75465432552514,
+          "mae_8bit": 0.6448340502477461,
+          "max_abs_8bit": 84.0,
+          "audio": {
+            "exact": true,
+            "relative_l2": 0.0,
+            "rmse": 0.0,
+            "maximum": 0.0
+          },
+          "note": "Identical serving latents; FP16 stock versus FP4 resident decoder, before encoding."
+        }
+      }
+    ]
+  },
+  "fresh_conditioning": {
+    "scope": "Fresh encoder versus cached native-control inputs; independent untimed replay, not per-request instrumentation.",
+    "exact_replays": 8,
+    "cache_sha256": "adcecf76a5a4fd3a502e2f69224f79eeee2085491a022f098cfea91474227721"
+  },
+  "pcie_under_load": {
+    "captured_utc": "2026-12-13T18:20:24.091785+00:00",
+    "workload": "untimed SMD calibration plus control decoding",
+    "all_eight_gen4_x16_under_load": true,
+    "gpus": [
+      {
+        "index": 0,
+        "utilization.gpu": 88,
+        "memory.used": 2843,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 1,
+        "utilization.gpu": 99,
+        "memory.used": 3975,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 2,
+        "utilization.gpu": 100,
+        "memory.used": 5799,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 3,
+        "utilization.gpu": 100,
+        "memory.used": 4107,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 4,
+        "utilization.gpu": 100,
+        "memory.used": 6775,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 5,
+        "utilization.gpu": 100,
+        "memory.used": 3975,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 6,
+        "utilization.gpu": 100,
+        "memory.used": 5799,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      },
+      {
+        "index": 7,
+        "utilization.gpu": 100,
+        "memory.used": 3435,
+        "pcie.link.gen.current": 4,
+        "pcie.link.width.current": 16,
+        "pcie.link.gen.max": 4,
+        "pcie.link.width.max": 16
+      }
+    ]
+  },
+  "references": {
+    "scope": "Separate cached-image/text acceptance routes; not the 11-second FP4 T2VA preset. No same-noise parity claim between reference architectures.",
+    "records": [
+      {
+        "route": "dedicated native BF16 SMD8",
+        "reference_count": 1,
+        "seed": 821,
+        "steps": 8,
+        "denoise_seconds": 175.77050080290064,
+        "output_sha256": {
+          "video": "0d0ae8fc2ead2611c4aa7a9b0d7295ab99905739af53875e5a1a28460fc2c169",
+          "audio": "085298ce1795a42b4087f6246583af7e59c509705c5d2809286cf16d420307b3"
+        }
+      },
+      {
+        "route": "FL2VA Ref2VA-like VDN DMD8",
+        "reference_count": 1,
+        "reference_shapes": [
+          [
+            1,
+            24,
+            1,
+            84,
+            48
+          ]
+        ],
+        "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+        "seed": 821,
+        "denoise_seconds": 159.52237390889786,
+        "decode_export_seconds": 24.853482763981447,
+        "steps": 8,
+        "step_seconds": [
+          36.58013562182896,
+          16.984162603039294,
+          16.90073376800865,
+          16.921237321104854,
+          16.9410676760599,
+          16.926130429841578,
+          16.925124075030908,
+          16.919871401041746
+        ],
+        "video_shape": [
+          1,
+          24,
+          37,
+          48,
+          84
+        ],
+        "audio_shape": [
+          2,
+          32,
+          207
+        ],
+        "finite_latents": true,
+        "visual_review_status": "pending; recorded separately from this numerical runner"
+      },
+      {
+        "route": "dedicated native BF16 SMD8",
+        "reference_count": 2,
+        "seed": 821,
+        "steps": 8,
+        "denoise_seconds": 189.33095045783557,
+        "output_sha256": {
+          "video": "172411cae932dc5eb3ec5f8b40605e45f54edba77fc6d7e2015ceb92bacc82ff",
+          "audio": "d42d1f5e956f3ff5c57744f33bf35959f257821b12259f2c861300765ca895ea"
+        }
+      },
+      {
+        "route": "FL2VA Ref2VA-like VDN DMD8",
+        "reference_count": 2,
+        "reference_shapes": [
+          [
+            1,
+            24,
+            1,
+            84,
+            48
+          ],
+          [
+            1,
+            24,
+            1,
+            48,
+            84
+          ]
+        ],
+        "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+        "seed": 821,
+        "denoise_seconds": 152.87219418399036,
+        "decode_export_seconds": 18.6027877649758,
+        "steps": 8,
+        "step_seconds": [
+          19.094918148126453,
+          19.093459041090682,
+          19.105858894996345,
+          19.110543220071122,
+          19.11042303685099,
+          19.106443204917014,
+          19.10888758301735,
+          19.111080762930214
+        ],
+        "video_shape": [
+          1,
+          24,
+          37,
+          48,
+          84
+        ],
+        "audio_shape": [
+          2,
+          32,
+          207
+        ],
+        "finite_latents": true,
+        "visual_review_status": "pending; recorded separately from this numerical runner"
+      }
+    ],
+    "repeat_audit": {
+      "scope": "Repeated native dedicated SMD Ref2VA, one reference, seed 821",
+      "video_exact": true,
+      "audio_exact": true,
+      "first_nfe": 8,
+      "repeat_nfe": 8
+    }
+  },
+  "media_integrity": {
+    "unique_clips": 56,
+    "all_geometry_stereo_finite_and_timestamps_pass": true,
+    "max_clipping_fraction": 0.0
+  },
+  "audio_scope": "Unprompted ASR and SyncNet are diagnostics. No listening acceptance; short or low-confidence tracks are not sync verdicts.",
+  "serving_speech": [
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd/pipeline-3.mp4",
+      "transcript": " Look what I found.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd/pipeline-6.mp4",
+      "transcript": " Please bring me the blue paper bag.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd-seed2/pipeline-3.mp4",
+      "transcript": " Look what I found.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd-seed2/pipeline-6.mp4",
+      "transcript": " Please bring me the blue paper popping.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-a/decoded-1/video.mp4",
+      "transcript": " Please bring me the blue paper pubic.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-b/decoded-4/video.mp4",
+      "transcript": " Look what I found.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    }
+  ],
+  "reference_speech": [
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/smd8-ref2va/decoded-1/video.mp4",
+      "transcript": " The coffee is ready.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/smd8-ref2va/decoded-2/video.mp4",
+      "transcript": " The coffee is ready.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/vdn-ref2va-like/refs-1.mp4",
+      "transcript": " The coffee is ready.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/vdn-ref2va-like/refs-2.mp4",
+      "transcript": " The coffee is ready.",
+      "audio_finite": true,
+      "clipping_fraction": 0.0
+    }
+  ],
+  "serving_lipsync": {
+    "scope": "Upstream face tracking and SyncNet offsets. No universal acceptance threshold or listening-quality claim.",
+    "rows": [
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd/pipeline-3.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.30987739562988,
+            "offset_frames_at_25fps": -12,
+            "offset_seconds": -0.48,
+            "confidence": 0.36455774307250977,
+            "minimum_distance": 6.592530250549316
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd/pipeline-6.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.85942459106445,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.7210497856140137,
+            "minimum_distance": 6.208270072937012
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd-seed2/pipeline-3.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.28,
+            "median_face_half_size": 207.40334701538086,
+            "offset_frames_at_25fps": -6,
+            "offset_seconds": -0.24,
+            "confidence": 0.4692955017089844,
+            "minimum_distance": 8.298378944396973
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/serving-smd-seed2/pipeline-6.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.39625358581543,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 5.954689979553223,
+            "minimum_distance": 8.18582534790039
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-a/decoded-1/video.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 292.25293159484863,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 6.453364372253418,
+            "minimum_distance": 7.638705730438232
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/native50-seed2-b/decoded-4/video.mp4",
+        "status": "no qualifying face track",
+        "tracks": []
+      }
+    ]
+  },
+  "reference_lipsync": {
+    "scope": "Upstream face tracking and SyncNet offsets. No universal acceptance threshold or listening-quality claim.",
+    "rows": [
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/smd8-ref2va/decoded-1/video.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 99.50259399414062,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 4.112843036651611,
+            "minimum_distance": 6.341101169586182
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/smd8-ref2va/decoded-2/video.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 99.84489250183105,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 4.566096305847168,
+            "minimum_distance": 6.062143325805664
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/vdn-ref2va-like/refs-1.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 97.51630783081055,
+            "offset_frames_at_25fps": 0,
+            "offset_seconds": 0.0,
+            "confidence": 3.348464012145996,
+            "minimum_distance": 6.714407920837402
+          }
+        ]
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/student-quality/vdn-ref2va-like/refs-2.mp4",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 98.5175838470459,
+            "offset_frames_at_25fps": -2,
+            "offset_seconds": -0.08,
+            "confidence": 3.095735549926758,
+            "minimum_distance": 6.428622245788574
+          }
+        ]
+      }
+    ]
+  },
+  "visual_review": {
+    "method": "Sampled-frame visual review through Video Understanding, principally 0\u20135 seconds at 1 fps/384 short side, with selected violin frames at native resolution. Not a blind human study, continuous native-fps playback assessment, or audio listening test. No pixel-distance quality ranking.",
+    "native_cases": [
+      {
+        "index": 1,
+        "seed": 1001,
+        "observations": "Both students retain a stable face. SMD hair and framing resemble the teacher more closely; this does not establish speech correctness.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/native50-a/decoded-1/video.mp4",
+            "sha256": "9794b154b84880025a6f894ef77087aaf463a24d02cd392ddc4ad88e84a5d0d9"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-1-seed-1001/video.mp4",
+            "sha256": "7c642fff978251783f692679b184dd61f714ea36c2f3b482d56c2e5d325988c5"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-1-seed-1001/video.mp4",
+            "sha256": "dbb2a2b002cbb9a8426ca06d0b772b6112fc6452fe63f8bf5719db7430eff431"
+          }
+        }
+      },
+      {
+        "index": 2,
+        "seed": 1002,
+        "observations": "SMD retains the close guitar framing and black shirt seen in the teacher; PDD changes clothing/framing. Fast-finger blur remains.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/native50-a/decoded-2/video.mp4",
+            "sha256": "88c638d0fc047236b05d3a63b6e6b3dc631d33e87c929ff7c7f78de67db4b0ee"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-2-seed-1002/video.mp4",
+            "sha256": "4c9254e06213dbe80200447f3e6a413ea410f836e94df872024ae50b4532cba9"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-2-seed-1002/video.mp4",
+            "sha256": "bca74174f8281d68f0d8d04cb2928371929405641e37d42a3e092025c0f32a27"
+          }
+        }
+      },
+      {
+        "index": 3,
+        "seed": 1003,
+        "observations": "At 3.500 and 3.542 seconds, SMD has cleaner bow-hand contours than PDD. Left-hand fingering remains blurred; teacher fingers look more coherent. Framing and performer differ.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/native50-b/decoded-3/video.mp4",
+            "sha256": "7771a57d22b812af48f446a947ff3e6c8b2fdea737120c2c50f64ea55c7e57cc"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-3-seed-1003/video.mp4",
+            "sha256": "a3e3bd06b27c56bd26e05a1468eb20ef08cbde5676b1d761bbf54f7446f9c8df"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-3-seed-1003/video.mp4",
+            "sha256": "ea2f7245e2436e50054e2b5c9acab5d7cb76006c4d0957a8a963f33ff8374144"
+          }
+        }
+      },
+      {
+        "index": 4,
+        "seed": 1004,
+        "observations": "Both students complete the box/watch action. SMD actor/room resemble the teacher more closely; moving hands remain soft around 2\u20134 seconds.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/native50-b/decoded-4/video.mp4",
+            "sha256": "0976bf0ef960dfa5b2ae92786b1ce32df65eda772916b116d674b2f3cafcf76f"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-4-seed-1004/video.mp4",
+            "sha256": "5e255169e2778833799cd5730eff17e78576699a36a3797c9f4a3e2c6373ac32"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-4-seed-1004/video.mp4",
+            "sha256": "2807ec31010ceb495e51391cd1d308f091d61808457addf0b43787838f887cce"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "seed": 2001,
+        "observations": "Faces remain stable. SMD retains defined eyes/skin in sampled frames; PDD looks softer. No listening acceptance inferred.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/native50-seed2-a/decoded-1/video.mp4",
+            "sha256": "96645c5c35cea8d199703ee50f52da3392bcef298e406e92fb5db83a80aa5f3c"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-1-seed-2001/video.mp4",
+            "sha256": "aca5812f168bade3d3dde4ad07801742d1e26dbe7761bbe39a4b8a5a04b6a1e6"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-1-seed-2001/video.mp4",
+            "sha256": "b575f05143810a6173d7b95f51531260627206fff89a31980b72c8ad72fd0f6e"
+          }
+        }
+      },
+      {
+        "index": 2,
+        "seed": 2002,
+        "observations": "The native50 control retains clearer hand detail. SMD still shows pronounced fast-finger blur at 3 and 5 seconds. PDD has different movement, preventing a same-pixel ranking.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/native50-seed2-a/decoded-2/video.mp4",
+            "sha256": "a4dce705cdb8f79705391cb163569321c32f146c1a1b94c8c9b2c1e552f8ad1c"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-2-seed-2002/video.mp4",
+            "sha256": "c7d07efe6adfa788659cf74ec9560450c17e9bb366b8e62277c9914f4e112ff8"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-2-seed-2002/video.mp4",
+            "sha256": "ebe33af4727e19493a9a0637ea0409072c169f0e803645255b11feeb425bc486"
+          }
+        }
+      },
+      {
+        "index": 3,
+        "seed": 2003,
+        "observations": "SMD bow hand is cleaner in the inspected final frame than the broader PDD smear. Native50 is wider and retains clearer fingers; SMD uses closer framing.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/native50-seed2-b/decoded-3/video.mp4",
+            "sha256": "11aaa34b3cbba3cde80995b5bef179e1042764e8e604f63d890228749da6363a"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-3-seed-2003/video.mp4",
+            "sha256": "03d1f74927f1beff7f9f46a42374dc3745b635e3f660803fb06bf9dbc4d307dc"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-3-seed-2003/video.mp4",
+            "sha256": "18ce95cd59dcf03303164da0abd2b4eb3e43d4b5834de089dc5735c27f974691"
+          }
+        }
+      },
+      {
+        "index": 4,
+        "seed": 2004,
+        "observations": "Native50 chooses overhead box opening and a later watch close-up. Both students choose different coverage. Final watch detail is visible; no universal ghosting ranking established.",
+        "media": {
+          "native50": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/native50-seed2-b/decoded-4/video.mp4",
+            "sha256": "d80a50956d6e24473e7036f24f21333fe0473362207df1292cbe72ad33ad345c"
+          },
+          "pdd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/pdd8-modular/decoded-4-seed-2004/video.mp4",
+            "sha256": "6284f7e2c1b07648d795561bc008bfef11680cc612dc359255ed98afc2ec998f"
+          },
+          "smd8": {
+            "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-modular/decoded-4-seed-2004/video.mp4",
+            "sha256": "f6c82afc2a622bee904ee6c6b953e8e82a4c01152db8acdef5ebd0712879b709"
+          }
+        }
+      }
+    ],
+    "incremental_attention_observations": [
+      {
+        "index": 1,
+        "seed": 1001,
+        "observations": "The BF16 and VC faces remain stable. VC changes mouth shape/timing and some face/background details."
+      },
+      {
+        "index": 2,
+        "seed": 1002,
+        "observations": "VC changes the plain black shirt to a graphic shirt and changes finger positions; the continuous guitar action remains, with fast finger blur around 4 seconds."
+      },
+      {
+        "index": 3,
+        "seed": 1003,
+        "observations": "VC preserves the overall violin scene/action but adds a bright waist highlight in early frames and changes finger positions. BF16 port remains visually close to native SMD at the inspected 3.500/3.542-second frames."
+      },
+      {
+        "index": 4,
+        "seed": 1004,
+        "observations": "VC retains the box/watch sequence but changes gestures and moves the close-up earlier than the BF16 control."
+      }
+    ],
+    "early_reference_smoke": {
+      "reference_count": 1,
+      "seed": 821,
+      "steps": 8,
+      "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/early-smd8-ref2va/decoded-1/video.mp4",
+      "sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f",
+      "observation": "Sampled frames preserve blonde hair and the pink shirt from Picture 1. The subject lifts the cup, drinks, then turns toward the camera and moves her mouth. Face and cup remain coherent in the inspected frames. Speech correctness and lip-sync are not inferred from these frames.",
+      "status": "Preliminary native BF16 SMD8 render; final acceptance repeats this fixture and adds the two-image case."
+    },
+    "optimized_smd_cases": [
+      {
+        "index": 1,
+        "seed": 1001,
+        "observations": "Face remains stable and coherent in the sampled overview; mouth timing changes relative to the native control. No listening claim.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd/pipeline-6.mp4",
+          "sha256": "72a937b70ebe08f6f082d3770f5ef3586091f0ec267a2ac5514634b5a900cc04"
+        }
+      },
+      {
+        "index": 2,
+        "seed": 1002,
+        "observations": "Framing shifts and the fretting hand moves partly out of view. Fast-finger blur persists.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd/pipeline-9.mp4",
+          "sha256": "b6107518230292822c80f4aaf1dd2e40b55b408c17273605a4ab93398a9ceee2"
+        }
+      },
+      {
+        "index": 3,
+        "seed": 1003,
+        "observations": "At 3.500/3.542 s the served bow hand has a broad smear relative to native SMD and the FP4 capacity control. Pose/composition and face softness change.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd/pipeline-0.mp4",
+          "sha256": "ac97b5db69495b084f3719aaf71854909ac4ada75c47cd167bc003c798be6d9f"
+        }
+      },
+      {
+        "index": 4,
+        "seed": 1004,
+        "observations": "Box/watch sequence remains coherent, but watch dial numerals are malformed and framing/gesture change.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd/pipeline-3.mp4",
+          "sha256": "5edfafd30ecff5aa2081d05a4f6f6f40f99123b8498bbf92e7c95639491cf344"
+        }
+      },
+      {
+        "index": 1,
+        "seed": 2001,
+        "observations": "Stable coherent face in sampled frames. No observed visual collapse; audio listening not performed.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd-seed2/pipeline-6.mp4",
+          "sha256": "49a02a546346564ebfd54641fc0d3f2055aa3aed6c1fa2a9edd848d0a5c43c32"
+        }
+      },
+      {
+        "index": 2,
+        "seed": 2002,
+        "observations": "Fast-finger blur persists at 3 and 5 seconds; the native50 comparison retains clearer hand detail.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd-seed2/pipeline-9.mp4",
+          "sha256": "6ab1481fbca171ec65a805e1852f11535142ceece5087dc7846bd91a71d237df"
+        }
+      },
+      {
+        "index": 3,
+        "seed": 2003,
+        "observations": "Moving bow hand remains blurred at 5 seconds; no dependable ghosting repair established.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd-seed2/pipeline-0.mp4",
+          "sha256": "6f77f66b65f905ebe4a8675c8b5a9e005b238701a8bb7446bef361af88e7053c"
+        }
+      },
+      {
+        "index": 4,
+        "seed": 2004,
+        "observations": "Brief face view followed by hands/watch. Coherent overall; short face track limits lip-sync scoring.",
+        "media": {
+          "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/serving-smd-seed2/pipeline-3.mp4",
+          "sha256": "fa643f7b0c88747303c8e6b722a9125fef7eed74535b7107efb26db3521d591b"
+        }
+      }
+    ],
+    "critical_interval_isolation": {
+      "index": 3,
+      "seed": 1003,
+      "times_seconds": [
+        3.5,
+        3.541666667
+      ],
+      "fp4_capacity": "Bow hand contour is more defined than full serving at this interval; altered composition versus BF16 remains.",
+      "serving_fp16_decoder": "Broad bow-hand smear remains with stock FP16 decoding of identical served latents. The FP4 video decoder is not the cause of this larger visible change.",
+      "current_pdd_serving": "Broad bow-hand smear is also present. Different performer/framing prevents a pixel-aligned perceptual ranking.",
+      "scope": "Sampled frames; neither continuous-motion review nor isolated causal proof for INT8 peer transfer."
+    },
+    "vdn_reference_observations": [
+      {
+        "reference_count": 1,
+        "seed": 821,
+        "observations": "Blonde hair and pink shirt remain recognizable. A coherent cup lift/sip is followed by looking to camera and visible speaking motion; no audio listening claim.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/vdn-ref2va-like/refs-1.mp4",
+        "sha256": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b"
+      },
+      {
+        "reference_count": 2,
+        "seed": 821,
+        "observations": "The second reference cafe setting, orange sofa and sign are retained with the blonde/pink-shirt subject. Cup lift and speaking motion are coherent in sampled frames; no listening claim.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/vdn-ref2va-like/refs-2.mp4",
+        "sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d"
+      }
+    ],
+    "fp4_capacity_observations": [
+      {
+        "index": 1,
+        "seed": 1001,
+        "observations": "Coherent stable face; visible speaking begins later in sampled frames. No listening claim.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd-port-fp4/vc/decoded-1/video.mp4",
+        "sha256": "d9406b23105d21eb95d4afbffd7ab588f63928a870dd0a1868c013011307db63"
+      },
+      {
+        "index": 2,
+        "seed": 1002,
+        "observations": "Close guitar framing and black shirt return; fingers remain soft during movement and the fretting hand exits the edge at 4-5 seconds.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd-port-fp4/vc/decoded-2/video.mp4",
+        "sha256": "d467421910d1f122adc39e13f9e23495b048c57ff05153c761d3adc2cb5c2480"
+      },
+      {
+        "index": 3,
+        "seed": 1003,
+        "observations": "Critical interval reviewed at 3.500/3.542 seconds: more defined bow-hand contour than full serving, with altered pose/framing versus BF16.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd-port-fp4/vc/decoded-3/video.mp4",
+        "sha256": "20b8b5db22637dbb74d2579e178a71dd95e556143c568ac1809f91611eac26eb"
+      },
+      {
+        "index": 4,
+        "seed": 1004,
+        "observations": "Coherent box opening and smile, followed by watch close-up. Dial numerals remain imperfect and hand movement is soft.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd-port-fp4/vc/decoded-4/video.mp4",
+        "sha256": "2ed33ab11406a0399e0e2a930f6ae5e6282cec2a68b302bf16fab016dcf9193b"
+      }
+    ],
+    "dedicated_reference_observations": [
+      {
+        "reference_count": 1,
+        "seed": 821,
+        "observations": "Native SMD repeat has exact video/audio latents versus inspected early render. Blonde/pink-shirt subject preserved, coherent cup lift and visible speaking motion.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-ref2va/decoded-1/video.mp4",
+        "sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f"
+      },
+      {
+        "reference_count": 2,
+        "seed": 821,
+        "observations": "Blonde/pink-shirt subject and second reference cafe are recognizable. Coherent cup lift, smile and visible speaking motion in the 0-5 second sampled overview.",
+        "path": "/Users/jamestrappett/Documents/Codex/2026-12-11/can/work/research-evidence/student-quality/runs/smd8-ref2va/decoded-2/video.mp4",
+        "sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a"
+      }
+    ]
+  },
+  "sources_sha256": {
+    "control-audit.json": "f0368c80f270aa4dc678cc8199e61aaf89f6996cb2d12e40cf075dd6188ab37a",
+    "serving-audit.json": "9cb81cc5faa6730213c1926001dc9757c5f5ad00762ed883a61d2df7ceac7fc9",
+    "serving-seed2-audit.json": "99a01d99c13d8905a89df00f0bab655d45ceb9cb4c658cc7e35a2bae9f1fc683",
+    "full-media-audit.json": "1d992ea35c1fc9263e8cf2701e8fabdc50c600144fd6acd06d9f36ae63f78946",
+    "smd8-ref2va/latents/sample-1.json": "21f62b55ab2dc94ae75405181ebbbb2a8d053dd8290c1aa82b57797c4ec10d0e",
+    "vdn-ref2va-like/refs-1.json": "baa86db06487bb19bc08927e847782549c3722d2c35baeeb9958313d19842099",
+    "smd8-ref2va/latents/sample-2.json": "e043aafd0bc402b47c5c3e3945062ef802244a15fdf626cc1e59e9a08f6484dc",
+    "vdn-ref2va-like/refs-2.json": "9fde12bdbda61ffb7a86ef2a5f8ee51bd4907aa8b8e3ae52beba6bf2a55cdba2",
+    "fresh-conditioning-audit.json": "fb150b5d296e4362de9662e615049873caf3c022647797ead49fa13b776701fc",
+    "smd-port-weight-parity-v2.json": "323f684d5458e5498c1a1f9567f18bdb3dbb8d6f28d42eeb9f7e55bd208034f2",
+    "cpu-regression-tests-v2.log": "0de36ba5eb355e4f3fd7436442157110328d095d93695b987c3c4ce4601e31c7",
+    "final-source-verification.json": "c83c1b616022abb5c4ecda8aeb39e75cfeaa5e9b2256731714efe0a00bd101c4",
+    "../review-validation.json": "6835be337d3d6dd1e48ee5b7ab645953e0c9c544e310a229dc6e9667639b98f2",
+    "../final-code-receipt.json": "95e4b4d4fc2082d03969d53a8e7c9209bc30ed0d914fd0dd139396d9c8aadd21",
+    "calibration-summary.json": "20de932eddb03974e5bd38a92cb9655f23edf20b8c57e9472d36fb1ee1424198",
+    "precision-audit.json": "8f41cfd3fe588f23b59299756bcf374dad0181c40675e79ad10288db979576bf",
+    "pcie-under-load.json": "1c66788d11ba92065b66568555992225b0f917392e1d33eeb088afd0f7045bb1",
+    "reference-repeat-audit.json": "2eab4db5779fa2df405a4ff235ea8e4d34454138b8ed28bd6075e37f8a948232",
+    "serving-speech-audit.json": "0a660d65193bc26c0e3b2f8d344a56e689da082817099cf3a3d1baa5785f394a",
+    "reference-media-audit.json": "10b31c5fd5e788ed01a8ab4a6650c744b06adcfbc691bbeaf90e7d3d0fe7d76c",
+    "serving-lipsync/results.json": "64d1650c51b08eb4dba3fc7fbd0553ac83f0b61b5c64862ec9e02de07f00435c",
+    "reference-lipsync/results.json": "b1a1964609455494a019440de0ef8c57e2d6ed1f7bd35bad35eb8ad1cbfbf95f",
+    "../visual-review.json": "a0659ef36850948626c708874b4e0143e7ed1981e0fe6a4182b798718d10ca90"
+  }
+}
