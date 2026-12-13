@@ -1,6 +1,6 @@
 # H3 on eight RTX 5090s — active plan
 
-## Active: denoiser quality at unchanged inference cost
+## Completed study: denoiser quality at unchanged inference cost
 
 Authorized 2026-12-13. User review prefers all-eight VC to Sol6/VC2 and finds
 it visually close to the dense-attention control. That control still uses an
@@ -37,11 +37,18 @@ evaluations, 1344×768, 124 frames, stereo and both separate reference routes.
   All 13 calibration/dispatch tests and reference guards pass. A scheduling
   collision invalidated the first hybrid timing; retain it as failed evidence
   and rerun with an exclusive GPU-phase lock after all quality work finishes.
-- [ ] Publish review clips, failures, reproduction commands and final selection.
+- [x] Publish review clips, failures, reproduction commands and final selection.
   Forty local clips in 12 comparison groups have verified hashes and media
   structure. Keep the original default; improved fixed-cost denoiser quality
   remains unachieved. Browser automation is unavailable; playback UI remains
   for user review, with files, links, JavaScript and HTTP checked.
+  [Draft PR #12](https://github.com/ec-jt/nunchaku/pull/12) is stacked on #11;
+  implementation and measured evidence are recorded through `5a0a30e`.
+
+Outcome: neither refit is promoted. A dependable quality gain at the accepted
+speed remains open. Whole-block/trajectory calibration with broader fitting
+data and a fresh acceptance split is a possible next experiment, not a result
+claimed by this study. See [the complete report](SVDQUANT_QUALITY.md).
 
 Quality improvements require held-out full-clip evidence, not just lower
 calibration error. All-eight VC costs about 11.1–11.3 s in prior runs and is

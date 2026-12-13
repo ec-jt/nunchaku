@@ -7,6 +7,8 @@ error but fail to improve full-video fidelity consistently on six excluded
 prompt/seed pairs. The joint refit preserves serving speed. All 48 accepted
 pipeline requests pass repeatability checks; the default remains unchanged.
 Measured results and source hashes are in [the evidence JSON](SVDQUANT_QUALITY_RESULTS.json).
+[Draft PR #12](https://github.com/ec-jt/nunchaku/pull/12) is stacked on #11;
+implementation and measured evidence are recorded through commit `5a0a30e`.
 
 The user prefers all-eight VC to Sol6/VC2 in the previous review. The
 dense-BF16-attention review clip still has an FP4 denoiser and decoder. The
