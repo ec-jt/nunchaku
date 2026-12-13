@@ -19,6 +19,17 @@ computation. The older H3 8-to-4 pilot changed the residual quantization to
 square blocks and used dense BF16 attention. It is not an adequate test of
 quality recovery for the selected eight-step FP4/VC serving path.
 
+The [Nunchux MI355X post](https://www.nunchux.ai/blog/video-generation-on-amd-mi355x)
+explicitly combines post-training, model optimization and hardware-specific
+inference engineering, and discloses a custom MXFP6 kernel. It does not specify
+the optimized H3 step count, training objective or precision allocation. Our
+working hypothesis is to train the eight-step student under its deployed
+quantization and retain the fused serving layout; this is an experiment
+motivated by those disclosures, not an identification of their private recipe.
+Their 1.33-second figure excludes final MP4 encoding. Our reported transport
+latencies include MP4 completion; decoded-AV timings are also saved in the
+machine-readable results for a closer timing-boundary comparison.
+
 ## Matched transport control
 
 `run_smd_transport_phase.sh` holds the SMD checkpoint, exact AdaLN, native
@@ -96,6 +107,15 @@ four review prompts at both seed sets; compare native50, native BF16 SMD8,
 unchanged FP4 SMD8 and the recovery candidate. Benchmark full-clip latency
 with the same SP7 preset and opening/closing controls. A regression or null
 result remains reportable; do not promote it.
+
+Review the full motion at normal and reduced playback speed, then inspect
+adjacent frames at the moving hands: duplicate contours, limb/object
+continuity, face stability, instrument/watch geometry and prompt adherence.
+Different trajectories can change camera framing and motion phase, so compare
+matched actions as well as matched timestamps. Record speech diagnostics and
+their confidence separately from visual observations. Any conclusion from
+sampled frames is limited to those frames; automated speech/lip-sync metrics
+are not a claim of listening acceptance.
 
 Both reference routes remain separate: dedicated native Ref2VA SMD8 and the
 FL2VA-derived VDN DMD8 Ref2VA-like route. A T2VA recovery export must continue
