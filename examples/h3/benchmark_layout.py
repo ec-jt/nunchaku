@@ -31,6 +31,8 @@ def main():
     p.add_argument("--pdd-adapter")
     p.add_argument("--pdd-time-embedder")
     p.add_argument("--exact-adaln-path", help="Explicit eight-step T2VA AdaLN cache")
+    p.add_argument("--arithmetic-mode", choices=("port", "residual", "qk", "both"), default="port")
+    p.add_argument("--arithmetic-implementation", choices=("torch", "fused"), default="fused")
     p.add_argument("--fp6-dir")
     p.add_argument("--svdq-dir", help="Calibrated, premerged PDD FP4 overlay")
     p.add_argument("--fp6-blocks", default="1,31,32,33,34,35,36,37", help="Comma-separated indices or all")
@@ -98,6 +100,8 @@ def main():
             args.fp6_variant,
             args.svdq_dir,
             exact_adaln_path=args.exact_adaln_path,
+            arithmetic_mode=args.arithmetic_mode,
+            arithmetic_implementation=args.arithmetic_implementation,
         )
         shard_model(model, groups)
         model.to(device)
@@ -114,6 +118,8 @@ def main():
             args.fp6_variant,
             args.svdq_dir,
             exact_adaln_path=args.exact_adaln_path,
+            arithmetic_mode=args.arithmetic_mode,
+            arithmetic_implementation=args.arithmetic_implementation,
         )
         if args.layout in ("sp2", "sp4", "sp7", "sp8"):
             from sequence_parallel import enable_sequence_parallel

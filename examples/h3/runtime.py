@@ -68,6 +68,8 @@ def load_model(
     svdq_dir=None,
     pdd_adapter_mode="merge",
     exact_adaln_path=None,
+    arithmetic_mode="port",
+    arithmetic_implementation="fused",
 ):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
@@ -145,6 +147,10 @@ def load_model(
         from exact_adaln import apply_exact_adaln
 
         apply_exact_adaln(model, exact_adaln_path)
+    if arithmetic_mode != "port":
+        from native_arithmetic import enable_arithmetic
+
+        enable_arithmetic(model, arithmetic_mode, arithmetic_implementation)
     if os.environ.get("H3_MLP_FUSION", "off") == "native":
         from native_mlp_fusion import interleave
 
@@ -243,6 +249,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         "attention": getattr(model, "h3_attention_config", "ComfyUI BF16 default"),
         "pdd": getattr(model, "pdd_config", None),
         "exact_adaln": getattr(model, "h3_exact_adaln_config", None),
+        "arithmetic": getattr(model, "h3_arithmetic_config", None),
         "cfg": 1.0,
         "progress": progress,
     }
@@ -263,6 +270,8 @@ def main():
     parser.add_argument("--pdd-time-embedder")
     parser.add_argument("--pdd-adapter-mode", choices=("merge", "separate"), default="merge")
     parser.add_argument("--exact-adaln-path")
+    parser.add_argument("--arithmetic-mode", choices=("port", "residual", "qk", "both"), default="port")
+    parser.add_argument("--arithmetic-implementation", choices=("torch", "fused"), default="fused")
     parser.add_argument("--devices", default="0,1")
     parser.add_argument("--width", type=int, default=512)
     parser.add_argument("--height", type=int, default=288)
@@ -313,6 +322,8 @@ def main():
         svdq_dir=args.svdq_dir,
         pdd_adapter_mode=args.pdd_adapter_mode,
         exact_adaln_path=args.exact_adaln_path,
+        arithmetic_mode=args.arithmetic_mode,
+        arithmetic_implementation=args.arithmetic_implementation,
     )
     if args.sequence_parallel:
         enable_sequence_parallel(model)

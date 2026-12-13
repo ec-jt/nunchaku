@@ -88,9 +88,16 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
         raise ValueError("QKV fusion requires the grouped IPC head pipeline")
     if fusion not in ("off", "pack", "native"):
         raise ValueError("Unknown QKV fusion mode")
+    native_qk = getattr(self, "h3_arithmetic_config", {}).get("qk", False)
+    if native_qk and fusion != "off":
+        raise ValueError("Native QK arithmetic requires separate QKV projection")
     qkv = None if fusion == "native" else self.qkv_proj(x).reshape(tokens, 3, heads, dim)
     fused_pack = fusion != "off"
-    if not fused_pack:
+    if native_qk:
+        from native_arithmetic import prepare_qk
+
+        prepare_qk(self, qkv, rope_freqs)
+    elif not fused_pack:
         q, k = qkv[:, 0].unsqueeze(0), qkv[:, 1].unsqueeze(0)
         comfy.quant_ops.ck.rms_rope_split_half_(
             q,

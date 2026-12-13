@@ -18,9 +18,12 @@ def main():
     p.add_argument("--include-native", action="store_true")
     p.add_argument("--native-parity", action="store_true", help="Review the 2×2 AdaLN/PDD arithmetic ablation")
     p.add_argument("--include-parity-serving", action="store_true", help="Also show paired all-VC FP4 serving clips")
+    p.add_argument("--native-arithmetic", action="store_true", help="Native 50/8 controls and residual/QK factorial")
     args = p.parse_args()
     if args.include_parity_serving and not args.native_parity:
         p.error("--include-parity-serving requires --native-parity")
+    if args.native_arithmetic and (args.native_parity or args.include_native):
+        p.error("Choose one review study")
     root, output = Path(args.root), Path(args.output)
     a = root / "artifacts"
     new = a / "bf16-quality"
@@ -101,6 +104,52 @@ def main():
                             "Joint refit FP4 denoiser · FP4 decoder · all-eight VC · NVENC",
                         )
                     )
+        if args.native_arithmetic:
+            study = a / "native-arithmetic"
+            group.pop("structured_prompt")
+            group["conditioning"] = "Shared original NVFP4 text embeddings; resident encoding verified equal"
+            variants = [
+                (
+                    "Native H3 · 50 evaluations · no PDD",
+                    study / f"native50-{'a' if index < 3 else 'b'}" / f"decoded-{index}",
+                    50,
+                    "Original BF16 denoiser · native AdaLN/attention/scheduler",
+                ),
+                (
+                    "Native H3 · 8 PDD evaluations",
+                    new / "native-pdd8" / f"decoded-{index}",
+                    8,
+                    "Original BF16 denoiser · separate PDD",
+                ),
+            ]
+            variants += [
+                (
+                    label,
+                    study / f"bf16-{mode}" / f"decoded-{index}",
+                    8,
+                    "BF16 · exact AdaLN · separate PDD · FP16 decoder",
+                )
+                for mode, label in (
+                    ("port", "BF16 · current arithmetic"),
+                    ("residual", "BF16 · native residual"),
+                    ("qk", "BF16 · native QK/RoPE"),
+                    ("both", "BF16 · both fixes"),
+                )
+            ]
+            variants += [
+                (
+                    label,
+                    study / f"fp4-vc-{mode}" / f"pipeline-{(index-1)*3+1}.mp4",
+                    8,
+                    "Joint-refit FP4 · exact AdaLN · VC8 · FP4 decoder · NVENC",
+                )
+                for mode, label in (
+                    ("port", "FP4 · current arithmetic"),
+                    ("residual", "FP4 · native residual"),
+                    ("qk", "FP4 · native QK/RoPE"),
+                    ("both", "FP4 · both fixes"),
+                )
+            ]
         for number, (label, folder, steps, text) in enumerate(variants):
             source = folder if folder.suffix == ".mp4" else folder / "video.mp4"
             dest = f"media/p{index}-{number}.mp4"
@@ -169,6 +218,19 @@ def main():
                 )
                 .replace(f"<h3>Structured</h3><pre>{esc(rewritten[index])}</pre>", "")
             )
+        if args.native_arithmetic:
+            sections[-1] = (
+                sections[-1]
+                .replace(
+                    "Each column isolates a different part of the pipeline. The native control, when included, uses the released denoiser, unmerged adapter and scheduler while sharing cached text, initial noise and decoding. The 50-evaluation column removes the PDD adapter and uses the original base model.",
+                    "First compare native H3 at 50 evaluations without PDD against native H3 at eight PDD evaluations. The next four columns isolate residual and QK/RoPE arithmetic in BF16; the last four repeat that experiment on the optimized FP4/VC8 path. All share the original prompt, seed and starting noise.",
+                )
+                .replace(f"<h3>Structured</h3><pre>{esc(rewritten[index])}</pre>", "")
+                .replace(
+                    "All columns use dense attention, full-precision layer transfers, the same FP16 video decoder, 1344 × 768, 124 frames and stereo. These capacity-sharded controls are not measurements of the 9.2 s / 11.1 s serving path.",
+                    "The first six columns use a BF16 denoiser, dense attention and the same FP16 decoder. Their times are capacity controls. The last four use the joint-refit FP4 denoiser, VC attention for all eight evaluations, compressed peer transfers, FP4 decoding and NVENC. FP4 weights contain merged PDD updates; these columns do not isolate quantization alone. All clips are 1344 × 768, 124 frames and stereo. All share NVFP4 text conditioning; the fresh resident encoder was checked against the cached embeddings.",
+                )
+            )
     page = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H3 baseline quality diagnostics</title><style>
 body{margin:0;background:#101724;color:#edf2fc;font:16px/1.5 system-ui}main{max-width:1900px;margin:auto;padding:28px}h1{font-size:34px}h2{font-size:24px}h3{font-size:15px}a{color:#91beff}p{color:#bac8dc;max-width:1300px}.bar,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}section{padding:24px 0;border-top:1px solid #3a4960}.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.viewport{overflow:hidden;background:black;aspect-ratio:1.75}video{width:100%;height:100%;object-fit:contain}button,select{padding:7px;background:#263954;color:white;border:1px solid #65748b;border-radius:5px}label{font-size:13px}.status{color:#ffc79b}details{margin-top:20px}summary{cursor:pointer}img{max-width:100%}pre{white-space:pre-wrap;font:14px/1.6 system-ui;max-width:1300px}@media(max-width:1000px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.clips{grid-template-columns:1fr}main{padding:14px}}
 </style><main><h1>Faces, hands and fine detail</h1><p>Matched diagnostics for the BF16 baseline. Compare eight-step PDD with the original full-step model, higher-precision text conditioning, structured prompts, and the native Diffusers denoiser when included. No winner is preselected. Use the frame slider and zoom to inspect anatomy, contact with objects and temporal consistency; a sharper frame alone does not establish better geometry.</p><nav><a href="#p1">Speaking face</a><a href="#p2">Guitar hands</a><a href="#p3">Violin</a><a href="#p4">Pocket watch</a><a href="manifest.json">Provenance</a></nav>"""
@@ -182,6 +244,11 @@ body{margin:0;background:#101724;color:#edf2fc;font:16px/1.5 system-ui}main{max-
         page = page.replace(
             "Matched diagnostics for the BF16 baseline. Compare eight-step PDD with the original full-step model, higher-precision text conditioning, structured prompts, and the native Diffusers denoiser when included.",
             "Exact conditioning and native PDD arithmetic: a paired 2×2 BF16 experiment with a native Diffusers reference. Every column keeps eight evaluations. Numerical similarity to the native model does not by itself establish better faces, hands or detail.",
+        )
+    if args.native_arithmetic:
+        page = page.replace(
+            "Matched diagnostics for the BF16 baseline. Compare eight-step PDD with the original full-step model, higher-precision text conditioning, structured prompts, and the native Diffusers denoiser when included.",
+            "Original native H3 at 50 evaluations, native eight-step PDD, and paired residual/QK arithmetic experiments in BF16 and FP4. Compare the full-step model first to distinguish defects in the generator from distillation and implementation changes. Same-seed trajectories can still change identity and composition; pixel or latent similarity is not a perceptual quality ranking.",
         )
     vae_results = new / "native-vae/results.json"
     if args.include_native and vae_results.exists():

@@ -34,8 +34,11 @@ def tensor_hash(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--pdd-helper", required=True)
-    parser.add_argument("--pdd-adapter", required=True)
+    parser.add_argument("--pdd-helper")
+    parser.add_argument("--pdd-adapter")
+    parser.add_argument(
+        "--base-evaluations", type=int, choices=(50,), help="Original model, no PDD, exactly 50 forwards"
+    )
     parser.add_argument("--conditioning", required=True)
     parser.add_argument("--indices", default="1,2,3,4")
     parser.add_argument("--output", required=True)
@@ -43,20 +46,26 @@ def main():
     parser.add_argument("--capture", help="Optional directory for matched-input native block/state traces")
     parser.add_argument("--verify-adaln-cache", help="Verify every native AdaLN output against an exact cache")
     args = parser.parse_args()
+    if args.base_evaluations:
+        if args.pdd_helper or args.pdd_adapter or args.verify_adaln_cache:
+            parser.error("The full-step base control must not load PDD or its schedule cache")
+    elif not (args.pdd_helper and args.pdd_adapter):
+        parser.error("Provide both PDD inputs, or --base-evaluations 50")
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(8)
-    helper_hash = hashlib.sha256((Path(args.pdd_helper) / "minimax_h3_pdd.py").read_bytes()).hexdigest()
-    if helper_hash != "7a4c04bd364f84c1e6dfecf816bdd991eb7092e3c69693fea64b8e6db778e4c9":
-        raise ValueError("Use the pinned, unmodified PDD helper documented in BF16_QUALITY.md")
-    sys.path.insert(0, args.pdd_helper)
-    from minimax_h3_pdd import apply_pdd_lora
+    if not args.base_evaluations:
+        helper_hash = hashlib.sha256((Path(args.pdd_helper) / "minimax_h3_pdd.py").read_bytes()).hexdigest()
+        if helper_hash != "7a4c04bd364f84c1e6dfecf816bdd991eb7092e3c69693fea64b8e6db778e4c9":
+            raise ValueError("Use the pinned, unmodified PDD helper documented in BF16_QUALITY.md")
+        sys.path.insert(0, args.pdd_helper)
+        from minimax_h3_pdd import apply_pdd_lora
 
     model = MiniMaxH3Transformer3DModel.from_pretrained(
         args.model, subfolder="transformer", torch_dtype=torch.bfloat16, local_files_only=True
     )
-    nfe = apply_pdd_lora(model, args.pdd_adapter, 12, 3)
-    assert nfe == 8
+    nfe = args.base_evaluations or apply_pdd_lora(model, args.pdd_adapter, 12, 3)
+    assert nfe == (50 if args.base_evaluations else 8)
     device_map = {name: 0 for name, _ in model.named_children() if name != "transformer_blocks"}
     for index in range(len(model.transformer_blocks)):
         device_map[f"transformer_blocks.{index}"] = min(args.devices - 1, index * args.devices // 50)
@@ -214,7 +223,8 @@ def main():
             "cfg": 1.0,
             "sampler": "Native MiniMaxH3Scheduler, shifts 12/3",
             "attention": "Native Diffusers default SDPA",
-            "pdd": {"nfe": nfe, "unmerged": True},
+            "pdd": None if args.base_evaluations else {"nfe": nfe, "unmerged": True},
+            "model_revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
             "denoise_seconds": progress[-1]["seconds"],
             "progress": progress,
             "noise_sha256": noise_hashes,

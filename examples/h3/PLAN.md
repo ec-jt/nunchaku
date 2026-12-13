@@ -1,5 +1,34 @@
 # H3 on eight RTX 5090s — active plan
 
+## Active: residual/attention arithmetic and native 50-step control
+
+Authorized 2026-12-13; branch `codex/h3-native-arithmetic` starts at `97487ab`.
+Keep eight serving evaluations and both separate reference routes. The user
+also requests identical prompts through original native H3 at 50 evaluations
+without PDD, to separate base-model flaws from distillation/implementation loss.
+
+- [ ] Render all four original scenes with the uncompressed native BF16 base,
+  original AdaLN, native attention/scheduler, no PDD, exactly 50 forwards,
+  shared text/noise and the same decoder. Compare with native eight-step PDD.
+- [x] Isolate native residual product rounding, QK normalization and rotary
+  rounding on matched block inputs. Keep each change independently selectable.
+- [x] Implement fused arithmetic only where it preserves the measured native
+  boundaries; verify actual captured inputs and realistic shapes.
+- [ ] Render full eight-step BF16 ablations and FP4 serving candidates. Compare
+  faces, hands, detail, speech and temporal behavior; similarity is not quality.
+- [ ] Benchmark complete-clip latency on idle GPUs, bracket controls, verify
+  repeatability and reference isolation. Do not promote a slower or visually
+  worse result as a quality/speed improvement.
+- [ ] Publish clips, evidence, limitations and draft PR. Do not infer H3 native
+  quality from the SVD team's general quantization results.
+
+Initial result: on six matched native block inputs, residual + QK/RoPE
+changes reduce median relative L2 from 0.481131% to 0.005704%. Fused outputs
+match the explicit native arithmetic exactly in all six cases. Replacing
+the dense attention dispatch with native SDPA makes no further difference.
+The 50-step native controls are running; full-clip quality and serving costs
+remain pending. See [NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
+
 ## Completed ablation: exact AdaLN and native PDD arithmetic
 
 Authorized 2026-12-13 after review of the BF16 diagnostics. Branch

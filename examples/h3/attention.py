@@ -103,7 +103,11 @@ def resident_attention(self, x, rope_freqs=None, transformer_options=None):
     tokens = x.shape[0]
     qkv = self.qkv_proj(x).reshape(tokens, 3, self.heads, self.head_dim)
     q, k, v = qkv[:, 0], qkv[:, 1], qkv[:, 2]
-    if rope_freqs is None:
+    if getattr(self, "h3_arithmetic_config", {}).get("qk"):
+        from native_arithmetic import prepare_qk
+
+        prepare_qk(self, qkv, rope_freqs)
+    elif rope_freqs is None:
         q, k = self.q_norm(q), self.k_norm(k)
     else:
         ck.rms_rope_split_half_(
