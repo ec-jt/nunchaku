@@ -18,14 +18,20 @@ evaluations, 1344×768, 124 frames, stereo and both separate reference routes.
   All 200 layers improve calibration-validation error; median reduction 13%.
   Native SwiGLU remains exact on short/full shapes in blocks 0/36.
   This is not yet a held-out full-video quality claim.
-- [ ] Evaluate a second fixed-cost candidate that jointly adjusts the output
+- [x] Fit a second fixed-cost candidate that jointly adjusts the output
   channel scales already applied by the native epilogue, within a 10% bound.
-- [ ] Use only designated calibration prompts for fitting/selection. Keep
+  Calibration validation selects the joint candidate on all 200 projections.
+- [x] Use only designated calibration prompts for fitting/selection. Keep
   original quality fixtures and broader motion/speech prompts out of training.
 - [ ] Compare fresh whole trajectories under dense attention, hybrid and VC;
   decode with an identical decoder and report video/audio differences.
+  First two up-only clips improve video PSNR by 0.37/0.24 dB, but dialogue
+  waveform distance increases. Both refits receive four broader controls.
 - [ ] Bracket any promising candidate with complete-MP4 latency controls;
   verify repeatability, native SwiGLU compatibility and reference guards.
+  Up-only all-VC median is 11.063 s versus 11.099 s control. A scheduling
+  collision invalidated the first hybrid timing; retain it as failed evidence
+  and rerun with an exclusive GPU-phase lock after all quality work finishes.
 - [ ] Publish review clips, failures, reproduction commands and final selection.
 
 Quality improvements require held-out full-clip evidence, not just lower

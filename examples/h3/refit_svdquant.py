@@ -39,14 +39,15 @@ def refit(layer, weight, bias, capture, *, channel_gain=False):
     records = capture["records"]
     if any(r["split"] != "calibration" or r["prompt_index"] not in (0, 1, 2) for r in records):
         raise ValueError("Only the original calibration split may enter refitting")
-    gram = torch.zeros(32, 32, device="cuda", dtype=torch.float64)
-    cross = torch.zeros(32, layer.out_features, device="cuda", dtype=torch.float64)
+    device = layer.proj_up.device
+    gram = torch.zeros(32, 32, device=device, dtype=torch.float64)
+    cross = torch.zeros(32, layer.out_features, device=device, dtype=torch.float64)
     qcross = torch.zeros_like(cross) if channel_gain else None
-    qsquare = torch.zeros(layer.out_features, device="cuda", dtype=torch.float64) if channel_gain else None
+    qsquare = torch.zeros(layer.out_features, device=device, dtype=torch.float64) if channel_gain else None
     qerror = torch.zeros_like(qsquare) if channel_gain else None
     validation, train_errors = [], []
     for x, record in zip(capture["inputs"], records, strict=True):
-        x = x.reshape(-1, layer.in_features).cuda().contiguous()
+        x = x.reshape(-1, layer.in_features).to(device).contiguous()
         truth = F.linear(x, weight, bias)
         quant = layer.quantize(x)
         actual = layer.forward_quant(*quant, torch.empty_like(truth))
