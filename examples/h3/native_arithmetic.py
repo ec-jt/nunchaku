@@ -102,7 +102,8 @@ def enable_arithmetic(model, mode, implementation="fused"):
         raise ValueError("Reload the model to change arithmetic modes")
     if mode == "port":
         return model
-    if not getattr(model, "h3_exact_adaln_config", None) or getattr(model, "pdd_config", {}).get("nfe") != 8:
+    student = getattr(model, "h3_smd_config", None) or getattr(model, "pdd_config", {})
+    if not getattr(model, "h3_exact_adaln_config", None) or student.get("nfe") != 8:
         raise ValueError("Native arithmetic experiment requires the guarded exact eight-step T2VA cache")
     if mode in ("qk", "both") and os.environ.get("H3_QKV_FUSION", "off") not in ("off", "arithmetic"):
         raise ValueError("Native QK arithmetic cannot use the older QKV packet fusion")

@@ -61,6 +61,13 @@ case "$mode" in
 esac
 test ! -e "$output"
 extra=()
+student=()
+if [[ -n "${H3_SMD_ROOT:-}" ]]; then
+  student+=(--smd-root "$H3_SMD_ROOT")
+else
+  student+=(--pdd-adapter "$root/models/pdd/MiniMax-H3-FL2VA-Acc-8Step.safetensors")
+  student+=(--pdd-time-embedder "$root/models/pdd/time_embedder.safetensors")
+fi
 extra+=(--arithmetic-mode "${H3_ARITHMETIC_MODE:-port}" --arithmetic-implementation "${H3_ARITHMETIC_IMPLEMENTATION:-fused}")
 if [[ -n "${H3_EXACT_ADALN_PATH:-}" ]]; then
   extra+=(--exact-adaln-path "$H3_EXACT_ADALN_PATH")
@@ -76,8 +83,7 @@ fi
   --checkpoint "$root/models/minimax_h3_fl2va_pruned_bf16.safetensors" \
   --quant-dir "$root/models/h3-svdq-fp4-r32" --svdq-dir "${H3_SVDQ_DIT:-$root/models/h3-pdd-full-svdq-r32}" \
   --keep-bf16-blocks '' --conditioning "${H3_CONDITIONING:-$root/artifacts/conditioning.pt}" \
-  --pdd-adapter "$root/models/pdd/MiniMax-H3-FL2VA-Acc-8Step.safetensors" \
-  --pdd-time-embedder "$root/models/pdd/time_embedder.safetensors" \
+  "${student[@]}" \
   --attention "${H3_ATTENTION:-sol}" --sol-end-step 6 --transport "${H3_TRANSPORT:-int8_packed}" \
   --steps 8 --width "$width" --height "$height" --frames "${H3_FRAMES:-124}" \
-  --warmup-steps 8 --repeats "$repeats" --indices "$indices" "${extra[@]}" --output "$output"
+  --warmup-steps 8 --repeats "$repeats" --indices "$indices" --seed-base "${H3_SEED_BASE:-1000}" "${extra[@]}" --output "$output"

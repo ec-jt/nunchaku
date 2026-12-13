@@ -18,6 +18,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True)
     p.add_argument("--adapter", required=True)
+    p.add_argument("--student", choices=("pdd", "smd"), default="pdd")
     p.add_argument("--comfy", required=True)
     p.add_argument("--output", required=True)
     args = p.parse_args()
@@ -42,6 +43,10 @@ def main():
     sigma = torch.linspace(1, 0, 9, device="cuda")
     video = time_shift_sigma(sigma, 1, 12)
     audio = time_shift_sigma(sigma, 1, 3)
+    if args.student == "smd":
+        from smd import sigma_grids
+
+        video, audio = sigma_grids("cuda")
     groups = []
     for step in range(8):
         native = torch.stack((1 - video[step], 1 - audio[step])).unique().sort().values
@@ -65,7 +70,7 @@ def main():
         weight, bias = read(prefix + ".weight").cuda(), read(prefix + ".bias").cuda()
         assert weight.dtype == bias.dtype == torch.bfloat16
         down = up = None
-        if block is not None:
+        if block is not None and args.student == "pdd":
             down, up = adapter[prefix + ".lora_down"].cuda().bfloat16(), adapter[prefix + ".lora_up"].cuda().bfloat16()
         rows = {}
         for group, x in zip(groups, embeddings, strict=True):
@@ -83,9 +88,13 @@ def main():
         print(json.dumps({"block": block, "labels": len(labels), "shape": list(state[name].shape)}), flush=True)
         del weight, bias, down, up, rows, result
     adapter_hash = hashlib.sha256(Path(args.adapter).read_bytes()).hexdigest()
-    assert adapter_hash == "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196"
+    if args.student == "pdd":
+        assert adapter_hash == "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196"
+    elif len(adapter) != 624 or any(".lora_" not in key for key in adapter):
+        raise ValueError("SMD cache requires the complete released adapter without AdaLN replacements")
     metadata = dict(
         version=1,
+        student=args.student,
         task="t2va",
         nfe=8,
         shifts=[12, 3],
@@ -96,7 +105,7 @@ def main():
         direct_projection_groups=checked,
         duplicate_rows_exact=True,
         bytes=sum(t.numel() * t.element_size() for t in state.values()),
-        precision="Native FP32 time embedding and SiLU, BF16 base/PDD projections and addition",
+        precision="Native FP32 time embedding and SiLU, BF16 base projections; separate PDD update only for PDD",
     )
     save_file(state, output / "tables.safetensors", metadata={"adapter_sha256": adapter_hash, "task": "t2va"})
     metadata["tables_sha256"] = hashlib.sha256((output / "tables.safetensors").read_bytes()).hexdigest()

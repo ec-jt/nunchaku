@@ -55,14 +55,16 @@ def guard_request(model, args, kwargs):
 
 
 def apply_exact_adaln(model, directory):
-    if not getattr(model, "use_adaln_curves", False) or getattr(model, "pdd_config", {}).get("nfe") != 8:
-        raise ValueError("Exact AdaLN cache requires the eight-step PDD T2VA model")
+    student = getattr(model, "h3_smd_config", None) or getattr(model, "pdd_config", {})
+    student_kind = "smd" if hasattr(model, "h3_smd_config") else "pdd"
+    if not getattr(model, "use_adaln_curves", False) or student.get("nfe") != 8:
+        raise ValueError("Exact AdaLN cache requires a declared eight-step T2VA student")
     root = Path(directory)
     metadata = json.loads((root / "manifest.json").read_text())
     if (metadata["version"], metadata["task"], metadata["nfe"], metadata["shifts"]) != (1, "t2va", 8, [12, 3]):
         raise ValueError("Unsupported AdaLN cache metadata")
-    if metadata["adapter_sha256"] != model.pdd_config["adapter_sha256"]:
-        raise ValueError("AdaLN table and PDD adapter differ")
+    if metadata.get("student", "pdd") != student_kind or metadata["adapter_sha256"] != student["adapter_sha256"]:
+        raise ValueError("AdaLN table and active student adapter differ")
     if hashlib.sha256((root / "tables.safetensors").read_bytes()).hexdigest() != metadata["tables_sha256"]:
         raise ValueError("AdaLN cache hash does not match its manifest")
     state = load_file(root / "tables.safetensors")
@@ -80,7 +82,8 @@ def apply_exact_adaln(model, directory):
     if state:
         raise ValueError(f"Unused AdaLN table keys: {sorted(state)}")
     model._time_embedding = types.MethodType(lookup_time_embedding, model)
-    del model.pdd_time_embedder
+    if hasattr(model, "pdd_time_embedder"):
+        del model.pdd_time_embedder
     model.register_forward_pre_hook(guard_request, with_kwargs=True)
     model.h3_exact_adaln_config = {
         key: metadata[key] for key in ("nfe", "task", "tables_sha256", "bytes", "model_revision")

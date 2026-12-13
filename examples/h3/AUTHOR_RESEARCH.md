@@ -3,6 +3,57 @@
 Updated 2026-12-13. This is an evidence map, not a reconstruction of Nunchux's
 undisclosed H3 production recipe. It supplements `FLUX_SVDQUANT_RESEARCH.md`.
 
+## MI355X post reread after the completed SMD comparison
+
+Rechecked 2026-12-13. The [AMD announcement](https://www.nunchux.ai/blog/video-generation-on-amd-mi355x)
+explicitly credits post-training and joint model/runtime development. Its
+custom MXFP6 claim is relative to a ROCm MXFP6 baseline; it does not disclose
+a layerwise H3 precision allocation or training objective.
+
+The linked [baseline source](https://github.com/ROCm/rocm-libraries/blob/rocm-7.2.0/projects/hipblaslt/library/src/amd_detail/rocblaslt/src/rocroller/rocroller_host.cpp)
+was inspected at blob `ba379dfca8a218bc61d39515d62a3e1094c0b272`.
+It is hipBLASLt's rocRoller dispatch/generation code, with E2M3/E3M2 type
+mapping and block-scale configuration. It supplies neither Nunchux's kernel
+nor the shapes and measurement protocol needed to reproduce its ratio.
+
+[AMD's specifications](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html)
+give the same 10.1 PFLOPS peak for MXFP6 and MXFP4, plus 288 GB HBM3E and
+Infinity Fabric links. Inference: a six-bit compute choice can preserve more
+precision without sacrificing the advertised arithmetic peak on that GPU.
+This does not establish actual H3 throughput, a W6A6-everywhere recipe, or the
+same tradeoff on SM120. No evidence requires their peer packets to use our
+INT8 representation.
+
+The [attention post](https://www.nunchux.ai/blog/attention-is-the-video-bottleneck)
+separates public VC from proprietary Nunchux Attention. The B200 kernel
+ratios are 1.59x and 1.91x respectively. Our SM120 implementation uses
+ExpCast-FP4; it is not the B200 8-bit execution recipe. The
+[VC appendix](https://arxiv.org/html/2609.15810v2#A1) still specifies eight-step
+Alibaba PAI distillation and compares attention against that student's BF16
+output. It does not demonstrate recovery of native50 motion.
+
+The completed [SMD study](STUDENT_QUALITY.md) now separates two problems:
+native student quality and additional port/VC/FP4/serving loss. Layerwise
+SVDQuant calibration and correction/scale refits do not train the complete
+eight-step trajectory. Our earlier [FourTune pilot](DELTA_FOURTUNE_VC.md)
+also did not test that objective: it used BF16 PDD as teacher, reduced eight
+steps to four, trained on three prompts for 32 updates, and used dense
+Flash SDPA during training. Its limited result does not settle eight-step
+quality recovery with native50 supervision and deployed quantization.
+[FourTune's paper](https://arxiv.org/html/2607.05711) demonstrates low-bit
+post-training feasibility, not a released H3 repair or evidence of its use
+in this product.
+
+Recommended order, not newly executed experiments: first isolate the SMD
+lossless-versus-INT8 peer packets in the same SP7 layout, then other arithmetic
+boundaries without changing weights or steps. Preserve the cleaner native
+SMD result before testing more training. Next evaluate eight-step trajectory
+repair with native50 teacher continuations and an explicit deployed-precision
+training arm. Keep native BF16 SMD as the quantization-recovery control,
+held-out motion/audio cases, both separate reference routes and the latency
+gate. A privately adapted student is plausible; the post does not prove one
+solves our failure scenes. No GPU job or runtime change was started by this reread.
+
 ## Motion-quality research: native PDD8 is the first control
 
 The user reports acceptable motion in the saved native 50-step base and
@@ -70,7 +121,10 @@ tensors alongside LoRA weights. They are not ordinary “load LoRA and set
 eight steps” recipes. The published Python runner was tested on two 80 GB
 A100s; this is not a demonstrated drop-in 5090 runner.
 
-No SMD weights were downloaded or benchmarked in this research pass. Its
+The earlier research pass had not downloaded or benchmarked SMD; the subsequent
+[matched native and optimized study](STUDENT_QUALITY.md) is now complete. Actual
+release inventories have 624 LoRA tensors and no replacement tensors, and the
+mapped weights match native fused exports. Its
 dedicated Ref2VA release does not establish support for our FL2VA-based
 Ref2VA-like route. Keep both existing reference implementations intact until
 each replacement is independently validated. No evidence links SMD to

@@ -78,17 +78,28 @@ def read_layer(directory, name, entry, decoder=False):
 
 def apply_calibrated_dit(model, directory):
     manifest = json.loads((Path(directory) / "manifest.json").read_text())
-    if manifest["stage"] != "dit" or not manifest["pdd_merged_before_quantization"]:
+    if manifest.get("stage") != "dit":
+        raise ValueError("Expected a denoiser calibration manifest")
+    smd = getattr(model, "h3_smd_config", None)
+    if smd:
+        if (
+            manifest.get("format") != "h3_smd_svdquant_v1"
+            or manifest.get("student_adapter_sha256") != smd["adapter_sha256"]
+        ):
+            raise ValueError("Calibrated weights and active SMD adapter do not match")
+    elif manifest["stage"] != "dit" or not manifest["pdd_merged_before_quantization"]:
         raise ValueError("Expected a calibrated PDD denoiser")
     if len(manifest["layers"]) != 200:
         raise ValueError("Expected all 200 calibrated denoiser projections")
-    if getattr(model, "pdd_config", {}).get("adapter_sha256") != manifest["pdd_adapter_sha256"]:
+    if smd and manifest.get("student_nfe") != 8:
+        raise ValueError("SMD calibration must retain eight evaluations")
+    if not smd and getattr(model, "pdd_config", {}).get("adapter_sha256") != manifest["pdd_adapter_sha256"]:
         raise ValueError("Calibrated weights and active PDD adapter do not match")
     for name, entry in manifest["layers"].items():
         parent, child = name.rsplit(".", 1)
         setattr(model.get_submodule(parent), child, read_layer(directory, name, entry))
     model.h3_svdquant_config = manifest
-    if "student_nfe" in manifest:
+    if "student_nfe" in manifest and not smd:
         if manifest.get("format") != "h3_fourtune_progressive_pilot_v1" or manifest["student_nfe"] != 4:
             raise ValueError("Unknown distilled schedule metadata")
         model.pdd_config = dict(

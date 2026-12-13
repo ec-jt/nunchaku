@@ -1,6 +1,11 @@
 # Experimental H3 SVDQuant-style NVFP4
 
 The [active plan](PLAN.md) tracks current work, benchmarks and recovery details.
+The [native50/PDD8/SMD8 study](STUDENT_QUALITY.md) compares two matched seeds
+per scene and adds an opt-in SMD8 FP4+VC preset. It measures about 11.2–11.3 s
+through MP4 on eight 5090s, versus 11.0–11.1 s for the current PDD8 control.
+Native SMD improves some violin contours, but the fast path retains motion
+blur; it is not promoted as a native-quality or universal ghosting repair.
 The [runtime optimization report](NUNCHUX_RUNTIME.md) covers resident auxiliary
 models, exact-byte peer transport and parallel decoding on eight RTX 5090s.
 Its validated eight-step preset is `bash examples/h3/run_nunchux_fast.sh NEW_OUTPUT`.

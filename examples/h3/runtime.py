@@ -77,6 +77,7 @@ def load_model(
     bf16_projections_dir=None,
     bf16_projection_families="attn.out_proj",
     projection_dtype="bf16",
+    smd_root=None,
 ):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
@@ -85,8 +86,12 @@ def load_model(
         raise ValueError("PDD requires both its adapter and original time-embedding checkpoint")
     if pdd_adapter_mode != "merge" and (not pdd_adapter or quant_dir or fp6_dir or svdq_dir):
         raise ValueError("Separate PDD adapters require an unquantized BF16 PDD control")
-    if exact_adaln_path and not pdd_adapter:
-        raise ValueError("Exact AdaLN requires the declared PDD adapter")
+    if smd_root and (pdd_adapter or pdd_time_embedder or fp6_dir or bf16_projections_dir):
+        raise ValueError("SMD requires its own adapter/calibration and cannot use PDD overlays")
+    if smd_root and quant_dir and not svdq_dir:
+        raise ValueError("Quantized SMD requires a calibrated SMD backbone")
+    if exact_adaln_path and not (pdd_adapter or smd_root):
+        raise ValueError("Exact AdaLN requires a declared student adapter")
     weights_path = str(Path(quant_dir) / "unquantized.safetensors") if quant_dir else checkpoint
     with safe_open(weights_path, framework="pt") as f:
         grid, tdim = f.get_slice("adaln_t_table").get_shape()
@@ -142,6 +147,10 @@ def load_model(
         from pdd import apply_pdd
 
         apply_pdd(model, pdd_adapter, pdd_time_embedder, adapter_mode=pdd_adapter_mode)
+    if smd_root:
+        from smd import apply_smd
+
+        apply_smd(model, smd_root, calibrated_backbone=bool(svdq_dir))
     if fp6_dir:
         from fp6_overlay import apply_fp6_overlay
 
@@ -194,6 +203,8 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         raise ValueError("H3 requires multiples of 32 pixels and 17k+5 frames")
     if hasattr(model, "pdd_config") and steps != model.pdd_config["nfe"]:
         raise ValueError(f"This checkpoint requires its declared {model.pdd_config['nfe']}-evaluation schedule")
+    if hasattr(model, "h3_smd_config") and steps != 8:
+        raise ValueError("The SMD serving candidate requires eight evaluations")
     latent_t = 2 if frames <= 5 else (frames - 5) // 17 * 5 + 2
     generator = torch.Generator(device="cpu").manual_seed(seed)
     video = torch.randn((1, 24, latent_t, height // 16, width // 16), generator=generator).to(devices[0])
@@ -202,6 +213,10 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
     base = torch.linspace(1, 0, steps + 1, device=devices[0], dtype=torch.float32)
     video_grid = time_shift_sigma(base, 1, 12)
     audio_grid = time_shift_sigma(base, 1, 3)
+    if hasattr(model, "h3_smd_config"):
+        from smd import sigma_grids
+
+        video_grid, audio_grid = sigma_grids(devices[0])
     payload = {"text_token_tags": condition["tags"].to(devices[0])}
     if condition.get("refs"):
         payload.update(
@@ -259,6 +274,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         "sampler": "Euler, independent video/audio grids, shifts 12/3",
         "attention": getattr(model, "h3_attention_config", "ComfyUI BF16 default"),
         "pdd": getattr(model, "pdd_config", None),
+        "smd": getattr(model, "h3_smd_config", None),
         "exact_adaln": getattr(model, "h3_exact_adaln_config", None),
         "arithmetic": getattr(model, "h3_arithmetic_config", None),
         "projection_control": getattr(model, "h3_projection_control", None),
@@ -280,6 +296,8 @@ def main():
     )
     parser.add_argument("--pdd-adapter")
     parser.add_argument("--pdd-time-embedder")
+    parser.add_argument("--smd-root")
+    parser.add_argument("--attention", choices=("bf16", "vc"), default="bf16")
     parser.add_argument("--pdd-adapter-mode", choices=("merge", "separate"), default="merge")
     parser.add_argument("--exact-adaln-path")
     parser.add_argument("--arithmetic-mode", choices=("port", "residual", "qk", "both"), default="port")
@@ -336,7 +354,11 @@ def main():
         exact_adaln_path=args.exact_adaln_path,
         arithmetic_mode=args.arithmetic_mode,
         arithmetic_implementation=args.arithmetic_implementation,
+        smd_root=args.smd_root,
     )
+    from attention import enable_fast_attention
+
+    enable_fast_attention(model, args.attention)
     if args.sequence_parallel:
         enable_sequence_parallel(model)
     print("Loaded H3", flush=True)
