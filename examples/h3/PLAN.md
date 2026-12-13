@@ -1,5 +1,23 @@
 # H3 optimization plan
 
+## Research follow-up: model/runtime co-design
+
+The [MI355X post reread](AUTHOR_RESEARCH.md#mi355x-post-reread-after-the-completed-smd-comparison)
+supports post-training and hardware-specific precision choices as leads, not
+a disclosed H3 reproduction recipe. Proposed experiments remain unstarted:
+
+- [ ] Isolate SMD lossless versus INT8 peer transfer within the same SP7
+  schedule, then remaining arithmetic boundaries. The capacity-versus-serving
+  comparison changes multiple factors and cannot assign causality to packets.
+- [ ] After establishing the native-to-serving quality boundary, test an
+  eight-step trajectory-repair objective with native50 teacher continuations
+  and a deployed-precision training arm. Retain native BF16 SMD as a separate
+  quantization-recovery control; do not repeat the old three-prompt 8-to-4 PDD
+  pilot and call it the same experiment.
+- [ ] Keep held-out motion/audio quality, both reference modes and measured
+  single-clip latency as acceptance gates. Private Nunchux training, precision
+  allocation and attention extensions remain unspecified.
+
 ## Completed study: native 50-step versus BF16 PDD8 and SMD8
 
 Authorized 2026-12-13 on branch `codex/h3-student-quality`, from `5f39180`.
