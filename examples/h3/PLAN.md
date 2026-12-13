@@ -10,13 +10,25 @@ Native PDD8 uses native attention and no FP4 denoiser, so neither FP4 nor VC is
 necessary for this shared artifact. Additional FP4 degradation is a separate
 question; quantization calibration is no longer the first repair priority.
 
+- [x] Research the disclosed Nunchux recipe and related distillation work.
+  [Findings](AUTHOR_RESEARCH.md#motion-quality-research-native-pdd8-is-the-first-control):
+  VC evaluates preservation of PDD8 BF16, not 50-step motion recovery. Private
+  H3 post-training is unspecified. FourTune supports quantized-training
+  feasibility; Pi-squared Flow supplies a trajectory-drift hypothesis.
 - [ ] Audit the native PDD8 invocation against its pinned release example:
   adapter/base identity, application and scaling, time conditioning, video/audio
-  sigma grids and duration-dependent prediction handling. Existing helper-hash,
+  sigma grids and noise-interval weighting of prediction heads. Existing helper-hash,
   eight-call and grid-equality checks do not replace a complete recipe audit.
+  A static comparison on 2026-12-13 confirms the helper, eight evaluations on
+  nine grid points and separate 12/3 shifts; independent runtime reproduction remains.
 - [ ] Distinguish a PDD integration/sampling error from a limitation of the
   released eight-step distilled model. Use the reviewed 50-step base as the
   motion-quality reference, without changing the eight-step serving target.
+- [ ] After the independent PDD control, evaluate released BF16 SMD eight-step
+  T2VA on the same failing and held-out motion scenes before new training.
+  Follow its sampler and replacement-tensor contract. Dedicated SMD Ref2VA
+  is a separate candidate; its release does not validate FL2VA Ref2VA-like.
+  Both existing reference routes remain intact. No SMD run has been performed.
 - [ ] Establish an acceptable native BF16 eight-step baseline, then reintroduce
   VC and FP4 separately to measure their incremental motion-quality effects.
 
