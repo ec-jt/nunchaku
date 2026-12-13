@@ -12,10 +12,26 @@ def main():
     p.add_argument("--candidate-primary")
     p.add_argument("--candidate-secondary")
     p.add_argument("--include-references", action="store_true")
+    p.add_argument("--training", type=Path)
     a = p.parse_args()
     if bool(a.candidate_primary) != bool(a.candidate_secondary):
         p.error("Candidate review requires both seed sets")
     study, previous = a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
+    recovery_note = "Recovery training and final acceptance are pending."
+    checkpoint_note = ""
+    if a.candidate_primary:
+        training = a.training or study / "training-int8"
+        selected = json.loads((training / "selected-trained.json").read_text())
+        selection = json.loads((training / "selection.json").read_text())
+        metadata = json.loads((Path(selected["path"]) / "manifest.json").read_text())["recovery"]
+        checkpoint_note = (
+            f"Update {metadata['completed_iterations']}; chosen using the two separate validation scenes. "
+        )
+        recovery_note = (
+            f"Trained candidate: update {metadata['completed_iterations']}. Validation velocity loss "
+            f"{selected['validation_mean']:.5f}, versus {selection['baseline']:.5f} unchanged. "
+            "This is a small-data native50 trajectory experiment; compare held-out motion, hands, faces and audio to assess quality."
+        )
     groups = []
 
     def clip(path, label, note):
@@ -70,8 +86,8 @@ def main():
                     served(
                         study / candidate,
                         seed,
-                        "Recovered SMD8 FP4 + VC · INT8 packets",
-                        "Native50-supervised training candidate; same inference rank, eight steps and serving layout.",
+                        "SMD8 FP4 + VC · recovery candidate",
+                        checkpoint_note + "Native50 supervision; same inference rank, eight steps and serving layout.",
                     )
                 )
             groups.append(
@@ -131,11 +147,7 @@ def main():
         summary=[
             "Matched 1344×768, 124-frame stereo clips on eight RTX 5090s. SMD and serving arms retain exactly eight evaluations; native50 is a quality reference.",
             "INT8 and lossless packet arms use the same SP7 schedule, checkpoint, VC attention, decoder and export. Primary controls have fresh opening/closing repeats; secondary INT8 uses the verified previous control.",
-            (
-                "Recovery training and final acceptance are pending."
-                if not a.candidate_primary
-                else "Recovery is a small-data native50 trajectory experiment. Training loss is not proof of native quality; compare held-out motion, hands, faces and audio here."
-            ),
+            recovery_note,
             "Native controls use stock decoders, while served arms share the FP4 decoder. Audio tracks are provided for listening; automatic diagnostics do not establish perceptual or lip-sync acceptance.",
         ],
         groups=groups,

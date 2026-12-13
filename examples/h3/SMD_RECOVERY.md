@@ -115,7 +115,7 @@ INT8/lossless packets, native QK/RoPE and smoothed/unsmoothed VC. All tested
 forwards match the runtime exactly; factor updates match packed execution and
 the declared surrogate gradients are finite/nonzero. Twenty-three CPU trajectory,
 schedule, identity and arithmetic checks pass; one CUDA-only test is skipped
-in that CPU suite. The full eight-step zero-update rollout matches actual INT8 SP7 video and
+in that CPU suite. The full eight-step zero-update rollout (violin, seed 1003) matches actual INT8 SP7 video and
 audio latents bit-for-bit. Export preserves every packed tensor and the
 scales/rank across all 200 projections exactly.
 

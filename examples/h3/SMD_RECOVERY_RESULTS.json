@@ -1,5 +1,5 @@
 {
-  "status": "RMS-coordinate recovery retry running through parity gates; two interrupted absolute-rate pilots retained",
+  "status": "RMS-coordinate recovery training active; no validation improvement through update 8; benchmark and reference acceptance queued",
   "workload": {
     "gpus": "8 x RTX 5090",
     "layout": "SP7 + auxiliary GPU",
@@ -46,7 +46,9 @@
       "video_exact": true,
       "audio_exact": true,
       "zero_update_export_exact_layers": 200,
-      "scales_and_rank_exact": true
+      "scales_and_rank_exact": true,
+      "index": 3,
+      "seed": 1003
     },
     "cpu_skipped": 1,
     "repeated_after_packing_cache": {
@@ -184,7 +186,25 @@
       "baseline_validation_mean": 0.058137792907655236,
       "validation_after_one_update": 0.37904673218727114,
       "artifact": "training-int8-absolute-lr1e5"
-    }
+    },
+    "validation_so_far": [
+      {
+        "iteration": 0,
+        "mean": 0.058137792907655236
+      },
+      {
+        "iteration": 1,
+        "mean": 0.05910480841994285
+      },
+      {
+        "iteration": 4,
+        "mean": 0.06226655896753073
+      },
+      {
+        "iteration": 8,
+        "mean": 0.06503195371478795
+      }
+    ]
   },
   "review": {
     "url": "http://127.0.0.1:8766/smd-recovery/",

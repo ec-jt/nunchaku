@@ -34,7 +34,8 @@ speech_pid=$!
   > "$study/recovery-lipsync.log" 2>&1
 wait "$speech_pid"
 "$python" examples/h3/prepare_smd_recovery_review.py --root "$root" --output "$study/recovery-review-spec.json" \
-  --candidate-primary recovery-candidate --candidate-secondary recovery-candidate-secondary --include-references
+  --candidate-primary recovery-candidate --candidate-secondary recovery-candidate-secondary --include-references \
+  --training "$training"
 "$python" examples/h3/build_motion_review.py --spec "$study/recovery-review-spec.json" \
   --output "$study/recovery-review"
 touch "$study/recovery-acceptance-complete"
