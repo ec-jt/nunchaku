@@ -1,5 +1,49 @@
 # H3 optimization plan
 
+## Motion ghosting: investigation complete, repair remains open
+
+Authorized 2026-12-13; branch `codex/h3-motion-ghosting` starts at `2663d76`.
+All new T2VA controls keep VC for all eight evaluations, 1344×768, 124 frames,
+24 fps and stereo. Both separate reference routes retain their checkpoints and
+schedules. No new serving preset is promoted.
+
+- [x] Decode identical latents with FP16/FP4 and compare stock versus resident
+  raw output. Stock/resident FP4 pixels are exact; FP16 retains the artifact.
+- [x] Isolate peer precision with the same SP7 head chunks and VC overlap.
+  Lossless packets retain the artifact and cost 15.487 s versus 11.011 s.
+- [x] Compare matched BF16/FP4 denoisers, original calibration and exact saved
+  FP4 prefixes with only the last one/two evaluations restored to BF16.
+- [x] Implement scoped BF16/FP8 QKV and output-projection controls, including
+  native FP8 GEMM and fused SwiGLU preparation. Test individual and combined
+  families on primary and broader motion scenes.
+- [x] Audit 54 primary and 24 broader requests: all repeat exactly in latents,
+  raw AV and decoded MP4 streams. Opening/closing baseline matches prior path.
+- [x] Preserve both reference runners and pass scope guards. Prior full
+  reference clips are included; reference end-to-end renders were not rerun.
+- [ ] Establish and accept a dependable ghosting repair. Changed motion,
+  composition, blur and lower latent error are insufficient evidence.
+- [ ] Publish final review/evidence and draft PR.
+
+Current primary medians are 11.011/11.018 s before/after controls. FP8 output
+projections cost 11.600 s; QKV alone 11.723 s; combined QKV/outputs 12.455 s.
+Broader current/output/combined medians are 11.057/11.760/12.463 s. Mixed FP8
+improves some sampled contours, but the combined violin still smears fingers
+and the guitar changes its motion. No consistent repair is established.
+
+BF16 both-output serving costs 13.714 s on primary clips but fails broader
+runs: NVENC status 6 (invalid pointer), then true CUDA OOM on the third prompt
+in two capacity retries. Quality-only layer-sharded controls recover all four
+broader clips. The diagnostic single-entry IPC cache preserves completed-prefix
+outputs and passes 16 distributed cases but does not fix capacity. Default
+cache behavior is unchanged. Failed and partial runs are retained.
+
+Twenty-five unique unit tests pass with one unrelated CUDA case skipped. All
+eight GPUs were observed at Gen4 ×16 under load. The denoising quality problem
+remains open; trajectory-aware calibration and remaining FP4 MLP-input/gate
+projections are future hypotheses. See [report](MOTION_GHOSTING.md),
+[evidence](MOTION_GHOSTING_RESULTS.json) and the
+[56-clip review](http://127.0.0.1:8766/motion-ghosting/).
+
 ## Completed ablation: residual/attention arithmetic and native 50-step control
 
 Authorized 2026-12-13; branch `codex/h3-native-arithmetic` starts at `97487ab`.
