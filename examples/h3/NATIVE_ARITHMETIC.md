@@ -10,6 +10,9 @@ establish a dependable face, hand or detail repair in complete clips. Serving re
 their checkpoints and schedules; the new arithmetic is opt-in and requires
 the guarded eight-step T2VA exact-AdaLN cache.
 
+Published in [draft PR #15](https://github.com/ec-jt/nunchaku/pull/15),
+stacked on #14, with measured results through `8ba20a4`.
+
 ## Controlled factors
 
 Native residual updates round the gate/output multiplication to BF16,

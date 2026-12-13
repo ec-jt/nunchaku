@@ -3,6 +3,8 @@
 ## Completed ablation: residual/attention arithmetic and native 50-step control
 
 Authorized 2026-12-13; branch `codex/h3-native-arithmetic` starts at `97487ab`.
+Published in [draft PR #15](https://github.com/ec-jt/nunchaku/pull/15),
+with measured evidence through `8ba20a4`, stacked on #14.
 Keep eight serving evaluations and both separate reference routes. The user
 also requested identical prompts through original native H3 at 50 evaluations
 without PDD, to separate base-model flaws from distillation/implementation loss.

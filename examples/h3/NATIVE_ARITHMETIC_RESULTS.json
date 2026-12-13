@@ -4447,5 +4447,7 @@
       "checked_date": "2026-12-13",
       "note": "Cloud comparison uses a 50-step SGLang baseline; excludes final MP4 encoding."
     }
-  ]
+  ],
+  "pull_request": "https://github.com/ec-jt/nunchaku/pull/15",
+  "results_commit": "8ba20a43b35d7bf8310ad7fc37af5a3e8ab50455"
 }
