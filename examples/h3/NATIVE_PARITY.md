@@ -1,6 +1,8 @@
 # Exact AdaLN and native PDD arithmetic
 
 Completed 2026-12-13 on `codex/h3-native-parity`, based on `a0cb304`.
+Implementation and measured evidence: [draft PR #14](https://github.com/ec-jt/nunchaku/pull/14),
+through `5236cce`, stacked on #13.
 The aim is to identify avoidable implementation error before attributing
 face, hand and detail problems to the generator. Numerical similarity to
 native Diffusers is not a perceptual quality score. Eight PDD evaluations,

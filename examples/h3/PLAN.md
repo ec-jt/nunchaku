@@ -5,6 +5,8 @@
 Authorized 2026-12-13 after review of the BF16 diagnostics. Branch
 `codex/h3-native-parity` starts at `a0cb304`. Keep eight PDD evaluations,
 1344×768, 124 frames, stereo and both existing reference routes.
+Published in [draft PR #14](https://github.com/ec-jt/nunchaku/pull/14),
+with implementation and measured evidence through `5236cce`, stacked on #13.
 
 - [x] Cache original, uncompressed AdaLN projections and their PDD updates
   at the actual eight-step time labels; verify against direct native compute.
