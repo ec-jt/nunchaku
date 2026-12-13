@@ -133,7 +133,7 @@ def main():
                     ("port", "BF16 · current arithmetic"),
                     ("residual", "BF16 · native residual"),
                     ("qk", "BF16 · native QK/RoPE"),
-                    ("both", "BF16 · both fixes"),
+                    ("both", "BF16 · native residual + QK"),
                 )
             ]
             variants += [
@@ -147,7 +147,7 @@ def main():
                     ("port", "FP4 · current arithmetic"),
                     ("residual", "FP4 · native residual"),
                     ("qk", "FP4 · native QK/RoPE"),
-                    ("both", "FP4 · both fixes"),
+                    ("both", "FP4 · native residual + QK"),
                 )
             ]
         for number, (label, folder, steps, text) in enumerate(variants):

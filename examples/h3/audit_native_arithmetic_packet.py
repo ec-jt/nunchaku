@@ -26,16 +26,16 @@ def main():
         assert summary["requests"] == len(indices) * 3 and summary["total_gpus"] == 8
         for position, index in enumerate(indices):
             base = study / "fp4-vc-both"
-            reference = torch.load(base / f"sample-{index}-r0.pt", weights_only=True)
-            raw = torch.load(base / f"decoded-{(index-1)*3}.pt", weights_only=True)
+            reference = torch.load(base / f"sample-{index}-r0.pt", weights_only=True, map_location="cpu")
+            raw = torch.load(base / f"decoded-{(index-1)*3}.pt", weights_only=True, map_location="cpu")
             digests = {k: decoded_digest(base / f"pipeline-{(index-1)*3}.mp4", k) for k in ("video", "audio")}
             for repeat in range(3):
-                sample = torch.load(folder / f"sample-{index}-r{repeat}.pt", weights_only=True)
+                sample = torch.load(folder / f"sample-{index}-r{repeat}.pt", weights_only=True, map_location="cpu")
                 assert sample["executed_steps"] == 8 and sample["arithmetic"]["mode"] == "both"
                 assert sample["runtime_options"]["H3_QKV_FUSION"] == ("arithmetic" if arm.endswith("packet") else "off")
                 assert all(torch.equal(sample[k], reference[k]) for k in ("video", "audio"))
                 call = position * 3 + repeat
-                decoded = torch.load(folder / f"decoded-{call}.pt", weights_only=True)
+                decoded = torch.load(folder / f"decoded-{call}.pt", weights_only=True, map_location="cpu")
                 assert all(torch.equal(decoded[k], raw[k]) for k in ("video", "audio"))
                 assert digests == {k: decoded_digest(folder / f"pipeline-{call}.mp4", k) for k in ("video", "audio")}
         warm = [r for r in summary["samples"] if r["repeat"] % 3]
