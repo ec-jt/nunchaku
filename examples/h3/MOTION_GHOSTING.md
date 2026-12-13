@@ -202,12 +202,21 @@ indices `0,1,2,3`, two requests per prompt and one warm observation per prompt.
 
 ## Remaining quality work
 
+Subsequent user review identifies ghosting in native BF16 PDD8 too, while the
+native 50-step base is acceptable for the motion being compared. The controls
+share prompts, initial noise and decoder; native PDD8 has neither FP4 denoiser
+weights nor VC attention. Therefore the shared motion problem must first be
+investigated in the PDD adapter/sampling configuration or distilled model.
+This observation does not yet distinguish a recipe error from learned
+distillation loss, nor does it exclude additional FP4 degradation.
+
 The requested quality repair remains open. This study did not identify one
 faulty decoder, transport packet or projection family that can be corrected to
 recover native motion. The fixed-prefix experiment also shows that switching
 only the last one or two evaluations is insufficient for these samples.
 
-A next experiment would need to test calibration across the earlier generated
+After an acceptable native eight-step baseline is established, a quantization
+experiment could test calibration across the earlier generated
 trajectories and the remaining FP4 MLP-input/gate projections, or perform
 quantization-aware reconstruction with a temporal objective. Those are untested
 hypotheses, not demonstrated fixes or identified ingredients of Nunchux's run.

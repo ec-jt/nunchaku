@@ -1,5 +1,28 @@
 # H3 optimization plan
 
+## Current priority: resolve native BF16 PDD8 motion artifacts
+
+User review, 2026-12-13: the native 50-step base has acceptable motion, while
+the native BF16 PDD8 clip also ghosts. This is the user's visual assessment,
+not a new quantitative measurement or a claim that every base-model detail is
+correct. The saved native controls share prompts, initial noise and decoder.
+Native PDD8 uses native attention and no FP4 denoiser, so neither FP4 nor VC is
+necessary for this shared artifact. Additional FP4 degradation is a separate
+question; quantization calibration is no longer the first repair priority.
+
+- [ ] Audit the native PDD8 invocation against its pinned release example:
+  adapter/base identity, application and scaling, time conditioning, video/audio
+  sigma grids and duration-dependent prediction handling. Existing helper-hash,
+  eight-call and grid-equality checks do not replace a complete recipe audit.
+- [ ] Distinguish a PDD integration/sampling error from a limitation of the
+  released eight-step distilled model. Use the reviewed 50-step base as the
+  motion-quality reference, without changing the eight-step serving target.
+- [ ] Establish an acceptable native BF16 eight-step baseline, then reintroduce
+  VC and FP4 separately to measure their incremental motion-quality effects.
+
+Keep both reference routes intact. Do not treat more FP4 calibration as a cure
+for ghosting already present in the unquantized PDD8 reference.
+
 ## Motion ghosting: investigation complete, repair remains open
 
 Authorized 2026-12-13; branch `codex/h3-motion-ghosting` starts at `2663d76`.
@@ -39,8 +62,9 @@ cache behavior is unchanged. Failed and partial runs are retained.
 
 Twenty-five unique unit tests pass with one unrelated CUDA case skipped. All
 eight GPUs were observed at Gen4 ×16 under load. The denoising quality problem
-remains open; trajectory-aware calibration and remaining FP4 MLP-input/gate
-projections are future hypotheses. See [report](MOTION_GHOSTING.md),
+remains open. The native PDD8 baseline investigation above now takes priority;
+trajectory-aware quantization calibration remains a later hypothesis for any
+additional FP4 degradation. See [report](MOTION_GHOSTING.md),
 [evidence](MOTION_GHOSTING_RESULTS.json) and the
 [56-clip review](http://127.0.0.1:8766/motion-ghosting/).
 
