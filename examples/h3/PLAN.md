@@ -29,8 +29,9 @@ reference routes and the existing full-clip latency comparison.
 
 Implementation checkpoint: native50 trajectory capture, independently aligned
 video/audio SMD8 targets, native FP4/fused-MLP/VC/packet training forwards,
-fixed-rank factor export and guarded runners are written. Thirteen CPU target,
-schedule and identity tests plus ten native forward/gradient checks pass.
+fixed-rank factor export and guarded runners are written. Twenty-three CPU
+target, schedule, identity and arithmetic tests plus ten native
+forward/gradient checks pass (one CUDA-only test is skipped in the CPU suite).
 Six new prompts are declared: training 0–3,
 validation 4–5, with all four existing review scenes excluded. The first
 training test uses offline native50 trajectory intervals, not on-policy teacher

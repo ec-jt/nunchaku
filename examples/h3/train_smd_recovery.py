@@ -110,6 +110,22 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.manual_seed(8103)
     a.output.mkdir(parents=True, exist_ok=False)
+    source_names = (
+        "train_smd_recovery.py",
+        "recovery_forward.py",
+        "recovery_quant.py",
+        "recovery_targets.py",
+        "runtime.py",
+        "attention.py",
+        "native_arithmetic.py",
+        "native_mlp_fusion.py",
+        "transport_precision.py",
+        "transport_kernels.py",
+        "train_fourtune.py",
+        "smd.py",
+    )
+    source_hashes = {name: digest(Path(__file__).parent / name) for name in source_names}
+    (a.output / "source-sha256.json").write_text(json.dumps(source_hashes, indent=2) + "\n")
     study = a.root / "artifacts/smd-qat"
     devices = [torch.device("cuda", i) for i in range(a.devices)]
     model = build(a.root, devices, a.packet_precision)
@@ -193,6 +209,8 @@ def main():
         parameter_count=sum(p.numel() for p in params),
         lr=a.lr,
         iterations=a.iterations,
+        source_sha256=source_hashes,
+        gradient_clipping="Per-device parameter groups, norm 1; fail on nonfinite gradients",
         limitations="Four training scenes; offline teacher states, not on-policy teacher continuations or full-rollout backpropagation. Reference models remain separate.",
     )
     (a.output / "config.json").write_text(json.dumps(metadata, indent=2) + "\n")

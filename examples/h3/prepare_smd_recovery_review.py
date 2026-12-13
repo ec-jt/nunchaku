@@ -11,6 +11,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--candidate-primary")
     p.add_argument("--candidate-secondary")
+    p.add_argument("--include-references", action="store_true")
     a = p.parse_args()
     if bool(a.candidate_primary) != bool(a.candidate_secondary):
         p.error("Candidate review requires both seed sets")
@@ -81,6 +82,34 @@ def main():
                     clips=clips,
                 )
             )
+    if a.include_references:
+        for count in (1, 2):
+            fixture = json.loads(
+                (a.root / f"artifacts/fusion-acceptance/reference-fixtures/refs-{count}.json").read_text()
+            )
+            groups.append(
+                dict(
+                    title=f"Reference acceptance · {count} image{'s' if count > 1 else ''} · seed 821",
+                    note="Fresh preservation checks. Separate eight-step reference models and capacity layouts; these do not use the T2VA recovery weights or its timed serving preset.",
+                    prompt=fixture["prompt"],
+                    references=[
+                        dict(source=item["path"], label=f"Picture {i+1}", sha256=item["sha256"])
+                        for i, item in enumerate(fixture["inputs"])
+                    ],
+                    clips=[
+                        clip(
+                            study / f"smd8-ref2va/decoded-{count}/video.mp4",
+                            "Dedicated Ref2VA · native BF16 SMD8",
+                            "Separate Ref2VA base and released dedicated SMD adapter.",
+                        ),
+                        clip(
+                            study / f"vdn-ref2va-like/refs-{count}.mp4",
+                            "FL2VA Ref2VA-like · VDN DMD8",
+                            "Existing released VDN route with its own attention and sampler.",
+                        ),
+                    ],
+                )
+            )
     timings = []
     audit = study / "transport-audit.json"
     if audit.exists():
@@ -88,6 +117,14 @@ def main():
             dict(label=name, seconds=row["warm_median_mp4"])
             for name, row in json.loads(audit.read_text())["arms"].items()
         ]
+    if a.candidate_primary:
+        for filename in ("recovery-serving-audit.json", "recovery-secondary-audit.json"):
+            audit = study / filename
+            if audit.is_file():
+                timings.extend(
+                    dict(label=name, seconds=row["warm_median_mp4"])
+                    for name, row in json.loads(audit.read_text()).items()
+                )
     spec = dict(
         title="SMD8 transport and quality recovery",
         summary=[

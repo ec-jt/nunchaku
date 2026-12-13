@@ -1,0 +1,154 @@
+{
+  "status": "transport complete; native50 capture running; training and acceptance pending",
+  "workload": {
+    "gpus": "8 x RTX 5090",
+    "layout": "SP7 + auxiliary GPU",
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "steps": 8,
+    "attention": "VC for all eight steps"
+  },
+  "transport": {
+    "requests": 48,
+    "warm_requests": 32,
+    "configuration_sha256": "a051eaa928e1ae574009b4bce0183dec291b8b7eccaa77d513bfb615adafdf69",
+    "non_packet_configuration_exact": true,
+    "arms": {
+      "int8-opening": {
+        "warm_median_mp4": 11.379746077000163,
+        "warm_median_denoise": 9.730697604478337,
+        "warm_median_decoded_av": 11.267407887033187
+      },
+      "lossless-primary": {
+        "warm_median_mp4": 15.681875374983065,
+        "warm_median_denoise": 14.026642666431144,
+        "warm_median_decoded_av": 15.529997926554643
+      },
+      "lossless-secondary": {
+        "warm_median_mp4": 15.669288512901403,
+        "warm_median_denoise": 14.050962372450158,
+        "warm_median_decoded_av": 15.544549235375598
+      },
+      "int8-closing": {
+        "warm_median_mp4": 11.209560811519623,
+        "warm_median_denoise": 9.585852032527328,
+        "warm_median_decoded_av": 11.101699910475872
+      }
+    },
+    "lossless_matches_prior_capacity_video_audio_all_four_primary": true,
+    "all_repeats_exact": true
+  },
+  "operators": {
+    "cpu_tests": 23,
+    "native_gpu_checks": 10,
+    "full_model_forward_export": "pending",
+    "cpu_skipped": 1
+  },
+  "media": {
+    "new_clips": 8,
+    "all_geometry_stereo_timestamps_valid": true,
+    "all_audio_finite": true,
+    "maximum_clipping_fraction": 0.0,
+    "asr": [
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-3.mp4",
+        "transcript": " Look what I found."
+      },
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper bag."
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-3.mp4",
+        "transcript": " Look what I found."
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper bobbing."
+      }
+    ],
+    "syncnet": [
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-3.mp4",
+        "tracks": [
+          {
+            "offset_seconds": 0.0,
+            "confidence": 0.780601978302002
+          }
+        ]
+      },
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-6.mp4",
+        "tracks": [
+          {
+            "offset_seconds": -0.04,
+            "confidence": 3.8695497512817383
+          }
+        ]
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-3.mp4",
+        "tracks": [
+          {
+            "offset_seconds": 0.44,
+            "confidence": 0.3347320556640625
+          }
+        ]
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-6.mp4",
+        "tracks": [
+          {
+            "offset_seconds": 0.0,
+            "confidence": 7.186984062194824
+          }
+        ]
+      }
+    ],
+    "scope": "ASR and SyncNet are diagnostics; the assistant has not listened to the audio. Low-confidence watch estimates are not reliable lip-sync judgments.",
+    "visual_inspection": {
+      "method": "Eight lossless clips sampled at 1 fps, plus adjacent full-resolution frames around the primary violin bow-hand motion. Paired INT8 violin frames inspected. This is visual sampling, not exhaustive or blinded scoring.",
+      "violin": "Lossless retains moving bow-hand blur. Pose, framing and motion timing differ from INT8, so a single matched timestamp does not establish superiority. Secondary clip has coherent body/camera motion with soft fast-moving hand detail.",
+      "guitar": "Instrument and fret geometry stay coherent at sampled times; fast finger motion remains soft or blurred in both seed sets.",
+      "face": "Spatially stable faces and changing mouth poses at sampled frames. Audio alignment was not assessed by listening.",
+      "watch": "Fine numerals remain malformed or inconsistent; a late cut/tilt changes framing in the two seeds.",
+      "conclusion": "No universal quality repair established by lossless transfers. The exact latent comparison establishes the source of the extra numerical serving difference only."
+    }
+  },
+  "training": {
+    "training_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "validation_indices": [
+      4,
+      5
+    ],
+    "new_scenes": 6,
+    "review_scenes_used_for_training": false,
+    "rank": 32,
+    "trainable_factor_parameters": 149094400,
+    "iterations_planned": 32,
+    "teacher_steps": 50,
+    "student_steps": 8,
+    "forward": "Native W4A4, native fused SwiGLU, VC, INT8 packet round trips",
+    "backward": "BF16 residual/SDPA surrogate, FP32 factor gradients, packet STE"
+  },
+  "review": {
+    "url": "http://127.0.0.1:8766/smd-recovery/",
+    "clips": 32,
+    "assets_http_200": 66
+  },
+  "promotion": "No candidate promoted."
+}

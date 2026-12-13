@@ -83,8 +83,9 @@ change, so a single aligned frame cannot establish a general quality ranking.
 Ten native operator checks pass: four projection families, fused SwiGLU,
 INT8/lossless packets, native QK/RoPE and smoothed/unsmoothed VC. All tested
 forwards match the runtime exactly; factor updates match packed execution and
-the declared surrogate gradients are finite/nonzero. Thirteen CPU trajectory,
-schedule and identity checks pass. Full-rollout parity remains pending.
+the declared surrogate gradients are finite/nonzero. Twenty-three CPU trajectory,
+schedule, identity and arithmetic checks pass; one CUDA-only test is skipped
+in that CPU suite. Full-rollout parity remains pending.
 
 Native-kernel forward/export and finite-gradient checks precede training.
 The full zero-update rollout must match SP7 within a recorded strict numeric
