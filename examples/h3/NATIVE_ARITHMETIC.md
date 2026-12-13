@@ -23,8 +23,10 @@ and fused implementations are available. The fused residual and rotary
 kernels preserve intermediate BF16 rounding, with FP contraction disabled.
 QK normalization uses native PyTorch RMSNorm: the earlier fused normalization
 has rare differences even with identity rotary matrices. There is no global
-ComfyUI monkey patch, and the existing QKV packet fusion is rejected when
-native QK arithmetic is selected.
+ComfyUI monkey patch, and the older QKV packet fusions are rejected when
+native QK arithmetic is selected. The new optional `H3_QKV_FUSION=arithmetic`
+keeps native RMSNorm and combines native rotary rounding with INT8 transport
+packing; full-trajectory equality and latency are measured separately.
 
 The BF16 factorial holds exact AdaLN and separate PDD fixed. Its `port`
 control is the previous study's `both` arm. The FP4 factorial holds the
@@ -54,15 +56,19 @@ cases. QK normalization alone has native-relative differences of
 The production candidate therefore retains native RMSNorm rather than
 approximating it with the old fused reduction.
 
-Six initial tests pass on CUDA, including the released rotary operator,
-unaligned lengths, full head width, unchanged unrotated channels and both
-per-channel/per-token gates. The expanded CPU suite passes 15 tests and
-skips five GPU checks; four of those were covered by the CUDA run, while
-the unrelated FP4 adapter-extension test remains skipped. A separate scope
-test confirms patching one model does not modify another model's methods.
+Ten arithmetic tests pass with CUDA, including the released rotary operator,
+unaligned lengths, full head width, unchanged unrotated channels, both
+per-channel/per-token gates and byte-exact INT8 packets for distinct head slices.
+The combined CPU suite passes 15 tests and skips eight GPU checks; seven of
+those were covered by the CUDA run, while the unrelated FP4 adapter-extension
+test remains skipped. There are 22 unique passing cases. A separate scope test
+confirms patching one model does not modify another model's methods.
 
 These are arithmetic measurements, not an anatomy or perceptual-quality
-acceptance result. Complete-clip and serving results are pending.
+acceptance result. The first face result illustrates the distinction: combined
+BF16 arithmetic has 10.10% video-latent drift from native, versus 5.95% for
+the existing exact-AdaLN/separate-PDD control. Full factorial and serving
+results remain pending.
 
 ## Native full-step control
 
@@ -80,6 +86,16 @@ decode fixed. The text embeddings use the same NVFP4 encoder as before;
 this is a native BF16 denoiser control, not a newly independent end-to-end
 BF16 text-to-video implementation. Prior BF16-text and native-decoder
 experiments remain documented in `BF16_QUALITY.md`.
+
+All four native 50-evaluation clips are complete. Sparse frame review finds
+different face identity and speech timing, changed violin composition, and
+similar guitar/watch action. The watch's main numerals are ordered, but its
+fine branding and outer glyphs remain malformed at five seconds. Native
+eight-step PDD also has malformed small lettering. Unprompted Whisper-small
+transcribes the 50-step face ending as “paper, Prabig” and the watch phrase
+correctly. These are ASR diagnostics, not listening or lip-sync acceptance.
+The four scenes do not establish a dependable anatomy/detail improvement from
+50 steps, or a model-wide quality verdict.
 
 The two four-GPU native batches and four two-GPU BF16 arithmetic batches
 are capacity runs, not serving benchmarks. The study queue holds the GPU

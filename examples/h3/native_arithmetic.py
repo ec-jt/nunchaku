@@ -30,13 +30,17 @@ def rotary(x, rope):
     return torch.cat((first * cos + (-second) * sin, second * cos + first * sin, x[..., 2 * half :]), dim=-1)
 
 
-def prepare_qk(module, qkv, rope):
-    """Preserve PyTorch native RMSNorm, then native rotary rounding; V is unchanged."""
-    implementation = module.h3_arithmetic_config["implementation"]
-    q, k = (
+def normalize_qk(module, qkv):
+    return tuple(
         F.rms_norm(qkv[:, axis], (module.head_dim,), norm.weight, norm.eps)
         for axis, norm in ((0, module.q_norm), (1, module.k_norm))
     )
+
+
+def prepare_qk(module, qkv, rope):
+    """Preserve PyTorch native RMSNorm, then native rotary rounding; V is unchanged."""
+    implementation = module.h3_arithmetic_config["implementation"]
+    q, k = normalize_qk(module, qkv)
     if rope is None:
         qkv[:, 0].copy_(q)
         qkv[:, 1].copy_(k)
@@ -100,7 +104,7 @@ def enable_arithmetic(model, mode, implementation="fused"):
         return model
     if not getattr(model, "h3_exact_adaln_config", None) or getattr(model, "pdd_config", {}).get("nfe") != 8:
         raise ValueError("Native arithmetic experiment requires the guarded exact eight-step T2VA cache")
-    if mode in ("qk", "both") and os.environ.get("H3_QKV_FUSION", "off") != "off":
+    if mode in ("qk", "both") and os.environ.get("H3_QKV_FUSION", "off") not in ("off", "arithmetic"):
         raise ValueError("Native QK arithmetic cannot use the older QKV packet fusion")
     config = {"mode": mode, "implementation": implementation, "qk": mode in ("qk", "both")}
     for block in model.blocks:

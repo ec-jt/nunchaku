@@ -202,12 +202,19 @@ def main():
         group["contact_sheet"] = sheet_name
         groups.append(group)
         options = "".join(f'<option value="{i}">{esc(c["label"])}</option>' for i, c in enumerate(group["clips"]))
+        pair_controls = (
+            f'<div class="bar"><label>Compare <select class="pair-a">{options}</select></label>'
+            f'<label>with <select class="pair-b">{options}</select></label>'
+            '<label><input type="checkbox" class="show-all"> Show all variants</label></div>'
+            if args.native_arithmetic
+            else ""
+        )
         sections.append(
             f"""<section id="p{index}"><h2>{esc(title)} · seed {1000 + index}</h2>
 <p>Each column isolates a different part of the pipeline. The native control, when included, uses the released denoiser, unmerged adapter and scheduler while sharing cached text, initial noise and decoding. The 50-evaluation column removes the PDD adapter and uses the original base model. Different trajectories can change composition and identity, even with the same initial noise.</p>
 <div class="bar"><button class="play">Play together</button><button class="pause">Pause</button><button class="start">Start</button><label>Soundtrack <select class="audio">{options}</select></label><label>Zoom <select class="zoom"><option value="1">Full frame</option><option value="2">2×</option><option value="3">3×</option></select></label><label>Left/right <input class="x" type="range" value="50"></label><label>Up/down <input class="y" type="range" value="50"></label></div>
 <div class="bar"><label>Matched frame <input class="seek" type="range" min="0" max="123" value="0"></label><span class="position">0.00 s</span><span class="status"></span></div>
-<div class="clips">{''.join(cards)}</div><details><summary>Prompts and comparison limits</summary><h3>Original</h3><pre>{esc(prompts[index])}</pre><h3>Structured</h3><pre>{esc(rewritten[index])}</pre><p>BF16 denotes the denoiser. All columns use dense attention, full-precision layer transfers, the same FP16 video decoder, 1344 × 768, 124 frames and stereo. These capacity-sharded controls are not measurements of the 9.2 s / 11.1 s serving path. The previous serving preset and both reference routes remain available. Frame similarity is not used to rank perceptual quality.</p></details><details><summary>Six matched moments</summary><img src="{sheet_name}" alt="Comparison at seconds zero through five"></details></section>"""
+{pair_controls}<div class="clips">{''.join(cards)}</div><details><summary>Prompts and comparison limits</summary><h3>Original</h3><pre>{esc(prompts[index])}</pre><h3>Structured</h3><pre>{esc(rewritten[index])}</pre><p>BF16 denotes the denoiser. All columns use dense attention, full-precision layer transfers, the same FP16 video decoder, 1344 × 768, 124 frames and stereo. These capacity-sharded controls are not measurements of the 9.2 s / 11.1 s serving path. The previous serving preset and both reference routes remain available. Frame similarity is not used to rank perceptual quality.</p></details><details><summary>Six matched moments</summary><img src="{sheet_name}" alt="Comparison at seconds zero through five"></details></section>"""
         )
         if args.native_parity:
             sections[-1] = (
@@ -263,14 +270,20 @@ body{margin:0;background:#101724;color:#edf2fc;font:16px/1.5 system-ui}main{max-
 for(const s of document.querySelectorAll('section')){
  const vs=[...s.querySelectorAll('video')], seek=s.querySelector('.seek'), status=s.querySelector('.status');
  if(!vs.length)continue;
+ const active=()=>vs.filter(v=>!v.closest('article').hidden);
  const listen=()=>vs.forEach((v,i)=>v.muted=i!==Number(s.querySelector('.audio').value));listen();s.querySelector('.audio').onchange=listen;
  const ready=v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{v.addEventListener('loadedmetadata',resolve,{once:true});v.addEventListener('error',reject,{once:true});v.load()});
  const pause=()=>vs.forEach(v=>v.pause());
- const position=()=>{seek.value=Math.min(123,Math.round(vs[0].currentTime*24));s.querySelector('.position').textContent=(Number(seek.value)/24).toFixed(2)+' s'};
- const jump=async t=>{pause();await Promise.all(vs.map(ready));vs.forEach(v=>v.currentTime=Math.min(t,v.duration-0.001));seek.value=Math.round(t*24);s.querySelector('.position').textContent=t.toFixed(2)+' s'};
- s.querySelector('.play').onclick=async()=>{try{for(const other of document.querySelectorAll('video'))other.pause();await Promise.all(vs.map(ready));const t=vs[0].ended?0:vs[0].currentTime;vs.forEach(v=>v.currentTime=t);await Promise.all(vs.map(v=>v.play()));status.textContent=''}catch(e){status.textContent='Playback failed: '+e.message}};
+ const position=()=>{seek.value=Math.min(123,Math.round(active()[0].currentTime*24));s.querySelector('.position').textContent=(Number(seek.value)/24).toFixed(2)+' s'};
+ const jump=async t=>{pause();const shown=active();await Promise.all(shown.map(ready));shown.forEach(v=>v.currentTime=Math.min(t,v.duration-0.001));seek.value=Math.round(t*24);s.querySelector('.position').textContent=t.toFixed(2)+' s'};
+ s.querySelector('.play').onclick=async()=>{try{for(const other of document.querySelectorAll('video'))other.pause();const shown=active();await Promise.all(shown.map(ready));const t=shown[0].ended?0:shown[0].currentTime;shown.forEach(v=>v.currentTime=t);await Promise.all(shown.map(v=>v.play()));status.textContent=''}catch(e){status.textContent='Playback failed: '+e.message}};
  s.querySelector('.pause').onclick=pause;s.querySelector('.start').onclick=()=>jump(0).catch(e=>status.textContent=e.message);seek.oninput=()=>jump(Number(seek.value)/24).catch(e=>status.textContent=e.message);
- vs[0].addEventListener('timeupdate',position);vs[0].addEventListener('ended',pause);
+ for(const v of vs){v.addEventListener('timeupdate',()=>{if(v===active()[0])position()});v.addEventListener('ended',()=>{if(v===active()[0])pause()})}
+ if(s.querySelector('.pair-a')){
+  const a=s.querySelector('.pair-a'),b=s.querySelector('.pair-b'),all=s.querySelector('.show-all'),audio=s.querySelector('.audio');b.value='1';
+  const choose=()=>{pause();const selected=new Set([Number(a.value),Number(b.value)]);vs.forEach((v,i)=>v.closest('article').hidden=!all.checked&&!selected.has(i));for(const option of audio.options)option.disabled=!all.checked&&!selected.has(Number(option.value));if(!all.checked&&!selected.has(Number(audio.value)))audio.value=a.value;listen();jump(Number(seek.value)/24).catch(e=>status.textContent=e.message)};
+  for(const el of [a,b,all])el.onchange=choose;choose();
+ }
  const zoom=()=>vs.forEach(v=>{v.style.transform='scale('+s.querySelector('.zoom').value+')';v.style.transformOrigin=s.querySelector('.x').value+'% '+s.querySelector('.y').value+'%'});
  for(const el of s.querySelectorAll('.zoom,.x,.y'))el.oninput=zoom;
 }

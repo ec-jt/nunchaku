@@ -7,7 +7,7 @@ Keep eight serving evaluations and both separate reference routes. The user
 also requests identical prompts through original native H3 at 50 evaluations
 without PDD, to separate base-model flaws from distillation/implementation loss.
 
-- [ ] Render all four original scenes with the uncompressed native BF16 base,
+- [x] Render all four original scenes with the uncompressed native BF16 base,
   original AdaLN, native attention/scheduler, no PDD, exactly 50 forwards,
   shared text/noise and the same decoder. Compare with native eight-step PDD.
 - [x] Isolate native residual product rounding, QK normalization and rotary
@@ -26,8 +26,13 @@ Initial result: on six matched native block inputs, residual + QK/RoPE
 changes reduce median relative L2 from 0.481131% to 0.005704%. Fused outputs
 match the explicit native arithmetic exactly in all six cases. Replacing
 the dense attention dispatch with native SDPA makes no further difference.
-The 50-step native controls are running; full-clip quality and serving costs
-remain pending. See [NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
+All four 50-step native controls are complete. Fine watch lettering remains
+malformed; the face ASR diagnostic still misrecognizes the requested final word.
+The first full-clip BF16 arithmetic result is mixed despite improved matched-block
+agreement. The four-scene factorial and serving costs remain pending. An optional
+native-RoPE/INT8 packet fusion passes byte-exact packet tests and is queued for
+full-trajectory equivalence and bracketed latency measurements. See
+[NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
 
 ## Completed ablation: exact AdaLN and native PDD arithmetic
 

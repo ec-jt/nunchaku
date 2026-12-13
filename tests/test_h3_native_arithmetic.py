@@ -76,3 +76,32 @@ def test_native_residual_kernel_matches_both_rounding_boundaries(per_token):
     gate = torch.randn(x.shape if per_token else (256,), device="cuda", dtype=torch.bfloat16)
     expected = x + y * gate
     assert torch.equal(residual(x.clone(), y, gate), expected)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="Requires CUDA packet kernels")
+@pytest.mark.parametrize("tokens,world,start,stop", [(17, 7, 0, 4), (4097, 7, 4, 8), (19, 2, 0, 28)])
+def test_native_rotary_packet_matches_separate_operations(tokens, world, start, stop):
+    from native_arithmetic import normalize_qk, prepare_qk
+    from native_arithmetic_packet import pack
+    from transport_kernels import pack_int8
+
+    torch.manual_seed(tokens)
+    qkv = torch.randn(tokens, 3, 56, 128, device="cuda", dtype=torch.bfloat16)
+    module = SimpleNamespace(
+        head_dim=128,
+        h3_arithmetic_config={"implementation": "fused"},
+        q_norm=SimpleNamespace(weight=torch.randn(128, device="cuda", dtype=torch.bfloat16), eps=1e-5),
+        k_norm=SimpleNamespace(weight=torch.randn(128, device="cuda", dtype=torch.bfloat16), eps=1e-5),
+    )
+    angles = torch.randn(tokens, 48, device="cuda")
+    co, si = angles.cos(), angles.sin()
+    rope = torch.stack((co, -si, si, co), -1).reshape(1, tokens, 1, 48, 2, 2).bfloat16()
+    normalized = normalize_qk(module, qkv)
+    expected_qkv = prepare_qk(module, qkv.clone(), rope)
+    view = expected_qkv.reshape(tokens, 3, world, 56 // world, 128).permute(2, 0, 1, 3, 4)
+    expected = pack_int8(view[:, :, :, start:stop])
+    actual = pack(qkv, normalized, rope, world, start, stop)
+    assert torch.equal(actual, expected)
+    # A different prefilled destination must preserve every payload, scale and padding byte.
+    supplied = torch.full_like(actual, 255)
+    assert torch.equal(pack(qkv, normalized, rope, world, start, stop, supplied), expected)
