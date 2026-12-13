@@ -102,7 +102,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--packet-precision", choices=("int8", "bf16"), default="int8")
     p.add_argument("--iterations", type=int, default=32)
-    p.add_argument("--lr", type=float, default=2e-4)
+    p.add_argument("--lr", type=float, default=1e-5)
     p.add_argument("--devices", type=int, default=8)
     p.add_argument("--mode", choices=("contract", "train"), default="train")
     a = p.parse_args()
@@ -252,6 +252,8 @@ def main():
         return mean
 
     best = validate(0)
+    with torch.no_grad():
+        report(dict(diagnostic="baseline-second-training-case", index=3, step=5, loss=float(loss_for(3, 5))))
     baseline = best
     best_iteration = 0
     training = [(index, step) for step in range(8) for index in range(4)]
@@ -280,7 +282,8 @@ def main():
                 peak_memory=[torch.cuda.max_memory_allocated(d) for d in devices],
             )
         )
-        if iteration % 8 == 0 or iteration == a.iterations:
+        validation_due = iteration in (1, 4, 8) or iteration % 16 == 0 or iteration == a.iterations
+        if validation_due or iteration % 8 == 0:
             checkpoint = dict(
                 iteration=iteration,
                 parameters={n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
@@ -289,7 +292,7 @@ def main():
                 config=metadata,
             )
             torch.save(checkpoint, a.output / "latest.pt")
-        if iteration % 16 == 0 or iteration == a.iterations:
+        if validation_due:
             score = validate(iteration)
             export(
                 model,

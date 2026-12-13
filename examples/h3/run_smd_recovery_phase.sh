@@ -3,6 +3,8 @@
 set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
 study="$root/artifacts/smd-qat"
+contract="${H3_RECOVERY_CONTRACT:-$study/forward-contract}"
+training="${H3_RECOVERY_TRAINING:-$study/training-int8}"
 exec 9>"$root/work/h3-gpu-phase.lock"
 flock 9
 test -f "$study/teachers-complete"
@@ -14,15 +16,15 @@ export H3_STABLE_LOWRANK=1 H3_VC_BUILD="$root/work/h3-vc-sm120-v5"
 export H3_VC_GROUPING=deterministic H3_VC_PREPROCESS=three
 export H3_MLP_BUILD="$root/work/h3-fused-swiglu-v2"
 "$root/.venv/bin/python" examples/h3/train_smd_recovery.py --root "$root" \
-  --mode contract --packet-precision int8 --output "$study/forward-contract" \
-  > "$study/forward-contract.log" 2>&1
+  --mode contract --packet-precision int8 --output "$contract" \
+  > "$contract.log" 2>&1
 # Do not silently train through a materially different serving forward.
-"$root/.venv/bin/python" - "$study/forward-contract/contract.json" <<'PY'
+"$root/.venv/bin/python" - "$contract/contract.json" <<'PY'
 import json, sys
 receipt = json.load(open(sys.argv[1]))
 assert all(row["relative_l2"] < 1e-5 for row in receipt.values()), receipt
 PY
 "$root/.venv/bin/python" examples/h3/train_smd_recovery.py --root "$root" \
-  --mode train --packet-precision int8 --iterations 32 --lr 0.0002 --output "$study/training-int8" \
-  > "$study/training-int8.log" 2>&1
+  --mode train --packet-precision int8 --iterations 32 --lr "${H3_RECOVERY_LR:-0.00001}" --output "$training" \
+  > "$training.log" 2>&1
 touch "$study/training-complete"

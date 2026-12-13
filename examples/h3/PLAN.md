@@ -16,9 +16,10 @@ reference routes and the existing full-clip latency comparison.
 - [x] Distinguish SVDQuant post-training quantization from FourTune-style
   quantized training. The [experiment specification](SMD_RECOVERY.md) records
   the exact forward/backward boundary; ten native operator checks pass.
-- [ ] Capture native50-supervised eight-step targets on training scenes
+- [x] Capture native50-supervised eight-step targets on training scenes
   separate from the four review prompts; retain an independent validation
-  split and native BF16 SMD recovery controls.
+  split and native BF16 SMD recovery controls. All six new native50 trajectories
+  pass independent noise, endpoint, schedule, finiteness and data-split audits.
 - [ ] Train and export an eight-step recovery candidate with deployed
   quantization in its forward path, and document any surrogate gradient.
   Keep the existing quantized weights and packed execution auditable.
@@ -35,8 +36,9 @@ forward/gradient checks pass (one CUDA-only test is skipped in the CPU suite).
 Six new prompts are declared: training 0–3,
 validation 4–5, with all four existing review scenes excluded. The first
 training test uses offline native50 trajectory intervals, not on-policy teacher
-continuations. Full-model rollout/export parity, training and acceptance
-remain unchecked; code existence is not evidence of quality recovery.
+continuations. Full-model INT8 SP7 video/audio rollout parity and all 200
+zero-update exports are exact. Training is now running; quality recovery and
+final acceptance remain unchecked.
 
 ## Research follow-up: model/runtime co-design
 

@@ -1,5 +1,5 @@
 {
-  "status": "transport complete; native50 capture running; training and acceptance pending",
+  "status": "initial 2e-4 pilot interrupted after loss jump; smaller-update restart through parity gates",
   "workload": {
     "gpus": "8 x RTX 5090",
     "layout": "SP7 + auxiliary GPU",
@@ -42,7 +42,12 @@
   "operators": {
     "cpu_tests": 23,
     "native_gpu_checks": 10,
-    "full_model_forward_export": "pending",
+    "full_model_forward_export": {
+      "video_exact": true,
+      "audio_exact": true,
+      "zero_update_export_exact_layers": 200,
+      "scales_and_rank_exact": true
+    },
     "cpu_skipped": 1
   },
   "media": {
@@ -143,7 +148,19 @@
     "teacher_steps": 50,
     "student_steps": 8,
     "forward": "Native W4A4, native fused SwiGLU, VC, INT8 packet round trips",
-    "backward": "BF16 residual/SDPA surrogate, FP32 factor gradients, packet STE"
+    "backward": "BF16 residual/SDPA surrogate, FP32 factor gradients, packet STE",
+    "teachers_complete": 6,
+    "all_target_audits_pass": true,
+    "initial_lr": 0.0002,
+    "restart_lr": 1e-05,
+    "validation_iterations": [
+      0,
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
   },
   "review": {
     "url": "http://127.0.0.1:8766/smd-recovery/",

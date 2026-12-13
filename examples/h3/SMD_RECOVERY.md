@@ -1,7 +1,8 @@
 # SMD8 serving isolation and native50-supervised recovery
 
 Active experiment, 2026-12-13. Transport isolation is complete; training and
-acceptance are pending. Keep the existing serving preset until the candidate
+acceptance are pending. All six teacher targets and the exact full-model
+forward/export gates pass. Keep the existing serving preset until the candidate
 has passed quality and latency
 comparisons. This does not claim to reproduce Nunchux's undisclosed H3 training.
 
@@ -75,6 +76,10 @@ change, so a single aligned frame cannot establish a general quality ranking.
   smoothing fixed. Fine-tune the existing rank-32 factors. FP32 optimizer
   parameters round to the same BF16 packed factors used in inference. No
   extra inference branch, increased rank or increased evaluation count.
+  This updates the existing SVD factors; FourTune instead preserves a frozen
+  stabilizer and adds a trainable branch. Our choice preserves the current
+  serving rank/cost and is a separate adaptation experiment. A negative result
+  would not invalidate FourTune's architecture or a larger training study.
 - Training forwards use native calibrated W4A4 GEMMs, native fused SwiGLU,
   native QK/RoPE rounding, VC and actual packet pack/unpack. Capacity placement
   emulates seven token shards and four-head chunks. Physical PCIe transfers
@@ -84,10 +89,14 @@ change, so a single aligned frame cannot establish a general quality ranking.
   FP32 factor gradients, dense BF16 attention gradients, and identity packet
   STE. This is **not** FourTune W4A4G4. Recompute early-step grouping from the
   corresponding step-zero forward, rather than reusing another prompt's cache.
-- Initial pilot: 32 updates, normalized video/audio velocity losses weighted
-  equally, AdamW 2e-4, gradient clipping. Validation at 0/16/32 uses only the
-  two separate validation scenes. Export both trained checkpoints, retaining
-  the unmodified source checkpoint and all optimizer/identity receipts.
+- Initial 2e-4 pilot was interrupted after a sharp second-update loss jump;
+  its logs are retained. The restarted pilot uses 32 updates, normalized
+  video/audio velocity losses weighted equally, AdamW 1e-5 and gradient
+  clipping. Validation at 0/1/4/8/16/32 uses only the two separate validation
+  scenes. Export every validated checkpoint, retaining the unmodified source
+  checkpoint and all optimizer/identity receipts. Repack low-rank factors
+  only when parameter versions change; forward/update checks and the full
+  eight-step parity/export gate must pass again after this optimization.
 
 ## Acceptance
 
@@ -96,7 +105,9 @@ INT8/lossless packets, native QK/RoPE and smoothed/unsmoothed VC. All tested
 forwards match the runtime exactly; factor updates match packed execution and
 the declared surrogate gradients are finite/nonzero. Twenty-three CPU trajectory,
 schedule, identity and arithmetic checks pass; one CUDA-only test is skipped
-in that CPU suite. Full-rollout parity remains pending.
+in that CPU suite. The full eight-step zero-update rollout matches actual INT8 SP7 video and
+audio latents bit-for-bit. Export preserves every packed tensor and the
+scales/rank across all 200 projections exactly.
 
 Native-kernel forward/export and finite-gradient checks precede training.
 The full zero-update rollout must match SP7 within a recorded strict numeric

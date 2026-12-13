@@ -62,11 +62,15 @@ class RecoveryLinear(nn.Module):
 
     @torch.no_grad()
     def sync(self):
+        versions = (self.down._version, self.up._version)
+        if getattr(self, "_packed_versions", None) == versions:
+            return
         packer = NunchakuWeightPacker(4)
         down, up = self.down.bfloat16(), self.up.bfloat16()
         self.layer.proj_down.copy_(packer.pack_lowrank_weight(down, down=True))
         self.layer.proj_up.copy_(packer.pack_lowrank_weight(up, down=False))
         self.layer.stable_down.copy_(down)
+        self._packed_versions = versions
 
     def forward(self, x):
         return _QuantLinear.apply(x, self.down, self.up, self)
