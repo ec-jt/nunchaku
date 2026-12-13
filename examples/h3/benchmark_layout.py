@@ -236,6 +236,7 @@ def main():
                         "H3_RETURN_FUSION": "0",
                         "H3_QKV_PACKET_PRECISION": "int8",
                         "H3_RETURN_PACKET_PRECISION": "int8",
+                        "H3_HEAD_PIPELINE_CACHE_SIZE": "2",
                     }.items()
                 },
                 quant_manifest_sha256=hashlib.sha256(

@@ -12,7 +12,7 @@ python examples/h3/audit_motion_serving.py --root "$root" \
  --arms control-opening,packets-bf16,bf16-attn-output,bf16-mlp-output,bf16-both-outputs,fp8-both-outputs,fp8-qkv,control-closing \
  --output "$study/serving-audit.json" > "$study/serving-audit.log" 2>&1
 python examples/h3/audit_motion_serving.py --root "$root" \
- --arms broader-current,broader-fp8-outputs,broader-bf16-outputs --indices 0,1,2,3 --repeats 2 \
+ --arms broader-current,broader-fp8-outputs --indices 0,1,2,3 --repeats 2 \
  --conditioning "$root/artifacts/fusion-acceptance/broader-conditioning.pt" \
  --output "$study/broader-audit.json" > "$study/broader-audit.log" 2>&1
 mkdir "$study/similarity"
@@ -31,6 +31,6 @@ export HF_HUB_OFFLINE=1
 python examples/h3/audit_media_acceptance.py --asr --cache "$root/work/hf-cache/hub" \
  --videos "$study/control-opening/pipeline-3.mp4" "$study/fp8-both-outputs/pipeline-3.mp4" \
  "$study/bf16-both-outputs/pipeline-3.mp4" "$study/fp8-qkv/pipeline-3.mp4" \
- "$study/broader-current/pipeline-2.mp4" "$study/broader-fp8-outputs/pipeline-2.mp4" "$study/broader-bf16-outputs/pipeline-2.mp4" \
+ "$study/broader-current/pipeline-2.mp4" "$study/broader-fp8-outputs/pipeline-2.mp4" "$study/broader-bf16-capacity-a/decoded-1/video.mp4" \
  --output "$study/media-audit.json" > "$study/media-audit.log" 2>&1
 touch "$study/audits-complete"

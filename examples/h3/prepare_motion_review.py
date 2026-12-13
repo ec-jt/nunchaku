@@ -97,7 +97,6 @@ def main():
             ("broader-current", "Current FP4 / VC8"),
             ("broader-fp8-outputs", "FP8 output projections / VC8"),
             ("broader-fp8-sensitive", "FP8 QKV + output projections / VC8"),
-            ("broader-bf16-outputs", "BF16 output projections / VC8"),
         ]:
             clips.append(
                 clip(
@@ -106,6 +105,13 @@ def main():
                     "Fresh broader prompt; same seed, eight VC evaluations, full resolution, stereo. Two renders per prompt.",
                 )
             )
+        clips.append(
+            clip(
+                "BF16 output projections / quality control",
+                study / f"broader-bf16-capacity-{'a' if index < 2 else 'b'}/decoded-{index}/video.mp4",
+                "Eight VC evaluations; lossless layer placement and FP16 decoder. Serving failed on the third prompt; this is a quality-only recovery, not a matched serving latency.",
+            )
+        )
         groups.append(
             dict(
                 title=title,

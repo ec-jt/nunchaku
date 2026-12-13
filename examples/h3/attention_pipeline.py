@@ -185,11 +185,18 @@ _pipelines = OrderedDict()
 
 
 def run(send, total, attend, group=None, overlap=True, prepare=None):
+    cache_size = int(os.environ.get("H3_HEAD_PIPELINE_CACHE_SIZE", "2"))
+    if cache_size not in (1, 2):
+        raise ValueError("Head-pipeline cache size must be one or two")
     chunk = min(int(os.environ.get("H3_HEAD_CHUNK", "4")), send.shape[3])
     method = os.environ.get("H3_OVERLAP_COPY", "peer_enabled")
     schedule = os.environ.get("H3_PIPELINE_SCHEDULE", "per_chunk")
     precision = tuple(os.environ.get(k, "int8") for k in ("H3_QKV_PACKET_PRECISION", "H3_RETURN_PACKET_PRECISION"))
     key = (tuple(send.shape), send.dtype, send.device, chunk, group, method, schedule, precision)
+    # Capacity control: collectively release obsolete IPC allocations before
+    # constructing a new shape. The default two-entry schedule is unchanged.
+    if cache_size == 1 and (key not in _pipelines or len(_pipelines) > 1):
+        close_all()
     if key not in _pipelines:
         _pipelines[key] = HeadPipeline(send, chunk, group, method, schedule)
         if len(_pipelines) > 2:

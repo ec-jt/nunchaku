@@ -69,6 +69,7 @@ def main():
                     previous_control_exact=previous_exact,
                     projection_counts=first["projection_precision_counts"],
                     precision_control=first.get("projection_control", first.get("bf16_projection_control")),
+                    cuda_memory_fraction=first.get("cuda_memory_fraction", 1.0),
                     runtime_options=first["runtime_options"],
                     sample_sha256=hashlib.sha256((folder / f"sample-{index}-r0.pt").read_bytes()).hexdigest(),
                 )
