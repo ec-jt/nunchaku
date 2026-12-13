@@ -1,5 +1,52 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed ablation: exact AdaLN and native PDD arithmetic
+
+Authorized 2026-12-13 after review of the BF16 diagnostics. Branch
+`codex/h3-native-parity` starts at `a0cb304`. Keep eight PDD evaluations,
+1344×768, 124 frames, stereo and both existing reference routes.
+
+- [x] Cache original, uncompressed AdaLN projections and their PDD updates
+  at the actual eight-step time labels; verify against direct native compute.
+  Reject unsupported schedules and reference tasks instead of approximating.
+- [x] Add an explicit BF16 adapter mode that preserves separate native PDD
+  branches. Keep existing merged/quantized behavior as the default.
+- [x] Compare current / exact AdaLN / separate adapters / both on identical
+  prompts, seeds, starting noise and decoder. Use native BF16 as a reference.
+- [x] Diagnose remaining differences on matched native intermediate inputs;
+  distinguish operator error from divergent full sampling trajectories.
+- [x] Measure quality and latency, including any promising exact-cache change
+  on the selected FP4 serving path. Preserve reference guards and repeatability.
+- [x] Publish all review clips, evidence, costs and limits. Native parity alone
+  does not establish better faces, hands or fine detail; do not promote a
+  replacement without supporting quality and timing evidence.
+
+Outcome: 16 BF16 ablation renders and 42 serving requests are complete. The
+232 MiB cache matches all 408 native AdaLN calls byte for byte. Exact AdaLN
+plus separate PDD reduces video drift from native in all four BF16 scenes,
+but audio is mixed and a dependable face/hand/detail repair is not established.
+Matched-input replay reduces median block error from 1.0377% to 0.4811%;
+restoring native residual and attention arithmetic reduces it to 0.0057%.
+All 18 packed-versus-separate QKV checks are exact. These extra overrides
+remain diagnostics, not changes to serving arithmetic.
+
+On common violin/watch prompts, exact-cache FP4 measures 11.170 s with VC8
+and 9.196 s with Sol6/VC2, against 11.175/9.153 s controls. The closing VC8
+control is 11.073 s; no cache speedup is established. All 42 requests repeat
+exactly in latents, raw decoded AV and decoded MP4 streams. Fresh resident
+text encoding matches all four cached inputs exactly. Native-relative FP4
+video drift improves on all four scenes, with mixed audio and visual outcomes.
+The exact-cache watch has more coherent numerals, but lettering remains wrong;
+the face speech error remains. No quality candidate is promoted.
+
+The [28-clip review](http://127.0.0.1:8766/native-parity/) and
+[complete report](NATIVE_PARITY.md) include evidence and limits. Twelve tests
+pass and one unrelated GPU test is skipped. Both reference runners remain
+unchanged; their full renders were not repeated, and the cache rejects their
+inputs. The ablation is finished, while the broader baseline-quality objective
+remains open. Native residual/attention fidelity is a possible next experiment,
+not a demonstrated solution to defects also present in native output.
+
 ## Completed diagnostics: BF16 baseline quality remains open
 
 Authorized 2026-12-13. User finds correction + scale refit close enough to

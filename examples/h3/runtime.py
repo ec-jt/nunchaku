@@ -66,12 +66,18 @@ def load_model(
     fp6_blocks=(),
     fp6_variant=0,
     svdq_dir=None,
+    pdd_adapter_mode="merge",
+    exact_adaln_path=None,
 ):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
 
     if bool(pdd_adapter) != bool(pdd_time_embedder):
         raise ValueError("PDD requires both its adapter and original time-embedding checkpoint")
+    if pdd_adapter_mode != "merge" and (not pdd_adapter or quant_dir or fp6_dir or svdq_dir):
+        raise ValueError("Separate PDD adapters require an unquantized BF16 PDD control")
+    if exact_adaln_path and not pdd_adapter:
+        raise ValueError("Exact AdaLN requires the declared PDD adapter")
     weights_path = str(Path(quant_dir) / "unquantized.safetensors") if quant_dir else checkpoint
     with safe_open(weights_path, framework="pt") as f:
         grid, tdim = f.get_slice("adaln_t_table").get_shape()
@@ -126,7 +132,7 @@ def load_model(
     if pdd_adapter:
         from pdd import apply_pdd
 
-        apply_pdd(model, pdd_adapter, pdd_time_embedder)
+        apply_pdd(model, pdd_adapter, pdd_time_embedder, adapter_mode=pdd_adapter_mode)
     if fp6_dir:
         from fp6_overlay import apply_fp6_overlay
 
@@ -135,6 +141,10 @@ def load_model(
         from calibrated_runtime import apply_calibrated_dit
 
         apply_calibrated_dit(model, svdq_dir)
+    if exact_adaln_path:
+        from exact_adaln import apply_exact_adaln
+
+        apply_exact_adaln(model, exact_adaln_path)
     if os.environ.get("H3_MLP_FUSION", "off") == "native":
         from native_mlp_fusion import interleave
 
@@ -148,6 +158,8 @@ def load_model(
         else:
             child.to(devices[0])
     model.adaln_t_table = model.adaln_t_table.to(devices[0])
+    if exact_adaln_path:
+        model._exact_adaln_sigmas = model._exact_adaln_sigmas.to(devices[0])
     model._run_blocks = types.MethodType(sharded_blocks, model)
     return model.eval().requires_grad_(False)
 
@@ -230,6 +242,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         "sampler": "Euler, independent video/audio grids, shifts 12/3",
         "attention": getattr(model, "h3_attention_config", "ComfyUI BF16 default"),
         "pdd": getattr(model, "pdd_config", None),
+        "exact_adaln": getattr(model, "h3_exact_adaln_config", None),
         "cfg": 1.0,
         "progress": progress,
     }
@@ -248,6 +261,8 @@ def main():
     )
     parser.add_argument("--pdd-adapter")
     parser.add_argument("--pdd-time-embedder")
+    parser.add_argument("--pdd-adapter-mode", choices=("merge", "separate"), default="merge")
+    parser.add_argument("--exact-adaln-path")
     parser.add_argument("--devices", default="0,1")
     parser.add_argument("--width", type=int, default=512)
     parser.add_argument("--height", type=int, default=288)
@@ -296,6 +311,8 @@ def main():
         args.pdd_adapter,
         args.pdd_time_embedder,
         svdq_dir=args.svdq_dir,
+        pdd_adapter_mode=args.pdd_adapter_mode,
+        exact_adaln_path=args.exact_adaln_path,
     )
     if args.sequence_parallel:
         enable_sequence_parallel(model)
