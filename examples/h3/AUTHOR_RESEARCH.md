@@ -1,7 +1,105 @@
 # Related research from the VC-Attention authors
 
-Reviewed 2026-12-12. This is an evidence map, not a reconstruction of Nunchux's
+Updated 2026-12-13. This is an evidence map, not a reconstruction of Nunchux's
 undisclosed H3 production recipe. It supplements `FLUX_SVDQUANT_RESEARCH.md`.
+
+## Motion-quality research: native PDD8 is the first control
+
+The user reports acceptable motion in the saved native 50-step base and
+ghosting in native BF16 PDD8. Both use the same prompt, initial noise and
+decoder. This observation places the shared artifact before FP4/VC in the
+diagnosis; it does not yet distinguish a PDD integration error from a learned
+student limitation. The existing native control is a denoiser control, not
+an independent full-pipeline reproduction.
+
+The [VC paper, Appendix A](https://arxiv.org/html/2609.15810v2#A1)
+explicitly uses Alibaba's eight-step PDD LoRA, Euler and no CFG. Its H3
+quality reference uses the same distilled model with BF16 attention. Its
+243-frame, 1344×768 experiment therefore tests preservation of PDD8 quality,
+not recovery of the native 50-step model's motion. The disclosed research
+recipe does not establish a separate PDD ghosting repair.
+
+The [MI355X product announcement](https://www.nunchux.ai/blog/video-generation-on-amd-mi355x)
+does mention post-training and a jointly developed optimizer/runtime, but
+does not identify its student, training objective or optimized step count.
+Its paired examples share prompts; no matched-seed study of our failure
+scenes is disclosed. A better privately trained student is plausible, not
+confirmed. The [attention blog](https://www.nunchux.ai/blog/attention-is-the-video-bottleneck)
+also distinguishes public VC from proprietary Nunchux Attention. A faster
+attention kernel is not evidence that the underlying distilled model was
+repaired.
+
+### Concrete training leads
+
+- [FourTune](https://arxiv.org/html/2607.05711), from overlapping authors,
+  demonstrates FLUX.1-dev distillation with pi-Flow while the frozen backbone
+  runs W4A4 and gradients run G4. A numerical stabilizer and trainable LoRA
+  make this feasible. It supports the hypothesis of training the low-bit
+  student to account for its execution errors. It does not establish an H3
+  checkpoint or a repair to our BF16 PDD8 baseline. Its speed numbers describe
+  training, not inference.
+- [PDD](https://arxiv.org/html/2607.26004) learns multiple interval velocities
+  per evaluation and combines them into a coarse transition. It already uses
+  teacher supervision at student-generated intermediate states. Merely
+  proposing “on-policy training” is therefore not a missing ingredient by
+  itself. The quality of the learned trajectory and the training setup matter.
+- [Pi-squared Flow](https://arxiv.org/html/2612.15428), released 9 December
+  by a different author group, analyzes unreliable teacher supervision after
+  a student drifts far from the teacher trajectory. It uses a short-to-long
+  jump curriculum, displacement-weighted supervision and progressive
+  distillation; its video experiments use PDD-style discrete velocities on
+  Wan. This is a testable explanation for persistent few-step artifacts,
+  not a diagnosis of H3 or evidence of use by Nunchux. Teacher continuation
+  from saved PDD states is a useful diagnostic suggested by this work.
+
+### A released eight-step alternative to test first
+
+[SMD](https://arxiv.org/abs/2610.18472) is another group's regression-based
+distillation method. A training-only residual proxy represents local teacher
+variation while the deployed student predicts the interval mean. This offers
+a concrete alternative without committing to DMD or new training first.
+
+The author's [model inventory](https://github.com/zjwfufu/SMD/blob/main/MODEL_CARD.md)
+(blob `5b8e94ea267195d31652675a8999def00bc55cd9`, inspected 2026-12-13)
+links released [T2VA eight-step](https://huggingface.co/zjwfufu/SMD-MiniMax-H3-T2VA-8step)
+and [dedicated Ref2VA eight-step](https://huggingface.co/zjwfufu/SMD-MiniMax-H3-Ref2VA-8step)
+adapters, inference code and example receipts at our 1344×768, 124-frame
+workload. The cards specify separate video/audio shifts of 12/3, scale 1.0,
+raw final-segment scale 0.5 before time shifting, and mandatory replacement
+tensors alongside LoRA weights. They are not ordinary “load LoRA and set
+eight steps” recipes. The published Python runner was tested on two 80 GB
+A100s; this is not a demonstrated drop-in 5090 runner.
+
+No SMD weights were downloaded or benchmarked in this research pass. Its
+dedicated Ref2VA release does not establish support for our FL2VA-based
+Ref2VA-like route. Keep both existing reference implementations intact until
+each replacement is independently validated. No evidence links SMD to
+Nunchux's product.
+
+### Static PDD audit and next experiment
+
+Read the pinned helper and example on the GPU host, plus
+`native_bf16_control.py`. Both invoke `apply_pdd_lora`, use eight evaluations
+with nine scheduler grid points, and use the separate 12/3 shifts. The helper
+cycles through 32 heads in blocks of four, weights each by its noise-time
+interval, then resets after eight calls. Our native control already uses
+this helper. No missing-head or obvious step-count defect was identified by
+this limited comparison. It is not a complete runtime audit; the upstream
+GitHub example links returned 404 through the connector during this pass.
+
+Prioritize a fully independent released PDD run, then compare native BF16
+PDD8 versus native BF16 SMD8 on the failing scenes and held-out motion seeds.
+Use the 50-step base as a quality reference, not a required pixel match.
+Only after choosing an acceptable eight-step student should VC and FP4 be
+reintroduced independently, with recalibration for the selected weights.
+If released students fail, test trajectory-training changes with the original
+model as teacher; a FourTune-style quantized-training arm comes after the
+BF16 student establishes the motion repair. No serving changes or new latency
+measurements were made by this research pass.
+
+The sections below retain the earlier 2026-12-12 evidence and measurements;
+their outstanding work and performance figures are historical. See `PLAN.md`
+for current completion status.
 
 The [VC-Attention paper](https://arxiv.org/abs/2609.15810) lists Xingyang Li,
 Dongyun Zou, Shining Zhang, Jiacheng Chen, Haocheng Xi, Lvmin Zhang, Jun-Yan Zhu,

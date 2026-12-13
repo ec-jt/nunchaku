@@ -1,5 +1,85 @@
 # H3 optimization plan
 
+## Current priority: resolve native BF16 PDD8 motion artifacts
+
+User review, 2026-12-13: the native 50-step base has acceptable motion, while
+the native BF16 PDD8 clip also ghosts. This is the user's visual assessment,
+not a new quantitative measurement or a claim that every base-model detail is
+correct. The saved native controls share prompts, initial noise and decoder.
+Native PDD8 uses native attention and no FP4 denoiser, so neither FP4 nor VC is
+necessary for this shared artifact. Additional FP4 degradation is a separate
+question; quantization calibration is no longer the first repair priority.
+
+- [x] Research the disclosed Nunchux recipe and related distillation work.
+  [Findings](AUTHOR_RESEARCH.md#motion-quality-research-native-pdd8-is-the-first-control):
+  VC evaluates preservation of PDD8 BF16, not 50-step motion recovery. Private
+  H3 post-training is unspecified. FourTune supports quantized-training
+  feasibility; Pi-squared Flow supplies a trajectory-drift hypothesis.
+- [ ] Audit the native PDD8 invocation against its pinned release example:
+  adapter/base identity, application and scaling, time conditioning, video/audio
+  sigma grids and noise-interval weighting of prediction heads. Existing helper-hash,
+  eight-call and grid-equality checks do not replace a complete recipe audit.
+  A static comparison on 2026-12-13 confirms the helper, eight evaluations on
+  nine grid points and separate 12/3 shifts; independent runtime reproduction remains.
+- [ ] Distinguish a PDD integration/sampling error from a limitation of the
+  released eight-step distilled model. Use the reviewed 50-step base as the
+  motion-quality reference, without changing the eight-step serving target.
+- [ ] After the independent PDD control, evaluate released BF16 SMD eight-step
+  T2VA on the same failing and held-out motion scenes before new training.
+  Follow its sampler and replacement-tensor contract. Dedicated SMD Ref2VA
+  is a separate candidate; its release does not validate FL2VA Ref2VA-like.
+  Both existing reference routes remain intact. No SMD run has been performed.
+- [ ] Establish an acceptable native BF16 eight-step baseline, then reintroduce
+  VC and FP4 separately to measure their incremental motion-quality effects.
+
+Keep both reference routes intact. Do not treat more FP4 calibration as a cure
+for ghosting already present in the unquantized PDD8 reference.
+
+## Motion ghosting: investigation complete, repair remains open
+
+Authorized 2026-12-13; branch `codex/h3-motion-ghosting` starts at `2663d76`.
+All new T2VA controls keep VC for all eight evaluations, 1344×768, 124 frames,
+24 fps and stereo. Both separate reference routes retain their checkpoints and
+schedules. No new serving preset is promoted.
+
+- [x] Decode identical latents with FP16/FP4 and compare stock versus resident
+  raw output. Stock/resident FP4 pixels are exact; FP16 retains the artifact.
+- [x] Isolate peer precision with the same SP7 head chunks and VC overlap.
+  Lossless packets retain the artifact and cost 15.487 s versus 11.011 s.
+- [x] Compare matched BF16/FP4 denoisers, original calibration and exact saved
+  FP4 prefixes with only the last one/two evaluations restored to BF16.
+- [x] Implement scoped BF16/FP8 QKV and output-projection controls, including
+  native FP8 GEMM and fused SwiGLU preparation. Test individual and combined
+  families on primary and broader motion scenes.
+- [x] Audit 54 primary and 24 broader requests: all repeat exactly in latents,
+  raw AV and decoded MP4 streams. Opening/closing baseline matches prior path.
+- [x] Preserve both reference runners and pass scope guards. Prior full
+  reference clips are included; reference end-to-end renders were not rerun.
+- [ ] Establish and accept a dependable ghosting repair. Changed motion,
+  composition, blur and lower latent error are insufficient evidence.
+- [x] Publish the review/evidence in [draft PR #16](https://github.com/ec-jt/nunchaku/pull/16), stacked on #15.
+
+Current primary medians are 11.011/11.018 s before/after controls. FP8 output
+projections cost 11.600 s; QKV alone 11.723 s; combined QKV/outputs 12.455 s.
+Broader current/output/combined medians are 11.057/11.760/12.463 s. Mixed FP8
+improves some sampled contours, but the combined violin still smears fingers
+and the guitar changes its motion. No consistent repair is established.
+
+BF16 both-output serving costs 13.714 s on primary clips but fails broader
+runs: NVENC status 6 (invalid pointer), then true CUDA OOM on the third prompt
+in two capacity retries. Quality-only layer-sharded controls recover all four
+broader clips. The diagnostic single-entry IPC cache preserves completed-prefix
+outputs and passes 16 distributed cases but does not fix capacity. Default
+cache behavior is unchanged. Failed and partial runs are retained.
+
+Twenty-five unique unit tests pass with one unrelated CUDA case skipped. All
+eight GPUs were observed at Gen4 ×16 under load. The denoising quality problem
+remains open. The native PDD8 baseline investigation above now takes priority;
+trajectory-aware quantization calibration remains a later hypothesis for any
+additional FP4 degradation. See [report](MOTION_GHOSTING.md),
+[evidence](MOTION_GHOSTING_RESULTS.json) and the
+[56-clip review](http://127.0.0.1:8766/motion-ghosting/).
+
 ## Completed ablation: residual/attention arithmetic and native 50-step control
 
 Authorized 2026-12-13; branch `codex/h3-native-arithmetic` starts at `97487ab`.

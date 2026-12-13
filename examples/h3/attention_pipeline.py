@@ -6,14 +6,13 @@ compute events protect receive-buffer consumption and attention output reuse.
 All ranks must choose the same chunk size and call close_all collectively.
 """
 
-import math
 import os
 from collections import OrderedDict
 
 import torch
 import torch.distributed as dist
 from ipc_transport import PullExchange
-from transport_kernels import pack_int8, pack_padded, unpack_int8
+from transport_precision import pack, pack_return, packet_size, unpack
 
 
 class HeadPipeline:
@@ -23,6 +22,10 @@ class HeadPipeline:
         if schedule == "grouped" and copy_method != "peer_enabled":
             raise ValueError("Grouped publication requires initialized native peer copies")
         self.schedule = schedule
+        self.qkv_precision = os.environ.get("H3_QKV_PACKET_PRECISION", "int8")
+        self.return_precision = os.environ.get("H3_RETURN_PACKET_PRECISION", "int8")
+        for precision in (self.qkv_precision, self.return_precision):
+            packet_size(1, 128, precision)
         if send.ndim != 5 or send.shape[2] != 3 or send.dtype not in (torch.float16, torch.bfloat16):
             raise ValueError("Expected destination/token/QKV/head/channel half-precision input")
         if not 0 < chunk_heads <= send.shape[3]:
@@ -37,7 +40,7 @@ class HeadPipeline:
         for start, stop in self.spans:
             for count, exchanges in ((3, self.qkv), (1, self.returned)):
                 rows = self.tokens * count * (stop - start)
-                size = math.ceil(rows * (self.dim + 4) / 256) * 256
+                size = packet_size(rows, self.dim, self.qkv_precision if count == 3 else self.return_precision)
                 template = torch.empty(self.world, size, device=send.device, dtype=torch.uint8)
                 exchanges.append(
                     PullExchange(template, group, events=True, host_barrier="posix", copy_method=copy_method)
@@ -65,13 +68,15 @@ class HeadPipeline:
         # to start before the remaining peer transfers finish on the GPU.
         with torch.cuda.stream(communication):
             for i, (start, stop) in enumerate(self.spans):
-                packet = pack_int8(send[:, :, :, start:stop])
+                packet = pack(send[:, :, :, start:stop], self.qkv_precision)
                 packets.append(self.qkv[i](packet))
                 self.ready[i].record(communication)
         for i, (start, stop) in enumerate(self.spans):
             compute.wait_event(self.ready[i])
             shape = (self.world, self.tokens, 3, stop - start, self.dim)
-            gathered = unpack_int8(packets[i], shape, self.dtype).reshape(-1, 3, stop - start, self.dim)[:total]
+            gathered = unpack(packets[i], shape, self.dtype, self.qkv_precision).reshape(-1, 3, stop - start, self.dim)[
+                :total
+            ]
             attended = attend(gathered, start, stop).reshape(total, stop - start, self.dim)
             attended.record_stream(communication)
             self.computed[i].record(compute)
@@ -82,8 +87,8 @@ class HeadPipeline:
                 )
                 padded[:total].copy_(attended)
                 shape = (self.world, self.tokens, stop - start, self.dim)
-                received = self.returned[i](pack_int8(padded.reshape(shape)))
-                output[:, :, start:stop].copy_(unpack_int8(received, shape, self.dtype))
+                received = self.returned[i](pack(padded.reshape(shape), self.return_precision))
+                output[:, :, start:stop].copy_(unpack(received, shape, self.dtype, self.return_precision))
         compute.wait_stream(communication)
         return output
 
@@ -117,10 +122,12 @@ class HeadPipeline:
             for event in forward.peer_done:
                 communication.wait_event(event)
             if prepare is not None:
+                if self.qkv_precision != "int8":
+                    raise ValueError("QKV fusion requires INT8 packets")
                 prepare(self.spans, self.qkv)
             else:
                 for exchange, (start, stop) in zip(self.qkv, self.spans):
-                    pack_int8(send[:, :, :, start:stop], exchange.local)
+                    pack(send[:, :, :, start:stop], self.qkv_precision, exchange.local)
             forward.ready.record(communication)
         forward.barrier()
         with torch.cuda.stream(communication):
@@ -135,20 +142,22 @@ class HeadPipeline:
         for i, (start, stop) in enumerate(self.spans):
             compute.wait_event(self.ready[i])
             shape = (self.world, self.tokens, 3, stop - start, self.dim)
-            gathered = unpack_int8(self.qkv[i].output, shape, self.dtype).reshape(-1, 3, stop - start, self.dim)[:total]
+            gathered = unpack(self.qkv[i].output, shape, self.dtype, self.qkv_precision).reshape(
+                -1, 3, stop - start, self.dim
+            )[:total]
             attended = attend(gathered, start, stop).reshape(total, stop - start, self.dim)
             if i == 0:
                 for event in returned.peer_done:
                     compute.wait_event(event)
             shape = (self.world, self.tokens, stop - start, self.dim)
             if os.environ.get("H3_RETURN_FUSION", "0") == "1":
-                pack_padded(attended, self.world, self.tokens, self.returned[i].local)
+                pack_return(attended, self.world, self.tokens, self.returned[i].local, self.return_precision)
             else:
                 padded = torch.zeros(
                     self.world * self.tokens, stop - start, self.dim, device=self.device, dtype=self.dtype
                 )
                 padded[:total].copy_(attended)
-                pack_int8(padded.reshape(shape), self.returned[i].local)
+                pack(padded.reshape(shape), self.return_precision, self.returned[i].local)
             self.returned[i].ready.record(compute)
         returned.barrier()
         with torch.cuda.stream(communication):
@@ -157,9 +166,9 @@ class HeadPipeline:
                 self.copy_chunk(exchange, communication, exchange.peer_ready)
                 shape = (self.world, self.tokens, stop - start, self.dim)
                 if os.environ.get("H3_RETURN_FUSION", "0") == "1":
-                    unpack_int8(exchange.output, shape, self.dtype, output[:, :, start:stop])
+                    unpack(exchange.output, shape, self.dtype, self.return_precision, output[:, :, start:stop])
                 else:
-                    output[:, :, start:stop].copy_(unpack_int8(exchange.output, shape, self.dtype))
+                    output[:, :, start:stop].copy_(unpack(exchange.output, shape, self.dtype, self.return_precision))
             returned.done.record(communication)
         returned.barrier()
         compute.wait_stream(communication)
@@ -176,10 +185,18 @@ _pipelines = OrderedDict()
 
 
 def run(send, total, attend, group=None, overlap=True, prepare=None):
+    cache_size = int(os.environ.get("H3_HEAD_PIPELINE_CACHE_SIZE", "2"))
+    if cache_size not in (1, 2):
+        raise ValueError("Head-pipeline cache size must be one or two")
     chunk = min(int(os.environ.get("H3_HEAD_CHUNK", "4")), send.shape[3])
     method = os.environ.get("H3_OVERLAP_COPY", "peer_enabled")
     schedule = os.environ.get("H3_PIPELINE_SCHEDULE", "per_chunk")
-    key = (tuple(send.shape), send.dtype, send.device, chunk, group, method, schedule)
+    precision = tuple(os.environ.get(k, "int8") for k in ("H3_QKV_PACKET_PRECISION", "H3_RETURN_PACKET_PRECISION"))
+    key = (tuple(send.shape), send.dtype, send.device, chunk, group, method, schedule, precision)
+    # Capacity control: collectively release obsolete IPC allocations before
+    # constructing a new shape. The default two-entry schedule is unchanged.
+    if cache_size == 1 and (key not in _pipelines or len(_pipelines) > 1):
+        close_all()
     if key not in _pipelines:
         _pipelines[key] = HeadPipeline(send, chunk, group, method, schedule)
         if len(_pipelines) > 2:
