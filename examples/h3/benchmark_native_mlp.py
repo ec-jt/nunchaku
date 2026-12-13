@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", required=True)
     p.add_argument("--output", required=True)
+    p.add_argument("--svdq-dir", help="Explicit calibrated denoiser overlay")
     p.add_argument("--memory-check", action="store_true", help="One native call per shape, without timing loops")
     args = p.parse_args()
     output = Path(args.output)
@@ -24,7 +25,7 @@ def main():
     os.environ["H3_STABLE_LOWRANK"] = "1"
     torch.set_num_threads(4)
     torch.manual_seed(491)
-    directory = Path(args.root) / "models/h3-pdd-full-svdq-r32"
+    directory = Path(args.svdq_dir) if args.svdq_dir else Path(args.root) / "models/h3-pdd-full-svdq-r32"
     manifest = json.loads((directory / "manifest.json").read_text())
     records = []
     for block in ((0,) if args.memory_check else (0, 36)):

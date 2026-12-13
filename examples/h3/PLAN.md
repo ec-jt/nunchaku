@@ -1,5 +1,61 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed study: denoiser quality at unchanged inference cost
+
+Authorized 2026-12-13. User review prefers all-eight VC to Sol6/VC2 and finds
+it visually close to the dense-attention control. That control still uses an
+FP4 denoiser/decoder; keep the separate BF16 denoiser control explicit.
+Branch `codex/h3-svdquant-quality` starts at `81173f2`. Preserve eight PDD
+evaluations, 1344×768, 124 frames, stereo and both separate reference routes.
+
+- [x] Refresh the selected 9.2 s hybrid and all-eight VC baselines: 9.220 s
+  and 11.099 s complete MP4 respectively, with exact repeated trajectories.
+- [x] Correct the offline activation simulator's scale-rounding mismatch.
+  Native unpacking/integration checks pass. Four real-layer pilots reduce
+  simulator mismatch to ~0.3%, but barely change actual output error; defer
+  a costly all-layer smoothing rerun without stronger evidence of benefit.
+- [x] Refit the existing rank-32 correction against native output errors.
+  All 200 layers improve calibration-validation error; median reduction 13%.
+  Native SwiGLU remains exact on short/full shapes in blocks 0/36.
+  This is not yet a held-out full-video quality claim.
+- [x] Fit a second fixed-cost candidate that jointly adjusts the output
+  channel scales already applied by the native epilogue, within a 10% bound.
+  Calibration validation selects the joint candidate on all 200 projections.
+- [x] Use only designated calibration prompts for fitting/selection. Keep
+  original quality fixtures and broader motion/speech prompts out of training.
+- [x] Compare fresh whole trajectories under dense attention, hybrid and VC;
+  decode with an identical decoder and report video/audio differences.
+  Correction-only improves BF16 video similarity on 3/6 scenes; joint on 2/6.
+  Audio is mixed and a correction-only watch face duplicates a numeral.
+  Keep the original default; neither is a dependable quality upgrade.
+- [x] Bracket both candidates with complete-MP4 latency controls;
+  verify repeatability, native SwiGLU compatibility and reference guards.
+  Hybrid medians are 9.160 / 9.286 / 9.153 s for original / correction / joint;
+  full-VC medians are 11.099 / 11.063 / 11.105 s. Closing control is 9.162 s;
+  all 48 accepted requests repeat exactly, with 36 raw captures checked.
+  Original controls also reproduce across separate processes.
+  All 13 calibration/dispatch tests and reference guards pass. A scheduling
+  collision invalidated the first hybrid timing; retain it as failed evidence
+  and rerun with an exclusive GPU-phase lock after all quality work finishes.
+- [x] Publish review clips, failures, reproduction commands and final selection.
+  Forty local clips in 12 comparison groups have verified hashes and media
+  structure. Keep the original default; improved fixed-cost denoiser quality
+  remains unachieved. Browser automation is unavailable; playback UI remains
+  for user review, with files, links, JavaScript and HTTP checked.
+  [Draft PR #12](https://github.com/ec-jt/nunchaku/pull/12) is stacked on #11;
+  implementation and measured evidence are recorded through `5a0a30e`.
+
+Outcome: neither refit is promoted. A dependable quality gain at the accepted
+speed remains open. Whole-block/trajectory calibration with broader fitting
+data and a fresh acceptance split is a possible next experiment, not a result
+claimed by this study. See [the complete report](SVDQUANT_QUALITY.md).
+
+Quality improvements require held-out full-clip evidence, not just lower
+calibration error. All-eight VC costs about 11.1–11.3 s in prior runs and is
+measured separately; it is not silently relabeled as a 9.2 s result. Dedicated
+Ref2VA retains its released 50-step checkpoint; VDN retains its separate
+eight-evaluation DMD model. No T2VA overlay is applied to either route.
+
 ## Completed: fusion, reference acceptance and quality review packet
 
 Authorized deeper fusion, attention, peer-transfer and reference acceptance on
