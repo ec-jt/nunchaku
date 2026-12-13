@@ -40,9 +40,19 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--prompts", help="Optional JSON list of held-out prompt strings")
     parser.add_argument(
+        "--training-count", type=int, help="With --prompts, label the first N training and the rest validation"
+    )
+    parser.add_argument(
         "--dtype", choices=["bfloat16", "float16", "float32"], help="Explicit text-encoder compute dtype"
     )
     args = parser.parse_args()
+    prompts = [("heldout", p) for p in json.loads(Path(args.prompts).read_text())] if args.prompts else PROMPTS
+    if args.training_count is not None:
+        if not args.prompts or not 0 < args.training_count < len(prompts):
+            parser.error("--training-count requires custom prompts and nonempty training/validation subsets")
+        prompts = [
+            ("training" if i < args.training_count else "validation", prompt) for i, (_, prompt) in enumerate(prompts)
+        ]
     sys.path.insert(0, args.comfy)
     import comfy.sd
 
@@ -60,7 +70,6 @@ def main():
     for parameter in clip.cond_stage_model.parameters():
         parameter_dtypes[str(parameter.dtype)] += parameter.numel()
     with torch.inference_mode():
-        prompts = [("heldout", p) for p in json.loads(Path(args.prompts).read_text())] if args.prompts else PROMPTS
         for index, (split, prompt) in enumerate(prompts):
             torch.cuda.synchronize()
             start = time.perf_counter()
@@ -99,6 +108,7 @@ def main():
                 "requested_dtype": args.dtype,
                 "parameter_dtype_counts": dict(parameter_dtypes),
                 "prompts": [row["prompt"] for row in result],
+                "splits": [row["split"] for row in result],
                 "context_dtypes": [str(row["context"].dtype) for row in result],
             },
             indent=2,

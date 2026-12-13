@@ -134,10 +134,26 @@ def main():
         export(
             model, a.root, a.output / "zero-update-export", dict(zero_update=True, packet_precision=a.packet_precision)
         )
+        original_dir = a.root / "models/h3-smd-native-best-r32"
+        original_manifest = json.loads((original_dir / "manifest.json").read_text())
+        exported_dir = a.output / "zero-update-export"
+        exported_manifest = json.loads((exported_dir / "manifest.json").read_text())
+        for name, entry in original_manifest["layers"].items():
+            original = load_file(str(original_dir / entry["file"]))
+            exported_entry = exported_manifest["layers"][name]
+            exported = load_file(str(exported_dir / exported_entry["file"]))
+            assert set(original) == set(exported)
+            assert all(torch.equal(original[key], exported[key]) for key in original), name
+            for key in ("rank", "weight_global_scale", "in_features", "out_features"):
+                assert entry.get(key) == exported_entry.get(key), (name, key)
+        (a.output / "zero-export.json").write_text(
+            json.dumps(dict(layers=200, all_packed_tensors_exact=True, scales_and_rank_exact=True), indent=2) + "\n"
+        )
         print(json.dumps(metrics), flush=True)
         return
 
     conditions = torch.load(study / "recovery-conditioning.pt", weights_only=True)
+    assert [c["split"] for c in conditions] == ["training"] * 4 + ["validation"] * 2
     review = torch.load(a.root / "artifacts/bf16-quality/original-conditioning.pt", weights_only=True)
     assert not {c["prompt"] for c in conditions} & {c["prompt"] for c in review}
     records = {}

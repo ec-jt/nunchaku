@@ -13,7 +13,7 @@ export HF_HUB_OFFLINE=1
 "$root/.venv/bin/python" examples/h3/prepare_conditioning.py \
   --comfy "$root/ComfyUI" \
   --encoder /mnt/nvme2/comfyui/models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors \
-  --dtype bfloat16 --prompts examples/h3/recovery_prompts.json \
+  --dtype bfloat16 --prompts examples/h3/recovery_prompts.json --training-count 4 \
   --output "$study/recovery-conditioning.pt" > "$study/conditioning.log" 2>&1
 run_teacher() {
   local devices="$1" indices="$2" name="$3"
