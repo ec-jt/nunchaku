@@ -1,5 +1,72 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed: fusion, reference acceptance and quality review packet
+
+Authorized deeper fusion, attention, peer-transfer and reference acceptance on
+2026-12-12; full matched quality comparisons added 2026-12-13. Branch
+`codex/h3-fusion-acceptance` starts at `56bb551`. Server evidence lives under
+`artifacts/fusion-acceptance`. Keep eight PDD evaluations, 1344×768, 124 frames
+and stereo on the optimized T2VA path. Dedicated Ref2VA and VDN retain their
+own released checkpoints and schedules.
+
+- [x] Implement and test native FC1/SwiGLU/smoothing/FP4 packing. The accepted
+  v2 preserves BF16 activation and FP4 scale/reciprocal rounding. Full-size
+  operator improvement is about 7%; isolated device-memory checks pass.
+- [x] Fuse return padding/packing and unpack directly into final head storage.
+  Uneven tokens, reference layouts, asynchronous reuse and cache eviction pass.
+  Packet bytes are unchanged; this removes staging rather than wire traffic.
+- [x] Bracket the candidate with matched control runs. Warm complete-clip MP4
+  is 9.203 s versus 9.314 s before/after (about 1.2%). Both original prompts
+  preserve full trajectories and decoded MP4 streams exactly. Four additional
+  prompts also preserve raw decoded AV, latents and MP4 streams exactly.
+  Select native SwiGLU + return fusion, retaining explicit rollback switches.
+- [x] Implement native QKV/projection/norm/96-channel partial RoPE/packet fusion.
+  Captured operators show rare rounding differences; full trajectories change.
+  The fastest combined candidate repeats a dialogue word. Keep QKV experimental.
+- [x] Implement and benchmark matrix-free VC correction. Cooperative v4 is
+  finite/repeatable but about 2.3× slower than the materialized operator; reject
+  for latency. BF16 correction storage preserves existing values exactly and
+  halves the buffer, with no isolated speed claim.
+- [x] Implement deterministic grouping graph replay. Original/alternate inputs
+  and retained output lifetimes pass. Full-VC trajectories match, but warmed
+  MP4 is 11.267 s versus 11.262 s and new-shape capture is expensive. Keep the
+  existing deterministic grouping and VC build as defaults.
+- [x] Complete dedicated Ref2VA and VDN Ref2VA-like with portrait-only and
+  portrait-plus-café fixtures. Dedicated uses its released 50-step INT8 convrot
+  model; VDN uses separate BF16 eight-evaluation DMD weights. All four finish,
+  retain visible reference attributes in sampled-frame review and recover
+  “The coffee is ready” in unprompted ASR. These are capacity-sharded acceptance
+  paths, not fast FP4/SP7 serving. Separate reference FP4 integration stays open.
+- [x] Pin and calibrate SyncNet; retain its diagnostic offsets and confidence.
+  VDN needed explicit device placement/context and FP32 frame statistics after
+  a TF32 Cholesky failure; no jitter, checkpoint or step change. Failures remain.
+- [x] Run 22 GPU regression cases plus native device-memory checks. Record the
+  separate CUDA API recompilation warning rather than claiming it disappeared.
+- [x] Finish the selected-path profile: 2.069 s exposed peer work and 1.280 s
+  peer/attention overlap in a 7.771 s traced denoiser window; packet bytes unchanged.
+- [x] Audit the complete broader hybrid/full-VC/dense-attention batch, motion,
+  speech and lip-sync diagnostics. Keep FP4 weights/decoder/transport fixed.
+- [x] Run fresh BF16-versus-FP4 denoiser controls with identical dense attention,
+  layer placement and FP16 decoder, plus identical-latent decoder controls.
+  Denoiser-only PSNR is ~13.37 dB; decoder-only PSNR is 42.89–48.44 dB.
+  Broader ASR fails the final words of “paper bag” in all attention modes;
+  retain the failure and distinguish it from timing/synchronization checks.
+- [x] Build the complete offline review: 15 groups and 31 clips, separate audio,
+  matched frames, zoom controls and raw similarity metrics. User review follows
+  completion of implementation and benchmarks, rather than interrupting them.
+- [x] Publish final evidence/reproduction commands and a draft PR stacked on #10.
+  [Draft PR #11](https://github.com/ec-jt/nunchaku/pull/11), implementation and
+  evidence commit `ea24580`. All 31 original review clips match their server
+  hashes; local links and HTTP serving pass. Browser automation was unavailable,
+  so interactive playback is left for the supplied user review.
+
+Detailed outcomes and caveats: [fusion acceptance](FUSION_ACCEPTANCE.md).
+
+Remaining work is explicitly separate: user perceptual/audio review of the
+completed packet; optimized FP4 serving for both reference checkpoints;
+isolated INT8 transport-quality controls; and eight-step versus undistilled
+T2VA quality controls. No Nunchux kernel/performance parity is established.
+
 ## Completed follow-up: stream decoder frames into NVENC and overlap audio
 
 Branch `codex/h3-streaming-av`, based on `7227090`; artifacts under
@@ -275,16 +342,18 @@ the existing eight-evaluation budget. Do not substitute the FourTune four-step
 pilot for this work, conflate the two reference modes, or apply FL2VA adapters
 to the dedicated Ref2VA checkpoint without validation.
 
-The dedicated INT8 checkpoint is present on the server. Current Nunchaku timing
-and quality fixtures are T2VA-only, so reference compatibility is an outstanding
-gate. Pinned research, assembly constraints and the separate validation matrix
-are in [the VDN/reference plan](VDN_REFERENCE_PLAN.md).
+Both full-model routes now pass the one-/two-reference functional fixtures
+in the fusion acceptance report. The fast Nunchaku timing fixtures remain
+T2VA-only; optimized reference integration is still separate. Pinned research,
+assembly constraints and the validation matrix are in
+[the VDN/reference plan](VDN_REFERENCE_PLAN.md).
 
 - [x] Inspect the released architecture, SM120 paths, reference conditioning,
   adapter merge order, memory requirements and Ulysses communication.
 - [x] Locate the existing dedicated Ref2VA checkpoint; preserve it and its route.
-- [ ] Validate both reference modes independently before adopting an optimized
-  reference path. Retain each model's supported sampling schedule.
+- [x] Validate both reference modes independently on one/two mixed-aspect
+  references, retaining each model's supported schedule. Separate optimized
+  FP4 reference serving is not established by these capacity-sharded results.
 - [ ] Benchmark VDN at eight evaluations on the same workload, then calibrate
   the correct merged VDN model for FP4 and compare suitable layouts.
 

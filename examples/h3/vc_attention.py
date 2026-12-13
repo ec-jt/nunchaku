@@ -26,7 +26,11 @@ def extension():
 def video_permutation(values, start, stop, iterations=10, backend=None):
     """Deterministic Lloyd initialization; preserve every non-video token position."""
     backend = backend or os.environ.get("H3_VC_GROUPING", "deterministic")
-    if backend == "deterministic":
+    if backend in ("deterministic", "graph"):
+        if backend == "graph":
+            from vc_grouping import graph_permutation
+
+            return graph_permutation(values, start, stop, iterations)
         from vc_grouping import video_permutation as native
 
         return native(values, start, stop, iterations)
@@ -69,6 +73,12 @@ def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=Fa
     if q.device != k.device or q.device != v.device or q.device.type != "cuda":
         raise ValueError("Q/K/V must share a CUDA device")
     qn, kn = q.shape[2], k.shape[2]
+    inline = getattr(extension(), "inline_correction", False)
+    half_correction = getattr(extension(), "bf16_correction", False)
+    if (inline or half_correction) and not three_pass:
+        raise ValueError("Experimental correction layouts require three-pass preparation")
+    if half_correction and q.dtype != torch.bfloat16:
+        raise ValueError("BF16 correction requires BF16 inputs to preserve rounded values")
     if min(qn, kn) == 0:
         raise ValueError("Empty attention sequence")
     correction_elements = q.shape[0] * q.shape[1] * ((qn + 127) // 128) * ((kn + 127) // 128 * 128)
@@ -87,7 +97,8 @@ def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=Fa
             raise ValueError("Three-pass preparation requires native fused Q/K")
         from vc_three_pass import quantize_qkv
 
-        q4, qs, k4, ks, delta, v4, vs, means = quantize_qkv(q, k, v, smooth, permutation)
+        prepared = quantize_qkv(q, k, v, smooth, permutation, inline=inline, half_correction=half_correction)
+        q4, qs, k4, ks, delta, v4, vs, means = prepared[:8]
     elif fused_qk:
         if not native_preprocess:
             raise ValueError("Fused Q/K requires native preprocessing")
@@ -128,7 +139,21 @@ def vc_attention(q, k, v, *, smooth=True, permutation=None, native_preprocess=Fa
         q4, qs = scale_and_quant_fp4(qp)
         k4, ks = scale_and_quant_fp4_permute(kp)
     out = extension().fwd(
-        q4, k4, v4, qs, ks, vs, delta, kn, None, 128**-0.5, False, True, q.dtype == torch.bfloat16, means.contiguous()
+        q4,
+        k4,
+        v4,
+        qs,
+        ks,
+        vs,
+        delta,
+        kn,
+        None,
+        128**-0.5,
+        False,
+        True,
+        q.dtype == torch.bfloat16,
+        means.contiguous(),
+        *prepared[8:] if inline else (),
     )[0]
     return out[:, :, :qn].contiguous()
 

@@ -56,6 +56,10 @@ def main():
         default="bf16",
     )
     args = p.parse_args()
+    if args.layout == "tp2sp4" and os.environ.get("H3_MLP_FUSION", "off") == "native":
+        raise ValueError("Native SwiGLU currently supports sequence parallelism, not tensor parallelism")
+    if args.layout in ("sp1", "tp2sp4") and os.environ.get("H3_QKV_FUSION", "off") != "off":
+        raise ValueError("The packet-fusion experiment requires a supported sequence-parallel layout")
     if args.repeats < 1 or not 0 <= args.warmup_steps <= args.steps:
         raise ValueError("Invalid repetition or warmup count")
     sys.path.insert(0, args.comfy)
@@ -112,10 +116,9 @@ def main():
             from sequence_parallel import enable_sequence_parallel
 
             enable_sequence_parallel(model)
-    if args.attention != "bf16":
-        from attention import enable_fast_attention
+    from attention import enable_fast_attention
 
-        enable_fast_attention(model, args.attention, args.sol_tau, args.sol_end_step)
+    enable_fast_attention(model, args.attention, args.sol_tau, args.sol_end_step)
     torch.set_num_threads(1)
     for block in model.blocks:
         block.attn.h3_transport = args.transport
@@ -195,6 +198,11 @@ def main():
                         "H3_IPC_ALLGATHER": "0",
                         "H3_VC_GROUPING": "deterministic",
                         "H3_VC_PREPROCESS": "three",
+                        "H3_MLP_FUSION": "off",
+                        "H3_MLP_BUILD": "",
+                        "H3_QKV_FUSION": "off",
+                        "H3_QKV_BUILD": "",
+                        "H3_RETURN_FUSION": "0",
                     }.items()
                 },
                 quant_manifest_sha256=hashlib.sha256(

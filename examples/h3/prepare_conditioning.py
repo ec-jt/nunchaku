@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--comfy", required=True)
     parser.add_argument("--encoder", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--prompts", help="Optional JSON list of held-out prompt strings")
     args = parser.parse_args()
     sys.path.insert(0, args.comfy)
     import comfy.sd
@@ -48,7 +49,8 @@ def main():
     )
     result = []
     with torch.inference_mode():
-        for index, (split, prompt) in enumerate(PROMPTS):
+        prompts = [("heldout", p) for p in json.loads(Path(args.prompts).read_text())] if args.prompts else PROMPTS
+        for index, (split, prompt) in enumerate(prompts):
             encoded = clip.encode_from_tokens_scheduled(clip.tokenize(prompt))
             # T2VA has a single conditioning segment, no images or time ranges.
             assert len(encoded) == 1

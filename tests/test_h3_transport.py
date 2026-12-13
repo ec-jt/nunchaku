@@ -48,3 +48,25 @@ def test_large_sp2_packet_exceeds_old_grid_y_limit():
     packet = pack_int8(send)
     restored = unpack_int8(packet, send.shape, send.dtype)
     assert torch.equal(restored, send)
+
+
+@pytest.mark.parametrize("world", [2, 7, 8])
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
+def test_return_packet_padding_and_strided_destination(world, dtype):
+    from transport_kernels import pack_int8, pack_padded, unpack_int8
+
+    total, heads, dim = 513, 3, 128
+    tokens = math.ceil(total / world)
+    attended = torch.randn(total * 2, heads, dim, device="cuda", dtype=dtype)[::2]
+    padded = torch.zeros(world * tokens, heads, dim, device="cuda", dtype=dtype)
+    padded[:total].copy_(attended)
+    shape = (world, tokens, heads, dim)
+    expected = pack_int8(padded.reshape(shape))
+    packet = torch.full_like(expected, 255)
+    assert pack_padded(attended, world, tokens, packet) is packet
+    assert torch.equal(packet, expected)
+    destination = torch.full((world, tokens, heads + 4, dim), 7, device="cuda", dtype=dtype)
+    view = destination[:, :, 2 : heads + 2]
+    assert unpack_int8(packet, shape, dtype, view) is view
+    assert torch.equal(view, unpack_int8(expected, shape, dtype))
+    assert (destination[:, :, :2] == 7).all() and (destination[:, :, heads + 2 :] == 7).all()

@@ -56,12 +56,14 @@ def _prepare_kv(
     VS,
     VMEAN,
     DELTA,
+    CENTERED,
     NK: tl.constexpr,
     NKP: tl.constexpr,
     QROWS: tl.constexpr,
     D: tl.constexpr,
     PERMUTE: tl.constexpr,
     SMOOTH: tl.constexpr,
+    INLINE: tl.constexpr = False,
 ):
     bh = tl.program_id(0).to(tl.int64)
     tile = tl.program_id(1)
@@ -114,14 +116,17 @@ def _prepare_kv(
         + (row_k % 16) * 16
     )
     tl.store(KS + scale_k_offset, scales_k)
-    for first in range(tl.cdiv(QROWS, 32)):
-        query = first * 32 + tl.arange(0, 32)
-        qm = tl.load(QMEAN + (bh * QROWS + query[:, None]) * D + channels[None, :], query[:, None] < QROWS, 0)
-        delta = tl.dot(qm, tl.trans(centered)).to(K.dtype.element_ty).to(tl.float32)
-        tl.store(DELTA + (bh * QROWS + query[:, None]) * NKP + rows[None, :], delta, query[:, None] < QROWS)
+    if INLINE:
+        tl.store(CENTERED + (bh * NKP + rows[:, None]) * D + channels[None, :], centered)
+    else:
+        for first in range(tl.cdiv(QROWS, 32)):
+            query = first * 32 + tl.arange(0, 32)
+            qm = tl.load(QMEAN + (bh * QROWS + query[:, None]) * D + channels[None, :], query[:, None] < QROWS, 0)
+            delta = tl.dot(qm, tl.trans(centered)).to(K.dtype.element_ty).to(tl.float32)
+            tl.store(DELTA + (bh * QROWS + query[:, None]) * NKP + rows[None, :], delta, query[:, None] < QROWS)
 
 
-def quantize_qkv(q, k, v, smooth, permutation=None):
+def quantize_qkv(q, k, v, smooth, permutation=None, inline=False, half_correction=False):
     if any(x.ndim != 4 or x.shape[-1] != 128 or not x.is_contiguous() for x in (q, k, v)):
         raise ValueError("Expected contiguous BHND Q/K/V with dimension 128")
     b, h, nq, d = q.shape
@@ -136,7 +141,12 @@ def quantize_qkv(q, k, v, smooth, permutation=None):
     v4 = torch.empty(b, h, d, nkp // 2, device=v.device, dtype=torch.uint8)
     vs = torch.empty(b, h, d, nkp // 16, device=v.device, dtype=torch.float8_e4m3fn)
     means = torch.empty((b, h, nkp // 128, d) if smooth else (0,), device=v.device, dtype=torch.float32)
-    delta = torch.empty(b, h, nqp // 128, nkp, device=q.device, dtype=torch.float32)
+    delta = torch.empty(
+        (1, 1, 1, 128) if inline else (b, h, nqp // 128, nkp),
+        device=q.device,
+        dtype=torch.bfloat16 if half_correction else torch.float32,
+    )
+    centered = torch.empty((b, h, nkp, d) if inline else (0,), device=k.device, dtype=k.dtype)
     order = k if permutation is None else permutation.contiguous()
     _quantize_qk[(b * h, nqp // 128)](q, order, kmean, q4, qs, qmean, nq, nqp, d, True, False, num_warps=4)
     _key_mean[(b * h, d // 8)](k, kmean, nk, d, num_warps=4)
@@ -152,12 +162,15 @@ def quantize_qkv(q, k, v, smooth, permutation=None):
         vs,
         means,
         delta,
+        centered,
         nk,
         nkp,
         nqp // 128,
         d,
         permutation is not None,
         smooth,
+        inline,
         num_warps=8,
     )
-    return q4, qs, k4, ks, delta, v4, vs, means
+    result = (q4, qs, k4, ks, delta, v4, vs, means)
+    return (*result, qmean, centered) if inline else result
