@@ -1,0 +1,1136 @@
+{
+  "scope": "Quality controls; concurrent two-GPU capacity runs, not serving latency or a perceptual score.",
+  "inputs_repeat": {
+    "original": {
+      "prompts": 5,
+      "context_exact": true,
+      "tags_exact": true
+    },
+    "bf16": {
+      "prompts": 5,
+      "context_exact": true,
+      "tags_exact": true
+    }
+  },
+  "bf16_encoder_sha256": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
+  "encoder_differences": [
+    {
+      "index": 1,
+      "shape": [
+        1,
+        50,
+        5120
+      ],
+      "relative_l2": 0.010417659693103268,
+      "cosine": 0.9999486189075009,
+      "accumulation": "float64 CPU"
+    },
+    {
+      "index": 2,
+      "shape": [
+        1,
+        46,
+        5120
+      ],
+      "relative_l2": 0.010809618788221037,
+      "cosine": 0.9999436129320559,
+      "accumulation": "float64 CPU"
+    },
+    {
+      "index": 3,
+      "shape": [
+        1,
+        39,
+        5120
+      ],
+      "relative_l2": 0.009764898387581501,
+      "cosine": 0.9999544419148969,
+      "accumulation": "float64 CPU"
+    },
+    {
+      "index": 4,
+      "shape": [
+        1,
+        38,
+        5120
+      ],
+      "relative_l2": 0.009864617209539874,
+      "cosine": 0.9999534170609528,
+      "accumulation": "float64 CPU"
+    }
+  ],
+  "adaln": {
+    "repo": "MiniMaxAI/MiniMax-H3",
+    "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+    "timesteps": [
+      0.0,
+      0.011764705181121826,
+      0.027027010917663574,
+      0.045454442501068115,
+      0.0476190447807312,
+      0.07692307233810425,
+      0.10000008344650269,
+      0.12195122241973877,
+      0.16666656732559204,
+      0.19999998807907104,
+      0.2500000596046448,
+      0.35714274644851685,
+      0.3684210777282715,
+      0.4999999403953552,
+      0.7000000476837158
+    ],
+    "layers": [
+      {
+        "name": "blocks.0.adaln_proj.linear",
+        "original": {
+          "blocks.0.adaln_proj.linear.weight": {
+            "sha256": "a0000193b30ea36a1996f53fc0d6c4c37ce5fd4585284f0f9bae570d25c6b8cf",
+            "shard": "model-00001-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              96768,
+              2688
+            ]
+          },
+          "blocks.0.adaln_proj.linear.bias": {
+            "sha256": "d59f9de9e07e6b4e3b57009627e276a26971ce379555fc99dbb06d3a237c8fc0",
+            "shard": "model-00001-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              96768
+            ]
+          }
+        },
+        "compressed_dtype": "torch.float16",
+        "compressed_compute_dtype": "torch.float32",
+        "relative_l2": 0.0015333733754232526,
+        "max_abs": 0.005955696105957031,
+        "rms_ref": 0.45395684242248535,
+        "per_time_relative_l2": [
+          0.0014795062597841024,
+          0.0014518917305395007,
+          0.001496590324677527,
+          0.0014645655173808336,
+          0.0014689518138766289,
+          0.0015057309065014124,
+          0.0015033187810331583,
+          0.0016084682429209352,
+          0.001579895382747054,
+          0.0015528983203694224,
+          0.0015493441605940461,
+          0.0015702237142249942,
+          0.001587453531101346,
+          0.001564105856232345,
+          0.0015721899690106511
+        ]
+      },
+      {
+        "name": "blocks.24.adaln_proj.linear",
+        "original": {
+          "blocks.24.adaln_proj.linear.weight": {
+            "sha256": "82dee7df1a3233384c3e5d3b6f63dc62c115bd0c7df79d533044415ca0c18512",
+            "shard": "model-00007-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              96768,
+              2688
+            ]
+          },
+          "blocks.24.adaln_proj.linear.bias": {
+            "sha256": "e1367ac11d506e5cad2c64facd18b8c4df5733b6feb972061d0042fa97c5331e",
+            "shard": "model-00007-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              96768
+            ]
+          }
+        },
+        "compressed_dtype": "torch.float16",
+        "compressed_compute_dtype": "torch.float32",
+        "relative_l2": 0.0016851392574608326,
+        "max_abs": 0.019040584564208984,
+        "rms_ref": 0.3759870231151581,
+        "per_time_relative_l2": [
+          0.0016822739271447062,
+          0.0016477173194289207,
+          0.001703276764601469,
+          0.0016620105598121881,
+          0.0016607358120381832,
+          0.001671051373705268,
+          0.001675665145739913,
+          0.0017577280523255467,
+          0.0017397147603332996,
+          0.0016798514407128096,
+          0.0016545121325179935,
+          0.001676187152042985,
+          0.0016991933807730675,
+          0.0016728483606129885,
+          0.0016848869854584336
+        ]
+      },
+      {
+        "name": "blocks.49.adaln_proj.linear",
+        "original": {
+          "blocks.49.adaln_proj.linear.weight": {
+            "sha256": "65a7f4bfde1cbf8cdfb5953810e3e1c4f8519ecb4cb86e34d1b83d2e775a4e1e",
+            "shard": "model-00013-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              96768,
+              2688
+            ]
+          },
+          "blocks.49.adaln_proj.linear.bias": {
+            "sha256": "31e4facb87b2db22c9c4479d5ab386f5cd7961615f1728f189424d07574a9918",
+            "shard": "model-00013-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              96768
+            ]
+          }
+        },
+        "compressed_dtype": "torch.float16",
+        "compressed_compute_dtype": "torch.float32",
+        "relative_l2": 0.0016969798598438501,
+        "max_abs": 0.06419754028320312,
+        "rms_ref": 1.6663976907730103,
+        "per_time_relative_l2": [
+          0.001668830867856741,
+          0.0016597502399235964,
+          0.0016857573064044118,
+          0.0016535394825041294,
+          0.0016673891805112362,
+          0.0016872648848220706,
+          0.0016835000133141875,
+          0.001776387682184577,
+          0.0017458605580031872,
+          0.0016957055777311325,
+          0.0016801079036667943,
+          0.0016901401104405522,
+          0.0017158596310764551,
+          0.0017024334520101547,
+          0.0017135670641437173
+        ]
+      },
+      {
+        "name": "final_layer.adaln_proj.linear",
+        "original": {
+          "final_layer.adaln_proj.linear.weight": {
+            "sha256": "38063ae4b492aacd320e71d4a38a32325c0d47b29f59978f0f4979ca080fe673",
+            "shard": "model-00013-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              10752,
+              2688
+            ]
+          },
+          "final_layer.adaln_proj.linear.bias": {
+            "sha256": "3b12cdc7bbda772e7e31539ffa9a32f529dba7f4148273d2128bdc621fd27438",
+            "shard": "model-00013-of-00013.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              10752
+            ]
+          }
+        },
+        "compressed_dtype": "torch.float16",
+        "compressed_compute_dtype": "torch.float32",
+        "relative_l2": 0.001335552311502397,
+        "max_abs": 0.004665017127990723,
+        "rms_ref": 0.6235523819923401,
+        "per_time_relative_l2": [
+          0.0013101121876388788,
+          0.0012725959531962872,
+          0.0013117290800437331,
+          0.0012712397146970034,
+          0.001273847883567214,
+          0.0012956639984622598,
+          0.0013193344930186868,
+          0.0014084723079577088,
+          0.001408573123626411,
+          0.0014012004248797894,
+          0.001376490225084126,
+          0.001369559671729803,
+          0.001370741636492312,
+          0.0013225318398326635,
+          0.0012912868987768888
+        ]
+      }
+    ]
+  },
+  "samples": [
+    {
+      "index": 1,
+      "arm": "current",
+      "steps": 8,
+      "seed": 1001,
+      "prompt": "Close-up of an adult woman facing the camera in a quiet room. She clearly says, \"Please bring me the blue paper bag.\" Her face remains visible throughout; natural mouth movements, a brief pause and a smile. No music or background voices.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/svdquant-quality/broad-bf16/bf16/sample-1.pt",
+      "sha256": "a39215e5cb3318e9bb7dcf565e7b1a03814f7c5d704d4f7111c6e677831eeca3",
+      "finite": true,
+      "denoise_seconds": 161.13288960885257,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 1,
+      "arm": "base50",
+      "steps": 50,
+      "seed": 1001,
+      "prompt": "Close-up of an adult woman facing the camera in a quiet room. She clearly says, \"Please bring me the blue paper bag.\" Her face remains visible throughout; natural mouth movements, a brief pause and a smile. No music or background voices.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/base50-speech/latents/sample-1.pt",
+      "sha256": "3a0419030b32a4b5207a94bf16be452a5b6b77daaae0f1fe0f1c4f80fcaa9b05",
+      "finite": true,
+      "denoise_seconds": 995.1894804770127,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 1,
+      "arm": "bf16_text",
+      "steps": 8,
+      "seed": 1001,
+      "prompt": "Close-up of an adult woman facing the camera in a quiet room. She clearly says, \"Please bring me the blue paper bag.\" Her face remains visible throughout; natural mouth movements, a brief pause and a smile. No music or background voices.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-bf16te-face-watch/latents/sample-1.pt",
+      "sha256": "7bf6aa32549e02fc77b290dc1eaa46ebbb8a2c9e52f541307a1613e1a1dcc649",
+      "finite": true,
+      "denoise_seconds": 159.0156253199093,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 1,
+      "arm": "structured",
+      "steps": 8,
+      "seed": 1001,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action close-up of an adult woman facing the camera in a quiet room. The camera holds a static shot, keeping her entire face sharply focused. Soft window light reveals the texture of her cheeks, individual eyelashes and the edges of her lips. The woman (S1), speaking in a clear, natural English voice at a conversational pace, says: <d>[English] Please bring me the blue paper bag.</d> Her lips and jaw move naturally with the words. After finishing the sentence she pauses briefly and smiles, keeping her gaze on the camera.\n\noverall_soundscape: Quiet indoor room tone with only the woman's voice in the foreground. No background voices.\n\nnon_diegetic_music: None.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-structured-face-watch/latents/sample-1.pt",
+      "sha256": "b2416620d50cc4233c547c1306fdf92dabd51b57caa10b376b26ea3244de880e",
+      "finite": true,
+      "denoise_seconds": 163.46397514315322,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 2,
+      "arm": "current",
+      "steps": 8,
+      "seed": 1002,
+      "prompt": "A close-up of two hands playing a short lively melody on an acoustic guitar. The left fingers change chords while the right hand plucks the strings. Clear acoustic guitar notes accompany the finger movements. One continuous shot with no cuts.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/svdquant-quality/broad-bf16/bf16/sample-2.pt",
+      "sha256": "8d35ae153aa78846a6aadddba91073d211275c0e91ca9d960235b82090cfd81a",
+      "finite": true,
+      "denoise_seconds": 158.5018144659698,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 2,
+      "arm": "base50",
+      "steps": 50,
+      "seed": 1002,
+      "prompt": "A close-up of two hands playing a short lively melody on an acoustic guitar. The left fingers change chords while the right hand plucks the strings. Clear acoustic guitar notes accompany the finger movements. One continuous shot with no cuts.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/base50-guitar/latents/sample-2.pt",
+      "sha256": "8b524c55f01e99659738c277c67c689017e80ff0c61cb2e8f2139383d8765c51",
+      "finite": true,
+      "denoise_seconds": 987.4371394619811,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 2,
+      "arm": "bf16_text",
+      "steps": 8,
+      "seed": 1002,
+      "prompt": "A close-up of two hands playing a short lively melody on an acoustic guitar. The left fingers change chords while the right hand plucks the strings. Clear acoustic guitar notes accompany the finger movements. One continuous shot with no cuts.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-bf16te-instruments/latents/sample-2.pt",
+      "sha256": "8f52bf2c828f479da58a02c331fe3dbcd8ee2312877ecc3a0bfe204496358257",
+      "finite": true,
+      "denoise_seconds": 154.95082571310923,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 2,
+      "arm": "structured",
+      "steps": 8,
+      "seed": 1002,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action close-up of two hands playing a short lively melody on an acoustic guitar. One continuous static shot frames both hands, the fretboard and the guitar's sound hole in sharp focus. The left thumb rests behind the neck while the curved left fingertips press separate strings just behind the frets, lifting and settling into successive chord shapes. The right thumb and fingers pluck the strings near the sound hole in a steady lively pattern. The camera resolves the fingernails, knuckles, individual strings and wood grain as the hands move. Each pluck produces a clear acoustic guitar note.\n\noverall_soundscape: The short acoustic guitar melody is in the foreground, with light fingertip and string contact sounds in a quiet room.\n\nnon_diegetic_music: None.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-structured-instruments/latents/sample-2.pt",
+      "sha256": "6f0afd2dce65e34c8ab1105f8093aa368a797eadc0e29849ecc875e03b07f5c2",
+      "finite": true,
+      "denoise_seconds": 161.43220402603038,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 3,
+      "arm": "current",
+      "steps": 8,
+      "seed": 1003,
+      "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/fusion-acceptance/quality-ablation/bf16/sample-3.pt",
+      "sha256": "4459982a24834f27759d52fb81ffb778681c60c098e57086f8049ee1cb383a5c",
+      "finite": true,
+      "denoise_seconds": 157.4415221689269,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 3,
+      "arm": "base50",
+      "steps": 50,
+      "seed": 1003,
+      "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-heldout/sample-3.pt",
+      "sha256": "477b84f7f7a2d9e9c1ca12580bf8d728c74bc93d30821bf15d1a5558c5b79b15",
+      "finite": true,
+      "denoise_seconds": 1004.7448009030195,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 3,
+      "arm": "bf16_text",
+      "steps": 8,
+      "seed": 1003,
+      "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-bf16te-instruments/latents/sample-3.pt",
+      "sha256": "52d0310f614d951de9e10f12ef5f04fcc7fbc934c65e0379faeeee05d36c2bd3",
+      "finite": true,
+      "denoise_seconds": 155.86085672210902,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 3,
+      "arm": "structured",
+      "steps": 8,
+      "seed": 1003,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action medium shot of a violinist wearing a blue dress in a sunlit courtyard. Her face, both hands and the violin are visible and sharply focused. The camera slowly circles her as she plays a lively melody. The violin rests under her chin; her left fingertips press and release the strings along the fingerboard while her right hand holds the bow at its frog. Her right wrist and elbow guide quick, continuous bow strokes across the strings. Sunlight reveals the dress fabric, the violin's wood grain and her facial features. Leaves behind her stir in a light breeze.\n\noverall_soundscape: A lively solo violin melody follows her bowing, accompanied by the soft rustle of leaves in the courtyard.\n\nnon_diegetic_music: None.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-structured-instruments/latents/sample-3.pt",
+      "sha256": "d3afb45af1c2d06aa5cba52a4690ed26baf4dff130d242fe0221ee4c6a13c379",
+      "finite": true,
+      "denoise_seconds": 156.66397442505695,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 4,
+      "arm": "current",
+      "steps": 8,
+      "seed": 1004,
+      "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/fusion-acceptance/quality-ablation/bf16/sample-4.pt",
+      "sha256": "5055d60cbd6421c565d71d8b42b4bbf3bae648fb333ae02b12ce18094e12eaa5",
+      "finite": true,
+      "denoise_seconds": 156.75218328693882,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 4,
+      "arm": "base50",
+      "steps": 50,
+      "seed": 1004,
+      "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-heldout/sample-4.pt",
+      "sha256": "390dd01cd6abf531adfdeb38ab635956e083774c7232d16b3ccd76c6d59d7064",
+      "finite": true,
+      "denoise_seconds": 982.6009819830069,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 4,
+      "arm": "bf16_text",
+      "steps": 8,
+      "seed": 1004,
+      "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-bf16te-face-watch/latents/sample-4.pt",
+      "sha256": "fa3a2984ec07a18c094600f1b19c8357d7fe9a4da5779c7c3ccbfa20487dd3de",
+      "finite": true,
+      "denoise_seconds": 158.8172230378259,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    },
+    {
+      "index": 4,
+      "arm": "structured",
+      "steps": 8,
+      "seed": 1004,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action medium close-up of a man in a green sweater seated beside a small wooden box. Soft daylight keeps his face and hands in focus. He steadies the box with one hand and lifts its lid with the other, revealing a silver pocket watch. He picks up the watch and smiles. The man (S1), in a warm conversational English voice, says: <d>[English] Look what I found.</d> [Shot 2] At 00:03.500, the camera cuts to a close-up of the same silver pocket watch resting in his open palm. His other hand steadies its rim between thumb and forefinger. The watch face, engraved metal rim, fingernails and creases of his palm remain sharply focused as he holds it for inspection.\n\noverall_soundscape: Soft wooden lid movement and light handling sounds, the man's voice, then the clear quiet ticking of the pocket watch.\n\nnon_diegetic_music: None.",
+      "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-structured-face-watch/latents/sample-4.pt",
+      "sha256": "ba551acb4dbf1c34521b860c70f77fc3bcae433d35ba4227bc250c816744cee1",
+      "finite": true,
+      "denoise_seconds": 159.9867511249613,
+      "video_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ],
+      "audio_shape": [
+        1,
+        32,
+        2,
+        207
+      ]
+    }
+  ],
+  "speech_diagnostic": {
+    "scope": "Decoded container and unprompted ASR diagnostics. Not listening-quality or lip-sync acceptance.",
+    "rows": [
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/svdquant-quality/broad-bf16/bf16-decoder-fp16-p1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.0191720025402857,
+          0.01909538341539788
+        ],
+        "audio_peak": 0.12756943702697754,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0011373073793947697,
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+          "gain": 5.2286818819911485,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/base50-speech/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.0158221880309349,
+          0.01590349969902651
+        ],
+        "audio_peak": 0.14739525318145752,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0006149760447442532,
+        "asr": {
+          "transcript": " Please bring me the blue paper, Prabig.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper, Prabig.<|4.54|>",
+          "gain": 6.305204054105317,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-bf16te-face-watch/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.021065214959547378,
+          0.0210066033465421
+        ],
+        "audio_peak": 0.12943287193775177,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0012390073388814926,
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+          "gain": 4.755834269374276,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-structured-face-watch/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.013368948194717163,
+          0.013509705945895126
+        ],
+        "audio_peak": 0.12300850450992584,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0008354226010851562,
+        "asr": {
+          "transcript": " Please bring me the blue paper bag.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper bag.<|5.00|>",
+          "gain": 7.444343611193133,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/fusion-acceptance/quality-ablation/bf16-decoder-fp16-p4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.008840926894621298,
+          0.00885918350796032
+        ],
+        "audio_peak": 0.11836007237434387,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.002185592893511057,
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|4.48|>",
+          "gain": 11.386497563032366,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-preview-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.007860625568991007,
+          0.007941745463123543
+        ],
+        "audio_peak": 0.17889414727687836,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0006307736621238291,
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|3.50|>",
+          "gain": 12.666255964244732,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-bf16te-face-watch/decoded-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.011604925822225047,
+          0.011589711768568794
+        ],
+        "audio_peak": 0.1486150473356247,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0030478350818157196,
+        "asr": {
+          "transcript": " Look what I found!",
+          "timestamp_tokens": "<|0.00|> Look what I found!<|5.00|>",
+          "gain": 8.698101397587957,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/pdd8-structured-face-watch/decoded-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.00921862474535066,
+          0.009342364523754547
+        ],
+        "audio_peak": 0.1084556132555008,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0017425102414563298,
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|2.00|>",
+          "gain": 10.822845121109946,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      }
+    ]
+  },
+  "validation": {
+    "pdd_algebra_tests": {
+      "passed": 4,
+      "gpu_case_skipped": 1
+    },
+    "media_clips": 20,
+    "hashes_verified_locally": 20,
+    "browser_automation": "Unavailable: native pipe path missing. HTML, JavaScript, media and HTTP verified; playback controls not interactively verified.",
+    "native_layout_schedule_and_seed_audit": "4/4 pass",
+    "native_helper_matches_pinned_release": true,
+    "review_clips": 20,
+    "review_clips_local_hashes_match": true,
+    "served_native_video_hash_matches": true,
+    "review_javascript_syntax": "pass",
+    "native_vae_full_frame_comparisons": 2
+  },
+  "native_denoiser": {
+    "scope": "Native denoiser control; shared cached text and decoder; no serving latency or quality ranking",
+    "source_revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+    "helper_sha256": "7a4c04bd364f84c1e6dfecf816bdd991eb7092e3c69693fea64b8e6db778e4c9",
+    "schedule": [
+      {
+        "shift": 12,
+        "sigmas_exact": true,
+        "evaluations": 8
+      },
+      {
+        "shift": 3,
+        "sigmas_exact": true,
+        "evaluations": 8
+      }
+    ],
+    "samples": [
+      {
+        "index": 1,
+        "positions_fp32_exact": true,
+        "positions_fp64_max_abs": 1.4210854715202004e-14,
+        "indices_exact": true,
+        "patchification_exact": true,
+        "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/latents/sample-1.pt",
+        "sha256": "02f28aa6ebc8d2291fad590831c95361213ce2f2f08ae0f54516a4565ada9c8c",
+        "initial_noise_exact": true,
+        "finite": true,
+        "denoise_seconds": 173.15762578509748,
+        "differences_from_current": {
+          "video": {
+            "relative_l2": 0.11162939658209045
+          },
+          "audio": {
+            "relative_l2": 0.0674756836370692
+          }
+        }
+      },
+      {
+        "index": 2,
+        "positions_fp32_exact": true,
+        "positions_fp64_max_abs": 1.4210854715202004e-14,
+        "indices_exact": true,
+        "patchification_exact": true,
+        "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/latents/sample-2.pt",
+        "sha256": "9040f9504dc1f9f57cb2e6a9d771f4ca6b8f0d76726c79438f6e52dff727f1b6",
+        "initial_noise_exact": true,
+        "finite": true,
+        "denoise_seconds": 169.61367713916115,
+        "differences_from_current": {
+          "video": {
+            "relative_l2": 0.4035221580096828
+          },
+          "audio": {
+            "relative_l2": 0.19298511782857278
+          }
+        }
+      },
+      {
+        "index": 3,
+        "positions_fp32_exact": true,
+        "positions_fp64_max_abs": 1.4210854715202004e-14,
+        "indices_exact": true,
+        "patchification_exact": true,
+        "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/latents/sample-3.pt",
+        "sha256": "a13a773ecb9c871b9f72e81ef5add5104a306348e8c126c2c5b4eb46457893dd",
+        "initial_noise_exact": true,
+        "finite": true,
+        "denoise_seconds": 169.35392340505496,
+        "differences_from_current": {
+          "video": {
+            "relative_l2": 0.6121042972091303
+          },
+          "audio": {
+            "relative_l2": 0.29367905859034427
+          }
+        }
+      },
+      {
+        "index": 4,
+        "positions_fp32_exact": true,
+        "positions_fp64_max_abs": 1.4210854715202004e-14,
+        "indices_exact": true,
+        "patchification_exact": true,
+        "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/latents/sample-4.pt",
+        "sha256": "a5fe299dc58030ca5281ef21bb9fb6ab2c64077d54850ca5ec0070bbd762542a",
+        "initial_noise_exact": true,
+        "finite": true,
+        "denoise_seconds": 169.40665671299212,
+        "differences_from_current": {
+          "video": {
+            "relative_l2": 0.49146487011624684
+          },
+          "audio": {
+            "relative_l2": 0.45550536284579085
+          }
+        }
+      }
+    ]
+  },
+  "native_decoder": [
+    {
+      "index": 1,
+      "source_revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+      "decoder_dtype": "float16 with released FP32 islands",
+      "spatial_tiling": true,
+      "frames": 124,
+      "decode_seconds": 14.393916985020041,
+      "psnr_db": 57.82810359475924,
+      "mean_abs_8bit_levels": 0.07056236755402345,
+      "max_abs_8bit_levels": 31.0,
+      "reference": "/mnt/nvme0/h3-svdquant-20261211/artifacts/svdquant-quality/broad-bf16/bf16-decoder-fp16-p1/decoded.pt"
+    },
+    {
+      "index": 4,
+      "source_revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+      "decoder_dtype": "float16 with released FP32 islands",
+      "spatial_tiling": true,
+      "frames": 124,
+      "decode_seconds": 14.128373160026968,
+      "psnr_db": 53.88447106053076,
+      "mean_abs_8bit_levels": 0.10268367331759233,
+      "max_abs_8bit_levels": 92.0,
+      "reference": "/mnt/nvme0/h3-svdquant-20261211/artifacts/fusion-acceptance/quality-ablation/bf16-decoder-fp16-p4/decoded.pt"
+    }
+  ],
+  "native_speech_diagnostic": [
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/decoded-1/video.mp4",
+      "frames": 124,
+      "size": [
+        1344,
+        768
+      ],
+      "fps": 24.0,
+      "video_start": 0.0,
+      "video_duration": 5.166666666666667,
+      "video_timestamps_uniform": true,
+      "audio_start": 0.0,
+      "audio_samples": 165888,
+      "sample_rate": 32000,
+      "stereo": true,
+      "source_channels": 2,
+      "source_channel_layout": "stereo",
+      "audio_duration": 5.184,
+      "audio_finite": true,
+      "audio_rms": [
+        0.02058120919196189,
+        0.02052744770306933
+      ],
+      "audio_peak": 0.13516539335250854,
+      "clipping_fraction": 0.0,
+      "stereo_difference_rms": 0.0013166099088266492,
+      "asr": {
+        "transcript": " Please bring me the blue paper prabic.",
+        "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+        "gain": 4.867648475629023,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      }
+    },
+    {
+      "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/decoded-4/video.mp4",
+      "frames": 124,
+      "size": [
+        1344,
+        768
+      ],
+      "fps": 24.0,
+      "video_start": 0.0,
+      "video_duration": 5.166666666666667,
+      "video_timestamps_uniform": true,
+      "audio_start": 0.0,
+      "audio_samples": 165888,
+      "sample_rate": 32000,
+      "stereo": true,
+      "source_channels": 2,
+      "source_channel_layout": "stereo",
+      "audio_duration": 5.184,
+      "audio_finite": true,
+      "audio_rms": [
+        0.05173221445559655,
+        0.05131851882604575
+      ],
+      "audio_peak": 0.7417577505111694,
+      "clipping_fraction": 0.0,
+      "stereo_difference_rms": 0.009851622395217419,
+      "asr": {
+        "transcript": " Look what I found!",
+        "timestamp_tokens": "<|0.00|> Look what I found!<|4.48|>",
+        "gain": 1.9497058032692918,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      }
+    }
+  ],
+  "native_helper_verified_against_pinned_hub_revision": true
+}

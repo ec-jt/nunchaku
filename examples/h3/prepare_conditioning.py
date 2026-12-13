@@ -3,6 +3,8 @@
 import argparse
 import json
 import sys
+import time
+from collections import Counter
 from pathlib import Path
 
 import torch
@@ -37,21 +39,34 @@ def main():
     parser.add_argument("--encoder", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--prompts", help="Optional JSON list of held-out prompt strings")
+    parser.add_argument(
+        "--dtype", choices=["bfloat16", "float16", "float32"], help="Explicit text-encoder compute dtype"
+    )
     args = parser.parse_args()
     sys.path.insert(0, args.comfy)
     import comfy.sd
 
     torch.set_num_threads(8)
+    model_options = {"load_device": torch.device("cuda:0"), "offload_device": torch.device("cpu")}
+    if args.dtype:
+        model_options["dtype"] = getattr(torch, args.dtype)
     clip = comfy.sd.load_clip(
         [args.encoder],
         clip_type=comfy.sd.CLIPType.MINIMAX,
-        model_options={"load_device": torch.device("cuda:0"), "offload_device": torch.device("cpu")},
+        model_options=model_options,
     )
     result = []
+    parameter_dtypes = Counter()
+    for parameter in clip.cond_stage_model.parameters():
+        parameter_dtypes[str(parameter.dtype)] += parameter.numel()
     with torch.inference_mode():
         prompts = [("heldout", p) for p in json.loads(Path(args.prompts).read_text())] if args.prompts else PROMPTS
         for index, (split, prompt) in enumerate(prompts):
+            torch.cuda.synchronize()
+            start = time.perf_counter()
             encoded = clip.encode_from_tokens_scheduled(clip.tokenize(prompt))
+            torch.cuda.synchronize()
+            seconds = time.perf_counter() - start
             # T2VA has a single conditioning segment, no images or time ranges.
             assert len(encoded) == 1
             context, extras = encoded[0]
@@ -63,9 +78,32 @@ def main():
                 "tags": extras["minimax_token_tags"].cpu(),
             }
             result.append(row)
-            print(json.dumps({"index": index, "split": split, "shape": list(context.shape)}), flush=True)
+            print(
+                json.dumps(
+                    {
+                        "index": index,
+                        "split": split,
+                        "shape": list(context.shape),
+                        "dtype": str(context.dtype),
+                        "seconds": seconds,
+                    }
+                ),
+                flush=True,
+            )
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     torch.save(result, args.output)
+    Path(str(args.output) + ".metadata.json").write_text(
+        json.dumps(
+            {
+                "encoder": str(Path(args.encoder).resolve()),
+                "requested_dtype": args.dtype,
+                "parameter_dtype_counts": dict(parameter_dtypes),
+                "prompts": [row["prompt"] for row in result],
+                "context_dtypes": [str(row["context"].dtype) for row in result],
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
