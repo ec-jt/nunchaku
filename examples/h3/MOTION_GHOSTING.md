@@ -1,6 +1,7 @@
 # H3 FP4 motion ghosting investigation
 
 Completed controlled investigation on `codex/h3-motion-ghosting`, based on `2663d76`.
+Published in [draft PR #16](https://github.com/ec-jt/nunchaku/pull/16), stacked on #15.
 Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/motion-ghosting`.
 **No dependable ghosting repair was established. The current preset is retained.**
 The artifact survives decoder, export and lossless-transfer controls; the

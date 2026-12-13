@@ -22,7 +22,7 @@ schedules. No new serving preset is promoted.
   reference clips are included; reference end-to-end renders were not rerun.
 - [ ] Establish and accept a dependable ghosting repair. Changed motion,
   composition, blur and lower latent error are insufficient evidence.
-- [ ] Publish final review/evidence and draft PR.
+- [x] Publish the review/evidence in [draft PR #16](https://github.com/ec-jt/nunchaku/pull/16), stacked on #15.
 
 Current primary medians are 11.011/11.018 s before/after controls. FP8 output
 projections cost 11.600 s; QKV alone 11.723 s; combined QKV/outputs 12.455 s.
