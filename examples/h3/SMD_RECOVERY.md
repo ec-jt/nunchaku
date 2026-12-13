@@ -1,10 +1,9 @@
 # SMD8 serving isolation and native50-supervised recovery
 
-Active experiment, 2026-12-13. Transport isolation is complete; training and
-acceptance are pending. All six teacher targets and the exact full-model
-forward/export gates pass. Keep the existing serving preset until the candidate
-has passed quality and latency
-comparisons. This does not claim to reproduce Nunchux's undisclosed H3 training.
+Experiment started 2026-12-13. Transport isolation, six native50 targets,
+forward/export parity and the 32-update recovery pilot are complete.
+Video/latency and reference acceptance are running. No checkpoint has been
+promoted. This does not claim to reproduce Nunchux's undisclosed H3 training.
 
 ## Research boundary
 
@@ -109,6 +108,23 @@ change, so a single aligned frame cannot establish a general quality ranking.
   Backward CUDA reductions are not forced to be bitwise deterministic;
   inference repeatability is audited separately for each exported checkpoint.
 
+
+## Completed training outcome
+
+| Update | Validation velocity objective |
+| --- | ---: |
+| 0 (unchanged) | 0.05814 |
+| 1 | 0.05910 |
+| 4 | 0.06227 |
+| 8 | 0.06503 |
+| 16 | 0.06554 |
+| 32 | 0.06038 |
+
+All 32 distinct scene/step examples completed with finite gradients. None of
+these checkpoints beats the unchanged validation control. Update 1 is the
+best trained export by this objective. Both update 1 and the final update 32
+are rendered and benchmarked, because trajectory loss does not establish a
+perceptual quality ranking. The original checkpoint remains unchanged.
 
 ## Acceptance
 

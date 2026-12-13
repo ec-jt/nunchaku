@@ -1,5 +1,5 @@
 {
-  "status": "RMS-coordinate training active; no validation improvement through update 16; benchmark and reference acceptance queued",
+  "status": "training complete without validation improvement; selected and final checkpoints undergoing serving/quality/reference acceptance",
   "workload": {
     "gpus": "8 x RTX 5090",
     "layout": "SP7 + auxiliary GPU",
@@ -187,7 +187,18 @@
       "validation_after_one_update": 0.37904673218727114,
       "artifact": "training-int8-absolute-lr1e5"
     },
-    "validation_so_far": [
+    "training_interval_examples": 32,
+    "training_passes": 1,
+    "validation_steps": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "completed_updates": 32,
+    "unique_training_examples_seen": 32,
+    "validation_history": [
       {
         "iteration": 0,
         "mean": 0.058137792907655236
@@ -207,22 +218,22 @@
       {
         "iteration": 16,
         "mean": 0.06554172951728106
+      },
+      {
+        "iteration": 32,
+        "mean": 0.06038017179816961
       }
     ],
-    "training_interval_examples": 32,
-    "training_passes": 1,
-    "validation_steps": [
-      0,
-      2,
-      4,
-      6,
-      7
-    ]
+    "best_including_baseline_iteration": 0,
+    "selected_trained_iteration": 1,
+    "also_benchmark_final_iteration": 32
   },
   "review": {
     "url": "http://127.0.0.1:8766/smd-recovery/",
     "clips": 32,
-    "assets_http_200": 66
+    "assets_http_200": 66,
+    "planned_main_clips": 52,
+    "planned_teacher_clips": 6
   },
   "promotion": "No candidate promoted."
 }

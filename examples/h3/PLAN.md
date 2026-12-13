@@ -20,9 +20,12 @@ reference routes and the existing full-clip latency comparison.
   separate from the four review prompts; retain an independent validation
   split and the existing native BF16 SMD8 comparison clips. All six new native50 trajectories
   pass independent noise, endpoint, schedule, finiteness and data-split audits.
-- [ ] Train and export an eight-step recovery candidate with deployed
+- [x] Train and export an eight-step recovery candidate with deployed
   quantization in its forward path, and document any surrogate gradient.
-  Keep the existing quantized weights and packed execution auditable.
+  Keep the existing quantized weights and packed execution auditable. All 32
+  scene/step examples are complete. No validated export beats baseline
+  (0.05814); best trained update 1 scores 0.05910 and update 32 scores 0.06038.
+  Both update 1 and update 32 enter the held-out video/latency comparison.
 - [ ] Benchmark the candidate against the unchanged SMD/PDD controls;
   review motion, hands, faces, audio and both reference routes. Decode the six
   saved native50 endpoints so the supervision itself can be inspected. Promote only
@@ -38,11 +41,10 @@ Six new prompts are declared: training 0–3,
 validation 4–5, with all four existing review scenes excluded. The first
 training test uses offline native50 trajectory intervals, not on-policy teacher
 continuations. Full-model INT8 SP7 video/audio rollout parity and all 200
-zero-update exports are exact. Training is now running; quality recovery and
-final acceptance remain unchecked. Two absolute-learning-rate attempts are
-retained after overshoot; the active run uses initial-factor-RMS coordinates
-for gradients and updates. It is stable, but validation through update 16
-does not beat the unchanged checkpoint.
+zero-update exports are exact. Training is complete; video/latency acceptance
+is running. Two absolute-learning-rate attempts are retained after overshoot.
+Initial-factor-RMS coordinates stabilized the completed 32-update run, but
+none of its validated exports beats the unchanged validation objective.
 
 ## Research follow-up: model/runtime co-design
 

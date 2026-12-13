@@ -19,10 +19,18 @@ def main():
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--training", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--checkpoint", type=Path)
+    p.add_argument("--primary-arm", default="recovery-candidate")
+    p.add_argument("--secondary-arm", default="recovery-candidate-secondary")
+    p.add_argument("--opening-arm", default="recovery-control-opening")
+    p.add_argument("--closing-arm", default="recovery-control-closing")
     a = p.parse_args()
     torch.set_num_threads(4)
     study, previous = a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
     selected = json.loads((a.training / "selected-trained.json").read_text())
+    if a.checkpoint:
+        metadata = json.loads((a.checkpoint / "manifest.json").read_text())["recovery"]
+        selected = dict(path=str(a.checkpoint), validation_mean=metadata["validation_mean"])
     candidate_dir = Path(selected["path"])
     source_dir = a.root / "models/h3-smd-native-best-r32"
     source = json.loads((source_dir / "manifest.json").read_text())
@@ -55,9 +63,9 @@ def main():
     assert any(max(row["relative_l2"].values()) > 0 for row in factor_changes)
     common = None
     rows = []
-    for base, arm in ((1000, "recovery-candidate"), (2000, "recovery-candidate-secondary")):
+    for base, arm in ((1000, a.primary_arm), (2000, a.secondary_arm)):
         for index in (1, 2, 3, 4):
-            before_folder = study / "recovery-control-opening" if base == 1000 else previous / "serving-smd-seed2"
+            before_folder = study / a.opening_arm if base == 1000 else previous / "serving-smd-seed2"
             before = load(before_folder / f"sample-{index}-r0.pt")
             after = load(study / arm / f"sample-{index}-r0.pt")
             for sample in (before, after):
@@ -71,7 +79,7 @@ def main():
                 assert sample["runtime_options"]["H3_RETURN_PACKET_PRECISION"] == "int8"
             assert before["prompt"] == after["prompt"]
             if base == 1000:
-                closing = load(study / f"recovery-control-closing/sample-{index}-r0.pt")
+                closing = load(study / a.closing_arm / f"sample-{index}-r0.pt")
                 prior = load(study / f"int8-opening/sample-{index}-r0.pt")
                 assert all(
                     torch.equal(before[k], closing[k]) and torch.equal(before[k], prior[k]) for k in ("video", "audio")

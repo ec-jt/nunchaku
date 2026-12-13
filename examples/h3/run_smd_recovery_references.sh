@@ -3,6 +3,9 @@
 set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
 study="$root/artifacts/smd-qat"
+if [[ ! -f "$study/final32-benchmark-complete" ]]; then
+  bash "$root/nunchaku/examples/h3/run_smd_recovery_final_checkpoint.sh"
+fi
 exec 9>"$root/work/h3-gpu-phase.lock"
 flock 9
 test -f "$study/recovery-benchmark-complete"

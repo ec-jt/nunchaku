@@ -13,9 +13,13 @@ def main():
     p.add_argument("--candidate-secondary")
     p.add_argument("--include-references", action="store_true")
     p.add_argument("--training", type=Path)
+    p.add_argument("--final-primary")
+    p.add_argument("--final-secondary")
     a = p.parse_args()
     if bool(a.candidate_primary) != bool(a.candidate_secondary):
         p.error("Candidate review requires both seed sets")
+    if bool(a.final_primary) != bool(a.final_secondary) or (a.final_primary and not a.candidate_primary):
+        p.error("Final-checkpoint review requires both seed sets and the selected candidate")
     study, previous = a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
     recovery_note = "Recovery training and final acceptance are pending."
     checkpoint_note = ""
@@ -90,12 +94,22 @@ def main():
                         checkpoint_note + "Native50 supervision; same inference rank, eight steps and serving layout.",
                     )
                 )
+            final = a.final_primary if base == 1000 else a.final_secondary
+            if final:
+                clips.append(
+                    served(
+                        study / final,
+                        seed,
+                        "SMD8 FP4 + VC · final update 32",
+                        "Final training checkpoint; included because validation velocity loss is not a perceptual quality ranking.",
+                    )
+                )
             groups.append(
                 dict(
                     title=f"{titles[index]} · seed {seed}",
                     prompt=metadata["prompt"],
                     note="The two packet arms change only transfer precision. Different trajectories can change pose and framing; inspect motion, not just one still.",
-                    default_choices=[0, len(clips) - 1 if candidate else 1],
+                    default_choices=[0, 4 if candidate else 1],
                     clips=clips,
                 )
             )
@@ -135,7 +149,12 @@ def main():
             for name, row in json.loads(audit.read_text())["arms"].items()
         ]
     if a.candidate_primary:
-        for filename in ("recovery-serving-audit.json", "recovery-secondary-audit.json"):
+        for filename in (
+            "recovery-serving-audit.json",
+            "recovery-secondary-audit.json",
+            "recovery-final32-serving-audit.json",
+            "recovery-final32-secondary-audit.json",
+        ):
             audit = study / filename
             if audit.is_file():
                 timings.extend(
