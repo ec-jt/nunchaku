@@ -79,6 +79,7 @@ def main():
                     title=f"{titles[index]} · seed {seed}",
                     prompt=metadata["prompt"],
                     note="The two packet arms change only transfer precision. Different trajectories can change pose and framing; inspect motion, not just one still.",
+                    default_choices=[0, len(clips) - 1 if candidate else 1],
                     clips=clips,
                 )
             )

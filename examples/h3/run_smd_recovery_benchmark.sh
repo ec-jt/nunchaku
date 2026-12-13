@@ -29,6 +29,10 @@ export H3_QKV_FUSION=off H3_HEAD_CHUNK=4 H3_PIPELINE_SCHEDULE=grouped
 export H3_ATTENTION_PIPELINE=overlap H3_OVERLAP_COPY=peer_enabled
 export H3_MLP_FUSION=native H3_RETURN_FUSION=1
 export H3_QKV_PACKET_PRECISION=int8 H3_RETURN_PACKET_PRECISION=int8
+nvidia-smi --query-gpu=timestamp,index,utilization.gpu,pcie.link.gen.current,pcie.link.width.current \
+  --format=csv -l 1 > "$study/pcie-during-recovery.csv" &
+pcie_pid=$!
+trap 'kill "$pcie_pid" 2>/dev/null || true; wait "$pcie_pid" 2>/dev/null || true' EXIT
 run_arm() {
   export H3_SVDQ_DIT="$2" H3_SEED_BASE="$3"
   bash examples/h3/run_nunchux_fast.sh "$study/$1" > "$study/$1.log" 2>&1
