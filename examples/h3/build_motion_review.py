@@ -28,12 +28,19 @@ def main():
                 name = f"media/{len(unique):03d}.mp4"
                 shutil.copyfile(source, a.output / name)
                 with av.open(str(source)) as container:
+                    if float(container.streams.video[0].average_rate) != 24:
+                        raise ValueError(f"Unexpected frame rate: {source}")
+                    if (
+                        len(container.streams.audio) != 1
+                        or len(container.streams.audio[0].codec_context.layout.channels) != 2
+                    ):
+                        raise ValueError(f"Expected one stereo audio stream: {source}")
                     frames = list(container.decode(video=0))
                     if len(frames) != 124 or (frames[0].width, frames[0].height) != (1344, 768):
                         raise ValueError(f"Unexpected review clip geometry: {source}")
                     poster = name + ".jpg"
                     frames[0].to_image().resize((672, 384)).save(a.output / poster, quality=92)
-                unique[digest] = dict(file=name, poster=poster, frames=124, width=1344, height=768)
+                unique[digest] = dict(file=name, poster=poster, frames=124, width=1344, height=768, fps=24, stereo=True)
             clip.update(unique[digest], sha256=digest)
     esc = html.escape
     sections = []
