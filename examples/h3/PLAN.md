@@ -23,16 +23,25 @@ evaluations, 1344×768, 124 frames, stereo and both separate reference routes.
   Calibration validation selects the joint candidate on all 200 projections.
 - [x] Use only designated calibration prompts for fitting/selection. Keep
   original quality fixtures and broader motion/speech prompts out of training.
-- [ ] Compare fresh whole trajectories under dense attention, hybrid and VC;
+- [x] Compare fresh whole trajectories under dense attention, hybrid and VC;
   decode with an identical decoder and report video/audio differences.
-  First two up-only clips improve video PSNR by 0.37/0.24 dB, but dialogue
-  waveform distance increases. Both refits receive four broader controls.
-- [ ] Bracket any promising candidate with complete-MP4 latency controls;
+  Correction-only improves BF16 video similarity on 3/6 scenes; joint on 2/6.
+  Audio is mixed and a correction-only watch face duplicates a numeral.
+  Keep the original default; neither is a dependable quality upgrade.
+- [x] Bracket both candidates with complete-MP4 latency controls;
   verify repeatability, native SwiGLU compatibility and reference guards.
-  Up-only all-VC median is 11.063 s versus 11.099 s control. A scheduling
+  Hybrid medians are 9.160 / 9.286 / 9.153 s for original / correction / joint;
+  full-VC medians are 11.099 / 11.063 / 11.105 s. Closing control is 9.162 s;
+  all 48 accepted requests repeat exactly, with 36 raw captures checked.
+  Original controls also reproduce across separate processes.
+  All 13 calibration/dispatch tests and reference guards pass. A scheduling
   collision invalidated the first hybrid timing; retain it as failed evidence
   and rerun with an exclusive GPU-phase lock after all quality work finishes.
 - [ ] Publish review clips, failures, reproduction commands and final selection.
+  Forty local clips in 12 comparison groups have verified hashes and media
+  structure. Keep the original default; improved fixed-cost denoiser quality
+  remains unachieved. Browser automation is unavailable; playback UI remains
+  for user review, with files, links, JavaScript and HTTP checked.
 
 Quality improvements require held-out full-clip evidence, not just lower
 calibration error. All-eight VC costs about 11.1–11.3 s in prior runs and is

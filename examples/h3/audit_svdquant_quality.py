@@ -90,6 +90,7 @@ def main():
         rows = summary.pop("samples")
         summary["warm_mp4_samples"] = [r["to_mp4_seconds"] for r in rows if r["repeat"] % 3]
         repeats = []
+        controls_equal = []
         for position, index in enumerate((3, 4)):
             expected_prompt = read(root / f"control-before/sample-{index}-r1.json")["prompt"]
             reference = torch.load(folder / f"sample-{index}-r1.pt", weights_only=True, map_location="cpu")
@@ -97,6 +98,18 @@ def main():
             reference_media = {
                 k: decoded_digest(folder / f"pipeline-{representative}.mp4", k) for k in ("video", "audio")
             }
+            if model == "original" and attention == "sol-vc":
+                before = torch.load(
+                    root / f"control-before/sample-{index}-r1.pt", weights_only=True, map_location="cpu"
+                )
+                assert all(torch.equal(reference[k], before[k]) for k in ("video", "audio")), (arm, "baseline latents")
+                before_media = {
+                    k: decoded_digest(root / f"control-before/pipeline-{representative}.mp4", k)
+                    for k in ("video", "audio")
+                }
+                assert before_media == reference_media, (arm, "baseline decoded media")
+                controls_equal.append(dict(prompt=index, latents_exact=True, decoded_mp4_exact=True))
+                del before
             raw = folder / f"decoded-{representative}.pt"
             reference_raw = torch.load(raw, weights_only=True, map_location="cpu") if raw.exists() else None
             assert not raw_required or reference_raw is not None
@@ -130,7 +143,13 @@ def main():
                 )
                 del sample
             del reference_raw, reference
-        results[arm] = dict(**summary, model=model, attention=attention, repeatability=repeats)
+        results[arm] = dict(
+            **summary,
+            model=model,
+            attention=attention,
+            repeatability=repeats,
+            cross_run_original_control=controls_equal,
+        )
         print(json.dumps(dict(arm=arm, mp4=summary["warm_median_mp4"], repeats="exact")), flush=True)
     quality = []
     for index in (3, 4):

@@ -1,8 +1,12 @@
 # H3 denoiser quality at fixed FP4 inference cost
 
-Work in progress on `codex/h3-svdquant-quality`, based on `81173f2`.
+Development branch `codex/h3-svdquant-quality`, based on `81173f2`.
 Artifacts: `/mnt/nvme0/h3-svdquant-20261211/artifacts/svdquant-quality`.
-No new quality claim or replacement checkpoint has been accepted yet.
+Retain the original checkpoint: both rank-32 refits reduce local calibration
+error but fail to improve full-video fidelity consistently on six excluded
+prompt/seed pairs. The joint refit preserves serving speed. All 48 accepted
+pipeline requests pass repeatability checks; the default remains unchanged.
+Measured results and source hashes are in [the evidence JSON](SVDQUANT_QUALITY_RESULTS.json).
 
 The user prefers all-eight VC to Sol6/VC2 in the previous review. The
 dense-BF16-attention review clip still has an FP4 denoiser and decoder. The
@@ -43,18 +47,19 @@ retains its separate BF16 eight-evaluation DMD model. A PDD T2VA overlay must
 not be applied to either. Their optimized FP4 serving remains separate work;
 preserving these routes does not relabel them as the fast T2VA benchmark.
 
-## Results so far
+## Calibration and validation
 
 Fresh control medians are 9.220 s through MP4 for Sol6/VC2 and 11.099 s for
 all-eight VC. Both have exact repeated video/audio trajectories. Six requests
 per arm cover the original two prompts, with four warm requests after dropping
 the first request per prompt.
 
-Seven native-arithmetic/refit tests pass. An initial Triton FP8 masked-load
-literal type error was fixed; the failed log is retained. A later additional
-joint channel-scale refit test also passes. Native SwiGLU matches unfused
+All 13 native-arithmetic, refit, upstream-calibration and decoder-dispatch tests
+pass. An initial Triton FP8 masked-load literal type error was fixed; the failed
+log is retained. Eleven dependency deprecation warnings remain in the final
+test log. Native SwiGLU matches unfused
 activation, low-rank state, quantization scales and projected output exactly
-with the refitted weights on 73/5393 rows in blocks 0/36.
+with both refitted checkpoints on 73/5393 rows in blocks 0/36.
 
 Four native-activation smoothing pilots cover block 0 QKV/FC2, block 36 FC1
 and block 49 attention output. Simulator/runtime disagreement falls to roughly
@@ -83,6 +88,31 @@ perceptual-quality winner.
 
 The joint candidate's calibration-validation NMSE ratio has median 0.863,
 range 0.545–0.987. Its largest stored channel-scale change is 8.984375%.
+
+## Whole-clip latency
+
+Warm complete-MP4 medians include fresh text encoding, eight denoising
+evaluations, video/audio decoding and export. Startup, warmup and raw-evidence
+serialization are excluded. Each arm has six requests across two prompts;
+the first request for each prompt is omitted, leaving four warm samples.
+
+| Denoiser                 | Sol6 / VC2 | All-eight VC |
+| ------------------------ | ---------: | -----------: |
+| Original FP4             |    9.160 s |     11.099 s |
+| Correction refit         |    9.286 s |     11.063 s |
+| Correction + scale refit |    9.153 s |     11.105 s |
+
+The hybrid baseline shown is `control-refresh`, after the untimed quality
+work. The earlier control was 9.220 s; the closing control is 9.162 s.
+No speed improvement is claimed from these small differences. Rank, native
+operators, decoder, transport and export settings stay fixed. In particular,
+all-eight VC remains about 11.1 s and is not presented as a 9.2 s result.
+
+Hybrid denoising medians are 7.507 / 7.509 / 7.510 s for original / correction /
+joint, with closing control 7.515 s. The correction-only whole-clip penalty
+appears after denoising: its streaming postprocess median is 1.541 s versus
+1.421 s for the fresh control. These overlapping stage intervals are not
+additive, and this run does not establish the cause of that postprocess change.
 
 ## Six-scene result and checkpoint decision
 
@@ -118,14 +148,18 @@ pass. The gallery includes the originals and a matched-frame/zoom control.
 Unprompted Whisper recovers the expected pocket-watch line in BF16 and both
 refits. On the broader speech prompt, **all four denoiser versions, including
 BF16, fail to recover the final word of "Please bring me the blue paper bag"**;
-the transcript ends in "prabic" or "paperprabic". This failure is not specific
-to FP4. None of these checks substitutes for listening. Joint-refit dialogue
+the transcript ends in "prabic" or "paperprabic". This ASR failure is not specific
+to FP4; a shared transcription error remains possible. Listening is needed to
+attribute a pronunciation problem to the generator. Joint-refit dialogue
 SyncNet reports minus one frame with confidence 3.08, also too limited to claim
 general lip-sync quality.
 
 The broader speech estimates are minus one frame for all four controls, with
 confidence 6.41 / 5.57 / 5.27 / 5.92 for BF16 / original FP4 / correction /
 joint respectively. These diagnostic scores are not perceptual rankings.
+All six practical pipeline dialogue representatives also recover "Look what I
+found" in unprompted ASR, across both attention schedules and all three
+denoiser calibrations.
 
 This experiment fits individual native projection errors on teacher inputs.
 It does not optimize the full eight-step trajectory or attention/SwiGLU block
@@ -178,13 +212,29 @@ Use the existing server environment and pinned dependencies from
 optional: `calibrate_svdquant.py --activation-backend native`. The four pilots
 remain separate from complete inference checkpoints.
 
-For each complete refit, run `refit_svdquant.py` with the original calibrated
-source directory, BF16 checkpoint, PDD adapter and `calibration/dit` captures.
-Assign one visible GPU per worker with matching `--worker`/`--workers` values.
-The up-only recipe omits `--channel-gain`; the joint recipe includes it.
-After all workers finish, repeat the same command with `--assemble`. Every
-layer records source/capture hashes and validation choices. Never use the
-held-out review captures for this fit.
+For each complete refit, use the original calibrated source, BF16 checkpoint,
+PDD adapter and teacher captures. This example uses one visible GPU; parallel
+workers use distinct devices with matching `--worker`/`--workers` assignments.
+
+```bash
+root=/mnt/nvme0/h3-svdquant-20261211
+cd "$root/nunchaku"
+export PATH="$root/.venv/bin:$PATH" PYTHONPATH=. CUDA_VISIBLE_DEVICES=0
+args=(--source "$root/models/h3-pdd-full-svdq-r32"
+      --checkpoint "$root/models/minimax_h3_fl2va_pruned_bf16.safetensors"
+      --pdd-adapter "$root/models/pdd/MiniMax-H3-FL2VA-Acc-8Step.safetensors"
+      --calibration "$root/artifacts/full-svdquant/calibration/dit"
+      --output "$root/models/new-native-refit-r32")
+python examples/h3/refit_svdquant.py "${args[@]}"
+python examples/h3/refit_svdquant.py "${args[@]}" --assemble
+```
+
+The joint recipe uses a different output directory and `--channel-gain` on
+both commands. Assemble only after every worker finishes. Every layer records
+source/capture hashes and validation choices. Never use held-out review
+captures for this fit. Keep calibration and quality work out of timed phases;
+the failed scheduling attempt demonstrates why parent-process suspension
+alone is not an adequate exclusion mechanism.
 
 `select_svdquant_refit.py --candidates <up-refit> <joint-refit> --output <new>`
 performs only calibration-prompt-2 selection and verifies identities and
@@ -210,3 +260,28 @@ assembles the original clips, reference inputs, matched moments and numeric
 results. Dedicated Ref2VA and VDN clips are the prior acceptance renders,
 clearly labeled as such. Their source files are unchanged; fresh route/geometry
 guards match the previous dedicated checkpoint header and VDN route hashes.
+
+## Final acceptance and review delivery
+
+All 48 accepted pipeline requests have exact repeated video/audio latents and
+decoded MP4 streams, including timestamps. The 36 requests with raw captures
+also have exact repeated raw frames/audio. The original checkpoint additionally
+matches across the separate before/refresh/after processes. Twelve early
+baseline requests did not capture raw tensors; their latents and decoded MP4
+streams were checked. The contended first hybrid attempt is excluded.
+
+All 40 gallery clips have 124 frames at 1344×768/24 fps, uniform video timestamps,
+finite stereo audio and no observed decoded clipping. The gallery has 12
+groups, one selected soundtrack, synchronized playback controls, matched-frame
+seeking, zoom and six-moment contact sheets. All 40 local originals and both
+reference images match server hashes. Local links, JavaScript syntax and HTTP
+serving pass. Browser automation failed because its native connection was
+unavailable, so interactive playback was not automatically verified. Frame
+inspection and machine speech/synchronization diagnostics do not replace user
+listening or perceptual review.
+
+Server gallery: `artifacts/svdquant-quality/review`. The delivered local gallery
+is served at `http://127.0.0.1:8766/`; its files remain in
+`work/research-evidence/svdquant-quality/review` in the task workspace. These
+experimental comparisons are ready for review, but a reliable quality gain
+over the accepted FP4 checkpoint has not been achieved.
