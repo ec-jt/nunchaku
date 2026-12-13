@@ -23,6 +23,7 @@ from diffusers.modular_pipelines.minimax_h3.before_denoise import (
     MiniMaxH3SetTimestepsStep,
     patchify_video_latents,
 )
+from safetensors.torch import load_file
 
 
 def tensor_hash(value):
@@ -39,6 +40,8 @@ def main():
     parser.add_argument("--indices", default="1,2,3,4")
     parser.add_argument("--output", required=True)
     parser.add_argument("--devices", type=int, default=4)
+    parser.add_argument("--capture", help="Optional directory for matched-input native block/state traces")
+    parser.add_argument("--verify-adaln-cache", help="Verify every native AdaLN output against an exact cache")
     args = parser.parse_args()
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
@@ -58,9 +61,68 @@ def main():
     for index in range(len(model.transformer_blocks)):
         device_map[f"transformer_blocks.{index}"] = min(args.devices - 1, index * args.devices // 50)
     model = dispatch_model(model, device_map=device_map).eval().requires_grad_(False)
+    active = {"step": -1, "index": -1, "times": None, "verified": 0}
+    cached = load_file(str(Path(args.verify_adaln_cache) / "tables.safetensors")) if args.verify_adaln_cache else None
+    cache_rows = {t: i for i, t in enumerate(cached["times"].tolist())} if cached is not None else {}
+    captured_inputs = {}
+    capture = Path(args.capture) if args.capture else None
+    if capture:
+        capture.mkdir(parents=True, exist_ok=False)
+
+    def verify_projection(name):
+        def hook(module, inputs, result):
+            rows = [cache_rows[t] for t in active["times"].tolist()]
+            expected = cached[name][rows]
+            actual = torch.cat(result, dim=-1).reshape(len(rows), -1) if isinstance(result, tuple) else result
+            actual = actual.detach().cpu()
+            if not torch.equal(actual, expected):
+                raise RuntimeError(
+                    f"Exact AdaLN mismatch: {name}, step {active['step']}, max={float((actual.float()-expected.float()).abs().max())}"
+                )
+            active["verified"] += 1
+
+        return hook
+
+    def before_block(block_index):
+        def hook(module, inputs):
+            if active["step"] not in (0, 7):
+                return
+            hidden, temb, indices, rope = inputs
+            captured_inputs[block_index] = {
+                "hidden_states": hidden.detach().cpu(),
+                "temb": temb.detach().cpu(),
+                "adaln_indices": indices.detach().cpu(),
+                "rope": [r.detach().cpu() for r in rope],
+                "times": active["times"].cpu(),
+                "step": active["step"],
+                "index": active["index"],
+                "block": block_index,
+            }
+
+        return hook
+
+    def after_block(block_index):
+        def hook(module, inputs, result):
+            if active["step"] not in (0, 7):
+                return
+            payload = captured_inputs.pop(block_index)
+            payload["output"] = result.detach().cpu()
+            torch.save(payload, capture / f"p{active['index']}-s{active['step']}-b{block_index}.pt")
+
+        return hook
+
+    for i, block in enumerate(model.transformer_blocks):
+        if cached is not None:
+            block.adaln_proj.register_forward_hook(verify_projection(f"blocks.{i}.table"))
+        if capture and i in (0, 24, 49):
+            block.register_forward_pre_hook(before_block(i))
+            block.register_forward_hook(after_block(i))
+    if cached is not None:
+        model.norm_out.linear.register_forward_hook(verify_projection("final.table"))
     print(json.dumps({"diffusers": diffusers.__version__, "device_map": device_map}), flush=True)
     conditions = torch.load(args.conditioning, map_location="cpu", weights_only=True)
     for index in map(int, args.indices.split(",")):
+        active["index"] = index
         condition = conditions[index]
         seed = 1000 + index
         generator = torch.Generator(device="cpu").manual_seed(seed)
@@ -87,6 +149,7 @@ def main():
         torch.cuda.synchronize()
         start = time.perf_counter()
         for step, (vt, at) in enumerate(zip(video_scheduler.timesteps, audio_scheduler.timesteps)):
+            active["step"] = step
             times, time_indices = MiniMaxH3SetTimestepsStep.build_row_timesteps(
                 layout["video_indices"].cpu(),
                 layout["audio_indices"].cpu(),
@@ -98,6 +161,7 @@ def main():
                 0,
                 1,
             )
+            active["times"] = times
             vpred, apred = model(
                 hidden_states=video[None],
                 audio_hidden_states=audio[None],
@@ -107,6 +171,20 @@ def main():
                 **layout,
                 return_dict=False,
             )
+            if capture and step in (0, 7):
+                torch.save(
+                    {
+                        "video_rows": video.cpu(),
+                        "audio_rows": audio.cpu(),
+                        "video_prediction": vpred.cpu(),
+                        "audio_prediction": apred.cpu(),
+                        "index": index,
+                        "step": step,
+                        "video_timestep": float(vt),
+                        "audio_timestep": float(at),
+                    },
+                    capture / f"p{index}-s{step}-state.pt",
+                )
             video = video_scheduler.step(vpred[0].float(), vt, video).prev_sample
             audio = audio_scheduler.step(apred[0].float(), at, audio).prev_sample
             torch.cuda.synchronize()
@@ -145,6 +223,10 @@ def main():
         }
         torch.save(sample, output / f"sample-{index}.pt")
         print(json.dumps({"saved": str(output / f"sample-{index}.pt")}), flush=True)
+    if cached is not None:
+        report = {"native_adaln_calls_exact": active["verified"], "indices": args.indices, "steps": 8}
+        (output / "adaln-verification.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(json.dumps(report), flush=True)
 
 
 if __name__ == "__main__":

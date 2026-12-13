@@ -78,10 +78,15 @@ def pdd_head_offsets(weight, bias):
 
 
 @torch.no_grad()
-def apply_pdd(model, adapter_path, time_embedder_path):
+def apply_pdd(model, adapter_path, time_embedder_path, adapter_mode="merge"):
     """Apply all 728 adapter tensors, failing on omissions or incompatible weights."""
     import comfy.ops
     from comfy.ldm.minimax.model import TimeEmbedder
+
+    if adapter_mode not in ("merge", "separate"):
+        raise ValueError("PDD adapter mode must be merge or separate")
+    if adapter_mode == "separate":
+        from pdd_arithmetic import SeparatePDDLinear
 
     if not model.use_adaln_curves or hasattr(model, "pdd_config"):
         raise ValueError("Expected an unpatched curve-compressed H3 model")
@@ -102,9 +107,12 @@ def apply_pdd(model, adapter_path, time_embedder_path):
     targets += [(f"token_refiner.refiner_blocks.{i}", block) for i, block in enumerate(model.token_refiner.blocks)]
     for prefix, block in targets:
         pairs = [factors(prefix + ".attn.to_" + axis) for axis in ("q", "k", "v")]
-        down = torch.cat([d for d, _ in pairs], dim=0)
-        up = torch.block_diag(*[u for _, u in pairs])
-        add_linear_adapter(block.attn.qkv_proj, down, up)
+        if adapter_mode == "separate":
+            block.attn.qkv_proj = SeparatePDDLinear(block.attn.qkv_proj, pairs)
+        else:
+            down = torch.cat([d for d, _ in pairs], dim=0)
+            up = torch.block_diag(*[u for _, u in pairs])
+            add_linear_adapter(block.attn.qkv_proj, down, up)
         for source, target in (
             ("attn.to_out.0", "attn.out_proj"),
             ("ff.net.0.proj", "mlp.fc1"),
@@ -113,7 +121,11 @@ def apply_pdd(model, adapter_path, time_embedder_path):
             down, up = factors(prefix + "." + source)
             if source == "ff.net.0.proj":
                 up = swiglu_to_native(up)
-            add_linear_adapter(block.get_submodule(target), down, up)
+            if adapter_mode == "separate":
+                parent, name = target.rsplit(".", 1)
+                setattr(block.get_submodule(parent), name, SeparatePDDLinear(block.get_submodule(target), [(down, up)]))
+            else:
+                add_linear_adapter(block.get_submodule(target), down, up)
         if prefix.startswith("transformer_blocks."):
             block.adaln_proj.linear = ExtendedAdaLN(block.adaln_proj.linear, *factors(prefix + ".adaln_proj.linear"))
     model.final_layer.adaln_proj.linear = ExtendedAdaLN(model.final_layer.adaln_proj.linear)
@@ -140,6 +152,7 @@ def apply_pdd(model, adapter_path, time_embedder_path):
     model.pdd_config = dict(
         config,
         nfe=8,
+        adapter_mode=adapter_mode,
         adapter_sha256=hashlib.sha256(Path(adapter_path).read_bytes()).hexdigest(),
         time_embedder_sha256=hashlib.sha256(Path(time_embedder_path).read_bytes()).hexdigest(),
     )

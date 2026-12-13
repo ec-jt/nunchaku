@@ -16,7 +16,11 @@ def main():
     p.add_argument("--root", required=True, help="Experiment root containing artifacts/")
     p.add_argument("--output", required=True)
     p.add_argument("--include-native", action="store_true")
+    p.add_argument("--native-parity", action="store_true", help="Review the 2×2 AdaLN/PDD arithmetic ablation")
+    p.add_argument("--include-parity-serving", action="store_true", help="Also show paired all-VC FP4 serving clips")
     args = p.parse_args()
+    if args.include_parity_serving and not args.native_parity:
+        p.error("--include-parity-serving requires --native-parity")
     root, output = Path(args.root), Path(args.output)
     a = root / "artifacts"
     new = a / "bf16-quality"
@@ -74,8 +78,31 @@ def main():
                     "NVFP4 text encoder · unmerged PDD · native scheduler",
                 )
             )
+        if args.native_parity:
+            variants = [
+                (label, a / "native-parity" / arm / f"decoded-{index}", 8, "NVFP4 text encoder")
+                for arm, label in (
+                    ("current", "Current BF16 · merged PDD"),
+                    ("exact", "Exact AdaLN only"),
+                    ("separate", "Separate PDD only"),
+                    ("both", "Exact AdaLN + separate PDD"),
+                )
+            ]
+            variants.append(
+                ("Native Diffusers control", new / "native-pdd8" / f"decoded-{index}", 8, "NVFP4 text encoder")
+            )
+            if args.include_parity_serving:
+                for arm, label in (("current", "FP4 + VC8 · current AdaLN"), ("exact", "FP4 + VC8 · exact AdaLN")):
+                    variants.append(
+                        (
+                            label,
+                            a / "native-parity" / f"fp4-vc-{arm}" / f"pipeline-{(index - 1) * 3 + 1}.mp4",
+                            8,
+                            "Joint refit FP4 denoiser · FP4 decoder · all-eight VC · NVENC",
+                        )
+                    )
         for number, (label, folder, steps, text) in enumerate(variants):
-            source = folder / "video.mp4"
+            source = folder if folder.suffix == ".mp4" else folder / "video.mp4"
             dest = f"media/p{index}-{number}.mp4"
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             shutil.copyfile(source, output / dest)
@@ -133,10 +160,29 @@ def main():
 <div class="bar"><label>Matched frame <input class="seek" type="range" min="0" max="123" value="0"></label><span class="position">0.00 s</span><span class="status"></span></div>
 <div class="clips">{''.join(cards)}</div><details><summary>Prompts and comparison limits</summary><h3>Original</h3><pre>{esc(prompts[index])}</pre><h3>Structured</h3><pre>{esc(rewritten[index])}</pre><p>BF16 denotes the denoiser. All columns use dense attention, full-precision layer transfers, the same FP16 video decoder, 1344 × 768, 124 frames and stereo. These capacity-sharded controls are not measurements of the 9.2 s / 11.1 s serving path. The previous serving preset and both reference routes remain available. Frame similarity is not used to rank perceptual quality.</p></details><details><summary>Six matched moments</summary><img src="{sheet_name}" alt="Comparison at seconds zero through five"></details></section>"""
         )
+        if args.native_parity:
+            sections[-1] = (
+                sections[-1]
+                .replace(
+                    "Each column isolates a different part of the pipeline. The native control, when included, uses the released denoiser, unmerged adapter and scheduler while sharing cached text, initial noise and decoding. The 50-evaluation column removes the PDD adapter and uses the original base model.",
+                    "The first four columns isolate exact AdaLN conditioning and separate PDD arithmetic independently and together. The fifth is the original Diffusers implementation. These five controls use eight evaluations, identical cached text, initial noise and decoding.",
+                )
+                .replace(f"<h3>Structured</h3><pre>{esc(rewritten[index])}</pre>", "")
+            )
     page = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H3 baseline quality diagnostics</title><style>
 body{margin:0;background:#101724;color:#edf2fc;font:16px/1.5 system-ui}main{max-width:1900px;margin:auto;padding:28px}h1{font-size:34px}h2{font-size:24px}h3{font-size:15px}a{color:#91beff}p{color:#bac8dc;max-width:1300px}.bar,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}section{padding:24px 0;border-top:1px solid #3a4960}.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.viewport{overflow:hidden;background:black;aspect-ratio:1.75}video{width:100%;height:100%;object-fit:contain}button,select{padding:7px;background:#263954;color:white;border:1px solid #65748b;border-radius:5px}label{font-size:13px}.status{color:#ffc79b}details{margin-top:20px}summary{cursor:pointer}img{max-width:100%}pre{white-space:pre-wrap;font:14px/1.6 system-ui;max-width:1300px}@media(max-width:1000px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.clips{grid-template-columns:1fr}main{padding:14px}}
 </style><main><h1>Faces, hands and fine detail</h1><p>Matched diagnostics for the BF16 baseline. Compare eight-step PDD with the original full-step model, higher-precision text conditioning, structured prompts, and the native Diffusers denoiser when included. No winner is preselected. Use the frame slider and zoom to inspect anatomy, contact with objects and temporal consistency; a sharper frame alone does not establish better geometry.</p><nav><a href="#p1">Speaking face</a><a href="#p2">Guitar hands</a><a href="#p3">Violin</a><a href="#p4">Pocket watch</a><a href="manifest.json">Provenance</a></nav>"""
     page += "".join(sections)
+    if args.include_parity_serving:
+        page = page.replace(
+            "All columns use dense attention, full-precision layer transfers, the same FP16 video decoder, 1344 × 768, 124 frames and stereo.",
+            "The five BF16 controls use dense attention, full-precision layer transfers and the same FP16 decoder. The two fast FP4 columns use the joint refit, all-eight VC attention, compressed peer transfers, FP4 decoding and NVENC. All clips are 1344 × 768, 124 frames and stereo.",
+        )
+    if args.native_parity:
+        page = page.replace(
+            "Matched diagnostics for the BF16 baseline. Compare eight-step PDD with the original full-step model, higher-precision text conditioning, structured prompts, and the native Diffusers denoiser when included.",
+            "Exact conditioning and native PDD arithmetic: a paired 2×2 BF16 experiment with a native Diffusers reference. Every column keeps eight evaluations. Numerical similarity to the native model does not by itself establish better faces, hands or detail.",
+        )
     vae_results = new / "native-vae/results.json"
     if args.include_native and vae_results.exists():
         page += '<section id="decoder"><h2>Decoder check on fixed latents</h2><p>Same current BF16 face/watch latents decoded with the released Diffusers VAE. This isolates decoding. The mean difference is about 0.07–0.10 on the 0–255 colour scale; these measurements do not rank image quality.</p>'
@@ -149,6 +195,7 @@ body{margin:0;background:#101724;color:#edf2fc;font:16px/1.5 system-ui}main{max-
     page += """<script>
 for(const s of document.querySelectorAll('section')){
  const vs=[...s.querySelectorAll('video')], seek=s.querySelector('.seek'), status=s.querySelector('.status');
+ if(!vs.length)continue;
  const listen=()=>vs.forEach((v,i)=>v.muted=i!==Number(s.querySelector('.audio').value));listen();s.querySelector('.audio').onchange=listen;
  const ready=v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{v.addEventListener('loadedmetadata',resolve,{once:true});v.addEventListener('error',reject,{once:true});v.load()});
  const pause=()=>vs.forEach(v=>v.pause());

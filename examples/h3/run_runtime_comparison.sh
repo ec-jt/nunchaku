@@ -60,6 +60,10 @@ case "$mode" in
   *) exit 2 ;;
 esac
 test ! -e "$output"
+extra=()
+if [[ -n "${H3_EXACT_ADALN_PATH:-}" ]]; then
+  extra+=(--exact-adaln-path "$H3_EXACT_ADALN_PATH")
+fi
 "${launcher[@]}" "examples/h3/$entrypoint" --layout "$layout" --comfy "$root/ComfyUI" \
   --checkpoint "$root/models/minimax_h3_fl2va_pruned_bf16.safetensors" \
   --quant-dir "$root/models/h3-svdq-fp4-r32" --svdq-dir "${H3_SVDQ_DIT:-$root/models/h3-pdd-full-svdq-r32}" \
@@ -68,4 +72,4 @@ test ! -e "$output"
   --pdd-time-embedder "$root/models/pdd/time_embedder.safetensors" \
   --attention "${H3_ATTENTION:-sol}" --sol-end-step 6 --transport "${H3_TRANSPORT:-int8_packed}" \
   --steps 8 --width "$width" --height "$height" --frames "${H3_FRAMES:-124}" \
-  --warmup-steps 8 --repeats "$repeats" --indices "$indices" --output "$output"
+  --warmup-steps 8 --repeats "$repeats" --indices "$indices" "${extra[@]}" --output "$output"
