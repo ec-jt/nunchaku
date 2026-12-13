@@ -7,6 +7,8 @@ BF16, but wants better faces, hands and fine detail in BF16 itself. This
 supersedes the previous study's perceptual selection for the next phase;
 retain its measurements and preserve the existing serving preset.
 Branch `codex/h3-bf16-quality` starts at `06d9f3c`.
+Code and measured evidence are published in
+[draft PR #13](https://github.com/ec-jt/nunchaku/pull/13), through `3ab29ee`.
 
 - [x] Audit sampling, PDD integration, conditioning and decode against the
   released recipes. Separate BF16 denoiser precision from text-encoder and
