@@ -7,6 +7,19 @@ Triton compiles these kernels for the active GPU; FP4 casting uses native PTX.
 import torch
 import triton
 import triton.language as tl
+from triton.language.extra.cuda import libdevice
+
+
+@triton.jit
+def _load_activation(X, rows, cols, M: tl.constexpr, K: tl.constexpr, SWIGLU: tl.constexpr):
+    if SWIGLU:
+        gate = tl.load(X + rows * (2 * K) + cols, (rows < M) & (cols < K), 0).to(tl.float32)
+        up = tl.load(X + rows * (2 * K) + K + cols, (rows < M) & (cols < K), 0).to(tl.float32)
+        # Match eager BF16 SiLU followed by BF16 multiplication, including
+        # the rounding between them. H3 stores separate gate and up halves.
+        activated = tl.div_rn(gate, 1.0 + libdevice.exp(-gate)).to(X.dtype.element_ty)
+        return (activated.to(tl.float32) * up).to(X.dtype.element_ty)
+    return tl.load(X + rows * K + cols, (rows < M) & (cols < K), 0)
 
 
 @triton.jit
@@ -72,6 +85,8 @@ def _residual(
     CH: tl.constexpr,
     CW: tl.constexpr,
     HAS_CORE: tl.constexpr = True,
+    SWIGLU: tl.constexpr = False,
+    SAVE_ACT: tl.constexpr = False,
 ):
     rows = tl.program_id(0) * 32 + tl.arange(0, 32)
     cols = tl.program_id(1) * 64 + tl.arange(0, 64)
@@ -81,7 +96,9 @@ def _residual(
         core = tl.load(C + ids[:, None] * K + cols[None, :], video[:, None], 0).to(tl.float32)
     else:
         core = tl.full((32, 64), 0, tl.float32)
-    original = tl.load(X + rows[:, None] * K + cols[None, :], rows[:, None] < M, 0).to(tl.float32)
+    original = _load_activation(X, rows[:, None], cols[None, :], M, K, SWIGLU).to(tl.float32)
+    if SAVE_ACT:
+        tl.store(C + rows[:, None] * K + cols[None, :], original, rows[:, None] < M)
     delta = (original - core).to(X.dtype.element_ty).to(tl.float32)
     smooth = tl.load(S + cols).to(tl.float32)
     normalized = (delta / smooth[None, :]).to(X.dtype.element_ty).to(tl.float32)
@@ -115,14 +132,16 @@ def _residual(
 
 
 @triton.jit
-def _lowrank(X, D, OUT, M: tl.constexpr, K: tl.constexpr, R: tl.constexpr, BR: tl.constexpr):
+def _lowrank(
+    X, D, OUT, M: tl.constexpr, K: tl.constexpr, R: tl.constexpr, BR: tl.constexpr, SWIGLU: tl.constexpr = False
+):
     rows = tl.program_id(0) * 32 + tl.arange(0, 32)
     ranks = tl.arange(0, BR)
     kk = tl.arange(0, 128)
     acc = tl.full((32, BR), 0, tl.float32)
     for base in range(triton.cdiv(K, 128)):
         k = base * 128 + kk
-        x = tl.load(X + rows[:, None] * K + k[None, :], (rows[:, None] < M) & (k[None, :] < K), 0)
+        x = _load_activation(X, rows[:, None], k[None, :], M, K, SWIGLU)
         d = tl.load(D + ranks[None, :] * K + k[:, None], (ranks[None, :] < R) & (k[:, None] < K), 0).to(x.dtype)
         acc = tl.dot(x, d, acc)
     m = rows[:, None]

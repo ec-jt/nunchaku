@@ -45,6 +45,8 @@ def classify(name, labels, component, full_name=""):
         return "transport quantization/packing/unpacking"
     if "attention:kernel_and_preprocessing" in joined:
         return "attention and its preprocessing"
+    if "projection:native_" in joined:
+        return "FP4 projections (including low-rank branch)"
     if re.search(r"blocks\.\d+\.(attn\.(qkv_proj|out_proj)|mlp\.fc[12])", joined):
         return "FP6 projections" if "MXFP6Linear" in joined else "FP4 projections (including low-rank branch)"
     if "final_layer" in joined:

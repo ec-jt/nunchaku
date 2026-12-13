@@ -50,14 +50,99 @@ def _pack(
 
 
 @triton.jit
-def _unpack(P, Y, ROWS: tl.constexpr, D: tl.constexpr, PACKET: tl.constexpr, BLOCK: tl.constexpr):
+def _unpack(
+    P,
+    Y,
+    ROWS: tl.constexpr,
+    D: tl.constexpr,
+    PACKET: tl.constexpr,
+    BLOCK: tl.constexpr,
+    SHAPE: tl.constexpr,
+    STRIDE: tl.constexpr,
+):
     dest = tl.program_id(1)
     element = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
     mask = element < ROWS * D
     code = tl.load((P + dest * PACKET).to(tl.pointer_type(tl.int8)) + element, mask, 0).to(tl.float32)
     scales = (P + dest * PACKET + ROWS * D).to(tl.pointer_type(tl.float32))
     scale = tl.load(scales + element // D, mask, 0)
-    tl.store(Y + dest * ROWS * D + element, code * scale, mask)
+    remaining = element // D
+    offset = (element % D) * STRIDE[-1]
+    for axis in tl.static_range(len(SHAPE) - 2, 0, -1):
+        offset += (remaining % SHAPE[axis]) * STRIDE[axis]
+        remaining = remaining // SHAPE[axis]
+    tl.store(Y + dest * STRIDE[0] + offset, code * scale, mask)
+
+
+@triton.jit
+def _pack_padded(
+    X,
+    P,
+    TOTAL: tl.constexpr,
+    TOKENS: tl.constexpr,
+    HEADS: tl.constexpr,
+    D: tl.constexpr,
+    PACKET: tl.constexpr,
+    R: tl.constexpr,
+    C: tl.constexpr,
+    S0: tl.constexpr,
+    S1: tl.constexpr,
+    S2: tl.constexpr,
+):
+    dest = tl.program_id(1)
+    row = tl.program_id(0) * R + tl.arange(0, R)
+    token = dest * TOKENS + row // HEADS
+    col = tl.arange(0, C)
+    x = tl.load(
+        X + token[:, None] * S0 + (row[:, None] % HEADS) * S1 + col[None, :] * S2,
+        (row[:, None] < TOKENS * HEADS) & (token[:, None] < TOTAL) & (col[None, :] < D),
+        0,
+    ).to(tl.float32)
+    scale = tl.maximum(tl.max(tl.abs(x), 1), 1.0e-8) * (1.0 / 127.0)
+    quant = tl.minimum(tl.maximum(libdevice.nearbyint(tl.div_rn(x, scale[:, None])), -127), 127).to(tl.int8)
+    tl.store(
+        P + dest * PACKET + row[:, None] * D + col[None, :], quant, (row[:, None] < TOKENS * HEADS) & (col[None, :] < D)
+    )
+    scales = (P + dest * PACKET + TOKENS * HEADS * D).to(tl.pointer_type(tl.float32))
+    tl.store(scales + row, scale, row < TOKENS * HEADS)
+    if tl.program_id(0) == 0:
+        tail = TOKENS * HEADS * (D + 4) + tl.arange(0, 256)
+        tl.store(P + dest * PACKET + tail, 0, tail < PACKET)
+
+
+def pack_padded(attended, world, tokens, packet):
+    if (
+        attended.ndim != 3
+        or world < 1
+        or tokens < 1
+        or attended.shape[-1] % 4
+        or attended.shape[0] > world * tokens
+        or attended.dtype not in (torch.bfloat16, torch.float16)
+    ):
+        raise ValueError("Expected token/head/channel attention output")
+    total, heads, dim = attended.shape
+    size = triton.cdiv(tokens * heads * (dim + 4), 256) * 256
+    if (
+        tuple(packet.shape) != (world, size)
+        or packet.dtype != torch.uint8
+        or not packet.is_contiguous()
+        or packet.device != attended.device
+    ):
+        raise ValueError("Incorrect return packet")
+    _pack_padded[(triton.cdiv(tokens * heads, 8), world)](
+        attended,
+        packet,
+        total,
+        tokens,
+        heads,
+        dim,
+        size,
+        8,
+        triton.next_power_of_2(dim),
+        *attended.stride(),
+        num_warps=4,
+    )
+    return packet
 
 
 def pack_int8(send, packet=None):
@@ -92,12 +177,17 @@ def pack_int8(send, packet=None):
     return packet
 
 
-def unpack_int8(packet, shape, dtype):
+def unpack_int8(packet, shape, dtype, output=None):
     world, channels = shape[0], shape[-1]
     rows = math.prod(shape[1:-1])
     expected = triton.cdiv(rows * (channels + 4), 256) * 256
-    if tuple(packet.shape) != (world, expected) or packet.dtype != torch.uint8:
+    if tuple(packet.shape) != (world, expected) or packet.dtype != torch.uint8 or not packet.is_contiguous():
         raise ValueError("Packet shape does not match the tensor layout")
-    output = torch.empty(shape, dtype=dtype, device=packet.device)
-    _unpack[(triton.cdiv(rows * channels, 1024), world)](packet, output, rows, channels, expected, 1024)
+    if output is None:
+        output = torch.empty(shape, dtype=dtype, device=packet.device)
+    elif tuple(output.shape) != tuple(shape) or output.dtype != dtype or output.device != packet.device:
+        raise ValueError("Incorrect unpack destination")
+    _unpack[(triton.cdiv(rows * channels, 1024), world)](
+        packet, output, rows, channels, expected, 1024, tuple(shape), tuple(output.stride())
+    )
     return output

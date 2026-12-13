@@ -5,6 +5,31 @@ FL2VA-based Ref2VA-like mode**. Evaluate architectural acceleration at the
 existing eight evaluations; the separate FourTune four-step pilot is not the
 solution to this requirement.
 
+## Full-model acceptance follow-up
+
+The fusion/acceptance branch now renders both routes end to end with one
+portrait reference and two mixed-aspect portrait/café references. Fresh Qwen
+conditioning and FP16 VAE reference encodings are shared; each model retains
+its own checkpoint and schedule. See [the report](FUSION_ACCEPTANCE.md).
+
+- Dedicated Ref2VA: the existing INT8 convrot model, 50 steps and CFG 1;
+  neither FL2VA PDD nor VDN adapters are applied. Both complete clips retain
+  the visible reference attributes and requested speech in the tested fixtures.
+- VDN Ref2VA-like: published BF16 DMD model, eight evaluations and CFG 1.
+  Both complete clips are finite, 1344×768/124 frames, stereo, and transcribe
+  “The coffee is ready.” without supplying expected text to ASR.
+- The runner assembles on CPU, then places consecutive layers on GPUs 0–6
+  with stock decoding on GPU 7. This proves a functional capacity-sharded
+  route, not integration into the fast FP4/SP7 serving preset.
+- The upstream TF32-statistics run failed Cholesky on the real reference
+  input. The passing run uses FP32 frame statistics and explicit CUDA device
+  contexts, without diagonal jitter or changes to weights/steps. Those two
+  corrections were not separately ablated to establish a unique cause.
+- SyncNet offsets are diagnostic estimates, not blanket quality acceptance.
+  Broader reference subjects, longer clips, listening and human preference
+  remain outside these two fixtures. VDN-specific FP4 calibration and speed
+  optimization remain separate work.
+
 ## Verified findings
 
 The upstream checkout is pinned to
@@ -33,8 +58,9 @@ assumed valid for that transformer's sampling schedule.
 The server already contains the dedicated model:
 `/mnt/nvme2/comfyui/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors`.
 The existing ComfyUI H3 backbone implements reference rows in its packed layout.
-The Nunchaku benchmark runner has so far exercised T2VA only; neither its current
-timings nor the FourTune clips establish reference-mode compatibility.
+The fast Nunchaku benchmark runner exercises T2VA; its timings and FourTune
+clips do not establish optimized reference-mode compatibility. The separate
+full-model runner above now supplies functional reference evidence.
 
 ## Preservation checks from the peer/VC follow-up
 
@@ -43,10 +69,11 @@ layout/anchor logic with one image and two mixed-aspect images. Reference rows
 remain unchanged by video grouping, global in the VDN softmax layout and
 outside its linear video span. Dedicated checkpoint header identity and pinned
 VDN source hashes are recorded in `artifacts/peer-vc-fusion/reference-guards.json`.
-These structural checks do not complete either full-model acceptance gate below.
+These structural checks alone did not complete either full-model acceptance gate below.
 No FL2VA/PDD adapter is applied to the dedicated checkpoint, and no global VC
-replacement is applied to VDN. The VDN model remains unassembled/unintegrated
-in the current benchmark runtime.
+replacement is applied to VDN. At that follow-up VDN was unassembled; it is
+now assembled in the separate acceptance runner described above, while fast
+FP4 benchmark integration remains open.
 
 ## Integration constraints
 
@@ -87,8 +114,8 @@ in the current benchmark runtime.
    temporal consistency and audio. Reference similarity metrics alone do not
    establish these capabilities. Keep the dedicated mode available even if the
    VDN-like candidate is faster.
-1. Record failures and successful workloads separately. No current VDN speed or
-   reference-quality result has yet been measured on this host.
+1. Record failures and successful workloads separately. The capacity-sharded
+   reference results above do not establish VDN's optimized single-clip speed.
 
 ## Sources
 

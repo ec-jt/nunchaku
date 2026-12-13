@@ -13,7 +13,7 @@ from collections import OrderedDict
 import torch
 import torch.distributed as dist
 from ipc_transport import PullExchange
-from transport_kernels import pack_int8, unpack_int8
+from transport_kernels import pack_int8, pack_padded, unpack_int8
 
 
 class HeadPipeline:
@@ -45,13 +45,15 @@ class HeadPipeline:
             self.ready.append(torch.cuda.Event())
             self.computed.append(torch.cuda.Event())
 
-    def __call__(self, send, total, attend, overlap=True):
+    def __call__(self, send, total, attend, overlap=True, prepare=None):
         if tuple(send.shape) != self.shape or send.dtype != self.dtype or send.device != self.device:
             raise ValueError("Head pipeline input changed shape, type or device")
         if not 0 < total <= self.world * self.tokens:
             raise ValueError("Invalid unpadded token count")
         if self.schedule == "grouped":
-            return self.grouped(send, total, attend, overlap)
+            return self.grouped(send, total, attend, overlap, prepare)
+        if prepare is not None:
+            raise ValueError("Fused QKV preparation requires grouped publication")
         compute = torch.cuda.current_stream(self.device)
         communication = self.communication if overlap else compute
         communication.wait_stream(compute)
@@ -102,7 +104,7 @@ class HeadPipeline:
                 communication.cuda_stream,
             )
 
-    def grouped(self, send, total, attend, overlap):
+    def grouped(self, send, total, attend, overlap, prepare=None):
         compute = torch.cuda.current_stream(self.device)
         communication = self.communication if overlap else compute
         communication.wait_stream(compute)
@@ -114,8 +116,11 @@ class HeadPipeline:
             # One generation fence protects every chunk's source allocation.
             for event in forward.peer_done:
                 communication.wait_event(event)
-            for exchange, (start, stop) in zip(self.qkv, self.spans):
-                pack_int8(send[:, :, :, start:stop], exchange.local)
+            if prepare is not None:
+                prepare(self.spans, self.qkv)
+            else:
+                for exchange, (start, stop) in zip(self.qkv, self.spans):
+                    pack_int8(send[:, :, :, start:stop], exchange.local)
             forward.ready.record(communication)
         forward.barrier()
         with torch.cuda.stream(communication):
@@ -135,10 +140,15 @@ class HeadPipeline:
             if i == 0:
                 for event in returned.peer_done:
                     compute.wait_event(event)
-            padded = torch.zeros(self.world * self.tokens, stop - start, self.dim, device=self.device, dtype=self.dtype)
-            padded[:total].copy_(attended)
             shape = (self.world, self.tokens, stop - start, self.dim)
-            pack_int8(padded.reshape(shape), self.returned[i].local)
+            if os.environ.get("H3_RETURN_FUSION", "0") == "1":
+                pack_padded(attended, self.world, self.tokens, self.returned[i].local)
+            else:
+                padded = torch.zeros(
+                    self.world * self.tokens, stop - start, self.dim, device=self.device, dtype=self.dtype
+                )
+                padded[:total].copy_(attended)
+                pack_int8(padded.reshape(shape), self.returned[i].local)
             self.returned[i].ready.record(compute)
         returned.barrier()
         with torch.cuda.stream(communication):
@@ -146,7 +156,10 @@ class HeadPipeline:
                 exchange = self.returned[i]
                 self.copy_chunk(exchange, communication, exchange.peer_ready)
                 shape = (self.world, self.tokens, stop - start, self.dim)
-                output[:, :, start:stop].copy_(unpack_int8(exchange.output, shape, self.dtype))
+                if os.environ.get("H3_RETURN_FUSION", "0") == "1":
+                    unpack_int8(exchange.output, shape, self.dtype, output[:, :, start:stop])
+                else:
+                    output[:, :, start:stop].copy_(unpack_int8(exchange.output, shape, self.dtype))
             returned.done.record(communication)
         returned.barrier()
         compute.wait_stream(communication)
@@ -162,7 +175,7 @@ class HeadPipeline:
 _pipelines = OrderedDict()
 
 
-def run(send, total, attend, group=None, overlap=True):
+def run(send, total, attend, group=None, overlap=True, prepare=None):
     chunk = min(int(os.environ.get("H3_HEAD_CHUNK", "4")), send.shape[3])
     method = os.environ.get("H3_OVERLAP_COPY", "peer_enabled")
     schedule = os.environ.get("H3_PIPELINE_SCHEDULE", "per_chunk")
@@ -173,7 +186,7 @@ def run(send, total, attend, group=None, overlap=True):
             _, old = _pipelines.popitem(last=False)
             old.close()
     _pipelines.move_to_end(key)
-    return _pipelines[key](send, total, attend, overlap)
+    return _pipelines[key](send, total, attend, overlap, prepare)
 
 
 def close_all():

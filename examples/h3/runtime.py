@@ -22,6 +22,17 @@ LINEARS = ("attn.qkv_proj", "attn.out_proj", "mlp.fc1", "mlp.fc2")
 
 
 def eager_mlp(self, x):
+    fusion = os.environ.get("H3_MLP_FUSION", "off")
+    if fusion not in ("off", "prepare", "native"):
+        raise ValueError("Unknown H3 MLP fusion")
+    if getattr(self.fc1, "h3_gate_up_interleaved", False) and fusion != "native":
+        raise ValueError("Reload the model before disabling native SwiGLU: FC1 uses an interleaved row layout")
+    if fusion != "off" and getattr(self.fc2, "precision", None) == "nvfp4":
+        if fusion == "native":
+            from native_mlp_fusion import forward
+        else:
+            from mlp_fusion import forward
+        return forward(self, x)
     gate, up = self.fc1(x).chunk(2, dim=-1)
     return self.fc2(torch.nn.functional.silu(gate).mul_(up))
 
@@ -124,6 +135,12 @@ def load_model(
         from calibrated_runtime import apply_calibrated_dit
 
         apply_calibrated_dit(model, svdq_dir)
+    if os.environ.get("H3_MLP_FUSION", "off") == "native":
+        from native_mlp_fusion import interleave
+
+        for block in model.blocks:
+            if getattr(block.mlp.fc2, "precision", None) == "nvfp4":
+                interleave(block.mlp.fc1)
     for name, child in model.named_children():
         if name == "blocks":
             for i, block in enumerate(child):
@@ -157,6 +174,13 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
     video_grid = time_shift_sigma(base, 1, 12)
     audio_grid = time_shift_sigma(base, 1, 3)
     payload = {"text_token_tags": condition["tags"].to(devices[0])}
+    if condition.get("refs"):
+        payload.update(
+            refs=condition["refs"],
+            cond_video_latents=condition["cond_video_latents"],
+            cond_audio_latents=condition.get("cond_audio_latents", []),
+            seed=seed,
+        )
     synchronize(devices)
     if torch.distributed.is_initialized():
         torch.distributed.barrier()
@@ -219,6 +243,9 @@ def main():
     parser.add_argument("--conditioning", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--quant-dir")
+    parser.add_argument(
+        "--svdq-dir", help="Calibrated PDD denoiser overlay, also supported by the capacity-sharded control"
+    )
     parser.add_argument("--pdd-adapter")
     parser.add_argument("--pdd-time-embedder")
     parser.add_argument("--devices", default="0,1")
@@ -235,6 +262,8 @@ def main():
         "--keep-bf16-blocks", default="", help="Comma-separated block indices for sensitivity ablations"
     )
     args = parser.parse_args()
+    if args.svdq_dir and (not args.quant_dir or args.mode != "generate"):
+        raise ValueError("A calibrated PDD overlay requires quant-dir and generate mode")
     sys.path.insert(0, args.comfy)
     torch.set_num_threads(args.cpu_threads or (1 if args.sequence_parallel else 8))
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -260,7 +289,13 @@ def main():
     if any(i < 0 or i >= 50 for i in keep_bf16_blocks):
         raise ValueError("BF16 block indices must be between 0 and 49")
     model = load_model(
-        args.checkpoint, devices, args.quant_dir, keep_bf16_blocks, args.pdd_adapter, args.pdd_time_embedder
+        args.checkpoint,
+        devices,
+        args.quant_dir,
+        keep_bf16_blocks,
+        args.pdd_adapter,
+        args.pdd_time_embedder,
+        svdq_dir=args.svdq_dir,
     )
     if args.sequence_parallel:
         enable_sequence_parallel(model)
@@ -331,6 +366,10 @@ def main():
         result["peak_memory_bytes"] = {str(d): torch.cuda.max_memory_allocated(d) for d in devices}
         result["keep_bf16_blocks"] = sorted(keep_bf16_blocks)
         result["cpu_threads"] = torch.get_num_threads()
+        result["checkpoint"] = args.checkpoint
+        result["quant_dir"] = args.quant_dir
+        result["svdq_dir"] = args.svdq_dir
+        result["conditioning"] = args.conditioning
         result["nccl_environment"] = {key: value for key, value in os.environ.items() if key.startswith("NCCL_")}
         if args.sequence_parallel:
             dist.barrier()

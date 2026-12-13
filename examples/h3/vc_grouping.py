@@ -1,5 +1,7 @@
 """Deterministic Lloyd grouping: fused assignment and fixed-order centroid sums."""
 
+from collections import OrderedDict
+
 import torch
 import triton
 import triton.language as tl
@@ -95,3 +97,35 @@ def video_permutation(values, start, stop, iterations=10):
     order = torch.arange(full, device=values.device).expand(heads, full).clone()
     order[:, start:stop] = labels.argsort(dim=-1, stable=True) + start
     return order.reshape(b, h, full)
+
+
+_graphs = OrderedDict()
+
+
+@torch.no_grad()
+def graph_permutation(values, start, stop, iterations=10):
+    """Replay the same deterministic kernels, retaining no caller-owned output.
+
+    The returned clone is essential: each attention module caches its own
+    permutation across steps, while this graph is shared across head chunks.
+    """
+    key = (tuple(values.shape), values.dtype, values.device, start, stop, iterations)
+    if key not in _graphs:
+        static = torch.empty_like(values)
+        static.copy_(values)
+        stream = torch.cuda.Stream(device=values.device)
+        stream.wait_stream(torch.cuda.current_stream(values.device))
+        with torch.cuda.stream(stream):
+            video_permutation(static, start, stop, iterations)
+        torch.cuda.current_stream(values.device).wait_stream(stream)
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph, stream=stream, capture_error_mode="thread_local"):
+            output = video_permutation(static, start, stop, iterations)
+        _graphs[key] = (static, graph, output)
+        if len(_graphs) > 2:
+            _graphs.popitem(last=False)
+    _graphs.move_to_end(key)
+    static, graph, output = _graphs[key]
+    static.copy_(values)
+    graph.replay()
+    return output.clone()

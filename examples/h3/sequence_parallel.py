@@ -79,20 +79,38 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
     tokens, heads, dim = x.shape[0], self.heads, self.head_dim
     if heads % world:
         raise ValueError("The number of heads must be divisible by the world size")
-    qkv = self.qkv_proj(x).reshape(tokens, 3, heads, dim)
-    q, k = qkv[:, 0].unsqueeze(0), qkv[:, 1].unsqueeze(0)
-    comfy.quant_ops.ck.rms_rope_split_half_(
-        q,
-        k,
-        rope_freqs,
-        self.q_norm.weight,
-        self.k_norm.weight,
-        epsilon=self.q_norm.eps,
-        rot_dim=rope_freqs.shape[-3] * 2,
-    )
+    fusion = os.environ.get("H3_QKV_FUSION", "off")
+    if fusion != "off" and (
+        getattr(self, "h3_transport", "bf16") != "int8_ipc_events"
+        or os.environ.get("H3_ATTENTION_PIPELINE", "off") == "off"
+        or os.environ.get("H3_PIPELINE_SCHEDULE", "per_chunk") != "grouped"
+    ):
+        raise ValueError("QKV fusion requires the grouped IPC head pipeline")
+    if fusion not in ("off", "pack", "native"):
+        raise ValueError("Unknown QKV fusion mode")
+    qkv = None if fusion == "native" else self.qkv_proj(x).reshape(tokens, 3, heads, dim)
+    fused_pack = fusion != "off"
+    if not fused_pack:
+        q, k = qkv[:, 0].unsqueeze(0), qkv[:, 1].unsqueeze(0)
+        comfy.quant_ops.ck.rms_rope_split_half_(
+            q,
+            k,
+            rope_freqs,
+            self.q_norm.weight,
+            self.k_norm.weight,
+            epsilon=self.q_norm.eps,
+            rot_dim=rope_freqs.shape[-3] * 2,
+        )
     local_heads = heads // world
     precision = getattr(self, "h3_transport", "bf16")
-    send = qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4)
+    # Native projection writes the exchange buffers itself. This zero-stride
+    # view supplies metadata and records x's storage lifetime; it is never read
+    # as a QKV tensor. No projection-sized placeholder allocation is needed.
+    send = (
+        x.as_strided((world, tokens, 3, local_heads, dim), (0, 0, 0, 0, 0))
+        if fusion == "native"
+        else qkv.reshape(tokens, 3, world, local_heads, dim).permute(2, 0, 1, 3, 4)
+    )
     if precision not in ("int8_native", "int8_ipc", "int8_ipc_events", "int8_ipc_kernel", "int8_ipc_push"):
         send = send.contiguous()
     total = transformer_options["h3_sp_tokens"]
@@ -137,9 +155,45 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
                 transformer_options=transformer_options,
             )
 
-        received_back = run(send, total, attend, group, overlap=pipeline == "overlap")
+        prepare = None
+        if fusion == "native":
+            from native_qkv_packet import project
+
+            def prepare(spans, exchanges):
+                project(
+                    self.qkv_proj,
+                    x,
+                    rope_freqs,
+                    self.q_norm.weight,
+                    self.k_norm.weight,
+                    world,
+                    spans,
+                    exchanges,
+                    self.q_norm.eps,
+                )
+
+        elif fused_pack:
+            from qkv_pack_fusion import pack
+
+            def prepare(spans, exchanges):
+                for (start, stop), exchange in zip(spans, exchanges):
+                    pack(
+                        qkv,
+                        rope_freqs,
+                        self.q_norm.weight,
+                        self.k_norm.weight,
+                        world,
+                        start,
+                        stop,
+                        self.q_norm.eps,
+                        exchange.local,
+                    )
+
+        received_back = run(send, total, attend, group, overlap=pipeline == "overlap", prepare=prepare)
         output = received_back.permute(1, 0, 2, 3).reshape(tokens, heads * dim)
         return self.out_proj(output)
+    if fused_pack:
+        raise ValueError("Fused QKV packing requires the grouped head pipeline")
     received = exchange_tokens(send, group, precision)
     gathered = received.reshape(world * tokens, 3, local_heads, dim)[:total]
     if hasattr(self, "h3_attention_config"):

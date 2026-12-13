@@ -18,6 +18,19 @@ def attention_kernel(module, q, k, v, options):
     config = module.h3_attention_config
     step = options.get("h3_step", 0)
     backend = config["backend"]
+    if backend == "bf16":
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+            return (
+                torch.nn.functional.scaled_dot_product_attention(
+                    q.transpose(0, 1).unsqueeze(0).contiguous(),
+                    k.transpose(0, 1).unsqueeze(0).contiguous(),
+                    v.transpose(0, 1).unsqueeze(0).contiguous(),
+                )
+                .squeeze(0)
+                .transpose(0, 1)
+            )
     use_vc = backend == "vc" or (backend == "sol-vc" and step >= config["sol_end_step"])
     if use_vc:
         from vc_attention import vc_attention, video_permutation
@@ -109,9 +122,9 @@ def resident_attention(self, x, rope_freqs=None, transformer_options=None):
 def enable_fast_attention(model, backend, sol_tau=1.0, sol_end_step=6):
     import comfy_kitchen as ck
 
-    if backend not in ("int8", "sol", "sage3", "sage3-hybrid", "vc", "sol-vc"):
+    if backend not in ("bf16", "int8", "sol", "sage3", "sage3-hybrid", "vc", "sol-vc"):
         raise ValueError("Unknown experimental attention backend")
-    if not ck.int8_attention_is_available(torch.device("cuda", torch.cuda.current_device())):
+    if backend != "bf16" and not ck.int8_attention_is_available(torch.device("cuda", torch.cuda.current_device())):
         raise RuntimeError("The pinned comfy-kitchen INT8 kernel is unavailable")
     if backend in ("sol", "sol-vc") and not ck.sol_attn_is_available(
         torch.device("cuda", torch.cuda.current_device()), 128

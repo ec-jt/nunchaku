@@ -63,7 +63,7 @@ test ! -e "$output"
 "${launcher[@]}" "examples/h3/$entrypoint" --layout "$layout" --comfy "$root/ComfyUI" \
   --checkpoint "$root/models/minimax_h3_fl2va_pruned_bf16.safetensors" \
   --quant-dir "$root/models/h3-svdq-fp4-r32" --svdq-dir "$root/models/h3-pdd-full-svdq-r32" \
-  --keep-bf16-blocks '' --conditioning "$root/artifacts/conditioning.pt" \
+  --keep-bf16-blocks '' --conditioning "${H3_CONDITIONING:-$root/artifacts/conditioning.pt}" \
   --pdd-adapter "$root/models/pdd/MiniMax-H3-FL2VA-Acc-8Step.safetensors" \
   --pdd-time-embedder "$root/models/pdd/time_embedder.safetensors" \
   --attention "${H3_ATTENTION:-sol}" --sol-end-step 6 --transport "${H3_TRANSPORT:-int8_packed}" \

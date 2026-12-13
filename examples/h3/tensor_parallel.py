@@ -94,6 +94,8 @@ def shard_linear(layer, outputs=None, inputs=None, include_bias=True):
 
 
 def shard_block(block, groups):
+    if getattr(block.mlp.fc1, "h3_gate_up_interleaved", False):
+        raise ValueError("Native SwiGLU row layout is not supported by tensor-parallel sharding")
     size, rank = groups.tp_size, groups.tp_rank
     inner = block.attn.heads * block.attn.head_dim
     ffn = block.mlp.fc2.in_features

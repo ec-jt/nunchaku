@@ -21,7 +21,9 @@ def replace(path, old, new, count=1):
     path.write_text(source.replace(old, new))
 
 
-def build(source, output):
+def build(source, output, inline_correction=False, bf16_correction=False):
+    if inline_correction and bf16_correction:
+        raise ValueError("Correction variants are mutually exclusive")
     os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")
     source, output = Path(source).resolve(), Path(output).resolve()
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
@@ -122,6 +124,14 @@ def build(source, output):
         "restore_mean(tOrO); softmax_fused.rescale_o(tOrO_store, tOrO);",
         count=2,
     )
+    if inline_correction:
+        from patch_vc_inline import patch
+
+        patch(native, replace)
+    if bf16_correction:
+        from patch_vc_bf16_correction import patch
+
+        patch(native, replace)
     header = Path(torch.__file__).parent / "include/ATen/core/List_inl.h"
     overlay = output / "include/ATen/core/List_inl.h"
     overlay.parent.mkdir(parents=True, exist_ok=True)
@@ -149,6 +159,8 @@ def build(source, output):
         sageattention_revision=revision,
         cutlass_revision=CUTLASS_REVISION,
         torch=torch.__version__,
+        inline_correction=inline_correction,
+        bf16_correction=bf16_correction,
         source_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in native.glob("*") if p.is_file()},
     )
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
@@ -159,5 +171,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--inline-correction", action="store_true")
+    parser.add_argument("--bf16-correction", action="store_true")
     args = parser.parse_args()
-    build(args.source, args.output)
+    build(args.source, args.output, args.inline_correction, args.bf16_correction)

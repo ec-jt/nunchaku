@@ -56,9 +56,17 @@ def instrument(model):
     if os.environ.get("H3_ATTENTION_PIPELINE", "off") != "off":
         import attention_pipeline
 
-        for name in ("pack_int8", "unpack_int8"):
+        for name in ("pack_int8", "pack_padded", "unpack_int8"):
             annotate(attention_pipeline, name, "transport:pack_exchange_unpack", restores)
         annotate(attention_pipeline.HeadPipeline, "copy_chunk", "collective:ipc_peer_exchange", restores)
+    if os.environ.get("H3_MLP_FUSION") == "native":
+        import native_mlp_fusion
+
+        annotate(native_mlp_fusion, "forward", "projection:native_swiglu", restores)
+    if os.environ.get("H3_QKV_FUSION") == "native":
+        import native_qkv_packet
+
+        annotate(native_qkv_packet, "project", "projection:native_qkv_packet", restores)
     if any(getattr(block.attn, "h3_transport", "").startswith("int8_ipc") for block in model.blocks):
         import ipc_transport
 
