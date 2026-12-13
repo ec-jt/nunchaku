@@ -1,4 +1,52 @@
-# H3 on eight RTX 5090s — active plan
+# H3 optimization plan
+
+## Completed ablation: residual/attention arithmetic and native 50-step control
+
+Authorized 2026-12-13; branch `codex/h3-native-arithmetic` starts at `97487ab`.
+Published in [draft PR #15](https://github.com/ec-jt/nunchaku/pull/15),
+with measured evidence through `8ba20a4`, stacked on #14.
+Keep eight serving evaluations and both separate reference routes. The user
+also requested identical prompts through original native H3 at 50 evaluations
+without PDD, to separate base-model flaws from distillation/implementation loss.
+
+- [x] Render all four original scenes with the uncompressed native BF16 base,
+  original AdaLN, native attention/scheduler, no PDD, exactly 50 forwards,
+  shared text/noise and the same decoder. Compare with native eight-step PDD.
+- [x] Isolate native residual product rounding, QK normalization and rotary
+  rounding on matched block inputs. Keep each change independently selectable.
+- [x] Implement fused arithmetic where it preserves the measured native
+  boundaries; verify captured inputs and realistic shapes.
+- [x] Render the full eight-step BF16 and FP4 factorial. Review faces, hands,
+  detail and motion; retain speech diagnostics and their limits.
+- [x] Benchmark complete-clip latency on idle GPUs, bracket controls and verify
+  repeatability. All 66 main and 24 packet requests pass full latent/raw/media
+  equality checks within their intended comparisons.
+- [x] Preserve reference isolation. Both runners and fixtures remain unchanged;
+  scope/cache guards pass. Full reference clips were not rerun in this study.
+- [x] Publish the 40-clip review, measured evidence, limitations and draft PR.
+  Keep broader quality acceptance open; no new preset is promoted.
+
+Outcome: residual + QK/RoPE reduces matched-block median relative L2 from
+0.481131% to 0.005704%, with fused/reference arithmetic exact in all six cases.
+The 16 BF16 and 48 primary FP4 renders do not establish a dependable visible
+quality repair. Native 50-step output retains malformed fine watch lettering
+and an incorrect face ASR ending. FP4 motion ghosting persists across all
+variants; the combined watch adds a poorly formed subsidiary dial.
+
+Common-prompt warm MP4 medians are 11.196 s current VC8, 11.183 s residual,
+11.601 s QK and 11.371 s combined; the closing current control is 10.985 s,
+so small differences must be read against drift. Sol6/VC2 is 9.135 s current
+and 9.343 s combined. Exact rotary/INT8 packet fusion is 11.345 s against
+11.267/11.268 s before/after controls, with identical complete outputs;
+its isolated kernel gain does not improve whole-clip latency.
+
+All 40 local clip hashes, media shapes and 86 HTTP resources pass. Twenty-two
+unique tests pass; one unrelated FP4 adapter-extension case remains skipped.
+Browser automation was unavailable, so interactive playback remains for user
+review. See the [review](http://127.0.0.1:8766/native-arithmetic/),
+[report](NATIVE_ARITHMETIC.md) and [evidence](NATIVE_ARITHMETIC_RESULTS.json).
+The ablation is complete; general face/hand/detail quality and optimized FP4
+serving for both reference checkpoints remain open.
 
 ## Completed ablation: exact AdaLN and native PDD arithmetic
 
@@ -46,8 +94,8 @@ The [28-clip review](http://127.0.0.1:8766/native-parity/) and
 pass and one unrelated GPU test is skipped. Both reference runners remain
 unchanged; their full renders were not repeated, and the cache rejects their
 inputs. The ablation is finished, while the broader baseline-quality objective
-remains open. Native residual/attention fidelity is a possible next experiment,
-not a demonstrated solution to defects also present in native output.
+remains open. The subsequent residual/attention arithmetic study is recorded
+above; its local fidelity gains do not establish a general visible repair.
 
 ## Completed diagnostics: BF16 baseline quality remains open
 
@@ -220,9 +268,10 @@ own released checkpoints and schedules.
 Detailed outcomes and caveats: [fusion acceptance](FUSION_ACCEPTANCE.md).
 
 Remaining work is explicitly separate: user perceptual/audio review of the
-completed packet; optimized FP4 serving for both reference checkpoints;
-isolated INT8 transport-quality controls; and eight-step versus undistilled
-T2VA quality controls. No Nunchux kernel/performance parity is established.
+completed packet; optimized FP4 serving for both reference checkpoints; and
+isolated INT8 transport-quality controls. Native eight-step versus undistilled
+50-evaluation T2VA controls are now complete in `NATIVE_ARITHMETIC.md`.
+No Nunchux kernel/performance parity is established.
 
 ## Completed follow-up: stream decoder frames into NVENC and overlap audio
 

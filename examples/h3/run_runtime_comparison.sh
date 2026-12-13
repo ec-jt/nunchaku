@@ -61,6 +61,7 @@ case "$mode" in
 esac
 test ! -e "$output"
 extra=()
+extra+=(--arithmetic-mode "${H3_ARITHMETIC_MODE:-port}" --arithmetic-implementation "${H3_ARITHMETIC_IMPLEMENTATION:-fused}")
 if [[ -n "${H3_EXACT_ADALN_PATH:-}" ]]; then
   extra+=(--exact-adaln-path "$H3_EXACT_ADALN_PATH")
 fi

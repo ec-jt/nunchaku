@@ -1,0 +1,4453 @@
+{
+  "study": "Native 50-evaluation H3 control and eight-evaluation residual/QK arithmetic ablations",
+  "completed_date": "2026-12-13",
+  "branch": "codex/h3-native-arithmetic",
+  "base_commit": "97487ab23bbc0f253ccb2bb43b50474696c25206",
+  "implementation_commit": "d78a178dd25ae1a5dd1a83e257298e9318fae625",
+  "artifact_root": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic",
+  "disposition": {
+    "quality_candidate_promoted": false,
+    "serving_defaults_changed": false,
+    "native_quality_parity_established": false,
+    "broader_faces_hands_detail_objective": "open",
+    "reference_routes": "Dedicated Ref2VA remains 50 evaluations; VDN Ref2VA-like remains separate eight-evaluation DMD. Neither receives these T2VA overrides."
+  },
+  "comparison_limits": [
+    "Four prompts, one seed per prompt; sparse-frame review and ASR are not blinded quality, listening or lip-sync acceptance.",
+    "The native50 and native8 columns share NVFP4 text embeddings and FP16 decoding; this isolates denoiser and schedule changes, not an independent all-BF16 pipeline.",
+    "BF16/FP4 comparisons also change adapter merging, attention, transfer precision and decoding.",
+    "Warm single-clip MP4 latency includes text encoding, denoising, decoding, encoding and muxing, excludes model startup and evidence capture; compare common violin/watch prompts."
+  ],
+  "audit": {
+    "scope": "Native 50 vs eight evaluations and residual/QK arithmetic. Latent distances are not perceptual scores.",
+    "native50": [
+      {
+        "index": 1,
+        "sha256": "3950bb80875e21e60b87910407a15fb5e1b85de51f9896ef26306a34228d16d5",
+        "steps": 50,
+        "pdd": false,
+        "initial_noise_exact_vs_native8": true,
+        "capacity_denoise_seconds": 1020.9106415270362,
+        "native8_difference_from_native50": {
+          "video": {
+            "relative_l2": 0.5386652861220864,
+            "max_abs": 4.662033200263977,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6897356586637456,
+            "max_abs": 1.9743214845657349,
+            "exact": false
+          }
+        }
+      },
+      {
+        "index": 2,
+        "sha256": "ec0bb1feb3ebb544a2cc8269b427c9f2773e9f923a95b8597fe8b80134d3d80d",
+        "steps": 50,
+        "pdd": false,
+        "initial_noise_exact_vs_native8": true,
+        "capacity_denoise_seconds": 999.0857605531346,
+        "native8_difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9689629198740674,
+            "max_abs": 5.554910778999329,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6932906326334239,
+            "max_abs": 1.7177533507347107,
+            "exact": false
+          }
+        }
+      },
+      {
+        "index": 3,
+        "sha256": "d0883021924d70d63103f98922fb589caee2d946d3e7411e105afbd92dd3ffe7",
+        "steps": 50,
+        "pdd": false,
+        "initial_noise_exact_vs_native8": true,
+        "capacity_denoise_seconds": 1019.1040783599019,
+        "native8_difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8591975068392375,
+            "max_abs": 5.62401819229126,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.39373074043795175,
+            "max_abs": 1.0591034889221191,
+            "exact": false
+          }
+        }
+      },
+      {
+        "index": 4,
+        "sha256": "fff8f141c9dd1324546c6d97a5e7a66d5b1b6f1684c869780ec5432d5daba65a",
+        "steps": 50,
+        "pdd": false,
+        "initial_noise_exact_vs_native8": true,
+        "capacity_denoise_seconds": 1003.6775998480152,
+        "native8_difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9080246677505801,
+            "max_abs": 5.954119443893433,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.8033748532027639,
+            "max_abs": 1.8971487879753113,
+            "exact": false
+          }
+        }
+      }
+    ],
+    "bf16_quality": [
+      {
+        "mode": "port",
+        "index": 1,
+        "sha256": "4cc4be13b8c71c002a2a34ac9f0261d7ebbed98bf70f6b07dd83fa9effb35ab5",
+        "capacity_denoise_seconds": 173.35226922202855,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.05950813748499363,
+            "max_abs": 1.6235775351524353,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.05522928052081774,
+            "max_abs": 0.5399836301803589,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.5363671901117373,
+            "max_abs": 4.58467435836792,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6885838922509713,
+            "max_abs": 1.9730114936828613,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 1,
+        "sha256": "75e9cc666babe305283f075b29fd70c5775f5ec3adfd453146032fe71b14b8da",
+        "capacity_denoise_seconds": 172.996450107079,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.05052468522478505,
+            "max_abs": 1.6427648663520813,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.0373343668624009,
+            "max_abs": 0.21131599321961403,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.5373461669865285,
+            "max_abs": 4.594860196113586,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6885717772156524,
+            "max_abs": 1.9720947742462158,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 1,
+        "sha256": "7ca3599200044d0a113583f056860572f54088874d87a95b04d706632444b168",
+        "capacity_denoise_seconds": 177.65298850415275,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.05924523097863406,
+            "max_abs": 2.256125807762146,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.050946906278299314,
+            "max_abs": 0.34592482447624207,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.53714161563406,
+            "max_abs": 4.575213432312012,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6876217254251658,
+            "max_abs": 1.9335743188858032,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 1,
+        "sha256": "200cb41b2b0857851b99e397d8227edc90ef6420b02301930b8e1f9bafa100c5",
+        "capacity_denoise_seconds": 174.28771059704013,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.10100591745629538,
+            "max_abs": 2.02878475189209,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.0871318256474207,
+            "max_abs": 0.6191960871219635,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.5490167363781043,
+            "max_abs": 4.951082944869995,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.686364763433907,
+            "max_abs": 1.9073790311813354,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "port",
+        "index": 2,
+        "sha256": "f220219d3bc79dab847d6535154295c4c9f6d0b3b6f9b05056fc24b3b614156a",
+        "capacity_denoise_seconds": 165.36367430281825,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.28552201682413825,
+            "max_abs": 4.45071804523468,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.2775076387414559,
+            "max_abs": 1.1181871145963669,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9681301582736036,
+            "max_abs": 5.258289337158203,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6684623442509018,
+            "max_abs": 1.6256576180458069,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 2,
+        "sha256": "4de09e2d6b13776f88b7b0f43b77e0e816bc4f4a510f39c7718d8f3c0a874209",
+        "capacity_denoise_seconds": 164.25365581689402,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.3201296645878781,
+            "max_abs": 4.783128976821899,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.20331828456118914,
+            "max_abs": 1.0209435671567917,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9655308558621697,
+            "max_abs": 5.429562091827393,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6882834724861597,
+            "max_abs": 1.726481556892395,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 2,
+        "sha256": "3a06c127e8a74f3d929028b3a92bd935e7ee52a0dedcdc5014727a5cdb9e8201",
+        "capacity_denoise_seconds": 168.29668816411868,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.42661222816854183,
+            "max_abs": 4.585561513900757,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.184077837614867,
+            "max_abs": 0.8451258987188339,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9652305983352475,
+            "max_abs": 5.995193958282471,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6802242053312878,
+            "max_abs": 1.7488022446632385,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 2,
+        "sha256": "b004ac62d6cf63a9ec74243fae5176aeb662cb9d9f4439c2ccc328c3fe215a98",
+        "capacity_denoise_seconds": 164.94232153194025,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.41499386955312306,
+            "max_abs": 5.009123086929321,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.12270879173522209,
+            "max_abs": 0.6296128928661346,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9666132403256172,
+            "max_abs": 6.0552659034729,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.706016069243805,
+            "max_abs": 1.730900228023529,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "port",
+        "index": 3,
+        "sha256": "34df07b4eca274f7606638b816c0a9df726b375c9a6e8b3bb6cdc557d675059c",
+        "capacity_denoise_seconds": 165.7158955289051,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.44666162532088066,
+            "max_abs": 4.4856457114219666,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.2245044375395519,
+            "max_abs": 0.8470507562160492,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8644818395755357,
+            "max_abs": 5.681965351104736,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.47157739367865487,
+            "max_abs": 1.3549306243658066,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 3,
+        "sha256": "5361cf394d21a9364cf6f65af81e6e53d2b6746ecfc509ce42dc43600f432099",
+        "capacity_denoise_seconds": 164.3375733429566,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.5826075780156407,
+            "max_abs": 5.927637815475464,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.2465096292351267,
+            "max_abs": 0.7817447185516357,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8438165048057975,
+            "max_abs": 5.520652174949646,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.44341874494563027,
+            "max_abs": 1.1486783027648926,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 3,
+        "sha256": "d7c6f54d888b6d485b3b796ef28f137021a2f8ca99d04edf1d4deb874a3c8618",
+        "capacity_denoise_seconds": 168.62197784800082,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.3771548025193852,
+            "max_abs": 4.553791403770447,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.19877637622500857,
+            "max_abs": 0.8726354539394379,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8562450437552133,
+            "max_abs": 6.09004282951355,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.4503511811575932,
+            "max_abs": 1.3713740557432175,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 3,
+        "sha256": "7263843dd2eb3171beef0d134744f9c4e7f7e32b9fe6642c971a43cabff52160",
+        "capacity_denoise_seconds": 164.93013737397268,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.41568749066886945,
+            "max_abs": 4.69267463684082,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.17529336619329733,
+            "max_abs": 0.6873700022697449,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.852856695889702,
+            "max_abs": 5.717038869857788,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.42837275595104507,
+            "max_abs": 1.1280421018600464,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "port",
+        "index": 4,
+        "sha256": "360a2a63bd5e449d0c1ea5cfe8d044e1d077cb43c16d3e76c540aa8b536db04f",
+        "capacity_denoise_seconds": 165.7618788331747,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.2672210444522676,
+            "max_abs": 5.407384872436523,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.12258569966041556,
+            "max_abs": 0.7087880969047546,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9131942241552758,
+            "max_abs": 6.127368927001953,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.7959335717276461,
+            "max_abs": 1.9109864979982376,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 4,
+        "sha256": "160ea53bc43a9ecb8dccc26d4047469379654193fd11d35fcaee48ec5cff7ae1",
+        "capacity_denoise_seconds": 164.43701545405202,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.31260579363233654,
+            "max_abs": 5.142409086227417,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.1904324667212875,
+            "max_abs": 0.9413724541664124,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9017162543146844,
+            "max_abs": 6.360901117324829,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.7803176416473554,
+            "max_abs": 1.8183694928884506,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 4,
+        "sha256": "52c838f1e50ed5915161df74b6a6d8ccf6ab2cbdff6a229c8d1abb628b3194a8",
+        "capacity_denoise_seconds": 168.77882224111818,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.2339215208134873,
+            "max_abs": 4.5283732414245605,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.14437046862789907,
+            "max_abs": 0.7926325798034668,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9134657792419415,
+            "max_abs": 5.972331523895264,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.8089465786338447,
+            "max_abs": 1.8655825108289719,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 4,
+        "sha256": "7d1aa45fdb539cc9eb86452c906af5436a5a5dc0d6b028633fe2e4ccf4213f29",
+        "capacity_denoise_seconds": 164.94954678113572,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.3083111209290097,
+            "max_abs": 4.770524740219116,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.27509343868326697,
+            "max_abs": 1.1487839967012405,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9021858114352311,
+            "max_abs": 6.1195008754730225,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.7508148544062351,
+            "max_abs": 1.8717131614685059,
+            "exact": false
+          }
+        }
+      }
+    ],
+    "repeats": [
+      {
+        "mode": "port",
+        "index": 1,
+        "previous_control_exact": true
+      },
+      {
+        "mode": "port",
+        "index": 2,
+        "previous_control_exact": true
+      },
+      {
+        "mode": "port",
+        "index": 3,
+        "previous_control_exact": true
+      },
+      {
+        "mode": "port",
+        "index": 4,
+        "previous_control_exact": true
+      }
+    ],
+    "serving": {
+      "fp4-vc-port": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_decoded_av": 10.986109555931762,
+        "warm_range_decoded_av": [
+          10.734471441945061,
+          11.123665207065642
+        ],
+        "warm_median_mp4": 11.13422922056634,
+        "warm_median_denoise": 9.461842452525161,
+        "median_stages": {
+          "text_encode_resident": 0.20028140302747488,
+          "conditioning_broadcast": 0.0035451319999992847,
+          "denoise_invocation": 9.497443359112367,
+          "post_denoise_streaming": 1.4282466265140101,
+          "video_vae_distributed": 1.287806883919984,
+          "audio_vae_resident": 0.5294617784675211,
+          "audio_encode_overlapped": 0.27674771938472986,
+          "final_mux": 0.06634986458811909
+        },
+        "peak_memory_bytes": 19193555456,
+        "aux_peak_memory_bytes": 16873928704,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": true,
+        "warm_mp4_samples": [
+          10.83566088299267,
+          10.90574057190679,
+          11.088448303053156,
+          11.110017881030217,
+          11.158440560102463,
+          11.187834589974955,
+          11.203891140874475,
+          11.245740083046257
+        ],
+        "warm_median_mp4_common_prompts": 11.195862865424715,
+        "warm_range_mp4_common_prompts": [
+          11.158440560102463,
+          11.245740083046257
+        ]
+      },
+      "fp4-vc-residual": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_decoded_av": 10.993017203407362,
+        "warm_range_decoded_av": [
+          10.784584847977385,
+          11.073700916953385
+        ],
+        "warm_median_mp4": 11.137352786026895,
+        "warm_median_denoise": 9.471418172470294,
+        "median_stages": {
+          "text_encode_resident": 0.200668302946724,
+          "conditioning_broadcast": 0.003587068524211645,
+          "denoise_invocation": 9.504164344165474,
+          "post_denoise_streaming": 1.4201077208854258,
+          "video_vae_distributed": 1.2841939794598147,
+          "audio_vae_resident": 0.5185322244651616,
+          "audio_encode_overlapped": 0.2642532396130264,
+          "final_mux": 0.07057538744993508
+        },
+        "peak_memory_bytes": 19192683520,
+        "aux_peak_memory_bytes": 16873928704,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": false,
+        "warm_mp4_samples": [
+          10.888014202006161,
+          10.921458094147965,
+          11.080915949074551,
+          11.108643121086061,
+          11.166062450967729,
+          11.189888179069385,
+          11.175617040833458,
+          11.199617131846026
+        ],
+        "warm_median_mp4_common_prompts": 11.182752609951422,
+        "warm_range_mp4_common_prompts": [
+          11.166062450967729,
+          11.199617131846026
+        ]
+      },
+      "fp4-vc-qk": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_decoded_av": 11.388188382028602,
+        "warm_range_decoded_av": [
+          11.172615444054827,
+          11.481179132126272
+        ],
+        "warm_median_mp4": 11.532401929958723,
+        "warm_median_denoise": 9.700645012082532,
+        "median_stages": {
+          "text_encode_resident": 0.20057782903313637,
+          "conditioning_broadcast": 0.0035924339899793267,
+          "denoise_invocation": 9.734890779946,
+          "post_denoise_streaming": 1.6002162399236113,
+          "video_vae_distributed": 1.4482177188619971,
+          "audio_vae_resident": 0.6922320720041171,
+          "audio_encode_overlapped": 0.28309787705074996,
+          "final_mux": 0.07333286094944924
+        },
+        "peak_memory_bytes": 19194587648,
+        "aux_peak_memory_bytes": 16873928704,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": false,
+        "warm_mp4_samples": [
+          11.2759827200789,
+          11.31014329008758,
+          11.490834794007242,
+          11.4987392059993,
+          11.59356040507555,
+          11.613835821161047,
+          11.608032959979028,
+          11.566064653918147
+        ],
+        "warm_median_mp4_common_prompts": 11.600796682527289,
+        "warm_range_mp4_common_prompts": [
+          11.566064653918147,
+          11.613835821161047
+        ]
+      },
+      "fp4-vc-both": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_decoded_av": 11.175837699440308,
+        "warm_range_decoded_av": [
+          10.97213279386051,
+          11.265434885164723
+        ],
+        "warm_median_mp4": 11.3259020204423,
+        "warm_median_denoise": 9.668798344559036,
+        "median_stages": {
+          "text_encode_resident": 0.20023264095652848,
+          "conditioning_broadcast": 0.0032691993983462453,
+          "denoise_invocation": 9.702656071516685,
+          "post_denoise_streaming": 1.4118070974946022,
+          "video_vae_distributed": 1.27378208655864,
+          "audio_vae_resident": 0.5259155039675534,
+          "audio_encode_overlapped": 0.25938295503146946,
+          "final_mux": 0.06826926849316806
+        },
+        "peak_memory_bytes": 19194339328,
+        "aux_peak_memory_bytes": 16873928704,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": false,
+        "warm_mp4_samples": [
+          11.075713332975283,
+          11.155122408177704,
+          11.279094993835315,
+          11.299065944971517,
+          11.352738095913082,
+          11.389524372993037,
+          11.385562085080892,
+          11.35656092595309
+        ],
+        "warm_median_mp4_common_prompts": 11.371061505516991,
+        "warm_range_mp4_common_prompts": [
+          11.352738095913082,
+          11.389524372993037
+        ]
+      },
+      "fp4-hybrid-port": {
+        "requests": 6,
+        "warm_requests": 4,
+        "warm_median_decoded_av": 8.992005263455212,
+        "warm_range_decoded_av": [
+          8.945972956949845,
+          9.026601650984958
+        ],
+        "warm_median_mp4": 9.13501224690117,
+        "warm_median_denoise": 7.490127553930506,
+        "median_stages": {
+          "text_encode_resident": 0.19949834106955677,
+          "conditioning_broadcast": 0.0037903949851170182,
+          "denoise_invocation": 7.522776965401135,
+          "post_denoise_streaming": 1.4157095591071993,
+          "video_vae_distributed": 1.2717984755290672,
+          "audio_vae_resident": 0.49932268797419965,
+          "audio_encode_overlapped": 0.2578794088913128,
+          "final_mux": 0.08168529614340514
+        },
+        "peak_memory_bytes": 17795864064,
+        "aux_peak_memory_bytes": 16871186944,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": true,
+        "warm_mp4_samples": [
+          9.119259998900816,
+          9.125280270818621,
+          9.159995615016669,
+          9.144744222983718
+        ],
+        "warm_median_mp4_common_prompts": 9.13501224690117,
+        "warm_range_mp4_common_prompts": [
+          9.119259998900816,
+          9.159995615016669
+        ]
+      },
+      "fp4-hybrid-both": {
+        "requests": 6,
+        "warm_requests": 4,
+        "warm_median_decoded_av": 9.182674736948684,
+        "warm_range_decoded_av": [
+          9.176471174927428,
+          9.223735578125343
+        ],
+        "warm_median_mp4": 9.34308827854693,
+        "warm_median_denoise": 7.684665414039046,
+        "median_stages": {
+          "text_encode_resident": 0.19960091589018703,
+          "conditioning_broadcast": 0.003450689953751862,
+          "denoise_invocation": 7.7195251835510135,
+          "post_denoise_streaming": 1.4083176854765043,
+          "video_vae_distributed": 1.2664923580596223,
+          "audio_vae_resident": 0.5144001749577001,
+          "audio_encode_overlapped": 0.26409629557747394,
+          "final_mux": 0.0797250485047698
+        },
+        "peak_memory_bytes": 17795223040,
+        "aux_peak_memory_bytes": 16871186944,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": false,
+        "warm_mp4_samples": [
+          9.350842921994627,
+          9.342021041084081,
+          9.307624077890068,
+          9.344155516009778
+        ],
+        "warm_median_mp4_common_prompts": 9.34308827854693,
+        "warm_range_mp4_common_prompts": [
+          9.307624077890068,
+          9.350842921994627
+        ]
+      },
+      "fp4-vc-closing": {
+        "requests": 6,
+        "warm_requests": 4,
+        "warm_median_decoded_av": 10.846930285566486,
+        "warm_range_decoded_av": [
+          10.763583899009973,
+          10.945827722083777
+        ],
+        "warm_median_mp4": 10.984986072522588,
+        "warm_median_denoise": 9.343857205472887,
+        "median_stages": {
+          "text_encode_resident": 0.19961797958239913,
+          "conditioning_broadcast": 0.0038988805608823895,
+          "denoise_invocation": 9.377521026064642,
+          "post_denoise_streaming": 1.4126661943737417,
+          "video_vae_distributed": 1.2661741544725373,
+          "audio_vae_resident": 0.5059032049030066,
+          "audio_encode_overlapped": 0.23966774239670485,
+          "final_mux": 0.07434970105532557
+        },
+        "peak_memory_bytes": 17944119296,
+        "aux_peak_memory_bytes": 16871186944,
+        "total_gpus": 8,
+        "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+        "repeats_exact": true,
+        "raw_and_mp4_repeats_exact": true,
+        "previous_control_exact": true,
+        "warm_mp4_samples": [
+          10.915139458142221,
+          10.961347785079852,
+          11.008624359965324,
+          11.066688477993011
+        ],
+        "warm_median_mp4_common_prompts": 10.984986072522588,
+        "warm_range_mp4_common_prompts": [
+          10.915139458142221,
+          11.066688477993011
+        ]
+      }
+    },
+    "fast_quality": [
+      {
+        "mode": "port",
+        "index": 1,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.37971317797935195,
+            "max_abs": 4.68060564994812,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.5741021015838204,
+            "max_abs": 1.7974966168403625,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.500330469959159,
+            "max_abs": 4.7216477394104,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6720860689410009,
+            "max_abs": 1.8646860718727112,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "port",
+        "index": 2,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.7330289345394545,
+            "max_abs": 4.848199129104614,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.40704503898563016,
+            "max_abs": 1.2975379675626755,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.877244319454606,
+            "max_abs": 4.968724966049194,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6602994894575888,
+            "max_abs": 1.9434322714805603,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "port",
+        "index": 3,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.772843505737916,
+            "max_abs": 5.37125825881958,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6078779004139739,
+            "max_abs": 1.3801816403865814,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8211638979184428,
+            "max_abs": 4.820548713207245,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6289912951901682,
+            "max_abs": 1.4845231771469116,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "port",
+        "index": 4,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.6643944965112043,
+            "max_abs": 4.987915277481079,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6884939885154618,
+            "max_abs": 1.5899787545204163,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.817700832662332,
+            "max_abs": 5.2685935497283936,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.5330352700746798,
+            "max_abs": 1.3987117558717728,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 1,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.3799699036323914,
+            "max_abs": 4.477897644042969,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6024523976736498,
+            "max_abs": 1.929527372121811,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.49607510967959667,
+            "max_abs": 4.4400060176849365,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6963028790187746,
+            "max_abs": 1.7686237692832947,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 2,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.7515585859505699,
+            "max_abs": 5.557904839515686,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.45735568980295693,
+            "max_abs": 1.4930140972137451,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8846362003516243,
+            "max_abs": 5.489980936050415,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6811565542194593,
+            "max_abs": 1.869217336177826,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 3,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.8142109841087676,
+            "max_abs": 5.208991646766663,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6894723012007669,
+            "max_abs": 1.46989506483078,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8395423331353546,
+            "max_abs": 5.38420295715332,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6919891377767416,
+            "max_abs": 1.420329511165619,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "residual",
+        "index": 4,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.7214443026737902,
+            "max_abs": 5.191018521785736,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.7070228462227475,
+            "max_abs": 1.6743703484535217,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.7955455275470048,
+            "max_abs": 5.893397092819214,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.4748934113959117,
+            "max_abs": 1.2380170822143555,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 1,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.38993460612094855,
+            "max_abs": 4.455211162567139,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.5834960994071176,
+            "max_abs": 1.7236259281635284,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.49564739217474185,
+            "max_abs": 4.966939449310303,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6906688307259119,
+            "max_abs": 1.8722381591796875,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 2,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.5895084441389947,
+            "max_abs": 5.3746631145477295,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.45574893482630696,
+            "max_abs": 1.2599945366382599,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9464498974385375,
+            "max_abs": 5.975212812423706,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6781861980466922,
+            "max_abs": 1.7218549847602844,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 3,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.7439585437986489,
+            "max_abs": 5.696099758148193,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6413195030276586,
+            "max_abs": 1.4081242680549622,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.804666526911029,
+            "max_abs": 6.039571285247803,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6555516807159486,
+            "max_abs": 1.5810921788215637,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "qk",
+        "index": 4,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.6983494550152503,
+            "max_abs": 4.86281156539917,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6951841160860164,
+            "max_abs": 1.5740265250205994,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.7746742085435183,
+            "max_abs": 5.740511894226074,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.47681469928058656,
+            "max_abs": 1.3161979168653488,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 1,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.3562118965321924,
+            "max_abs": 5.132376670837402,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.5778458781146969,
+            "max_abs": 1.6828967928886414,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.4908279349961171,
+            "max_abs": 4.4615349769592285,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6911091692762487,
+            "max_abs": 1.8537875711917877,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 2,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.705741740807718,
+            "max_abs": 5.270435810089111,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.49860870008164004,
+            "max_abs": 1.6151094734668732,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.9184118553923826,
+            "max_abs": 5.1998207569122314,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.7478369289000045,
+            "max_abs": 1.7535157799720764,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 3,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.7249740059612616,
+            "max_abs": 5.665290474891663,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6496242708852398,
+            "max_abs": 1.4460216164588928,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8116416050084854,
+            "max_abs": 5.020228385925293,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.6656731631396245,
+            "max_abs": 1.5705497860908508,
+            "exact": false
+          }
+        }
+      },
+      {
+        "mode": "both",
+        "index": 4,
+        "difference_from_native8": {
+          "video": {
+            "relative_l2": 0.696142354482572,
+            "max_abs": 4.930324673652649,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.684568290853691,
+            "max_abs": 1.7277408838272095,
+            "exact": false
+          }
+        },
+        "difference_from_native50": {
+          "video": {
+            "relative_l2": 0.8353618787133295,
+            "max_abs": 5.81686544418335,
+            "exact": false
+          },
+          "audio": {
+            "relative_l2": 0.46039150274696994,
+            "max_abs": 0.979116503149271,
+            "exact": false
+          }
+        }
+      }
+    ],
+    "conditioning_sha256": "adcecf76a5a4fd3a502e2f69224f79eeee2085491a022f098cfea91474227721"
+  },
+  "packet_audit": {
+    "fp4-vc-both-opening": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 11.122653441969305,
+      "warm_range_decoded_av": [
+        11.02986640483141,
+        11.171270977007225
+      ],
+      "warm_median_mp4": 11.267259872984141,
+      "warm_median_denoise": 9.60648355144076,
+      "median_stages": {
+        "text_encode_resident": 0.19973909854888916,
+        "conditioning_broadcast": 0.0037525055231526494,
+        "denoise_invocation": 9.644726772559807,
+        "post_denoise_streaming": 1.4076469361316413,
+        "video_vae_distributed": 1.2735753150191158,
+        "audio_vae_resident": 0.4980220365105197,
+        "audio_encode_overlapped": 0.25022861105389893,
+        "final_mux": 0.07533408852759749
+      },
+      "peak_memory_bytes": 17944119296,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "native_separate_trajectory_exact": true,
+      "native_separate_raw_and_mp4_exact": true,
+      "warm_median_mp4_common_prompts": 11.267259872984141,
+      "warm_range_mp4_common_prompts": [
+        11.18409316195175,
+        11.291035182075575
+      ]
+    },
+    "fp4-vc-both-packet": {
+      "requests": 12,
+      "warm_requests": 8,
+      "warm_median_decoded_av": 11.184987998916768,
+      "warm_range_decoded_av": [
+        10.967267215950415,
+        11.244704726850614
+      ],
+      "warm_median_mp4": 11.334110492491163,
+      "warm_median_denoise": 9.637547706020996,
+      "median_stages": {
+        "text_encode_resident": 0.2003461781423539,
+        "conditioning_broadcast": 0.0033860448747873306,
+        "denoise_invocation": 9.669248722027987,
+        "post_denoise_streaming": 1.4424401141004637,
+        "video_vae_distributed": 1.2936577635118738,
+        "audio_vae_resident": 0.5198632895480841,
+        "audio_encode_overlapped": 0.25892353046219796,
+        "final_mux": 0.07222371245734394
+      },
+      "peak_memory_bytes": 19344168448,
+      "aux_peak_memory_bytes": 16873928704,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "native_separate_trajectory_exact": true,
+      "native_separate_raw_and_mp4_exact": true,
+      "warm_median_mp4_common_prompts": 11.344543297891505,
+      "warm_range_mp4_common_prompts": [
+        11.339659083168954,
+        11.375101361889392
+      ]
+    },
+    "fp4-vc-both-closing": {
+      "requests": 6,
+      "warm_requests": 4,
+      "warm_median_decoded_av": 11.127478512004018,
+      "warm_range_decoded_av": [
+        11.03578250715509,
+        11.201234108069912
+      ],
+      "warm_median_mp4": 11.267884621978737,
+      "warm_median_denoise": 9.606744189513847,
+      "median_stages": {
+        "text_encode_resident": 0.19963754701893777,
+        "conditioning_broadcast": 0.003499985090456903,
+        "denoise_invocation": 9.641505045467056,
+        "post_denoise_streaming": 1.421740654623136,
+        "video_vae_distributed": 1.2827062244759873,
+        "audio_vae_resident": 0.5268134435173124,
+        "audio_encode_overlapped": 0.23881717841140926,
+        "final_mux": 0.07778395735658705
+      },
+      "peak_memory_bytes": 17944119296,
+      "aux_peak_memory_bytes": 16871186944,
+      "total_gpus": 8,
+      "warmup_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+      "native_separate_trajectory_exact": true,
+      "native_separate_raw_and_mp4_exact": true,
+      "warm_median_mp4_common_prompts": 11.267884621978737,
+      "warm_range_mp4_common_prompts": [
+        11.192534642061219,
+        11.327376892091706
+      ]
+    }
+  },
+  "kernel_microbenchmark": {
+    "scope": "Synthetic values at actual SP7 shape; input reset excluded, not full request latency",
+    "tokens": 5393,
+    "heads": 56,
+    "hidden_size": 5376,
+    "qk_epsilon": 1e-05,
+    "head_dim": 128,
+    "qk": {
+      "port": {
+        "median_ms": 0.20483200252056122,
+        "range_ms": [
+          0.20483200252056122,
+          0.20688000321388245
+        ],
+        "samples_ms": [
+          0.20483200252056122,
+          0.20684799551963806,
+          0.20483200252056122,
+          0.20688000321388245,
+          0.20483200252056122,
+          0.20688000321388245,
+          0.20483200252056122,
+          0.20688000321388245,
+          0.20483200252056122,
+          0.20483200252056122,
+          0.20483200252056122,
+          0.20483200252056122,
+          0.20483200252056122,
+          0.20688000321388245,
+          0.20483200252056122,
+          0.20688000321388245,
+          0.20483200252056122,
+          0.20483200252056122,
+          0.20684799551963806,
+          0.20483200252056122
+        ]
+      },
+      "torch": {
+        "median_ms": 1.5206400156021118,
+        "range_ms": [
+          1.516543984413147,
+          1.5247360467910767
+        ],
+        "samples_ms": [
+          1.516543984413147,
+          1.5237120389938354,
+          1.5185920000076294,
+          1.5185920000076294,
+          1.5206400156021118,
+          1.521664023399353,
+          1.5206400156021118,
+          1.5226880311965942,
+          1.5196160078048706,
+          1.5185600519180298,
+          1.5206400156021118,
+          1.5206400156021118,
+          1.516543984413147,
+          1.5196160078048706,
+          1.521664023399353,
+          1.5247360467910767,
+          1.5206400156021118,
+          1.5175360441207886,
+          1.5196160078048706,
+          1.5206400156021118
+        ]
+      },
+      "fused": {
+        "median_ms": 0.7905279994010925,
+        "range_ms": [
+          0.7884799838066101,
+          0.7936000227928162
+        ],
+        "samples_ms": [
+          0.7905279994010925,
+          0.7895039916038513,
+          0.7905279994010925,
+          0.7895039916038513,
+          0.7895359992980957,
+          0.7905279994010925,
+          0.7884799838066101,
+          0.7915520071983337,
+          0.7936000227928162,
+          0.7915520071983337,
+          0.7895039916038513,
+          0.7905279994010925,
+          0.7895039916038513,
+          0.7915520071983337,
+          0.7895039916038513,
+          0.7915520071983337,
+          0.7915520071983337,
+          0.7915520071983337,
+          0.7905279994010925,
+          0.7905279994010925
+        ]
+      }
+    },
+    "residual": {
+      "port": {
+        "median_ms": 0.10444799810647964,
+        "range_ms": [
+          0.09622400254011154,
+          0.11059200018644333
+        ],
+        "samples_ms": [
+          0.09622400254011154,
+          0.1085439994931221,
+          0.10751999914646149,
+          0.10649599879980087,
+          0.10751999914646149,
+          0.10444799810647964,
+          0.10444799810647964,
+          0.10547199845314026,
+          0.10547199845314026,
+          0.10444799810647964,
+          0.10547199845314026,
+          0.10342399775981903,
+          0.10342399775981903,
+          0.10444799810647964,
+          0.10342399775981903,
+          0.11059200018644333,
+          0.10444799810647964,
+          0.10342399775981903,
+          0.10444799810647964,
+          0.10649599879980087
+        ]
+      },
+      "torch": {
+        "median_ms": 0.17100800573825836,
+        "range_ms": [
+          0.13619199395179749,
+          0.18227200210094452
+        ],
+        "samples_ms": [
+          0.13619199395179749,
+          0.17510400712490082,
+          0.16998399794101715,
+          0.17203199863433838,
+          0.1812479943037033,
+          0.17100800573825836,
+          0.16896000504493713,
+          0.17100800573825836,
+          0.18227200210094452,
+          0.17100800573825836,
+          0.16896000504493713,
+          0.16998399794101715,
+          0.1730560064315796,
+          0.1730560064315796,
+          0.16793599724769592,
+          0.16896000504493713,
+          0.1730560064315796,
+          0.16793599724769592,
+          0.16793599724769592,
+          0.17100800573825836
+        ]
+      },
+      "fused": {
+        "median_ms": 0.187391996383667,
+        "range_ms": [
+          0.18227200210094452,
+          0.1955839991569519
+        ],
+        "samples_ms": [
+          0.18432000279426575,
+          0.1955839991569519,
+          0.18943999707698822,
+          0.18943999707698822,
+          0.187391996383667,
+          0.18943999707698822,
+          0.1955839991569519,
+          0.1884160041809082,
+          0.18534399569034576,
+          0.18636800348758698,
+          0.19251200556755066,
+          0.18329599499702454,
+          0.187391996383667,
+          0.18636800348758698,
+          0.1945600062608719,
+          0.18534399569034576,
+          0.18534399569034576,
+          0.18227200210094452,
+          0.187391996383667,
+          0.18636800348758698
+        ]
+      }
+    },
+    "packet": {
+      "separate": {
+        "median_ms": 0.9983999729156494,
+        "range_ms": [
+          0.9963520169258118,
+          1.000480055809021
+        ],
+        "samples_ms": [
+          0.9963520169258118,
+          1.0004479885101318,
+          0.9963520169258118,
+          0.9994239807128906,
+          0.997376024723053,
+          0.9983999729156494,
+          0.997376024723053,
+          0.9983999729156494,
+          0.9983999729156494,
+          0.9994239807128906,
+          0.9983999729156494,
+          0.9994239807128906,
+          0.9994239807128906,
+          1.0004479885101318,
+          0.9994239807128906,
+          0.9983999729156494,
+          1.000480055809021,
+          0.9994239807128906,
+          0.997376024723053,
+          0.997376024723053
+        ]
+      },
+      "fused": {
+        "median_ms": 0.8089920282363892,
+        "range_ms": [
+          0.8028479814529419,
+          0.8182079792022705
+        ],
+        "samples_ms": [
+          0.8182079792022705,
+          0.8028479814529419,
+          0.8089920282363892,
+          0.8089920282363892,
+          0.8110399842262268,
+          0.8089920282363892,
+          0.8110399842262268,
+          0.8089920282363892,
+          0.8069440126419067,
+          0.8048959970474243,
+          0.8069440126419067,
+          0.8089920282363892,
+          0.8089920282363892,
+          0.8089920282363892,
+          0.807968020439148,
+          0.8089920282363892,
+          0.8100159764289856,
+          0.8110399842262268,
+          0.8100159764289856,
+          0.8110399842262268
+        ]
+      },
+      "exact": true
+    }
+  },
+  "matched_block_replay": {
+    "blocks": [
+      {
+        "step": 0,
+        "block": 0,
+        "mode": "port",
+        "implementation": "torch",
+        "relative_l2": 0.005031613201272264,
+        "max_abs": 512.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 0,
+        "mode": "residual",
+        "implementation": "torch",
+        "relative_l2": 0.002102860333958018,
+        "max_abs": 256.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 0,
+        "mode": "qk",
+        "implementation": "torch",
+        "relative_l2": 0.0050082785158672765,
+        "max_abs": 512.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 0,
+        "mode": "both",
+        "implementation": "torch",
+        "relative_l2": 6.1023477233640425e-05,
+        "max_abs": 4.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 0,
+        "mode": "both",
+        "implementation": "fused",
+        "relative_l2": 6.1023477233640425e-05,
+        "max_abs": 4.0,
+        "exact": false,
+        "native_torch_exact": true
+      },
+      {
+        "step": 0,
+        "block": 0,
+        "mode": "native-sdpa",
+        "implementation": "fused",
+        "relative_l2": 6.1023477233640425e-05,
+        "max_abs": 4.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "mode": "port",
+        "implementation": "torch",
+        "relative_l2": 0.00187326587033445,
+        "max_abs": 1024.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "mode": "residual",
+        "implementation": "torch",
+        "relative_l2": 0.0013640499332297617,
+        "max_abs": 256.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "mode": "qk",
+        "implementation": "torch",
+        "relative_l2": 0.0017204113739805874,
+        "max_abs": 1024.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "mode": "both",
+        "implementation": "torch",
+        "relative_l2": 5.110646589703979e-05,
+        "max_abs": 128.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "mode": "both",
+        "implementation": "fused",
+        "relative_l2": 5.110646589703979e-05,
+        "max_abs": 128.0,
+        "exact": false,
+        "native_torch_exact": true
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "mode": "native-sdpa",
+        "implementation": "fused",
+        "relative_l2": 5.110646589703979e-05,
+        "max_abs": 128.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "mode": "port",
+        "implementation": "torch",
+        "relative_l2": 0.007539750565118575,
+        "max_abs": 4352.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "mode": "residual",
+        "implementation": "torch",
+        "relative_l2": 0.00724179371870426,
+        "max_abs": 4352.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "mode": "qk",
+        "implementation": "torch",
+        "relative_l2": 0.002923943599430357,
+        "max_abs": 2048.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "mode": "both",
+        "implementation": "torch",
+        "relative_l2": 0.00025913398028734087,
+        "max_abs": 1024.0,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "mode": "both",
+        "implementation": "fused",
+        "relative_l2": 0.00025913398028734087,
+        "max_abs": 1024.0,
+        "exact": false,
+        "native_torch_exact": true
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "mode": "native-sdpa",
+        "implementation": "fused",
+        "relative_l2": 0.00025913398028734087,
+        "max_abs": 1024.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "mode": "port",
+        "implementation": "torch",
+        "relative_l2": 0.00459100616746376,
+        "max_abs": 512.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "mode": "residual",
+        "implementation": "torch",
+        "relative_l2": 0.0016196789705906003,
+        "max_abs": 128.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "mode": "qk",
+        "implementation": "torch",
+        "relative_l2": 0.004500072615855007,
+        "max_abs": 512.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "mode": "both",
+        "implementation": "torch",
+        "relative_l2": 5.3064854050405326e-05,
+        "max_abs": 2.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "mode": "both",
+        "implementation": "fused",
+        "relative_l2": 5.3064854050405326e-05,
+        "max_abs": 2.0,
+        "exact": false,
+        "native_torch_exact": true
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "mode": "native-sdpa",
+        "implementation": "fused",
+        "relative_l2": 5.3064854050405326e-05,
+        "max_abs": 2.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "mode": "port",
+        "implementation": "torch",
+        "relative_l2": 0.0023546472794754346,
+        "max_abs": 1024.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "mode": "residual",
+        "implementation": "torch",
+        "relative_l2": 0.0016524964428069752,
+        "max_abs": 512.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "mode": "qk",
+        "implementation": "torch",
+        "relative_l2": 0.0021190165383351773,
+        "max_abs": 1024.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "mode": "both",
+        "implementation": "torch",
+        "relative_l2": 3.0137928811679264e-05,
+        "max_abs": 16.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "mode": "both",
+        "implementation": "fused",
+        "relative_l2": 3.0137928811679264e-05,
+        "max_abs": 16.0,
+        "exact": false,
+        "native_torch_exact": true
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "mode": "native-sdpa",
+        "implementation": "fused",
+        "relative_l2": 3.0137928811679264e-05,
+        "max_abs": 16.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "mode": "port",
+        "implementation": "torch",
+        "relative_l2": 0.007850229605130214,
+        "max_abs": 10816.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "mode": "residual",
+        "implementation": "torch",
+        "relative_l2": 0.007592061530698127,
+        "max_abs": 10816.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "mode": "qk",
+        "implementation": "torch",
+        "relative_l2": 0.0028503694525706174,
+        "max_abs": 4096.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "mode": "both",
+        "implementation": "torch",
+        "relative_l2": 0.00013971233443950412,
+        "max_abs": 2048.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "mode": "both",
+        "implementation": "fused",
+        "relative_l2": 0.00013971233443950412,
+        "max_abs": 2048.0,
+        "exact": false,
+        "native_torch_exact": true
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "mode": "native-sdpa",
+        "implementation": "fused",
+        "relative_l2": 0.00013971233443950412,
+        "max_abs": 2048.0,
+        "exact": false
+      }
+    ],
+    "qk_normalization": [
+      {
+        "step": 0,
+        "block": 0,
+        "axis": 0,
+        "relative_l2": 8.52408785270737e-06,
+        "max_abs": 0.015625,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 0,
+        "axis": 1,
+        "relative_l2": 8.34361223307726e-06,
+        "max_abs": 0.015625,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "axis": 0,
+        "relative_l2": 8.238552404448837e-06,
+        "max_abs": 0.03125,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 24,
+        "axis": 1,
+        "relative_l2": 7.80067814161691e-06,
+        "max_abs": 0.03125,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "axis": 0,
+        "relative_l2": 6.470613340237881e-06,
+        "max_abs": 0.125,
+        "exact": false
+      },
+      {
+        "step": 0,
+        "block": 49,
+        "axis": 1,
+        "relative_l2": 1.7188962493047457e-05,
+        "max_abs": 1.0,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "axis": 0,
+        "relative_l2": 8.567063579717782e-06,
+        "max_abs": 0.03125,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 0,
+        "axis": 1,
+        "relative_l2": 1.005568326040204e-05,
+        "max_abs": 0.03125,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "axis": 0,
+        "relative_l2": 8.445040701807967e-06,
+        "max_abs": 0.015625,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 24,
+        "axis": 1,
+        "relative_l2": 8.145212889566745e-06,
+        "max_abs": 0.015625,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "axis": 0,
+        "relative_l2": 9.654957707514356e-06,
+        "max_abs": 0.25,
+        "exact": false
+      },
+      {
+        "step": 7,
+        "block": 49,
+        "axis": 1,
+        "relative_l2": 2.744516406194396e-06,
+        "max_abs": 0.0625,
+        "exact": false
+      }
+    ]
+  },
+  "visual_review": {
+    "native50": {
+      "scope": "Sparse frame review, not listening, lip-sync, or musical performance acceptance. Six full-duration frames per scene at 384 pixels plus targeted 768-pixel details.",
+      "scenes": [
+        {
+          "index": 1,
+          "source_ref": "sediment://file_0000000038e08210ac3e4ed027e72b27",
+          "observations": [
+            "Face, room and hair remain stable over sampled frames.",
+            "Compared with native eight-step PDD, hairstyle, apparent age, clothing and timing of mouth movements change substantially.",
+            "Mouth stays mostly closed at 0\u20132 seconds; moves at 3\u20134 seconds and returns to a smile at 5 seconds. These frames do not establish lip-sync accuracy.",
+            "No general face-anatomy improvement over native eight-step PDD is established by this sample."
+          ]
+        },
+        {
+          "index": 2,
+          "source_ref": "sediment://file_000000002b5481f48c273d9c268be069",
+          "observations": [
+            "Plucking hand and fretting hand move in a continuous close-up.",
+            "Fretting hand shifts positions and leaves most of the frame by 5 seconds, similar to the native eight-step trajectory.",
+            "A 768-pixel frame at 3 seconds shows recognizable fingers and strings, but does not establish valid fingering, note/contact consistency or absence of artifacts between samples."
+          ]
+        },
+        {
+          "index": 3,
+          "source_ref": "sediment://file_0000000095e081f4ab8b9b7314548021",
+          "observations": [
+            "Camera approaches and moves around the violinist; bow changes direction and position while the left fingers move.",
+            "No music stand is visible in these sampled frames, unlike the native eight-step scene.",
+            "At 4 seconds, face and clothing details are coherent at 768 pixels; moving fingertips are blurred. Correct bow/string contact and music synchronization remain unverified."
+          ]
+        },
+        {
+          "index": 4,
+          "source_ref": "sediment://file_000000007a0c81f482916c9e7bd960ba",
+          "observations": [
+            "The box opens, the man lifts the watch and smiles, then the shot cuts to the watch in his palm at 5 seconds.",
+            "At 5 seconds and 768 pixels, main dial numbers 1\u201312 are legible and ordered, as in the native eight-step sample.",
+            "Fine central branding and small outer dial glyphs remain malformed in the original 50-step model.",
+            "Palm creases and nails are visible; this sampled view does not establish hand correctness throughout the full motion."
+          ]
+        }
+      ],
+      "conclusion": "Native 50-step inference does not establish a general fix for the user's face/hand/detail concerns. Malformed fine lettering persists without PDD or the optimized runtime. Four prompts at one seed each cannot support a model-wide quality verdict."
+    },
+    "native8": {
+      "method": "Native eight-step control, sampled at 0/1/2/3/4/5 seconds; 768p detail frames for face at 1s, guitar at 2s, watch at 5s. Frames only; no listening or lip-sync acceptance.",
+      "observations": [
+        {
+          "index": 1,
+          "scene": "Speaking face",
+          "observations": "Face, hairstyle, necklace and room remain visually consistent at sampled times. Teeth are individually visible at 1s in the full-resolution frame. No dependable anatomy defect is established by these samples."
+        },
+        {
+          "index": 2,
+          "scene": "Guitar hands",
+          "observations": "Left-hand chord positions change; the left hand leaves the crop by 5s. Strings and frets remain visible. These samples do not establish correct note/contact synchronization or valid chord fingering."
+        },
+        {
+          "index": 3,
+          "scene": "Violin",
+          "observations": "The camera approaches/circles the player, with a music stand remaining beside her. Bow position and fretting fingers change. Fine finger/string contact needs the paired higher-resolution candidate frames."
+        },
+        {
+          "index": 4,
+          "scene": "Pocket watch",
+          "observations": "Box opening, watch pickup and a cut to its close-up are visible. At 5s the major numerals 1\u201312 are readable and ordered; the small brand lettering remains malformed. Hands show nails and skin creases."
+        }
+      ],
+      "criteria": [
+        "Face identity and geometry over time",
+        "Hand anatomy and contact with instrument/object",
+        "Coherent numerals, lettering and small structure",
+        "Speech recognition assessed separately from images",
+        "Native50 vs native8 judged perceptually, not by latent closeness alone"
+      ]
+    },
+    "bf16": {
+      "scope": "Sparse visual review at 0, 2.5 and 5 seconds for all three new BF16 variants, plus 768-pixel watch detail at five seconds. Frames only; not listening, lip-sync or correct musical performance acceptance.",
+      "source_refs": {
+        "residual": {
+          "1": "sediment://file_000000008f08821098cd79c33704645d",
+          "2": "sediment://file_00000000505c8210b1b8efc1db4a8007",
+          "3": "sediment://file_00000000215c81f480fbe88cbc88feb6",
+          "4": "sediment://file_00000000bb148210b43c505eea003f5d"
+        },
+        "qk": {
+          "1": "sediment://file_000000001d18821086db2e2eb4cfd0fb",
+          "2": "sediment://file_00000000b40c8210ba4671bdbb937f37",
+          "3": "sediment://file_000000009e4081f4b822fce8008812fa",
+          "4": "sediment://file_00000000d49481f48309b1ed237a416f"
+        },
+        "both": {
+          "1": "sediment://file_00000000978881f49d29aaebbcf075ed",
+          "2": "sediment://file_00000000b2248210987548da775040f8",
+          "3": "sediment://file_00000000f1e08210855cf66573725a6c",
+          "4": "sediment://file_00000000cdfc8210bc19afa5330ad13f"
+        }
+      },
+      "scenes": [
+        {
+          "index": 1,
+          "observations": "All three variants retain the native-eight-step woman's identity, hair, jewelry, room and broad expression sequence. No dependable face repair is established."
+        },
+        {
+          "index": 2,
+          "observations": "All show the same plaid-shirt guitar setup with changed left-hand fingering. The fretting hand is mostly outside the frame at the beginning/end and visible around 2.5 seconds. Sparse frames do not establish correct string contact or music synchronization."
+        },
+        {
+          "index": 3,
+          "observations": "All retain a music stand and the camera's approach/circling movement. Residual-only shifts framing and bow pose more; QK-only and both have similar head/hand poses at five seconds. These composition changes do not establish an anatomy improvement."
+        },
+        {
+          "index": 4,
+          "observations": "All open the box and lift the watch, then cut to a palm close-up. At five seconds, every variant retains legible ordered main numerals but malformed small branding/outer glyphs. Residual-only has a visible chain and different apparent hand positions; QK-only and both show different watch size and grip. No fine-lettering repair is established."
+        }
+      ],
+      "conclusion": "The arithmetic changes alter full sampling trajectories but do not establish a general face, hand or fine-detail improvement on these four scenes."
+    },
+    "fp4": {
+      "scope": "All four FP4 variants reviewed at 0/2.5/5 seconds at 384 pixels, all watch variants at five seconds at 768 pixels, control/combined faces at one second at 768 pixels. Frames only; not listening, lip-sync or musical-performance acceptance.",
+      "source_refs": {
+        "port": {
+          "1": "sediment://file_00000000394c8210a174f0637c4c1a76",
+          "2": "sediment://file_00000000c82481f4b860f5659396c448",
+          "3": "sediment://file_00000000e0688210a5192d3c8d5c8933",
+          "4": "sediment://file_000000008a6481f4b2c478cffccebcd0"
+        },
+        "residual": {
+          "1": "sediment://file_00000000e90081f4ade7e02203d2600d",
+          "2": "sediment://file_00000000feb4821080595a3b247ea0f5",
+          "3": "sediment://file_00000000cd0881f495dc09b4af88f6fc",
+          "4": "sediment://file_00000000a1fc81f4a23ac5c46834fc9c"
+        },
+        "qk": {
+          "1": "sediment://file_00000000c38082469c970987be2c20c6",
+          "2": "sediment://file_00000000ad148210909bdd0e2919c499",
+          "3": "sediment://file_000000002d9081f4b94955072d4e08e9",
+          "4": "sediment://file_00000000b25481f4a2d70a08fedd3823"
+        },
+        "both": {
+          "1": "sediment://file_00000000902c81f4a901da3fdc549d29",
+          "2": "sediment://file_000000001dd081f4aa48dde6c898bb14",
+          "3": "sediment://file_000000003ee48210a453d5c841f80657",
+          "4": "sediment://file_00000000c3a0821089855fe10819764f"
+        }
+      },
+      "observations": {
+        "port": "Face and motion remain plausible at overview scale; instrument and watch hands have visible translucent/doubled contours. Watch main numerals are ordered at five seconds. This control already has the fast-path ghosting.",
+        "residual": "Changes expressions, shirt detail, finger poses and watch grip. Violin bow/hands and watch hand movement retain ghosting. No general quality repair is established.",
+        "qk": "Face looks down more; guitar fingering and fret-marker shapes change. Violin moving hands/bow retain doubled contours. Watch changes to a window-lit room and shows doubled hand/sleeve contours even at the initial sampled frame. Main watch numerals remain ordered; no dependable anatomy/detail improvement is established.",
+        "both": "Changes expression timing, clothing and finger poses. Instrument and watch hand ghosting persists. At five seconds the watch introduces a blurry, poorly formed subsidiary dial and retains malformed tiny branding. No dependable general face/hand/detail repair is established."
+      },
+      "limits": "The BF16 and fast columns also differ in quantization, adapter merging, attention, transport and decoding. These comparisons do not isolate those factors or prove a causal source for ghosting.",
+      "watch_detail": "At 768 pixels, current/residual/QK retain ordered main numerals with invented fine lettering. Combined adds the poorly formed subsidiary dial. All differ in watch size, grip and framing.",
+      "conclusion": "The corrections improve isolated arithmetic fidelity but do not establish a general visible quality upgrade. Existing FP4 motion ghosting remains; native 50-step fine-lettering flaws are a separate observation. Do not promote a candidate from latent similarity alone."
+    }
+  },
+  "media_audit": {
+    "rows": [
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-port/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.020360265525791538,
+          0.020225355481984005
+        ],
+        "audio_peak": 0.1331786960363388,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.001178457518108189,
+        "audio_rms_per_100ms": [
+          0.00029750095563940704,
+          0.00034147800761274993,
+          0.0003025279729627073,
+          0.0003831733192782849,
+          0.00043399291462264955,
+          0.00047684539458714426,
+          0.0004699963319581002,
+          0.0005040435935370624,
+          0.0004847927193623036,
+          0.00046102257329039276,
+          0.0004187955637462437,
+          0.00044915921171195805,
+          0.0003997220192104578,
+          0.0003026377235073596,
+          0.0003647745761554688,
+          0.00035642465809360147,
+          0.0003759486135095358,
+          0.00037683668779209256,
+          0.00037495107972063124,
+          0.0003734738565981388,
+          0.000363912433385849,
+          0.0004032230353914201,
+          0.001972361234948039,
+          0.015243614092469215,
+          0.057361144572496414,
+          0.04738059639930725,
+          0.007635852787643671,
+          0.035222407430410385,
+          0.04585256800055504,
+          0.049867767840623856,
+          0.047570183873176575,
+          0.022044721990823746,
+          0.01151731051504612,
+          0.035593222826719284,
+          0.055758148431777954,
+          0.01027927827090025,
+          0.030445359647274017,
+          0.017213331535458565,
+          0.020767999812960625,
+          0.0026395178865641356,
+          0.022320298478007317,
+          0.009257729165256023,
+          0.008447498083114624,
+          0.0018273645546287298,
+          0.0008521362324245274,
+          0.00039330252911895514,
+          0.00032557707163505256,
+          0.00038113794289529324,
+          0.0002879155508708209,
+          0.00034412386594340205,
+          0.00030514111858792603,
+          0.0003299575764685869
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+          "gain": 4.929905163283376,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-port/decoded-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.04295450800720367,
+          0.0423371083909756
+        ],
+        "audio_peak": 0.6404561996459961,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.007984041236341,
+        "audio_rms_per_100ms": [
+          0.001346286037005484,
+          0.0011993249645456672,
+          0.0020358641631901264,
+          0.019989436492323875,
+          0.002636164426803589,
+          0.008821056224405766,
+          0.004512635990977287,
+          0.0003779610269702971,
+          0.0002169297804357484,
+          0.0005231452523730695,
+          0.0009772609919309616,
+          0.013317374512553215,
+          0.01131359487771988,
+          0.002273375168442726,
+          0.0003909244551323354,
+          0.00023167098697740585,
+          0.0002236243599327281,
+          0.00038462362135760486,
+          0.001774975680746138,
+          0.0011023356346413493,
+          0.0023110820911824703,
+          0.00026737406733445823,
+          0.00021293546888045967,
+          0.00016654889623168856,
+          0.00022381905000656843,
+          0.0002291482378495857,
+          0.00024295627372339368,
+          0.00022891043045092374,
+          0.00020204251632094383,
+          0.0002763101365417242,
+          0.0016930040437728167,
+          0.0002470297331456095,
+          0.00019507396791595966,
+          0.00018296437337994576,
+          0.0027353183832019567,
+          0.06608006358146667,
+          0.021164003759622574,
+          0.12147023528814316,
+          0.06564889848232269,
+          0.05301231890916824,
+          0.14793018996715546,
+          0.17094837129116058,
+          0.11640534549951553,
+          0.04557254537940025,
+          0.0039681000635027885,
+          0.00038134606438688934,
+          0.00016670036711730063,
+          0.00011936150986002758,
+          0.00013538780331145972,
+          0.0001337572030024603,
+          0.00021371885668486357,
+          0.0003009097999893129
+        ],
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|4.48|>",
+          "gain": 2.355175868216011,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-port/pipeline-1.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.015868147571962473,
+          0.01568293164245015
+        ],
+        "audio_peak": 0.10308370739221573,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0039464994333684444,
+        "audio_rms_per_100ms": [
+          0.0003093061095569283,
+          0.0003416078398004174,
+          0.00031473286799155176,
+          0.0004152481851633638,
+          0.0004493619198910892,
+          0.0004548270080704242,
+          0.0004219016700517386,
+          0.0004142482066527009,
+          0.00041489515569992363,
+          0.0004552632453851402,
+          0.0004180567339062691,
+          0.00046374250086955726,
+          0.0004429507825989276,
+          0.00033476558746770024,
+          0.0003874833637382835,
+          0.00038083057734183967,
+          0.0003894778492394835,
+          0.0004113876784685999,
+          0.00040596004691906273,
+          0.0023351788986474276,
+          0.019707176834344864,
+          0.035822827368974686,
+          0.017186325043439865,
+          0.004237317014485598,
+          0.03510495275259018,
+          0.04290515184402466,
+          0.03547139838337898,
+          0.027913445606827736,
+          0.029453011229634285,
+          0.02026316709816456,
+          0.010121150873601437,
+          0.033234089612960815,
+          0.03260929509997368,
+          0.032150980085134506,
+          0.015323334373533726,
+          0.002653802977874875,
+          0.021887805312871933,
+          0.011695757508277893,
+          0.01238681748509407,
+          0.0026234067045152187,
+          0.011631599627435207,
+          0.0047490885481238365,
+          0.005965052172541618,
+          0.00162397266831249,
+          0.0007859267061576247,
+          0.0003606569953262806,
+          0.00030339608201757073,
+          0.0003703120746649802,
+          0.00029744187486357987,
+          0.0003476660349406302,
+          0.0003283780824858695,
+          0.00044514844194054604
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paperprabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paperprabic.<|5.00|>",
+          "gain": 6.388992962087621,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-port/pipeline-10.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.006718485017999734,
+          0.006536193523223534
+        ],
+        "audio_peak": 0.1112133041024208,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0037692696787416935,
+        "audio_rms_per_100ms": [
+          0.0010831209365278482,
+          0.0007595840725116432,
+          0.000781387323513627,
+          0.006691318936645985,
+          0.00174747034907341,
+          0.003433060599491,
+          0.0029017229098826647,
+          0.0006301324465312064,
+          0.0005473114433698356,
+          0.0020524202845990658,
+          0.0035492584574967623,
+          0.0013664285652339458,
+          0.0013286350294947624,
+          0.000933158618863672,
+          0.0005770958377979696,
+          0.0005851142923347652,
+          0.0005399534711614251,
+          0.0007425391813740134,
+          0.0007808438967913389,
+          0.0007711521466262639,
+          0.0010017259046435356,
+          0.0005301169585436583,
+          0.0005012569017708302,
+          0.0005142821464687586,
+          0.0006013392703607678,
+          0.0005513795185834169,
+          0.008480649441480637,
+          0.010488549247384071,
+          0.02347111701965332,
+          0.013307838700711727,
+          0.014834897592663765,
+          0.022184085100889206,
+          0.017885124310851097,
+          0.01064682099968195,
+          0.0022822627797722816,
+          0.001557698822580278,
+          0.0012778887758031487,
+          0.001061316579580307,
+          0.0009560174075886607,
+          0.001190697425045073,
+          0.0062104081735014915,
+          0.007295950315892696,
+          0.0039783501997590065,
+          0.0010567618301138282,
+          0.0006917196442373097,
+          0.0006441193982027471,
+          0.0005181911983527243,
+          0.00053299346473068,
+          0.0005320781492628157,
+          0.0005399645888246596,
+          0.0005707658128812909,
+          0.000813340418972075
+        ],
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|3.42|>",
+          "gain": 15.737188259315955,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-residual/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.02030974369262611,
+          0.020207795069874687
+        ],
+        "audio_peak": 0.12839055061340332,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0011993389343842864,
+        "audio_rms_per_100ms": [
+          0.0002916117664426565,
+          0.00033295282628387213,
+          0.00029331250698305666,
+          0.0003725069691427052,
+          0.00041762448381632566,
+          0.0004699123091995716,
+          0.00046312835183925927,
+          0.00048750071437098086,
+          0.0004713148227892816,
+          0.0004572762409225106,
+          0.00040038538281805813,
+          0.0004478229966480285,
+          0.00038867295370437205,
+          0.00029127864399924874,
+          0.00034926069201901555,
+          0.00035035863402299583,
+          0.0003680701192934066,
+          0.00037028538645245135,
+          0.0003645557153504342,
+          0.0003674294566735625,
+          0.00035020316136069596,
+          0.00038693344686180353,
+          0.0019087328109890223,
+          0.014924963936209679,
+          0.05745115131139755,
+          0.04769459366798401,
+          0.007545827887952328,
+          0.03432369604706764,
+          0.045940086245536804,
+          0.04967392235994339,
+          0.047587648034095764,
+          0.02372741885483265,
+          0.012242753989994526,
+          0.03516015037894249,
+          0.05554494261741638,
+          0.01042946707457304,
+          0.029843900352716446,
+          0.016874058172106743,
+          0.02055937610566616,
+          0.002622215310111642,
+          0.021978745236992836,
+          0.009361094795167446,
+          0.008355952799320221,
+          0.0018145896028727293,
+          0.0008647287613712251,
+          0.00038509294972755015,
+          0.0003190435527358204,
+          0.00037160172360017896,
+          0.0002806824049912393,
+          0.0003351949853822589,
+          0.00029745386564172804,
+          0.0003302239638287574
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+          "gain": 4.938282492053617,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-residual/decoded-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.035166330606805865,
+          0.03451874546737735
+        ],
+        "audio_peak": 0.4922899305820465,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0074106440879404545,
+        "audio_rms_per_100ms": [
+          0.001479546306654811,
+          0.0014147404581308365,
+          0.0016371221281588078,
+          0.023297660052776337,
+          0.003013117704540491,
+          0.009356052614748478,
+          0.0057561700232326984,
+          0.00044136104406788945,
+          0.00024853349896147847,
+          0.0005879486561752856,
+          0.0013444428332149982,
+          0.013987764716148376,
+          0.01234742347151041,
+          0.0018487623892724514,
+          0.0003748548624571413,
+          0.00021937559358775616,
+          0.00021931604715064168,
+          0.0004301177687011659,
+          0.0019981749355793,
+          0.0012425745371729136,
+          0.00198234710842371,
+          0.00030212925048545003,
+          0.00021516731067094952,
+          0.0001831469708122313,
+          0.000247359013883397,
+          0.000268505304120481,
+          0.00028517554164864123,
+          0.00028209618176333606,
+          0.0002616785641293973,
+          0.00037216831697151065,
+          0.002082860330119729,
+          0.00046056314022280276,
+          0.00023089576279744506,
+          0.00024502736050635576,
+          0.0018416960956528783,
+          0.033281922340393066,
+          0.028424043208360672,
+          0.08905529230833054,
+          0.05732833221554756,
+          0.04370854049921036,
+          0.11964010447263718,
+          0.14349953830242157,
+          0.1040370762348175,
+          0.03313140198588371,
+          0.004039752762764692,
+          0.00032559005194343626,
+          0.00016586596029810607,
+          0.00012938215513713658,
+          0.00015002547297626734,
+          0.00014953731442801654,
+          0.00019905327644664794,
+          0.00034496482112444937
+        ],
+        "asr": {
+          "transcript": " Look what I found!",
+          "timestamp_tokens": "<|0.00|> Look what I found!<|4.48|>",
+          "gain": 2.8862969218010397,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-residual/pipeline-1.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.01758121547082377,
+          0.01715447061720955
+        ],
+        "audio_peak": 0.11001184582710266,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.003689948935061693,
+        "audio_rms_per_100ms": [
+          0.00036941561847925186,
+          0.0004488119448069483,
+          0.0003974238643422723,
+          0.0005045266589149833,
+          0.0005643868935294449,
+          0.0005902766133658588,
+          0.000541959423571825,
+          0.0005351125146262348,
+          0.0005185759509913623,
+          0.0005900248070247471,
+          0.0005179942236281931,
+          0.000560494780074805,
+          0.0005601561861112714,
+          0.0005501784617081285,
+          0.000698828895110637,
+          0.000641233054921031,
+          0.00046532880514860153,
+          0.0005110766505822539,
+          0.0005057171219959855,
+          0.003554630558937788,
+          0.03295137360692024,
+          0.048541437834501266,
+          0.028273196890950203,
+          0.002808153163641691,
+          0.033262599259614944,
+          0.04986114799976349,
+          0.040963493287563324,
+          0.026740701869130135,
+          0.02668934315443039,
+          0.018759330734610558,
+          0.010259315371513367,
+          0.03349023684859276,
+          0.03512048348784447,
+          0.02978149801492691,
+          0.007151965517550707,
+          0.0037646207492798567,
+          0.02081548050045967,
+          0.010126432403922081,
+          0.01239178329706192,
+          0.002045467495918274,
+          0.012386790476739407,
+          0.00444793002679944,
+          0.00616874173283577,
+          0.0016450833063572645,
+          0.0008493514615111053,
+          0.0004684995801653713,
+          0.0003913422115147114,
+          0.00048157633864320815,
+          0.0003887988277710974,
+          0.0004519483190961182,
+          0.00041097006760537624,
+          0.0005769600975327194
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paperprabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paperprabic.<|5.00|>",
+          "gain": 5.790090481940874,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-residual/pipeline-10.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.0049424381534602995,
+          0.004938439373046714
+        ],
+        "audio_peak": 0.13449396193027496,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0032038765493780375,
+        "audio_rms_per_100ms": [
+          0.0013709691120311618,
+          0.0011196169070899487,
+          0.0009622385841794312,
+          0.0066314577125012875,
+          0.001607047743164003,
+          0.003271336667239666,
+          0.003118827473372221,
+          0.0007016319432295859,
+          0.0005873377085663378,
+          0.0013946929248049855,
+          0.00263024540618062,
+          0.002336694858968258,
+          0.002565026981756091,
+          0.0017337549943476915,
+          0.0006689306464977562,
+          0.0006159358890727162,
+          0.0005740819033235312,
+          0.00065884820651263,
+          0.0009558455785736442,
+          0.0013894631993025541,
+          0.0007909965352155268,
+          0.000616246834397316,
+          0.0005793917807750404,
+          0.0005914963549003005,
+          0.0006398266414180398,
+          0.0006085047498345375,
+          0.0066500455141067505,
+          0.004656109493225813,
+          0.013649358414113522,
+          0.01267009787261486,
+          0.004577150102704763,
+          0.014379026368260384,
+          0.017997700721025467,
+          0.010436409153044224,
+          0.004804053343832493,
+          0.004849584773182869,
+          0.0016934663290157914,
+          0.0008452722686342895,
+          0.0007977492641657591,
+          0.000826959265395999,
+          0.0028124842792749405,
+          0.004225045908242464,
+          0.0028221148531883955,
+          0.00100099912378937,
+          0.0006732179899699986,
+          0.0006476345588453114,
+          0.0005419200751930475,
+          0.000575021025724709,
+          0.0006259947549551725,
+          0.0005950395716354251,
+          0.000623519707005471,
+          0.0007472722791135311
+        ],
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|3.50|>",
+          "gain": 21.39717543177039,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-qk/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.02003891577104852,
+          0.019915969349446585
+        ],
+        "audio_peak": 0.13081088662147522,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0013520534848794341,
+        "audio_rms_per_100ms": [
+          0.00028555182507261634,
+          0.0003354891377966851,
+          0.0002903341664932668,
+          0.0003670465375762433,
+          0.0004145979764871299,
+          0.00046489210217259824,
+          0.00045560579746961594,
+          0.00048345947288908064,
+          0.00047003416693769395,
+          0.00044650983181782067,
+          0.0003926194040104747,
+          0.00043299864046275616,
+          0.0003793237847276032,
+          0.0002883480046875775,
+          0.0003431144286878407,
+          0.000345162843586877,
+          0.00035819876939058304,
+          0.0003649553982540965,
+          0.0003614123852457851,
+          0.00035780068719759583,
+          0.0003474044206086546,
+          0.0003815082018263638,
+          0.001830425811931491,
+          0.014286192134022713,
+          0.05685657262802124,
+          0.0467238649725914,
+          0.007187460083514452,
+          0.0342022106051445,
+          0.04567837342619896,
+          0.049367230385541916,
+          0.046991173177957535,
+          0.025382230058312416,
+          0.011451400816440582,
+          0.03462199121713638,
+          0.05423836037516594,
+          0.009652101434767246,
+          0.029737576842308044,
+          0.01579626090824604,
+          0.019665028899908066,
+          0.0025764331221580505,
+          0.020665109157562256,
+          0.008846449665725231,
+          0.007980488240718842,
+          0.001743712113238871,
+          0.0008350859279744327,
+          0.0003763532731682062,
+          0.0003107933443970978,
+          0.0003634158638305962,
+          0.0002793740713968873,
+          0.0003325371944811195,
+          0.00029079802334308624,
+          0.0003260300145484507
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+          "gain": 5.008490471691213,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-qk/decoded-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.05292218961475738,
+          0.0523878421393872
+        ],
+        "audio_peak": 0.778093159198761,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.008540112525224686,
+        "audio_rms_per_100ms": [
+          0.0018626961391419172,
+          0.0016516484320163727,
+          0.0021263943053781986,
+          0.02391577884554863,
+          0.00315060350112617,
+          0.009109506383538246,
+          0.004926118068397045,
+          0.0004284130409359932,
+          0.00023029468138702214,
+          0.0008171863737516105,
+          0.00201705121435225,
+          0.01519460417330265,
+          0.013007229194045067,
+          0.0028253940399736166,
+          0.0004630021867342293,
+          0.00023019794025458395,
+          0.00021647402900271118,
+          0.0004065964021719992,
+          0.0018058741698041558,
+          0.00111633341293782,
+          0.002909927163273096,
+          0.0003119780740235001,
+          0.00022627177531830966,
+          0.00018819267279468477,
+          0.00026629475178197026,
+          0.00025664790882728994,
+          0.00026215219986625016,
+          0.00025761628057807684,
+          0.00022801110753789544,
+          0.000311272160615772,
+          0.0015830795746296644,
+          0.0002683160128071904,
+          0.00023395736934617162,
+          0.0002005154819926247,
+          0.0023099202662706375,
+          0.0762963742017746,
+          0.020003236830234528,
+          0.1505173146724701,
+          0.08175844699144363,
+          0.05078153312206268,
+          0.15645307302474976,
+          0.20195859670639038,
+          0.18645842373371124,
+          0.06630384176969528,
+          0.005431054159998894,
+          0.0005724095390178263,
+          0.00018868227198254317,
+          0.00012685696128755808,
+          0.00014707035734318197,
+          0.00014562337310053408,
+          0.00021456183458212763,
+          0.0003288036969024688
+        ],
+        "asr": {
+          "transcript": " Look what I found!",
+          "timestamp_tokens": "<|0.00|> Look what I found!<|4.48|>",
+          "gain": 1.905405262866122,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-qk/pipeline-1.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.019668299373618095,
+          0.019731233749744826
+        ],
+        "audio_peak": 0.11663775891065598,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.004370393697172403,
+        "audio_rms_per_100ms": [
+          0.0004495498142205179,
+          0.0005129490164108574,
+          0.00043666487908922136,
+          0.0005644792108796537,
+          0.00068791548255831,
+          0.0006675549666397274,
+          0.0006273026228882372,
+          0.0006326856091618538,
+          0.0006301630637608469,
+          0.0006668584537692368,
+          0.0006524634081870317,
+          0.0006653086747974157,
+          0.0006106215296313167,
+          0.0005100473063066602,
+          0.0005392050370573997,
+          0.0005729440017603338,
+          0.0005649244412779808,
+          0.000618432997725904,
+          0.0005828048451803625,
+          0.00424159737303853,
+          0.03154550492763519,
+          0.04567444697022438,
+          0.011357423849403858,
+          0.013839075341820717,
+          0.044424597173929214,
+          0.055012624710798264,
+          0.05330769345164299,
+          0.03065543808043003,
+          0.03410477563738823,
+          0.023327011615037918,
+          0.011136919260025024,
+          0.03428344056010246,
+          0.039650361984968185,
+          0.0384739451110363,
+          0.02010861039161682,
+          0.0026718422304838896,
+          0.02563733048737049,
+          0.013093793764710426,
+          0.01531321182847023,
+          0.0034618456847965717,
+          0.015997467562556267,
+          0.007032298017293215,
+          0.006927497684955597,
+          0.0028044350910931826,
+          0.0012362287379801273,
+          0.0005588966305367649,
+          0.0004953136667609215,
+          0.0005259793833829463,
+          0.00045562759623862803,
+          0.0005280683981254697,
+          0.0004924149252474308,
+          0.0005046788137406111
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|5.00|>",
+          "gain": 5.107716551943745,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-qk/pipeline-10.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.004940322910995766,
+          0.004993980454378614
+        ],
+        "audio_peak": 0.09992317855358124,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0035436374600976706,
+        "audio_rms_per_100ms": [
+          0.001469814102165401,
+          0.001115760300308466,
+          0.0011024598497897387,
+          0.00612297048792243,
+          0.0016524799866601825,
+          0.0029811724089086056,
+          0.002595270751044154,
+          0.0007899839547462761,
+          0.000651785172522068,
+          0.0011071142507717013,
+          0.002115394687280059,
+          0.0027539029251784086,
+          0.0028651528991758823,
+          0.0019117780029773712,
+          0.0007658053655177355,
+          0.000646450906060636,
+          0.0005999449640512466,
+          0.0006574220024049282,
+          0.0008249870152212679,
+          0.001434848178178072,
+          0.0012360841501504183,
+          0.0006812458741478622,
+          0.0005929934559389949,
+          0.0006474715191870928,
+          0.000617034500464797,
+          0.0006200075149536133,
+          0.006271907594054937,
+          0.005669660400599241,
+          0.014759330078959465,
+          0.012839296832680702,
+          0.004849243443459272,
+          0.015324793756008148,
+          0.016991320997476578,
+          0.008906935341656208,
+          0.00413015391677618,
+          0.004317829385399818,
+          0.002147076418623328,
+          0.001110672950744629,
+          0.0009181578061543405,
+          0.0009981683688238263,
+          0.0038455140311270952,
+          0.005364779848605394,
+          0.003446727991104126,
+          0.001203990774229169,
+          0.0007658195099793375,
+          0.0007393613923341036,
+          0.0005680382018908858,
+          0.0006197854527272284,
+          0.000603306747507304,
+          0.0005983805167488754,
+          0.0006324738496914506,
+          0.0007891542045399547
+        ],
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|3.50|>",
+          "gain": 21.549535790865455,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-both/decoded-1/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.01955770939687748,
+          0.019379805550704975
+        ],
+        "audio_peak": 0.1307133138179779,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0012114002602174878,
+        "audio_rms_per_100ms": [
+          0.00028522429056465626,
+          0.0003304535348434001,
+          0.00028892859700135887,
+          0.0003640416543930769,
+          0.0004114673938602209,
+          0.00045480841072276235,
+          0.0004450350534170866,
+          0.0004697172262240201,
+          0.00045206109643913805,
+          0.00044211410568095744,
+          0.0003901050367858261,
+          0.0004299015272408724,
+          0.000378893077140674,
+          0.00028746435418725014,
+          0.00034397351555526257,
+          0.00034410215448588133,
+          0.0003623463271651417,
+          0.00036429104511626065,
+          0.00036058909608982503,
+          0.0003536742297001183,
+          0.00034163310192525387,
+          0.00037251919275149703,
+          0.0019354349933564663,
+          0.014585133641958237,
+          0.05638674274086952,
+          0.046661585569381714,
+          0.007057745475322008,
+          0.03343132510781288,
+          0.04380540922284126,
+          0.04661687836050987,
+          0.04397736117243767,
+          0.0251743346452713,
+          0.011457003653049469,
+          0.03419952094554901,
+          0.052622679620981216,
+          0.009620537981390953,
+          0.031100701540708542,
+          0.014409332536160946,
+          0.01876966841518879,
+          0.002491344464942813,
+          0.019989389926195145,
+          0.008800014853477478,
+          0.008251132443547249,
+          0.0018159709870815277,
+          0.0008356165490113199,
+          0.00036994763650000095,
+          0.00030738566420041025,
+          0.0003576669259928167,
+          0.0002742366341408342,
+          0.0003296737268101424,
+          0.0002923134888987988,
+          0.0003267228603363037
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paper prabic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.32|>",
+          "gain": 5.138868597016692,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-both/decoded-4/video.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.024826874012072654,
+          0.024676814276589357
+        ],
+        "audio_peak": 0.38391199707984924,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.003714184742420912,
+        "audio_rms_per_100ms": [
+          0.0013802311150357127,
+          0.0013681876007467508,
+          0.0014062469126656651,
+          0.022791467607021332,
+          0.003200724720954895,
+          0.006681980565190315,
+          0.005606168881058693,
+          0.0005183503380976617,
+          0.00027389684692025185,
+          0.0005842943210154772,
+          0.0011872093891724944,
+          0.012759610079228878,
+          0.012123418040573597,
+          0.0021116386633366346,
+          0.00039654699503444135,
+          0.0002104325103573501,
+          0.0001951905433088541,
+          0.00039395110798068345,
+          0.002025880618020892,
+          0.0012243830133229494,
+          0.0020433736499398947,
+          0.0003400736895855516,
+          0.00023289615637622774,
+          0.000190816426766105,
+          0.00024905899772420526,
+          0.0002469327882863581,
+          0.00028937956085428596,
+          0.00028291044873185456,
+          0.00025677349185571074,
+          0.0003357691166456789,
+          0.002468452323228121,
+          0.0003552061680238694,
+          0.00022607373830396682,
+          0.0002482975833117962,
+          0.0011761147761717439,
+          0.0225002933293581,
+          0.03511759638786316,
+          0.0768478736281395,
+          0.05394105240702629,
+          0.029234133660793304,
+          0.08052119612693787,
+          0.07548925280570984,
+          0.08071063458919525,
+          0.02613133192062378,
+          0.004973881412297487,
+          0.0002989520726259798,
+          0.0001782976178219542,
+          0.00015977825387381017,
+          0.00016370562661904842,
+          0.00016358548600692302,
+          0.0002640673774294555,
+          0.0003584578225854784
+        ],
+        "asr": {
+          "transcript": " Look what I found!",
+          "timestamp_tokens": "<|0.00|> Look what I found!<|4.48|>",
+          "gain": 4.051503688132172,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-both/pipeline-1.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.01656290508465382,
+          0.016680791616643476
+        ],
+        "audio_peak": 0.10947801172733307,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.003703384194523096,
+        "audio_rms_per_100ms": [
+          0.00040246485150419176,
+          0.00045301931095309556,
+          0.00040198134956881404,
+          0.0005121409776620567,
+          0.0005788950948044658,
+          0.0005794565076939762,
+          0.0005131048383191228,
+          0.0005527198663912714,
+          0.0005361592629924417,
+          0.0005695591680705547,
+          0.0005391060258261859,
+          0.0006015804246999323,
+          0.0006615347228944302,
+          0.0008386486442759633,
+          0.0009574256255291402,
+          0.0007311150548048317,
+          0.0004973802133463323,
+          0.000512204016558826,
+          0.0005023243720643222,
+          0.003366649616509676,
+          0.029213210567831993,
+          0.044531937688589096,
+          0.025723230093717575,
+          0.0034759752452373505,
+          0.03429540619254112,
+          0.04586632177233696,
+          0.043568652123212814,
+          0.027743138372898102,
+          0.029108691960573196,
+          0.012440277263522148,
+          0.008925363421440125,
+          0.02163000777363777,
+          0.024022959172725677,
+          0.03073139488697052,
+          0.03213854134082794,
+          0.00402356730774045,
+          0.018659865483641624,
+          0.010420171543955803,
+          0.011724273674190044,
+          0.0026127505116164684,
+          0.008806598372757435,
+          0.004060542210936546,
+          0.005049615167081356,
+          0.0018561554607003927,
+          0.0009856726974248886,
+          0.0005087674362584949,
+          0.00042060704436153173,
+          0.0004976108903065324,
+          0.0004251934587955475,
+          0.00044874753803014755,
+          0.00041324677295051515,
+          0.0006320548709481955
+        ],
+        "asr": {
+          "transcript": " Please bring me the blue paperpropic.",
+          "timestamp_tokens": "<|0.00|> Please bring me the blue paperpropic.<|5.00|>",
+          "gain": 6.053821285662706,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-both/pipeline-10.mp4",
+        "frames": 124,
+        "size": [
+          1344,
+          768
+        ],
+        "fps": 24.0,
+        "video_start": 0.0,
+        "video_duration": 5.166666666666667,
+        "video_timestamps_uniform": true,
+        "audio_start": 0.0,
+        "audio_samples": 165888,
+        "sample_rate": 32000,
+        "stereo": true,
+        "source_channels": 2,
+        "source_channel_layout": "stereo",
+        "audio_duration": 5.184,
+        "audio_finite": true,
+        "audio_rms": [
+          0.005123961882970193,
+          0.005087606592262825
+        ],
+        "audio_peak": 0.12200241535902023,
+        "clipping_fraction": 0.0,
+        "stereo_difference_rms": 0.0035680681467056274,
+        "audio_rms_per_100ms": [
+          0.0015308692818507552,
+          0.0011385123943910003,
+          0.0012496019480749965,
+          0.008333293721079826,
+          0.0018158116145059466,
+          0.004929736256599426,
+          0.00396382249891758,
+          0.0007503918022848666,
+          0.0006070383242331445,
+          0.0010474263690412045,
+          0.002040597377344966,
+          0.0026346140075474977,
+          0.0026886232662945986,
+          0.0008984157466329634,
+          0.0005966667085886002,
+          0.0006008315249346197,
+          0.0005944895092397928,
+          0.0007065893150866032,
+          0.0007538487552665174,
+          0.0006719997036270797,
+          0.0010092253796756268,
+          0.000579445855692029,
+          0.0005564009770750999,
+          0.0006145659717731178,
+          0.000699780706781894,
+          0.0006353631033562124,
+          0.0024193068966269493,
+          0.008392377756536007,
+          0.005117217544466257,
+          0.01661265455186367,
+          0.008992601186037064,
+          0.013490024954080582,
+          0.01914997585117817,
+          0.009789037518203259,
+          0.004485315177589655,
+          0.005593375768512487,
+          0.0026324258651584387,
+          0.0010800817981362343,
+          0.0008109307964332402,
+          0.0008526227902621031,
+          0.0030779640655964613,
+          0.0044686514884233475,
+          0.00283792894333601,
+          0.0010961246443912387,
+          0.0007220702827908099,
+          0.0006895735859870911,
+          0.0005523738218471408,
+          0.00055673997849226,
+          0.0006282462272793055,
+          0.0006025024340488017,
+          0.000633039977401495,
+          0.0008353908779099584
+        ],
+        "asr": {
+          "transcript": " Look what I found.",
+          "timestamp_tokens": "<|0.00|> Look what I found.<|3.50|>",
+          "gain": 20.9030421239171,
+          "model": "openai/whisper-small",
+          "expected_text_supplied": false
+        }
+      }
+    ],
+    "scope": "Decoded container and unprompted ASR diagnostics. Not listening-quality or lip-sync acceptance."
+  },
+  "native50_media_audits": {
+    "native50-a": {
+      "rows": [
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-a/decoded-1/video.mp4",
+          "frames": 124,
+          "size": [
+            1344,
+            768
+          ],
+          "fps": 24.0,
+          "video_start": 0.0,
+          "video_duration": 5.166666666666667,
+          "video_timestamps_uniform": true,
+          "audio_start": 0.0,
+          "audio_samples": 165888,
+          "sample_rate": 32000,
+          "stereo": true,
+          "source_channels": 2,
+          "source_channel_layout": "stereo",
+          "audio_duration": 5.184,
+          "audio_finite": true,
+          "audio_rms": [
+            0.015882344981334208,
+            0.01582416217389098
+          ],
+          "audio_peak": 0.15001904964447021,
+          "clipping_fraction": 0.0,
+          "stereo_difference_rms": 0.0005353503511287272,
+          "audio_rms_per_100ms": [
+            0.00023431103909388185,
+            0.00026632650406099856,
+            0.00026469913427717984,
+            0.0003117540618404746,
+            0.00035504731931723654,
+            0.00039888854371383786,
+            0.00034029700327664614,
+            0.00034387552295811474,
+            0.00033654170692898333,
+            0.0003821208083536476,
+            0.0003818833502009511,
+            0.00040765368612483144,
+            0.0003612763830460608,
+            0.00030329174478538334,
+            0.0003242023230995983,
+            0.0003281836397945881,
+            0.00033547243219800293,
+            0.0003595205780584365,
+            0.0003581962955649942,
+            0.0003301671822555363,
+            0.0003334151697345078,
+            0.00034289632458239794,
+            0.00032260428997687995,
+            0.00037168452399782836,
+            0.0003723365953192115,
+            0.0007684706361033022,
+            0.0012126283254474401,
+            0.0012201445642858744,
+            0.0005231338436715305,
+            0.0003707163850776851,
+            0.041621871292591095,
+            0.04829970747232437,
+            0.02074846439063549,
+            0.04906851053237915,
+            0.046900760382413864,
+            0.022686492651700974,
+            0.03445259854197502,
+            0.028560861945152283,
+            0.021745072677731514,
+            0.014565179124474525,
+            0.012892569415271282,
+            0.012009049765765667,
+            0.01686280034482479,
+            0.010728289373219013,
+            0.002397778909653425,
+            0.00043096626177430153,
+            0.000301791267702356,
+            0.00036226038355380297,
+            0.00025707590975798666,
+            0.00029614806408062577,
+            0.00029600580455735326,
+            0.0003405212191864848
+          ],
+          "asr": {
+            "transcript": " Please bring me the blue paper, Prabig.",
+            "timestamp_tokens": "<|0.00|> Please bring me the blue paper, Prabig.<|4.54|>",
+            "gain": 6.308741952951086,
+            "model": "openai/whisper-small",
+            "expected_text_supplied": false
+          }
+        }
+      ],
+      "scope": "Decoded container and unprompted ASR diagnostics. Not listening-quality or lip-sync acceptance."
+    },
+    "native50-b": {
+      "rows": [
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-b/decoded-4/video.mp4",
+          "frames": 124,
+          "size": [
+            1344,
+            768
+          ],
+          "fps": 24.0,
+          "video_start": 0.0,
+          "video_duration": 5.166666666666667,
+          "video_timestamps_uniform": true,
+          "audio_start": 0.0,
+          "audio_samples": 165888,
+          "sample_rate": 32000,
+          "stereo": true,
+          "source_channels": 2,
+          "source_channel_layout": "stereo",
+          "audio_duration": 5.184,
+          "audio_finite": true,
+          "audio_rms": [
+            0.007682228585659832,
+            0.007727482407128842
+          ],
+          "audio_peak": 0.1863764077425003,
+          "clipping_fraction": 0.0,
+          "stereo_difference_rms": 0.0006701372331008315,
+          "audio_rms_per_100ms": [
+            0.00048682300257496536,
+            0.00038345364737324417,
+            0.0004007310781162232,
+            0.0014186241896823049,
+            0.000482200994156301,
+            0.002727920887991786,
+            0.0011948884930461645,
+            0.0004919770290143788,
+            0.0004614398640114814,
+            0.0005536848329938948,
+            0.0005499457474797964,
+            0.0008139922865666449,
+            0.000980371842160821,
+            0.004955450538545847,
+            0.0008391060982830822,
+            0.0005038634990341961,
+            0.00044539503869600594,
+            0.0004885856760665774,
+            0.0004897223552688956,
+            0.0004122497630305588,
+            0.0004940732615068555,
+            0.0004048519767820835,
+            0.00043344515142962337,
+            0.0004855084989685565,
+            0.0004235142841935158,
+            0.00040659133810549974,
+            0.0010461241472512484,
+            0.01051961537450552,
+            0.006417217664420605,
+            0.032270193099975586,
+            0.02212117239832878,
+            0.008684688247740269,
+            0.03012191690504551,
+            0.01758803240954876,
+            0.006012847647070885,
+            0.004097708500921726,
+            0.0014862299431115389,
+            0.0006138929747976363,
+            0.0004936406621709466,
+            0.0006271338206715882,
+            0.0006415245006792247,
+            0.0006980518228374422,
+            0.0006345389410853386,
+            0.0005447107250802219,
+            0.0005684669595211744,
+            0.00039349865983240306,
+            0.000422356475610286,
+            0.000575025740545243,
+            0.00055947300279513,
+            0.0004512525047175586,
+            0.0004333130200393498,
+            0.0007019673939794302
+          ],
+          "asr": {
+            "transcript": " Look what I found.",
+            "timestamp_tokens": "<|0.00|> Look what I found.<|3.50|>",
+            "gain": 12.991061464612836,
+            "model": "openai/whisper-small",
+            "expected_text_supplied": false
+          }
+        }
+      ],
+      "scope": "Decoded container and unprompted ASR diagnostics. Not listening-quality or lip-sync acceptance."
+    }
+  },
+  "reference_preservation": {
+    "base_commit": "97487ab23bbc0f253ccb2bb43b50474696c25206",
+    "files": [
+      {
+        "path": "examples/h3/benchmark_reference_routes.py",
+        "sha256": "81835c0d5a1a0ea2ef8ed8a842448e8a83412950cf822ac4c7856ba4d6e1d44a",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "examples/h3/prepare_reference_acceptance.py",
+        "sha256": "66d3b147c424c0b44efc41bb7c24c7217ebcb9cf9a51c6fa8d19603e1127bf42",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "examples/h3/audit_reference_preservation.py",
+        "sha256": "325c8a7edb126886b7763e1e05c52e9a31e9e0f60eafe18da8a2099f086240cd",
+        "unchanged_from_base": true
+      }
+    ],
+    "end_to_end_reference_renders_repeated_this_study": false,
+    "checks": "Per-model method isolation and exact-cache reference rejection are covered by the passing tests. Earlier full reference acceptance is documented in FUSION_ACCEPTANCE.md."
+  },
+  "hardware_under_load": {
+    "time_utc": "2026-12-13T12:46:24.491746+00:00",
+    "scope": "Four disjoint BF16 capacity jobs active; stage placement makes utilization alternate between paired GPUs.",
+    "query": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,pcie.link.gen.current,pcie.link.width.current,memory.used,utilization.gpu",
+      "--format=csv,noheader"
+    ],
+    "result": "0, NVIDIA GeForce RTX 5090, 00000000:05:00.0, 4, 16, 29007 MiB, 0 %\n1, NVIDIA GeForce RTX 5090, 00000000:06:00.0, 4, 16, 26571 MiB, 100 %\n2, NVIDIA GeForce RTX 5090, 00000000:43:00.0, 4, 16, 29007 MiB, 100 %\n3, NVIDIA GeForce RTX 5090, 00000000:44:00.0, 4, 16, 26571 MiB, 0 %\n4, NVIDIA GeForce RTX 5090, 00000000:88:00.0, 4, 16, 29007 MiB, 0 %\n5, NVIDIA GeForce RTX 5090, 00000000:89:00.0, 4, 16, 26571 MiB, 100 %\n6, NVIDIA GeForce RTX 5090, 00000000:C3:00.0, 4, 16, 29007 MiB, 0 %\n7, NVIDIA GeForce RTX 5090, 00000000:C4:00.0, 4, 16, 26571 MiB, 100 %\n"
+  },
+  "review_validation": {
+    "groups": 4,
+    "clips": 40,
+    "local_source_hashes_match_manifest": true,
+    "all_local_links_exist": true,
+    "http_resources_checked": 86,
+    "http_status": 200,
+    "javascript_syntax": "passed",
+    "media_frames": 124,
+    "media_fps": 24,
+    "media_dimensions": [
+      1344,
+      768
+    ],
+    "audio_channels": 2,
+    "media_validation": "All clips decoded and shape/timestamps checked by build_bf16_review.py on the server.",
+    "browser_automation": "unavailable: native pipe path unavailable (os error 2)",
+    "interactive_playback_verified": false,
+    "url": "http://127.0.0.1:8766/native-arithmetic/"
+  },
+  "review_manifest": [
+    {
+      "index": 1,
+      "title": "Speaking face",
+      "seed": 1001,
+      "prompt": "Close-up of an adult woman facing the camera in a quiet room. She clearly says, \"Please bring me the blue paper bag.\" Her face remains visible throughout; natural mouth movements, a brief pause and a smile. No music or background voices.",
+      "clips": [
+        {
+          "label": "Native H3 \u00b7 50 evaluations \u00b7 no PDD",
+          "file": "media/p1-0.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-a/decoded-1/video.mp4",
+          "sha256": "9794b154b84880025a6f894ef77087aaf463a24d02cd392ddc4ad88e84a5d0d9",
+          "steps": 50,
+          "text_encoder": "Original BF16 denoiser \u00b7 native AdaLN/attention/scheduler",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-0.mp4.jpg"
+        },
+        {
+          "label": "Native H3 \u00b7 8 PDD evaluations",
+          "file": "media/p1-1.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/decoded-1/video.mp4",
+          "sha256": "7c642fff978251783f692679b184dd61f714ea36c2f3b482d56c2e5d325988c5",
+          "steps": 8,
+          "text_encoder": "Original BF16 denoiser \u00b7 separate PDD",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-1.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 current arithmetic",
+          "file": "media/p1-2.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-port/decoded-1/video.mp4",
+          "sha256": "6da600899cb4191d1a004572a740fa27e6da3fd49be2e52a529c624c63191a08",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-2.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual",
+          "file": "media/p1-3.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-residual/decoded-1/video.mp4",
+          "sha256": "26c00f7dd3b15601cfa92d9360f45df959f4e0a700fa47523caa10256be42505",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-3.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native QK/RoPE",
+          "file": "media/p1-4.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-qk/decoded-1/video.mp4",
+          "sha256": "b31086f7258abaa1a4e872380364b42a00e624b09521ee239b5c8d858189b5c9",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-4.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual + QK",
+          "file": "media/p1-5.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-both/decoded-1/video.mp4",
+          "sha256": "e0ab5b9a4cddf8b8983606846006d139debd17536fa73aaa243b1cbb9323fd5c",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-5.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 current arithmetic",
+          "file": "media/p1-6.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-port/pipeline-1.mp4",
+          "sha256": "2c95efde5004d9a450dc269597445c58c802ace7ab58e8a7558486e3bc310c45",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-6.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual",
+          "file": "media/p1-7.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-residual/pipeline-1.mp4",
+          "sha256": "0bbed0279e1af45f917f6cd2376698c4a53fa253de58a255b11f617fb1c64076",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-7.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native QK/RoPE",
+          "file": "media/p1-8.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-qk/pipeline-1.mp4",
+          "sha256": "455ec35c708e7e3c13bc796939b828a60c611690e3b28c1403dd5bc49d52e339",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-8.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual + QK",
+          "file": "media/p1-9.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-both/pipeline-1.mp4",
+          "sha256": "5901aa23298ebba22fc1e76dce3fe4d4e9053c145e865575424ff462737921dd",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p1-9.mp4.jpg"
+        }
+      ],
+      "conditioning": "Shared original NVFP4 text embeddings; resident encoding verified equal",
+      "contact_sheet": "media/p1-moments.jpg"
+    },
+    {
+      "index": 2,
+      "title": "Guitar hands",
+      "seed": 1002,
+      "prompt": "A close-up of two hands playing a short lively melody on an acoustic guitar. The left fingers change chords while the right hand plucks the strings. Clear acoustic guitar notes accompany the finger movements. One continuous shot with no cuts.",
+      "clips": [
+        {
+          "label": "Native H3 \u00b7 50 evaluations \u00b7 no PDD",
+          "file": "media/p2-0.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-a/decoded-2/video.mp4",
+          "sha256": "88c638d0fc047236b05d3a63b6e6b3dc631d33e87c929ff7c7f78de67db4b0ee",
+          "steps": 50,
+          "text_encoder": "Original BF16 denoiser \u00b7 native AdaLN/attention/scheduler",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-0.mp4.jpg"
+        },
+        {
+          "label": "Native H3 \u00b7 8 PDD evaluations",
+          "file": "media/p2-1.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/decoded-2/video.mp4",
+          "sha256": "4c9254e06213dbe80200447f3e6a413ea410f836e94df872024ae50b4532cba9",
+          "steps": 8,
+          "text_encoder": "Original BF16 denoiser \u00b7 separate PDD",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-1.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 current arithmetic",
+          "file": "media/p2-2.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-port/decoded-2/video.mp4",
+          "sha256": "f9ef779ee08f5f48279847a5ed83c1c847c8e756f81cfce4b32cf42e55b90904",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-2.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual",
+          "file": "media/p2-3.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-residual/decoded-2/video.mp4",
+          "sha256": "baf4695371dc9dcd94e745da48d366bf7b8410f25eee67df64cef0b83ca9b3a2",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-3.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native QK/RoPE",
+          "file": "media/p2-4.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-qk/decoded-2/video.mp4",
+          "sha256": "07787d6e13cca1df808807c3733eb440eafdd6dd0f88e79503dbaada920d4dad",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-4.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual + QK",
+          "file": "media/p2-5.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-both/decoded-2/video.mp4",
+          "sha256": "c13be8b62eb2e321e9e1384222db888afdf9da5763f5a92e017c0d42cc8ab91c",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-5.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 current arithmetic",
+          "file": "media/p2-6.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-port/pipeline-4.mp4",
+          "sha256": "481dc32d53be7d598cffbd6b48f81cfda5424d42543c7c138d298742fec4cdf9",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-6.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual",
+          "file": "media/p2-7.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-residual/pipeline-4.mp4",
+          "sha256": "a438abe83027ebf2dd043a2b4ecb567fcb19604a850c85b74487ac13382e113c",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-7.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native QK/RoPE",
+          "file": "media/p2-8.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-qk/pipeline-4.mp4",
+          "sha256": "255af708fa4c4542dbcd223c8df0878f6bf6d6c3cd3c2379259b6a3517dc6bd9",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-8.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual + QK",
+          "file": "media/p2-9.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-both/pipeline-4.mp4",
+          "sha256": "64f1f0d79150dd83ba0a775779c724bd0dd1484ea07d30b7cbc5d15ecf5009d2",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p2-9.mp4.jpg"
+        }
+      ],
+      "conditioning": "Shared original NVFP4 text embeddings; resident encoding verified equal",
+      "contact_sheet": "media/p2-moments.jpg"
+    },
+    {
+      "index": 3,
+      "title": "Violin and face",
+      "seed": 1003,
+      "prompt": "A violinist in a blue dress plays a lively melody in a sunlit courtyard. Her bow moves quickly across the strings while the camera slowly circles her. Leaves rustle in a light breeze.",
+      "clips": [
+        {
+          "label": "Native H3 \u00b7 50 evaluations \u00b7 no PDD",
+          "file": "media/p3-0.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-b/decoded-3/video.mp4",
+          "sha256": "7771a57d22b812af48f446a947ff3e6c8b2fdea737120c2c50f64ea55c7e57cc",
+          "steps": 50,
+          "text_encoder": "Original BF16 denoiser \u00b7 native AdaLN/attention/scheduler",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-0.mp4.jpg"
+        },
+        {
+          "label": "Native H3 \u00b7 8 PDD evaluations",
+          "file": "media/p3-1.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/decoded-3/video.mp4",
+          "sha256": "a3e3bd06b27c56bd26e05a1468eb20ef08cbde5676b1d761bbf54f7446f9c8df",
+          "steps": 8,
+          "text_encoder": "Original BF16 denoiser \u00b7 separate PDD",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-1.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 current arithmetic",
+          "file": "media/p3-2.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-port/decoded-3/video.mp4",
+          "sha256": "e48d41f290a6e64650f160ab80e3d409eecf515b53bc08d84fd6b43051fb30f4",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-2.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual",
+          "file": "media/p3-3.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-residual/decoded-3/video.mp4",
+          "sha256": "d40fafcea8d4caa9fcc5f54282b5cbcd86260dc372f3814f0f0d977bf0c819ea",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-3.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native QK/RoPE",
+          "file": "media/p3-4.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-qk/decoded-3/video.mp4",
+          "sha256": "0d28569438f98dc2b62cb349643ede0e828922fa03ebb77e46c2a968aa98b9a1",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-4.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual + QK",
+          "file": "media/p3-5.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-both/decoded-3/video.mp4",
+          "sha256": "60c795733cf980210281dcb556f6bb2714367cf171e59642c5db576a4e97b8de",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-5.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 current arithmetic",
+          "file": "media/p3-6.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-port/pipeline-7.mp4",
+          "sha256": "098222ef6164b3a541c66863a3eff58fc84338319040e03c54ffd119431d9eeb",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-6.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual",
+          "file": "media/p3-7.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-residual/pipeline-7.mp4",
+          "sha256": "d35bd50ac576523e694e8d5465b3b704678d488655fa1458989eebafdf682949",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-7.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native QK/RoPE",
+          "file": "media/p3-8.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-qk/pipeline-7.mp4",
+          "sha256": "aac213146c6ffbb87c88f1f87f92b08b774dd44eab630ec7d5b3df89866884e1",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-8.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual + QK",
+          "file": "media/p3-9.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-both/pipeline-7.mp4",
+          "sha256": "ee67f7cd29d0bda581c1ffffb39fc2437edcf424c96217c5874c660f1e10bb70",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p3-9.mp4.jpg"
+        }
+      ],
+      "conditioning": "Shared original NVFP4 text embeddings; resident encoding verified equal",
+      "contact_sheet": "media/p3-moments.jpg"
+    },
+    {
+      "index": 4,
+      "title": "Hands and pocket watch",
+      "seed": 1004,
+      "prompt": "A man in a green sweater opens a small wooden box, smiles and says, \"Look what I found.\" Close-up of his hands revealing a silver pocket watch; its ticking is audible.",
+      "clips": [
+        {
+          "label": "Native H3 \u00b7 50 evaluations \u00b7 no PDD",
+          "file": "media/p4-0.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/native50-b/decoded-4/video.mp4",
+          "sha256": "0976bf0ef960dfa5b2ae92786b1ce32df65eda772916b116d674b2f3cafcf76f",
+          "steps": 50,
+          "text_encoder": "Original BF16 denoiser \u00b7 native AdaLN/attention/scheduler",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-0.mp4.jpg"
+        },
+        {
+          "label": "Native H3 \u00b7 8 PDD evaluations",
+          "file": "media/p4-1.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/bf16-quality/native-pdd8/decoded-4/video.mp4",
+          "sha256": "5e255169e2778833799cd5730eff17e78576699a36a3797c9f4a3e2c6373ac32",
+          "steps": 8,
+          "text_encoder": "Original BF16 denoiser \u00b7 separate PDD",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-1.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 current arithmetic",
+          "file": "media/p4-2.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-port/decoded-4/video.mp4",
+          "sha256": "f82695cb2d0a329d3350ed8cb0dd59ef1dd27d65b2f12f3ff3f83e232bee7e39",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-2.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual",
+          "file": "media/p4-3.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-residual/decoded-4/video.mp4",
+          "sha256": "321ca06558dfbeea7128b953389e469b1d13294ca0f2bc2a721c1e1505a604ac",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-3.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native QK/RoPE",
+          "file": "media/p4-4.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-qk/decoded-4/video.mp4",
+          "sha256": "869fa3c62408a46ef8fee4c3b9d855dd8205acd8c07e7772e6ca7a104c2b0bcc",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-4.mp4.jpg"
+        },
+        {
+          "label": "BF16 \u00b7 native residual + QK",
+          "file": "media/p4-5.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/bf16-both/decoded-4/video.mp4",
+          "sha256": "c2294f0c8d884e6b26c7929365c892b2ac3f7aca4e3e127f972d92244531e513",
+          "steps": 8,
+          "text_encoder": "BF16 \u00b7 exact AdaLN \u00b7 separate PDD \u00b7 FP16 decoder",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-5.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 current arithmetic",
+          "file": "media/p4-6.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-port/pipeline-10.mp4",
+          "sha256": "3ffd10cf9ade18d17aea08819536fa0bd58a8500f784a63b5713d85dc3eea48b",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-6.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual",
+          "file": "media/p4-7.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-residual/pipeline-10.mp4",
+          "sha256": "48ba7d259bb053440bdb79f7fc7570c8102309bfeaf90322fe45103d0d897fca",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-7.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native QK/RoPE",
+          "file": "media/p4-8.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-qk/pipeline-10.mp4",
+          "sha256": "a2746b36742588d29f6a7bc68df59ee2105a3773dffce51a5fcf512358cacfa8",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-8.mp4.jpg"
+        },
+        {
+          "label": "FP4 \u00b7 native residual + QK",
+          "file": "media/p4-9.mp4",
+          "source": "/mnt/nvme0/h3-svdquant-20261211/artifacts/native-arithmetic/fp4-vc-both/pipeline-10.mp4",
+          "sha256": "277a38d21de561b234f18f5da1443bdfcf5d08b13dca9d4a5f111c62767e9749",
+          "steps": 8,
+          "text_encoder": "Joint-refit FP4 \u00b7 exact AdaLN \u00b7 VC8 \u00b7 FP4 decoder \u00b7 NVENC",
+          "frames": 124,
+          "audio_channels": 2,
+          "poster": "media/p4-9.mp4.jpg"
+        }
+      ],
+      "conditioning": "Shared original NVFP4 text embeddings; resident encoding verified equal",
+      "contact_sheet": "media/p4-moments.jpg"
+    }
+  ],
+  "audit_recovery": {
+    "issue": "CPU audit initially attempted CUDA-tagged tensor deserialization",
+    "fix": "Explicit map_location=cpu for all packet-audit loads",
+    "inference_rerun_required": false,
+    "initial_log": "packet-audit-initial-error.log"
+  },
+  "tests": {
+    "cuda_arithmetic_cases_passed": 10,
+    "combined_cpu_suite_passed": 15,
+    "combined_cpu_suite_skipped": 8,
+    "unique_cases_passed": 22,
+    "uncovered_skip": "One unrelated FP4 adapter-extension CUDA test",
+    "logs": {
+      "kernel-tests-final.log": "..........                                                               [100%]\n10 passed in 7.65s\n",
+      "cpu-tests-final.log": "...sssssss............s                                                  [100%]\n15 passed, 8 skipped in 2.24s\n"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2609.15810",
+      "checked_date": "2026-12-13",
+      "note": "VC paper uses eight-step PDD H3 and its same-model BF16 reference."
+    },
+    {
+      "url": "https://www.nunchux.ai/blog/video-generation-on-amd-mi355x",
+      "checked_date": "2026-12-13",
+      "note": "Cloud comparison uses a 50-step SGLang baseline; excludes final MP4 encoding."
+    }
+  ],
+  "pull_request": "https://github.com/ec-jt/nunchaku/pull/15",
+  "results_commit": "8ba20a43b35d7bf8310ad7fc37af5a3e8ab50455"
+}

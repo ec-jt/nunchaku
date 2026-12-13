@@ -86,11 +86,24 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
         or os.environ.get("H3_PIPELINE_SCHEDULE", "per_chunk") != "grouped"
     ):
         raise ValueError("QKV fusion requires the grouped IPC head pipeline")
-    if fusion not in ("off", "pack", "native"):
+    if fusion not in ("off", "pack", "native", "arithmetic"):
         raise ValueError("Unknown QKV fusion mode")
+    native_qk = getattr(self, "h3_arithmetic_config", {}).get("qk", False)
+    if native_qk and fusion not in ("off", "arithmetic"):
+        raise ValueError("Native QK arithmetic requires its compatible packet fusion")
+    if fusion == "arithmetic" and not native_qk:
+        raise ValueError("Arithmetic packet fusion requires native QK arithmetic")
     qkv = None if fusion == "native" else self.qkv_proj(x).reshape(tokens, 3, heads, dim)
     fused_pack = fusion != "off"
-    if not fused_pack:
+    if fusion == "arithmetic":
+        from native_arithmetic import normalize_qk
+
+        normalized = normalize_qk(self, qkv)
+    elif native_qk:
+        from native_arithmetic import prepare_qk
+
+        prepare_qk(self, qkv, rope_freqs)
+    elif not fused_pack:
         q, k = qkv[:, 0].unsqueeze(0), qkv[:, 1].unsqueeze(0)
         comfy.quant_ops.ck.rms_rope_split_half_(
             q,
@@ -171,6 +184,16 @@ def parallel_attention(self, x, rope_freqs=None, transformer_options=None):
                     exchanges,
                     self.q_norm.eps,
                 )
+
+        elif fusion == "arithmetic":
+            from native_arithmetic_packet import pack
+
+            def prepare(spans, exchanges):
+                stream = torch.cuda.current_stream(x.device)
+                for value in normalized:
+                    value.record_stream(stream)
+                for (start, stop), exchange in zip(spans, exchanges):
+                    pack(qkv, normalized, rope_freqs, world, start, stop, exchange.local)
 
         elif fused_pack:
             from qkv_pack_fusion import pack
