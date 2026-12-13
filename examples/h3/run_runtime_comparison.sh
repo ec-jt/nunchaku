@@ -65,6 +65,13 @@ extra+=(--arithmetic-mode "${H3_ARITHMETIC_MODE:-port}" --arithmetic-implementat
 if [[ -n "${H3_EXACT_ADALN_PATH:-}" ]]; then
   extra+=(--exact-adaln-path "$H3_EXACT_ADALN_PATH")
 fi
+if [[ -n "${H3_BF16_PROJECTIONS_DIR:-}" ]]; then
+  extra+=(--bf16-projections-dir "$H3_BF16_PROJECTIONS_DIR" --bf16-projection-families "${H3_BF16_PROJECTION_FAMILIES:-attn.out_proj}")
+  extra+=(--cuda-memory-fraction "${H3_CUDA_MEMORY_FRACTION:-0.9}")
+  extra+=(--projection-dtype "${H3_PROJECTION_DTYPE:-bf16}")
+elif [[ -n "${H3_CUDA_MEMORY_FRACTION:-}" ]]; then
+  extra+=(--cuda-memory-fraction "$H3_CUDA_MEMORY_FRACTION")
+fi
 "${launcher[@]}" "examples/h3/$entrypoint" --layout "$layout" --comfy "$root/ComfyUI" \
   --checkpoint "$root/models/minimax_h3_fl2va_pruned_bf16.safetensors" \
   --quant-dir "$root/models/h3-svdq-fp4-r32" --svdq-dir "${H3_SVDQ_DIT:-$root/models/h3-pdd-full-svdq-r32}" \

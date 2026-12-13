@@ -1,0 +1,91 @@
+"""Build a local, synchronized motion review from an explicit experiment manifest."""
+
+import argparse
+import hashlib
+import html
+import json
+import shutil
+from pathlib import Path
+
+import av
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--spec", type=Path, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    a = p.parse_args()
+    spec = json.loads(a.spec.read_text())
+    a.output.mkdir(parents=True, exist_ok=False)
+    media = a.output / "media"
+    media.mkdir()
+    unique = {}
+    for group in spec["groups"]:
+        for clip in group["clips"]:
+            source = Path(clip["source"])
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()
+            if digest not in unique:
+                name = f"media/{len(unique):03d}.mp4"
+                shutil.copyfile(source, a.output / name)
+                with av.open(str(source)) as container:
+                    frames = list(container.decode(video=0))
+                    if len(frames) != 124 or (frames[0].width, frames[0].height) != (1344, 768):
+                        raise ValueError(f"Unexpected review clip geometry: {source}")
+                    poster = name + ".jpg"
+                    frames[0].to_image().resize((672, 384)).save(a.output / poster, quality=92)
+                unique[digest] = dict(file=name, poster=poster, frames=124, width=1344, height=768)
+            clip.update(unique[digest], sha256=digest)
+    esc = html.escape
+    sections = []
+    for number, group in enumerate(spec["groups"]):
+        options = "".join(f'<option value="{i}">{esc(c["label"])}</option>' for i, c in enumerate(group["clips"]))
+        cards = "".join(
+            f'<article><label>{side} <select class="pick">{options}</select></label><p class="note"></p>'
+            '<div class="viewport"><video controls playsinline preload="none"></video></div><a class="original">Open full clip</a></article>'
+            for side in ("Left", "Right")
+        )
+        sections.append(
+            f'<section id="g{number}" data-group="{number}"><h2>{esc(group["title"])}</h2><p>{esc(group["note"])}</p>'
+            '<div class="bar"><button class="play">Play together</button><button class="pause">Pause</button>'
+            '<label>Speed <select class="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>'
+            '<label>Sound <select class="sound"><option value="0">Left</option><option value="1">Right</option><option value="-1">Muted</option></select></label>'
+            '<label>Zoom <select class="zoom"><option value="1">Full frame</option><option value="2">2×</option><option value="3">3×</option></select></label>'
+            '<label>Horizontal <input class="x" type="range" value="50"></label><label>Vertical <input class="y" type="range" value="50"></label></div>'
+            '<div class="bar"><button class="prev">−1 frame</button><label>Frame <input class="seek" type="range" min="0" max="123" value="0" step="1"></label><button class="next">+1 frame</button><span class="position">0 / 123</span><span class="status"></span></div>'
+            f'<div class="clips">{cards}</div></section>'
+        )
+    navigation = "".join(f'<a href="#g{i}">{esc(g["title"])}</a>' for i, g in enumerate(spec["groups"]))
+    page = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 motion ghosting review</title><style>
+body{background:#101724;color:#edf2fc;font:16px/1.5 system-ui;margin:0}main{max-width:1700px;margin:auto;padding:28px}h1{font-size:34px}h2{font-size:24px}p{max-width:1250px;color:#bbc9dd}a{color:#9ec7ff}nav,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}nav a{font-size:13px;background:#25324a;padding:6px;border-radius:4px}section{border-top:1px solid #35475f;padding:24px 0}.clips{display:grid;grid-template-columns:1fr 1fr;gap:16px}.viewport{aspect-ratio:1.75;overflow:hidden;background:#000}video{width:100%;height:100%;object-fit:contain}button,select{font:inherit;background:#263954;color:white;border:1px solid #76859a;border-radius:4px;padding:6px}label,.note,.status{font-size:13px}.note{min-height:3em}select.pick{max-width:85%}table{border-collapse:collapse}td,th{text-align:left;padding:8px 16px;border-bottom:1px solid #35475f}.status{color:#ffcb9f}@media(max-width:700px){.clips{grid-template-columns:1fr}main{padding:12px}}
+</style><main><h1>H3 motion ghosting review</h1>"""
+    page += "".join(f"<p>{esc(note)}</p>" for note in spec["summary"])
+    if spec.get("timings"):
+        page += "<table><thead><tr><th>Configuration</th><th>Warm complete MP4</th></tr></thead><tbody>"
+        page += "".join(
+            f'<tr><td>{esc(row["label"])}</td><td>{row["seconds"]:.3f} s</td></tr>' for row in spec["timings"]
+        )
+        page += "</tbody></table>"
+    page += "<nav>" + navigation + "</nav>" + "".join(sections)
+    page += '<script type="application/json" id="data">' + json.dumps(spec).replace("<", "\\u003c") + "</script>"
+    page += """<script>
+const spec=JSON.parse(document.querySelector('#data').textContent),sections=[...document.querySelectorAll('section')];
+for(const s of sections){const g=spec.groups[Number(s.dataset.group)],articles=[...s.querySelectorAll('article')],vs=articles.map(a=>a.querySelector('video')),seek=s.querySelector('.seek'),status=s.querySelector('.status');
+const pause=()=>vs.forEach(v=>v.pause());
+const settings=()=>vs.forEach((v,i)=>{v.muted=i!==Number(s.querySelector('.sound').value);v.playbackRate=Number(s.querySelector('.speed').value);v.style.transform=`scale(${s.querySelector('.zoom').value})`;v.style.transformOrigin=`${s.querySelector('.x').value}% ${s.querySelector('.y').value}%`;});
+const ready=v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{v.addEventListener('loadedmetadata',resolve,{once:true});v.addEventListener('error',reject,{once:true});v.load();});
+const jump=async n=>{pause();n=Math.min(123,Math.max(0,n));seek.value=n;s.querySelector('.position').textContent=`${n} / 123 · ${(n/24).toFixed(3)} s`;await Promise.all(vs.map(ready));vs.forEach(v=>v.currentTime=n/24);};
+articles.forEach((a,i)=>{const select=a.querySelector('.pick');select.value=String(i);const choose=()=>{pause();const c=g.clips[Number(select.value)];vs[i].src=c.file;vs[i].poster=c.poster;a.querySelector('.note').textContent=c.note||'';a.querySelector('.original').href=c.file;seek.value=0;settings();};select.onchange=choose;choose();});
+s.querySelector('.play').onclick=async()=>{status.textContent='';sections.filter(x=>x!==s).forEach(x=>x.querySelectorAll('video').forEach(v=>v.pause()));try{await Promise.all(vs.map(ready));vs[1].currentTime=vs[0].ended?0:vs[0].currentTime;if(vs[0].ended)vs[0].currentTime=0;settings();await Promise.all(vs.map(v=>v.play()));}catch(e){status.textContent='Playback failed. Use Open full clip.';}};
+s.querySelector('.pause').onclick=pause;seek.oninput=()=>jump(Number(seek.value)).catch(()=>status.textContent='Could not seek');s.querySelector('.prev').onclick=()=>jump(Number(seek.value)-1);s.querySelector('.next').onclick=()=>jump(Number(seek.value)+1);
+vs[0].addEventListener('timeupdate',()=>{if(!vs[0].paused){seek.value=Math.min(123,Math.round(vs[0].currentTime*24));s.querySelector('.position').textContent=`${seek.value} / 123`;if(Math.abs(vs[1].currentTime-vs[0].currentTime)>.07)vs[1].currentTime=vs[0].currentTime;}});
+for(const key of ['.speed','.sound','.zoom','.x','.y'])s.querySelector(key).oninput=settings;
+}
+</script></main></html>"""
+    (a.output / "index.html").write_text(page)
+    (a.output / "manifest.json").write_text(json.dumps(spec, indent=2) + "\n")
+    print(json.dumps(dict(groups=len(spec["groups"]), unique_clips=len(unique), output=str(a.output))))
+
+
+if __name__ == "__main__":
+    main()

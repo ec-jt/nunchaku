@@ -27,6 +27,10 @@ def eager_mlp(self, x):
         raise ValueError("Unknown H3 MLP fusion")
     if getattr(self.fc1, "h3_gate_up_interleaved", False) and fusion != "native":
         raise ValueError("Reload the model before disabling native SwiGLU: FC1 uses an interleaved row layout")
+    if getattr(self.fc2, "h3_fp8_projection", False):
+        if getattr(self.fc1, "h3_gate_up_interleaved", False):
+            raise ValueError("FP8 SwiGLU preparation requires the standard gate/up row order")
+        return self.fc2.forward_swiglu(self.fc1(x))
     if fusion != "off" and getattr(self.fc2, "precision", None) == "nvfp4":
         if fusion == "native":
             from native_mlp_fusion import forward
@@ -70,6 +74,9 @@ def load_model(
     exact_adaln_path=None,
     arithmetic_mode="port",
     arithmetic_implementation="fused",
+    bf16_projections_dir=None,
+    bf16_projection_families="attn.out_proj",
+    projection_dtype="bf16",
 ):
     import comfy.ops
     from comfy.ldm.minimax.model import MiniMaxH3Model
@@ -147,6 +154,10 @@ def load_model(
         from exact_adaln import apply_exact_adaln
 
         apply_exact_adaln(model, exact_adaln_path)
+    if bf16_projections_dir:
+        from motion_precision import apply_projection_control
+
+        apply_projection_control(model, bf16_projections_dir, bf16_projection_families, projection_dtype)
     if arithmetic_mode != "port":
         from native_arithmetic import enable_arithmetic
 
@@ -250,6 +261,7 @@ def sample(model, condition, width, height, frames, steps, seed, devices, callba
         "pdd": getattr(model, "pdd_config", None),
         "exact_adaln": getattr(model, "h3_exact_adaln_config", None),
         "arithmetic": getattr(model, "h3_arithmetic_config", None),
+        "projection_control": getattr(model, "h3_projection_control", None),
         "cfg": 1.0,
         "progress": progress,
     }

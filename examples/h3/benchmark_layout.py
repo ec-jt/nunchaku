@@ -35,6 +35,15 @@ def main():
     p.add_argument("--arithmetic-implementation", choices=("torch", "fused"), default="fused")
     p.add_argument("--fp6-dir")
     p.add_argument("--svdq-dir", help="Calibrated, premerged PDD FP4 overlay")
+    p.add_argument("--bf16-projections-dir", help="Explicit matched PDD BF16 projection control")
+    p.add_argument("--bf16-projection-families", default="attn.out_proj")
+    p.add_argument("--projection-dtype", choices=["bf16", "fp8"], default="bf16")
+    p.add_argument(
+        "--cuda-memory-fraction",
+        type=float,
+        default=1.0,
+        help="Leave allocator headroom for external NVENC allocations",
+    )
     p.add_argument("--fp6-blocks", default="1,31,32,33,34,35,36,37", help="Comma-separated indices or all")
     p.add_argument("--fp6-variant", type=int, choices=[0, 1], default=0)
     p.add_argument("--capture-linear-inputs", help="Save fallback-layer inputs from the untimed warmup on rank zero")
@@ -59,8 +68,12 @@ def main():
         default="bf16",
     )
     args = p.parse_args()
+    if not 0 < args.cuda_memory_fraction <= 1:
+        raise ValueError("CUDA allocator fraction must be in (0, 1]")
     if args.layout == "tp2sp4" and os.environ.get("H3_MLP_FUSION", "off") == "native":
         raise ValueError("Native SwiGLU currently supports sequence parallelism, not tensor parallelism")
+    if args.bf16_projections_dir and args.layout == "tp2sp4":
+        raise ValueError("BF16 projection control has only been validated for sequence parallelism")
     if args.layout in ("sp1", "tp2sp4") and os.environ.get("H3_QKV_FUSION", "off") != "off":
         raise ValueError("The packet-fusion experiment requires a supported sequence-parallel layout")
     if args.repeats < 1 or not 0 <= args.warmup_steps <= args.steps:
@@ -72,6 +85,8 @@ def main():
     local_rank = int(os.environ.get("LOCAL_RANK", 0))
     device = torch.device("cuda", local_rank)
     torch.cuda.set_device(device)
+    if args.cuda_memory_fraction < 1:
+        torch.cuda.set_per_process_memory_fraction(args.cuda_memory_fraction, device)
     expected_world = {"sp1": 1, "sp2": 2, "sp4": 4, "sp7": 7, "tp2sp4": 8, "sp8": 8}[args.layout]
     if int(os.environ.get("WORLD_SIZE", 1)) != expected_world:
         raise ValueError(f"{args.layout} requires {expected_world} processes")
@@ -102,6 +117,9 @@ def main():
             exact_adaln_path=args.exact_adaln_path,
             arithmetic_mode=args.arithmetic_mode,
             arithmetic_implementation=args.arithmetic_implementation,
+            bf16_projections_dir=args.bf16_projections_dir,
+            bf16_projection_families=args.bf16_projection_families,
+            projection_dtype=args.projection_dtype,
         )
         shard_model(model, groups)
         model.to(device)
@@ -120,6 +138,9 @@ def main():
             exact_adaln_path=args.exact_adaln_path,
             arithmetic_mode=args.arithmetic_mode,
             arithmetic_implementation=args.arithmetic_implementation,
+            bf16_projections_dir=args.bf16_projections_dir,
+            bf16_projection_families=args.bf16_projection_families,
+            projection_dtype=args.projection_dtype,
         )
         if args.layout in ("sp2", "sp4", "sp7", "sp8"):
             from sequence_parallel import enable_sequence_parallel
@@ -194,6 +215,7 @@ def main():
                 svdquant=getattr(model, "h3_svdquant_config", None),
                 projection_precision_counts=projection_counts,
                 stable_lowrank=os.environ.get("H3_STABLE_LOWRANK") == "1",
+                cuda_memory_fraction=args.cuda_memory_fraction,
                 runtime_options={
                     key: os.environ.get(key, default)
                     for key, default in {
@@ -212,6 +234,8 @@ def main():
                         "H3_QKV_FUSION": "off",
                         "H3_QKV_BUILD": "",
                         "H3_RETURN_FUSION": "0",
+                        "H3_QKV_PACKET_PRECISION": "int8",
+                        "H3_RETURN_PACKET_PRECISION": "int8",
                     }.items()
                 },
                 quant_manifest_sha256=hashlib.sha256(
