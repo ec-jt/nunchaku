@@ -1,5 +1,55 @@
 # H3 on eight RTX 5090s — active plan
 
+## Completed diagnostics: BF16 baseline quality remains open
+
+Authorized 2026-12-13. User finds correction + scale refit close enough to
+BF16, but wants better faces, hands and fine detail in BF16 itself. This
+supersedes the previous study's perceptual selection for the next phase;
+retain its measurements and preserve the existing serving preset.
+Branch `codex/h3-bf16-quality` starts at `06d9f3c`.
+
+- [x] Audit sampling, PDD integration, conditioning and decode against the
+  released recipes. Separate BF16 denoiser precision from text-encoder and
+  checkpoint-compression choices.
+- [x] Compare the existing eight-evaluation PDD BF16 clips with base-model
+  50-evaluation diagnostic controls (without the PDD adapter), matching prompt, seed, size and decoder.
+  More steps are a diagnostic, not a change to the eight-step serving target.
+- [x] Test evidence-led quality corrections and conditioning improvements;
+  inspect faces, instrument-playing hands and small object details over time.
+- [x] Publish matched clips, reproducible settings, costs and limitations.
+  Do not equate sample PSNR with perceptual quality or claim restored detail
+  from a sharper image alone. Keep both reference routes intact.
+- [x] Compare the released Diffusers video decoder on fixed face/watch latents.
+  Its frames differ from the current FP16 decoder by only 0.071/0.103 of an
+  8-bit level on average (57.83/53.88 dB PSNR); no geometry repair is observed.
+- [x] Complete a native Diffusers denoiser control with the released, unmerged
+  PDD helper, native packing/time labels/scheduler, identical cached embeddings
+  and starting noise, and the same decoder. Compare all four scenes before
+  attributing the remaining defects to the learned generator.
+
+Outcome: 20 matched review clips across four scenes and two fixed-latent
+decoder comparisons are complete. Neither
+50-evaluation BF16 nor BF16 text conditioning establishes a dependable face,
+hand or fine-geometry improvement. Structured prompts improve the "paper bag"
+ASR result and provide closer views, but invent a malformed subsidiary watch
+dial. No visual-quality candidate is promoted and no serving latency claim is
+made for these capacity controls. Ten repeated encoder inputs match exactly;
+the model file hash, 16 latent/media controls and four PDD algebra tests pass.
+The existing gallery server is healthy; interactive browser automation remains
+unavailable. See [BF16_QUALITY.md](BF16_QUALITY.md) and its evidence JSON.
+
+The baseline-quality objective is **not achieved**. Native denoiser controls
+expose 11–61% video-latent relative L2 differences, despite exact initial noise,
+packing and sigma grids. The native face is very similar; violin composition,
+finger poses and watch framing change, without establishing a general quality
+repair. Native watch lettering and the speaking-face ASR error remain wrong.
+Retain the native path as an independent review baseline. No serving candidate
+is promoted. The original decoder matches closely on fixed face/watch latents;
+raw-frame PSNR is 57.83/53.88 dB. The next decision needs perceptual review of
+the native versus current denoiser, rather than assuming either is inherently
+better from its dtype or latent distance. Better conditioning/reference inputs
+or generator/refinement training remain possible avenues, not completed fixes.
+
 ## Completed study: denoiser quality at unchanged inference cost
 
 Authorized 2026-12-13. User review prefers all-eight VC to Sol6/VC2 and finds
