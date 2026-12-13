@@ -1,5 +1,39 @@
 # H3 on eight RTX 5090s — active plan
 
+## Active: denoiser quality at unchanged inference cost
+
+Authorized 2026-12-13. User review prefers all-eight VC to Sol6/VC2 and finds
+it visually close to the dense-attention control. That control still uses an
+FP4 denoiser/decoder; keep the separate BF16 denoiser control explicit.
+Branch `codex/h3-svdquant-quality` starts at `81173f2`. Preserve eight PDD
+evaluations, 1344×768, 124 frames, stereo and both separate reference routes.
+
+- [x] Refresh the selected 9.2 s hybrid and all-eight VC baselines: 9.220 s
+  and 11.099 s complete MP4 respectively, with exact repeated trajectories.
+- [x] Correct the offline activation simulator's scale-rounding mismatch.
+  Native unpacking/integration checks pass. Four real-layer pilots reduce
+  simulator mismatch to ~0.3%, but barely change actual output error; defer
+  a costly all-layer smoothing rerun without stronger evidence of benefit.
+- [x] Refit the existing rank-32 correction against native output errors.
+  All 200 layers improve calibration-validation error; median reduction 13%.
+  Native SwiGLU remains exact on short/full shapes in blocks 0/36.
+  This is not yet a held-out full-video quality claim.
+- [ ] Evaluate a second fixed-cost candidate that jointly adjusts the output
+  channel scales already applied by the native epilogue, within a 10% bound.
+- [ ] Use only designated calibration prompts for fitting/selection. Keep
+  original quality fixtures and broader motion/speech prompts out of training.
+- [ ] Compare fresh whole trajectories under dense attention, hybrid and VC;
+  decode with an identical decoder and report video/audio differences.
+- [ ] Bracket any promising candidate with complete-MP4 latency controls;
+  verify repeatability, native SwiGLU compatibility and reference guards.
+- [ ] Publish review clips, failures, reproduction commands and final selection.
+
+Quality improvements require held-out full-clip evidence, not just lower
+calibration error. All-eight VC costs about 11.1–11.3 s in prior runs and is
+measured separately; it is not silently relabeled as a 9.2 s result. Dedicated
+Ref2VA retains its released 50-step checkpoint; VDN retains its separate
+eight-evaluation DMD model. No T2VA overlay is applied to either route.
+
 ## Completed: fusion, reference acceptance and quality review packet
 
 Authorized deeper fusion, attention, peer-transfer and reference acceptance on

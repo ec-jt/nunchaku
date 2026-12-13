@@ -26,6 +26,7 @@ def main():
     p.add_argument("--output", required=True)
     p.add_argument("--stage", choices=["dit", "decoder"], required=True)
     p.add_argument("--rank", type=int, default=32)
+    p.add_argument("--activation-backend", choices=["upstream", "native"], default="upstream")
     p.add_argument("--worker", type=int, default=0)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--layers", help="Comma-separated exact layer names for pilots")
@@ -50,6 +51,8 @@ def main():
         raise ValueError("No calibration captures")
     if args.assemble:
         entries = {f.stem: json.loads((output / f"{f.stem}.json").read_text()) for f in files}
+        if any(e["metrics"].get("activation_backend", "upstream") != args.activation_backend for e in entries.values()):
+            raise ValueError("Assembly would mix activation calibration backends")
         expected = 200 if args.stage == "dit" else 144
         if len(entries) != expected:
             raise ValueError(f"Expected {expected} calibrated layers, found {len(entries)}")
@@ -60,6 +63,7 @@ def main():
             pdd_merged_before_quantization=args.stage == "dit",
             source_sha256=sha256(args.checkpoint),
             deepcompressor_commit=revision,
+            activation_backend=args.activation_backend,
             pdd_adapter_sha256=sha256(args.pdd_adapter) if args.pdd_adapter else None,
             calibration={f.name: sha256(f) for f in files},
         )
@@ -95,6 +99,8 @@ def main():
                 previous = json.loads((output / f"{name}.json").read_text())
                 if previous["capture_sha256"] != sha256(path) or previous["rank"] != args.rank:
                     raise ValueError("Resume would mix different calibration data or ranks")
+                if previous["metrics"].get("activation_backend", "upstream") != args.activation_backend:
+                    raise ValueError("Resume would mix activation calibration backends")
                 print(json.dumps({"resumed": name}), flush=True)
                 continue
             print(json.dumps({"calibrating": name}), flush=True)
@@ -121,6 +127,7 @@ def main():
                 linear,
                 capture,
                 rank=args.rank,
+                activation_backend=args.activation_backend,
                 eval_module=target,
                 diagnostic_path=output / "failed-validation" / f"{name}.pt",
             )

@@ -161,11 +161,14 @@ def calibrate_linear(
     grids=20,
     iterations=100,
     decomposition="gram_eigh",
+    activation_backend="upstream",
     diagnostic_path=None,
 ):
     if decomposition not in ("gram_eigh", "svd"):
         raise ValueError("Unknown decomposition")
     api = dependencies()
+    if activation_backend not in ("upstream", "native"):
+        raise ValueError("Unknown activation calibration backend")
     qdtype = api["QuantDataType"].from_str
     objective = api["SearchBasedCalibObjective"].OutputsError
     strategy = api["SearchBasedCalibStrategy"].GridSearch
@@ -180,7 +183,20 @@ def calibrate_linear(
         low_rank=low_rank,
         default_dtype=linear.weight.dtype,
     )
-    xq = api["Quantizer"](
+    activation_quantizer = api["Quantizer"]
+    if activation_backend == "native":
+        from deepcompressor.data.tensor import QuantTensor
+
+        from .native_calibration import native_activation
+
+        class NativeActivationQuantizer(activation_quantizer):
+            def quantize(self, tensor, **kwargs):
+                if kwargs.get("return_with_quant", False):
+                    raise ValueError("Native calibration supplies dequantized activations only")
+                return QuantTensor(dequantized=native_activation(tensor.to(self.default_dtype)).to(tensor.dtype))
+
+        activation_quantizer = NativeActivationQuantizer
+    xq = activation_quantizer(
         api["QuantizerConfig"](
             dtype=qdtype("sfp4_e2m1_all"), group_shapes=((1, 16),), scale_dtypes=(qdtype("sfp8_e4m3_nan"),)
         ),
@@ -366,5 +382,6 @@ def calibrate_linear(
         upstream_simulator_relative_rmse=simulator_errors,
         decomposition=decomposition,
         deepcompressor_commit=DEEPCOMPRESSOR_COMMIT,
+        activation_backend=activation_backend,
     )
     return layer, metrics

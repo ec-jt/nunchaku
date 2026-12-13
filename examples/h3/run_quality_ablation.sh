@@ -12,10 +12,11 @@ export CUDA_VISIBLE_DEVICES=0,1 OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 export H3_MLP_FUSION=off H3_QKV_FUSION=off H3_STABLE_LOWRANK=1
 video_vae=/mnt/nvme2/comfyui/models/vae/minimax_h3_video_vae_fp16.safetensors
 audio_vae=/mnt/nvme2/comfyui/models/vae/minimax_h3_audio_vae_fp32.safetensors
-for precision in bf16 fp4; do
+for precision in ${H3_QUALITY_PRECISIONS:-bf16 fp4}; do
+  [[ "$precision" == bf16 || "$precision" == fp4 ]] || exit 2
   extra=()
   if [[ "$precision" == fp4 ]]; then
-    extra+=(--quant-dir "$root/models/h3-svdq-fp4-r32" --svdq-dir "$root/models/h3-pdd-full-svdq-r32")
+    extra+=(--quant-dir "$root/models/h3-svdq-fp4-r32" --svdq-dir "${H3_SVDQ_DIT:-$root/models/h3-pdd-full-svdq-r32}")
   fi
   python examples/h3/runtime.py generate --comfy "$root/ComfyUI" \
     --checkpoint "$root/models/minimax_h3_fl2va_pruned_bf16.safetensors" \
@@ -45,6 +46,7 @@ for precision in bf16 fp4; do
   done
 done
 for index in 3 4; do
+  [[ -f "$output/bf16/sample-$index.pt" && -f "$output/fp4/sample-$index.pt" ]] || continue
   python examples/h3/compare_outputs.py \
     --reference-latents "$output/bf16/sample-$index.pt" \
     --candidate-latents "$output/fp4/sample-$index.pt" \
