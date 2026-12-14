@@ -36,7 +36,8 @@ reference routes and the existing full-clip latency comparison.
   media, ASR and SyncNet diagnostics are complete, without listening acceptance.
   Fast-hand artifacts remain, one watch-detail gain does not generalize, and
   neither trained export beats validation. No promotion or serving-default change.
-- [ ] Publish reproducible evidence, the updated review and a stacked draft PR.
+- [x] Publish reproducible evidence, the updated review and
+  [stacked draft PR #18](https://github.com/ec-jt/nunchaku/pull/18), based on #17.
 
 Implementation checkpoint: native50 trajectory capture, independently aligned
 video/audio SMD8 targets, native FP4/fused-MLP/VC/packet training forwards,

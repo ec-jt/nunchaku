@@ -273,7 +273,8 @@
       "browser_interaction_tested": false
     },
     "transport_only_url": "http://127.0.0.1:8766/smd-recovery/",
-    "scope": "Local galleries. Sampled visual inspection and automatic audio diagnostics; no listening acceptance or browser interaction test."
+    "scope": "Local galleries. Sampled visual inspection and automatic audio diagnostics; no listening acceptance or browser interaction test.",
+    "draft_pr": "https://github.com/ec-jt/nunchaku/pull/18"
   },
   "promotion": {
     "promoted": false,
