@@ -48,14 +48,23 @@ def main():
             for region in row["regions"]
         )
         inspection_links = []
+        used = {region["inspection"]: region for region in row["regions"] if "inspection" in region}
+        excluded = {region["inspection"] for region in row.get("discarded_detail_regions", [])}
         for relative, sha in row["inspection_sha256"].items():
             source_image = study / relative
             assert digest(source_image) == sha
             target_image = a.output / relative
             target_image.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source_image, target_image)
+            label = "Context sheet"
+            if relative in used:
+                first, last = used[relative]["frames"]
+                label = f"Used crop, approved frames {first}–{last - 1}"
+            elif relative in excluded:
+                label = "Excluded crop"
             inspection_links.append(
-                f'<a href="{html.escape(relative, quote=True)}">{html.escape(Path(relative).name)}</a>'
+                f'<a href="{html.escape(relative, quote=True)}">{html.escape(label)} · '
+                f"{html.escape(Path(relative).name)}</a>"
             )
         regions = html.escape(json.dumps(row["regions"]), quote=True)
         cards.append(

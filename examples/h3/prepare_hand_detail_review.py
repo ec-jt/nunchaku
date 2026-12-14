@@ -40,7 +40,7 @@ def main():
                     dict(
                         source=str(path / f"pipeline-{row['repeat']}.mp4"),
                         label=label,
-                        note="Eight generation steps; VC throughout.",
+                        note="Eight generation steps; native FP4; VC throughout.",
                     )
                 )
             groups.append(
@@ -55,7 +55,7 @@ def main():
     spec = dict(
         title="New hand-detail training outputs",
         summary=[
-            "Left: latent-supervision control. Right: decoded detail and motion supervision. Both use eight generation steps.",
+            "Left: latent-supervision control. Right: decoded detail and motion supervision. Both use native FP4, VC throughout and eight generation steps.",
             "Matched prompts and seeds. Compare moving-finger contours and hand/object continuity using playback, slow motion and adjacent frames. Different trajectories may change pose or framing.",
         ],
         groups=groups,
