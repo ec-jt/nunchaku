@@ -23,9 +23,10 @@ def main():
     p.add_argument("--indices", default="3,4,1,2")
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--seed-base", type=int, default=1000)
+    p.add_argument("--study", type=Path)
     a = p.parse_args()
     torch.set_num_threads(4)
-    study = a.root / "artifacts/student-quality"
+    study = a.study or a.root / "artifacts/student-quality"
     indices = list(map(int, a.indices.split(",")))
     assert len(set(indices)) == len(indices) and a.repeats >= 2
     conditioning = a.root / "artifacts/bf16-quality/original-conditioning.pt"

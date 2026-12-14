@@ -1,19 +1,81 @@
 # H3 optimization plan
 
+## Completed pilot: SMD serving isolation and eight-step quality recovery
+
+Authorized 2026-12-13; branch `codex/h3-smd-qat`, based on `201e657`.
+Keep native FP4 on the RTX 5090s, eight evaluations, VC throughout, both
+reference routes and the existing full-clip latency comparison.
+
+- [x] Run identical-SP7 INT8/lossless packet controls, including both review
+  seed sets and opening/closing INT8 controls. Hold weights, arithmetic,
+  head chunks, attention, decoders and export fixed; audit exact repeats.
+  All 48 requests pass; warm MP4 medians are 11.380/11.210 s for the INT8
+  brackets and 15.682/15.669 s for lossless primary/secondary. Lossless SP7
+  matches prior lossless FP4 capacity video/audio latents exactly on all four
+  primary scenes, isolating the additional numerical change to INT8 packets.
+- [x] Distinguish SVDQuant post-training quantization from FourTune-style
+  quantized training. The [experiment specification](SMD_RECOVERY.md) records
+  the exact forward/backward boundary; ten native operator checks pass.
+- [x] Capture native50-supervised eight-step targets on training scenes
+  separate from the four review prompts; retain an independent validation
+  split and the existing native BF16 SMD8 comparison clips. All six new native50 trajectories
+  pass independent noise, endpoint, schedule, finiteness and data-split audits.
+- [x] Train and export an eight-step recovery candidate with deployed
+  quantization in its forward path, and document any surrogate gradient.
+  Keep the existing quantized weights and packed execution auditable. All 32
+  scene/step examples are complete. No validated export beats baseline
+  (0.05814); best trained update 1 scores 0.05910 and update 32 scores 0.06038.
+  Both update 1 and update 32 completed the held-out video/latency comparison.
+- [x] Benchmark both exports against fresh unchanged SMD controls, retaining
+  the previous PDD comparison separately. All 84 requests (56 warm) complete;
+  update 32 primary/secondary medians are 11.219/11.212 s, with an adjacent
+  unchanged control at 11.253 s. All repeats are exact in latents, raw AV and
+  decoded encoded streams; all eight GPUs are observed at Gen4 ×16 under load.
+  Both reference routes reproduce one-/two-image video/audio latents exactly.
+  All 16 trained clips and six teacher endpoints have sampled visual review;
+  media, ASR and SyncNet diagnostics are complete, without listening acceptance.
+  Fast-hand artifacts remain, one watch-detail gain does not generalize, and
+  neither trained export beats validation. No promotion or serving-default change.
+- [x] Publish reproducible evidence, the updated review and
+  [stacked draft PR #18](https://github.com/ec-jt/nunchaku/pull/18), based on #17.
+
+Implementation checkpoint: native50 trajectory capture, independently aligned
+video/audio SMD8 targets, native FP4/fused-MLP/VC/packet training forwards,
+fixed-rank factor export and guarded runners are written. Twenty-three CPU
+target, schedule, identity and arithmetic tests plus ten native
+forward/gradient checks pass (one CUDA-only test is skipped in the CPU suite).
+Six new prompts are declared: training 0–3,
+validation 4–5, with all four existing review scenes excluded. The first
+training test uses offline native50 trajectory intervals, not on-policy teacher
+continuations. Full-model INT8 SP7 video/audio rollout parity and all 200
+zero-update exports are exact. Training and serving/reference checks completed
+2026-12-14. Two absolute-learning-rate attempts are retained after overshoot.
+Initial-factor-RMS coordinates stabilized the completed 32-update run, but
+none of its validated exports beats the unchanged validation objective.
+The [52-clip comparison](http://127.0.0.1:8766/smd-recovery-final/) and
+[six-clip teacher gallery](http://127.0.0.1:8766/smd-recovery-teachers/) are
+local; all 108 and 14 HTTP assets respectively are verified. The labels were
+not manually curated before this small pilot; later inspection found teacher
+detail, motion and speech limitations. See [method and results](SMD_RECOVERY.md).
+
 ## Research follow-up: model/runtime co-design
 
 The [MI355X post reread](AUTHOR_RESEARCH.md#mi355x-post-reread-after-the-completed-smd-comparison)
 supports post-training and hardware-specific precision choices as leads, not
-a disclosed H3 reproduction recipe. Proposed experiments remain unstarted:
+a disclosed H3 reproduction recipe. The completed pilot above tested the
+transport and quantized-training leads. Further research remains conditional:
 
-- [ ] Isolate SMD lossless versus INT8 peer transfer within the same SP7
-  schedule, then remaining arithmetic boundaries. The capacity-versus-serving
-  comparison changes multiple factors and cannot assign causality to packets.
-- [ ] After establishing the native-to-serving quality boundary, test an
-  eight-step trajectory-repair objective with native50 teacher continuations
-  and a deployed-precision training arm. Retain native BF16 SMD as a separate
-  quantization-recovery control; do not repeat the old three-prompt 8-to-4 PDD
-  pilot and call it the same experiment.
+- [x] Isolate the extra serving arithmetic difference with identical-SP7
+  packet controls. Lossless transfers reproduce the earlier capacity output
+  exactly on all four primary scenes; further non-packet arithmetic work is
+  not indicated by this comparison. Perceptual student/quantization gaps remain.
+- [ ] Build a larger, curated teacher set before a further quality-recovery
+  training study. Keep validation independent and do not alter this pilot's
+  recorded selection after seeing its labels or review outputs.
+- [ ] Since the offline pilot did not establish a quality gain, evaluate
+  native50 teacher continuations from student states. Retain native BF16 SMD
+  as a separate control; do not equate the old three-prompt 8-to-4 PDD pilot
+  with this eight-step recovery experiment.
 - [ ] Keep held-out motion/audio quality, both reference modes and measured
   single-clip latency as acceptance gates. Private Nunchux training, precision
   allocation and attention extensions remain unspecified.

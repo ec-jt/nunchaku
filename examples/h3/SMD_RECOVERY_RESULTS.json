@@ -1,0 +1,1301 @@
+{
+  "status": "Pilot complete: transport numerical difference isolated; no general quality recovery demonstrated; latency preserved; no promotion",
+  "workload": {
+    "gpus": "8 x RTX 5090",
+    "layout": "SP7 + auxiliary GPU",
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "steps": 8,
+    "attention": "VC for all eight steps"
+  },
+  "transport": {
+    "requests": 48,
+    "warm_requests": 32,
+    "configuration_sha256": "a051eaa928e1ae574009b4bce0183dec291b8b7eccaa77d513bfb615adafdf69",
+    "non_packet_configuration_exact": true,
+    "arms": {
+      "int8-opening": {
+        "warm_median_mp4": 11.379746077000163,
+        "warm_median_denoise": 9.730697604478337,
+        "warm_median_decoded_av": 11.267407887033187
+      },
+      "lossless-primary": {
+        "warm_median_mp4": 15.681875374983065,
+        "warm_median_denoise": 14.026642666431144,
+        "warm_median_decoded_av": 15.529997926554643
+      },
+      "lossless-secondary": {
+        "warm_median_mp4": 15.669288512901403,
+        "warm_median_denoise": 14.050962372450158,
+        "warm_median_decoded_av": 15.544549235375598
+      },
+      "int8-closing": {
+        "warm_median_mp4": 11.209560811519623,
+        "warm_median_denoise": 9.585852032527328,
+        "warm_median_decoded_av": 11.101699910475872
+      }
+    },
+    "lossless_matches_prior_capacity_video_audio_all_four_primary": true,
+    "all_repeats_exact": true
+  },
+  "operators": {
+    "cpu_tests": 23,
+    "native_gpu_checks": 10,
+    "full_model_forward_export": {
+      "video_exact": true,
+      "audio_exact": true,
+      "zero_update_export_exact_layers": 200,
+      "scales_and_rank_exact": true,
+      "index": 3,
+      "seed": 1003
+    },
+    "cpu_skipped": 1,
+    "repeated_after_packing_cache": {
+      "native_checks_pass": 5,
+      "video_audio_exact": true,
+      "zero_export_exact_layers": 200
+    }
+  },
+  "media": {
+    "new_clips": 8,
+    "all_geometry_stereo_timestamps_valid": true,
+    "all_audio_finite": true,
+    "maximum_clipping_fraction": 0.0,
+    "asr": [
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-3.mp4",
+        "transcript": " Look what I found."
+      },
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper bag."
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-3.mp4",
+        "transcript": " Look what I found."
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper bobbing."
+      }
+    ],
+    "syncnet": [
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-3.mp4",
+        "tracks": [
+          {
+            "offset_seconds": 0.0,
+            "confidence": 0.780601978302002
+          }
+        ]
+      },
+      {
+        "arm": "lossless-primary",
+        "file": "pipeline-6.mp4",
+        "tracks": [
+          {
+            "offset_seconds": -0.04,
+            "confidence": 3.8695497512817383
+          }
+        ]
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-3.mp4",
+        "tracks": [
+          {
+            "offset_seconds": 0.44,
+            "confidence": 0.3347320556640625
+          }
+        ]
+      },
+      {
+        "arm": "lossless-secondary",
+        "file": "pipeline-6.mp4",
+        "tracks": [
+          {
+            "offset_seconds": 0.0,
+            "confidence": 7.186984062194824
+          }
+        ]
+      }
+    ],
+    "scope": "ASR and SyncNet are diagnostics; the assistant has not listened to the audio. Low-confidence watch estimates are not reliable lip-sync judgments.",
+    "visual_inspection": {
+      "method": "Eight lossless clips sampled at 1 fps, plus adjacent full-resolution frames around the primary violin bow-hand motion. Paired INT8 violin frames inspected. This is visual sampling, not exhaustive or blinded scoring.",
+      "violin": "Lossless retains moving bow-hand blur. Pose, framing and motion timing differ from INT8, so a single matched timestamp does not establish superiority. Secondary clip has coherent body/camera motion with soft fast-moving hand detail.",
+      "guitar": "Instrument and fret geometry stay coherent at sampled times; fast finger motion remains soft or blurred in both seed sets.",
+      "face": "Spatially stable faces and changing mouth poses at sampled frames. Audio alignment was not assessed by listening.",
+      "watch": "Fine numerals remain malformed or inconsistent; a late cut/tilt changes framing in the two seeds.",
+      "conclusion": "No universal quality repair established by lossless transfers. The exact latent comparison establishes the source of the extra numerical serving difference only."
+    }
+  },
+  "training": {
+    "training_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "validation_indices": [
+      4,
+      5
+    ],
+    "new_scenes": 6,
+    "review_scenes_used_for_training": false,
+    "rank": 32,
+    "trainable_factor_parameters": 149094400,
+    "iterations_planned": 32,
+    "teacher_steps": 50,
+    "student_steps": 8,
+    "forward": "Native W4A4, native fused SwiGLU, VC, INT8 packet round trips",
+    "backward": "BF16 residual/SDPA surrogate, FP32 factor gradients, packet STE",
+    "teachers_complete": 6,
+    "all_target_audits_pass": true,
+    "initial_lr": 0.0002,
+    "restart_lr": 0.0002,
+    "validation_iterations": [
+      0,
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "interrupted_pilot": {
+      "lr": 0.0002,
+      "completed_updates": 3,
+      "same_case": {
+        "index": 3,
+        "step": 5,
+        "before_loss": 0.023158317431807518,
+        "after_one_update_loss": 1.1858041286468506
+      },
+      "artifact": "training-int8-overshoot-pilot"
+    },
+    "baseline_validation_mean": 0.058137792907655236,
+    "restart_lr_mode": "relative-rms: gradient and update in initial-factor-RMS coordinates",
+    "absolute_lr1e5_pilot": {
+      "completed_updates": 2,
+      "baseline_validation_mean": 0.058137792907655236,
+      "validation_after_one_update": 0.37904673218727114,
+      "artifact": "training-int8-absolute-lr1e5"
+    },
+    "training_interval_examples": 32,
+    "training_passes": 1,
+    "validation_steps": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "completed_updates": 32,
+    "unique_training_examples_seen": 32,
+    "validation_history": [
+      {
+        "iteration": 0,
+        "mean": 0.058137792907655236
+      },
+      {
+        "iteration": 1,
+        "mean": 0.05910480841994285
+      },
+      {
+        "iteration": 4,
+        "mean": 0.06226655896753073
+      },
+      {
+        "iteration": 8,
+        "mean": 0.06503195371478795
+      },
+      {
+        "iteration": 16,
+        "mean": 0.06554172951728106
+      },
+      {
+        "iteration": 32,
+        "mean": 0.06038017179816961
+      }
+    ],
+    "best_including_baseline_iteration": 0,
+    "selected_trained_iteration": 1,
+    "also_benchmark_final_iteration": 32,
+    "selected_trained_examples_seen": 1,
+    "selected_trained_first_example": {
+      "index": 3,
+      "scene": "drums",
+      "step": 2
+    },
+    "validation_relative_change_percent": {
+      "update_1": 1.6633165174047893,
+      "update_32": 3.8570072552911006
+    },
+    "inference_step_count_is_not_optimizer_update_count": true,
+    "supervision": "Saved native BF1650 video/audio latent trajectories, aligned to the exact SMD8 modality grids; normalized interval-velocity MSE with equal modality weighting.",
+    "decoded_media_used_in_loss": false,
+    "hand_face_or_sync_specific_loss": false,
+    "teacher_data_manually_curated_before_training": false,
+    "final_audit": {
+      "updates": 32,
+      "unique_training_examples": 32,
+      "all_losses_and_gradient_norms_finite": true,
+      "training_source_files_exact": 12,
+      "median_update_seconds": 78.482847613981,
+      "peak_torch_allocated_GiB": 21.674758434295654,
+      "memory_note": "Torch allocated memory, not total reserved/device memory."
+    }
+  },
+  "review": {
+    "main": {
+      "url": "http://127.0.0.1:8766/smd-recovery-final/",
+      "assets": 108,
+      "clips": 52,
+      "reference_images": 2,
+      "all_http_assets_verified": true,
+      "all_http_asset_bytes_exact": true,
+      "manifest_exact": true,
+      "all_clip_manifest_sha256_exact": true,
+      "browser_interaction_tested": false
+    },
+    "teachers": {
+      "url": "http://127.0.0.1:8766/smd-recovery-teachers/",
+      "assets": 14,
+      "clips": 6,
+      "all_http_assets_verified": true,
+      "manifest_exact": true,
+      "browser_interaction_tested": false
+    },
+    "transport_only_url": "http://127.0.0.1:8766/smd-recovery/",
+    "scope": "Local galleries. Sampled visual inspection and automatic audio diagnostics; no listening acceptance or browser interaction test.",
+    "draft_pr": "https://github.com/ec-jt/nunchaku/pull/18"
+  },
+  "promotion": {
+    "promoted": false,
+    "reason": "No validation-objective improvement and no convincing general motion-quality repair in the sampled review clips."
+  },
+  "serving": {
+    "requests": 84,
+    "warm_requests": 56,
+    "arms": {
+      "recovery-control-opening": {
+        "warm_median_mp4": 11.478114073514007,
+        "warm_median_denoise": 9.692893359460868,
+        "warm_median_decoded_av": 11.36795320303645
+      },
+      "recovery-candidate": {
+        "warm_median_mp4": 11.379180369898677,
+        "warm_median_denoise": 9.748013379983604,
+        "warm_median_decoded_av": 11.273552488419227
+      },
+      "recovery-candidate-secondary": {
+        "warm_median_mp4": 11.328542737057433,
+        "warm_median_denoise": 9.673494399525225,
+        "warm_median_decoded_av": 11.204940841067582
+      },
+      "recovery-control-closing": {
+        "warm_median_mp4": 11.26782278844621,
+        "warm_median_denoise": 9.646641130908392,
+        "warm_median_decoded_av": 11.1592883085832
+      },
+      "recovery-final32": {
+        "warm_median_mp4": 11.219091554987244,
+        "warm_median_denoise": 9.580564548494294,
+        "warm_median_decoded_av": 11.114451352972537
+      },
+      "recovery-final32-secondary": {
+        "warm_median_mp4": 11.212297936086543,
+        "warm_median_denoise": 9.573667018092237,
+        "warm_median_decoded_av": 11.101770237088203
+      },
+      "recovery-final32-control-closing": {
+        "warm_median_mp4": 11.25296828954015,
+        "warm_median_denoise": 9.620885718497448,
+        "warm_median_decoded_av": 11.147214396041818
+      }
+    },
+    "all_repeats_exact": true,
+    "all_raw_and_encoded_repeats_exact": true,
+    "unchanged_primary_controls_exact_to_prior": true
+  },
+  "pcie": {
+    "pcie-during-recovery.csv": {
+      "load_threshold_percent": 25,
+      "samples": 10312,
+      "gpus": {
+        "0": {
+          "loaded_samples": 558,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "1": {
+          "loaded_samples": 554,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "2": {
+          "loaded_samples": 555,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "3": {
+          "loaded_samples": 555,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "4": {
+          "loaded_samples": 554,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "5": {
+          "loaded_samples": 559,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "6": {
+          "loaded_samples": 564,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "7": {
+          "loaded_samples": 24,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        }
+      }
+    },
+    "pcie-during-final32.csv": {
+      "load_threshold_percent": 25,
+      "samples": 7464,
+      "gpus": {
+        "0": {
+          "loaded_samples": 420,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "1": {
+          "loaded_samples": 417,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "2": {
+          "loaded_samples": 419,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "3": {
+          "loaded_samples": 417,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "4": {
+          "loaded_samples": 419,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "5": {
+          "loaded_samples": 419,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "6": {
+          "loaded_samples": 420,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        },
+        "7": {
+          "loaded_samples": 8,
+          "links": [
+            [
+              4,
+              16
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "recovery_visual_inspection": {
+    "scope": "All sixteen trained clips sampled at 1 fps, with selected adjacent full-size motion/detail frames. Not blinded/exhaustive scoring or listening acceptance.",
+    "observations": [
+      {
+        "arm": "recovery-candidate",
+        "seed": 1003,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Violin, face and camera arc remain coherent at sampled times. Moving bow hand has diffuse trailing/soft fingers at 1, 2 and 5 seconds; left-hand fast fingers soften at 4–5 seconds. No general motion repair established."
+      },
+      {
+        "arm": "recovery-candidate",
+        "seed": 1002,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Guitar body, strings and frets stay coherent. Fingering hand enters then exits frame, strumming hand and fast fingers remain soft; no gross discontinuity at sampled times."
+      },
+      {
+        "arm": "recovery-candidate",
+        "seed": 1004,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Face and opening-box action coherent; cut to watch close-up by 4 seconds. Fine watch-face numerals/text malformed and inconsistent between 4 and 5 seconds. Moving hands remain soft around 1–2 seconds."
+      },
+      {
+        "arm": "recovery-candidate",
+        "seed": 1001,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Face identity/background stable at sampled times, mouth opens/closes through speech-like motion. No listening or frame-by-frame lip-sync assessment."
+      },
+      {
+        "comparison": "unchanged INT8 vs update1; violin seed1003",
+        "method": "Adjacent 24fps frames at 1.9583,2.0,2.0417,2.0833 seconds, 768px short side",
+        "observation": "Both have diffuse moving-hand/finger contours. Update1 changes bow angle and motion phase; the trained frames do not establish less ghosting. Static instrument/face are coherent in both."
+      },
+      {
+        "comparison": "native50 violin vs unchanged/recovery1 SMD, seed1003",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Native50 uses a much wider initial framing and different person/dress. Bow hand has more separated contours at some sampled times but remains blurred at 5 seconds. Trajectory/framing differences preclude a pixel-aligned perceptual ranking."
+      },
+      {
+        "comparison": "unchanged INT8 guitar vs update1, seed1002",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Both have stable instrument/fret geometry with soft fast fingers. Updated framing and timing differ; no clear consistent quality gain."
+      },
+      {
+        "comparison": "unchanged INT8 vs update1 primary face/watch",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Both faces remain stable at sampled times, with changed expression/speech timing. Watch detail remains incorrect in both; the update changes Arabic-like numerals to Roman-like marks rather than restoring consistent fine text."
+      },
+      {
+        "arm": "recovery-candidate-secondary",
+        "seed": 2003,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Continuous camera arc, coherent body/instrument; moving bow-hand fingers remain soft with translucent trailing at 3–5 seconds."
+      },
+      {
+        "arm": "recovery-candidate-secondary",
+        "seed": 2002,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Stable guitar geometry and changing chords. Fast fingers remain blurred/merged at 2–5 seconds; no clear motion-detail repair."
+      },
+      {
+        "arm": "recovery-candidate-secondary",
+        "seed": 2004,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Camera tilts from face to open box and watch. Watch numerals/marks remain malformed and inconsistent at 3–5 seconds."
+      },
+      {
+        "arm": "recovery-candidate-secondary",
+        "seed": 2001,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Face and background stable across sampled head turns, expression and mouth changes. Speech correctness/alignment awaits automatic diagnostics and user listening."
+      },
+      {
+        "comparison": "unchanged INT8 vs update1 secondary violin/guitar",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Both retain blurred/trailing fast fingers. Update1 shifts pose and camera phase, but there is no clear consistent reduction in the sampled motion artifacts."
+      },
+      {
+        "comparison": "unchanged INT8 vs update1 secondary face/watch",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Stable faces in both with changed gaze/expression. Both watch outputs preserve the box/object action but retain malformed dial marks. No consistent fine-detail repair."
+      },
+      {
+        "arm": "recovery-final32",
+        "seed": 1003,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Face/hair/framing change from unchanged and update1. Instrument remains coherent; diffuse bow-hand and finger trailing persists at 2,4,5 seconds. No clear reduction of the target artifact."
+      },
+      {
+        "arm": "recovery-final32",
+        "seed": 1002,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Stable instrument but fast fingertip contours remain blurred/merged during chord changes. No consistent detail gain over unchanged or update1."
+      },
+      {
+        "arm": "recovery-final32",
+        "seed": 1004,
+        "method": "1 fps full-clip frames at 384px; 4 and 5 seconds also at 768px short side",
+        "observation": "Cut to a larger watch close-up by 4 seconds. Arabic dial numerals are more legible and consistent than unchanged/update1 in this case; tiny branding remains unclear. Moving hands still blur around 2–3 seconds. This is an individual improvement, not evidence of general motion recovery. Full-size inspection still shows misshapen small glyphs and clock hands; this is not a perfectly restored dial."
+      },
+      {
+        "arm": "recovery-final32",
+        "seed": 1001,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Stable face at sampled frames with changed room/framing. Mouth/expression timing resembles unchanged more than update1; no obvious face-collapse artifact. No listening acceptance."
+      },
+      {
+        "comparison": "final32 vs unchanged/update1 violin seed1003",
+        "method": "Adjacent 24fps frames at 2 and 2.0417 seconds, 768px short side",
+        "observation": "Final32 still shows smeared bow-hand/finger contours. The model changes hair/framing and motion phase; no clean general ghosting fix is established."
+      },
+      {
+        "arm": "recovery-final32-secondary",
+        "seed": 2003,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Coherent camera arc and instrument, but diffuse moving bow-hand and left-finger detail persist at 3–5 seconds. No clear consistent repair against unchanged/update1."
+      },
+      {
+        "arm": "recovery-final32-secondary",
+        "seed": 2002,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Tighter hand framing. Static chord fingers can be distinct, but moving strumming and fretting fingers smear/merge at 3–5 seconds. Instrument remains spatially coherent."
+      },
+      {
+        "arm": "recovery-final32-secondary",
+        "seed": 2004,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Face-to-box camera tilt remains coherent. Unlike the primary seed, the final watch face still has inconsistent/malformed Roman-like markings. The primary watch-detail gain does not generalize to this seed."
+      },
+      {
+        "arm": "recovery-final32-secondary",
+        "seed": 2001,
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Stable face/background at sampled times, with changed expression and mouth timing; no obvious spatial collapse. Audio correspondence was not judged by listening."
+      }
+    ]
+  },
+  "export_audits": {
+    "update_1": {
+      "frozen_quantization_unchanged": true,
+      "rank": 32,
+      "calibrated_projections": 200,
+      "heldout": [
+        {
+          "index": 1,
+          "seed": 1001,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.4503028392791748,
+              "audio": 0.5365931391716003
+            },
+            "after": {
+              "video": 0.4620533287525177,
+              "audio": 0.6531542539596558
+            },
+            "native_bf16_smd": {
+              "video": 0.46323147416114807,
+              "audio": 0.6275322437286377
+            }
+          }
+        },
+        {
+          "index": 2,
+          "seed": 1002,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.7164719104766846,
+              "audio": 0.7240939140319824
+            },
+            "after": {
+              "video": 0.8013225197792053,
+              "audio": 0.7139438986778259
+            },
+            "native_bf16_smd": {
+              "video": 0.4571434259414673,
+              "audio": 0.5938159227371216
+            }
+          }
+        },
+        {
+          "index": 3,
+          "seed": 1003,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 1.0526763200759888,
+              "audio": 0.5121404528617859
+            },
+            "after": {
+              "video": 1.0515910387039185,
+              "audio": 0.5295915603637695
+            },
+            "native_bf16_smd": {
+              "video": 1.0268627405166626,
+              "audio": 0.5951051712036133
+            }
+          }
+        },
+        {
+          "index": 4,
+          "seed": 1004,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.8827421069145203,
+              "audio": 0.5824379324913025
+            },
+            "after": {
+              "video": 0.8771015405654907,
+              "audio": 0.6028815507888794
+            },
+            "native_bf16_smd": {
+              "video": 0.8820623755455017,
+              "audio": 0.37563052773475647
+            }
+          }
+        },
+        {
+          "index": 1,
+          "seed": 2001,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.5646406412124634,
+              "audio": 0.6603460907936096
+            },
+            "after": {
+              "video": 0.5805799961090088,
+              "audio": 0.6233584880828857
+            },
+            "native_bf16_smd": {
+              "video": 0.5446473360061646,
+              "audio": 0.5545978546142578
+            }
+          }
+        },
+        {
+          "index": 2,
+          "seed": 2002,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.7244115471839905,
+              "audio": 0.6212437748908997
+            },
+            "after": {
+              "video": 0.798471987247467,
+              "audio": 0.6127994060516357
+            },
+            "native_bf16_smd": {
+              "video": 0.7529498934745789,
+              "audio": 0.6014360785484314
+            }
+          }
+        },
+        {
+          "index": 3,
+          "seed": 2003,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 1.0594459772109985,
+              "audio": 0.6153900623321533
+            },
+            "after": {
+              "video": 1.064038872718811,
+              "audio": 0.5789772868156433
+            },
+            "native_bf16_smd": {
+              "video": 1.122133731842041,
+              "audio": 0.6129416227340698
+            }
+          }
+        },
+        {
+          "index": 4,
+          "seed": 2004,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 1.0655115842819214,
+              "audio": 0.4397653043270111
+            },
+            "after": {
+              "video": 1.0677464008331299,
+              "audio": 0.39726588129997253
+            },
+            "native_bf16_smd": {
+              "video": 1.1220391988754272,
+              "audio": 0.6459874510765076
+            }
+          }
+        }
+      ],
+      "references": [
+        {
+          "route": "smd8-ref2va",
+          "reference_count": 1,
+          "previous_latents_exact": true,
+          "steps": 8
+        },
+        {
+          "route": "smd8-ref2va",
+          "reference_count": 2,
+          "previous_latents_exact": true,
+          "steps": 8
+        },
+        {
+          "route": "vdn-ref2va-like",
+          "reference_count": 1,
+          "previous_latents_exact": true,
+          "steps": 8
+        },
+        {
+          "route": "vdn-ref2va-like",
+          "reference_count": 2,
+          "previous_latents_exact": true,
+          "steps": 8
+        }
+      ]
+    },
+    "update_32": {
+      "frozen_quantization_unchanged": true,
+      "rank": 32,
+      "calibrated_projections": 200,
+      "heldout": [
+        {
+          "index": 1,
+          "seed": 1001,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.4503028392791748,
+              "audio": 0.5365931391716003
+            },
+            "after": {
+              "video": 0.46118539571762085,
+              "audio": 0.6146404147148132
+            },
+            "native_bf16_smd": {
+              "video": 0.46323147416114807,
+              "audio": 0.6275322437286377
+            }
+          }
+        },
+        {
+          "index": 2,
+          "seed": 1002,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.7164719104766846,
+              "audio": 0.7240939140319824
+            },
+            "after": {
+              "video": 0.7813280820846558,
+              "audio": 0.7222322821617126
+            },
+            "native_bf16_smd": {
+              "video": 0.4571434259414673,
+              "audio": 0.5938159227371216
+            }
+          }
+        },
+        {
+          "index": 3,
+          "seed": 1003,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 1.0526763200759888,
+              "audio": 0.5121404528617859
+            },
+            "after": {
+              "video": 1.028688907623291,
+              "audio": 0.6479403376579285
+            },
+            "native_bf16_smd": {
+              "video": 1.0268627405166626,
+              "audio": 0.5951051712036133
+            }
+          }
+        },
+        {
+          "index": 4,
+          "seed": 1004,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.8827421069145203,
+              "audio": 0.5824379324913025
+            },
+            "after": {
+              "video": 0.846762478351593,
+              "audio": 0.5570996403694153
+            },
+            "native_bf16_smd": {
+              "video": 0.8820623755455017,
+              "audio": 0.37563052773475647
+            }
+          }
+        },
+        {
+          "index": 1,
+          "seed": 2001,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.5646406412124634,
+              "audio": 0.6603460907936096
+            },
+            "after": {
+              "video": 0.5875458121299744,
+              "audio": 0.6581925749778748
+            },
+            "native_bf16_smd": {
+              "video": 0.5446473360061646,
+              "audio": 0.5545978546142578
+            }
+          }
+        },
+        {
+          "index": 2,
+          "seed": 2002,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 0.7244115471839905,
+              "audio": 0.6212437748908997
+            },
+            "after": {
+              "video": 0.7605610489845276,
+              "audio": 0.5626838803291321
+            },
+            "native_bf16_smd": {
+              "video": 0.7529498934745789,
+              "audio": 0.6014360785484314
+            }
+          }
+        },
+        {
+          "index": 3,
+          "seed": 2003,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 1.0594459772109985,
+              "audio": 0.6153900623321533
+            },
+            "after": {
+              "video": 1.0987941026687622,
+              "audio": 0.6172578930854797
+            },
+            "native_bf16_smd": {
+              "video": 1.122133731842041,
+              "audio": 0.6129416227340698
+            }
+          }
+        },
+        {
+          "index": 4,
+          "seed": 2004,
+          "teacher_latent_relative_l2": {
+            "before": {
+              "video": 1.0655115842819214,
+              "audio": 0.4397653043270111
+            },
+            "after": {
+              "video": 1.049291729927063,
+              "audio": 0.40805959701538086
+            },
+            "native_bf16_smd": {
+              "video": 1.1220391988754272,
+              "audio": 0.6459874510765076
+            }
+          }
+        }
+      ],
+      "references": [
+        {
+          "route": "smd8-ref2va",
+          "reference_count": 1,
+          "previous_latents_exact": true,
+          "steps": 8
+        },
+        {
+          "route": "smd8-ref2va",
+          "reference_count": 2,
+          "previous_latents_exact": true,
+          "steps": 8
+        },
+        {
+          "route": "vdn-ref2va-like",
+          "reference_count": 1,
+          "previous_latents_exact": true,
+          "steps": 8
+        },
+        {
+          "route": "vdn-ref2va-like",
+          "reference_count": 2,
+          "previous_latents_exact": true,
+          "steps": 8
+        }
+      ]
+    }
+  },
+  "recovery_media": {
+    "clips": 26,
+    "all_geometry_stereo_timestamps_valid": true,
+    "all_audio_finite": true,
+    "decoded_above_full_scale": [
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/teacher-decodes/decoded-3/video.mp4",
+        "audio_peak": 1.0531538724899292,
+        "fraction": 0.00012357735339506174
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/teacher-decodes/decoded-5/video.mp4",
+        "audio_peak": 1.1660107374191284,
+        "fraction": 2.712673611111111e-05
+      }
+    ],
+    "speech": [
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate/pipeline-3.mp4",
+        "transcript": " Look what I found.",
+        "timestamp_tokens": "<|0.00|> Look what I found.<|4.58|>",
+        "gain": 8.35840021920777,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate/pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper rabbit.",
+        "timestamp_tokens": "<|0.00|> Please bring me the blue paper rabbit.<|4.32|>",
+        "gain": 7.562376960334459,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate-secondary/pipeline-3.mp4",
+        "transcript": " Look what I found.",
+        "timestamp_tokens": "<|0.00|> Look what I found.<|5.00|>",
+        "gain": 10.456418717244015,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate-secondary/pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper having.",
+        "timestamp_tokens": "<|0.00|> Please bring me the blue paper having.<|5.00|>",
+        "gain": 1.2788530793801793,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32/pipeline-3.mp4",
+        "transcript": " Look what I found.",
+        "timestamp_tokens": "<|0.00|> Look what I found.<|4.58|>",
+        "gain": 14.389961807845943,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32/pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper prabic.",
+        "timestamp_tokens": "<|0.00|> Please bring me the blue paper prabic.<|4.40|>",
+        "gain": 7.34331820660955,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32-secondary/pipeline-3.mp4",
+        "transcript": " Look what I found.",
+        "timestamp_tokens": "<|0.00|> Look what I found.<|5.00|>",
+        "gain": 9.605626636491426,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32-secondary/pipeline-6.mp4",
+        "transcript": " Please bring me the blue paper public.",
+        "timestamp_tokens": "<|0.00|> Please bring me the blue paper public.<|4.96|>",
+        "gain": 1.562175667311241,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/teacher-decodes/decoded-2/video.mp4",
+        "transcript": " This is my favorite story.",
+        "timestamp_tokens": "<|0.00|> This is my favorite story.<|4.00|>",
+        "gain": 6.011632136260594,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      },
+      {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/teacher-decodes/decoded-5/video.mp4",
+        "transcript": " I being fellow tri but journal plastic. I will see you tomorrow.",
+        "timestamp_tokens": "<|0.00|> I being fellow tri but journal plastic.<|3.84|><|3.84|> I will see you tomorrow.<|5.36|>",
+        "gain": 1.1663271092829288,
+        "model": "openai/whisper-small",
+        "expected_text_supplied": false
+      }
+    ],
+    "scope": "ASR, SyncNet and decoded sample levels are diagnostics. No listening acceptance.",
+    "syncnet": {
+      "scope": "Upstream face tracking and SyncNet offsets. No universal acceptance threshold or listening-quality claim.",
+      "input_resampled_fps": 25,
+      "rows": [
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate/pipeline-3.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 3.52,
+              "median_face_half_size": 147.3372688293457,
+              "offset_frames_at_25fps": 0,
+              "offset_seconds": 0.0,
+              "confidence": 0.36655139923095703,
+              "minimum_distance": 6.975226402282715
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate/pipeline-6.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 5.2,
+              "median_face_half_size": 226.30182075500488,
+              "offset_frames_at_25fps": -1,
+              "offset_seconds": -0.04,
+              "confidence": 5.451229095458984,
+              "minimum_distance": 7.094422340393066
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate-secondary/pipeline-3.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 1.24,
+              "median_face_half_size": 212.24047088623047,
+              "offset_frames_at_25fps": -15,
+              "offset_seconds": -0.6,
+              "confidence": 1.7114543914794922,
+              "minimum_distance": 8.512859344482422
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-candidate-secondary/pipeline-6.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 5.2,
+              "median_face_half_size": 277.7092456817627,
+              "offset_frames_at_25fps": 1,
+              "offset_seconds": 0.04,
+              "confidence": 6.066572189331055,
+              "minimum_distance": 8.127592086791992
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32/pipeline-3.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 3.36,
+              "median_face_half_size": 146.8957061767578,
+              "offset_frames_at_25fps": -7,
+              "offset_seconds": -0.28,
+              "confidence": 0.2069530487060547,
+              "minimum_distance": 6.248692035675049
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32/pipeline-6.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 5.2,
+              "median_face_half_size": 234.1566925048828,
+              "offset_frames_at_25fps": 0,
+              "offset_seconds": 0.0,
+              "confidence": 4.575010299682617,
+              "minimum_distance": 6.5117082595825195
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32-secondary/pipeline-3.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 1.48,
+              "median_face_half_size": 193.06488037109375,
+              "offset_frames_at_25fps": -8,
+              "offset_seconds": -0.32,
+              "confidence": 0.6525506973266602,
+              "minimum_distance": 8.402810096740723
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/recovery-final32-secondary/pipeline-6.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 5.2,
+              "median_face_half_size": 274.76548957824707,
+              "offset_frames_at_25fps": 1,
+              "offset_seconds": 0.04,
+              "confidence": 6.23472785949707,
+              "minimum_distance": 7.210445404052734
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/teacher-decodes/decoded-2/video.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 2.8,
+              "median_face_half_size": 121.26073455810547,
+              "offset_frames_at_25fps": -1,
+              "offset_seconds": -0.04,
+              "confidence": 1.695704460144043,
+              "minimum_distance": 8.221075057983398
+            }
+          ]
+        },
+        {
+          "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/smd-qat/teacher-decodes/decoded-5/video.mp4",
+          "status": "measured",
+          "tracks": [
+            {
+              "track": 0,
+              "start_seconds": 0.0,
+              "end_seconds": 5.2,
+              "median_face_half_size": 183.81615257263184,
+              "offset_frames_at_25fps": 1,
+              "offset_seconds": 0.04,
+              "confidence": 7.948293209075928,
+              "minimum_distance": 7.171969890594482
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teacher_visual_inspection": {
+    "scope": "Six native50 endpoint videos sampled at 1 fps; full-size adjacent chopping frames additionally checked. Generated pseudolabels were not manually curated before this feasibility pilot. No listening acceptance.",
+    "observations": [
+      {
+        "index": 0,
+        "seed": 5100,
+        "split": "training",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Piano keys and hand placement remain coherent at sampled times; moving fingers are mostly distinct but some motion softness remains. Reflection and exact finger/key mechanics were not exhaustively validated."
+      },
+      {
+        "index": 1,
+        "seed": 5101,
+        "split": "training",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Bowl and rotating wheel stay coherent; clay-covered hands maintain contact. Clay and occlusion obscure finger boundaries, so this is not an unambiguous hand-anatomy ground truth."
+      },
+      {
+        "index": 2,
+        "seed": 5102,
+        "split": "training",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Page turning and hands are coherent at sampled times. Camera lowers so much of the face leaves frame around 3–5 seconds despite the prompt asking to keep face and hands visible; this is a concrete teacher prompt-adherence limitation."
+      },
+      {
+        "index": 3,
+        "seed": 5103,
+        "split": "training",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Two sticks and hands remain coherent, but fast stick/hand motion has substantial blur at several sampled times. Native50 labels are not uniformly sharp-motion ground truth; audio/strike synchronization was not listened to."
+      },
+      {
+        "index": 4,
+        "seed": 5104,
+        "split": "validation only",
+        "method": "1 fps full-clip frames, plus adjacent 24fps full-size frames at 3 and 3.0417 seconds",
+        "observation": "Sharp hand/knife texture, but repeated cucumber cross-sections accumulate in overlapping rows on and around the blade during 2–5 seconds. Slice/object continuity is visually ambiguous and floating-looking; this is a label-quality concern, not clean physical-motion ground truth. This clip supplied validation only, never training gradients."
+      },
+      {
+        "index": 5,
+        "seed": 5105,
+        "split": "validation only",
+        "method": "1 fps full-clip frames, 384px short side",
+        "observation": "Stable face and waving hand at sampled times; transitions from an open-hand wave to a pointing gesture around 4 seconds. Fast hand edges blur, while stationary fingers are clearer. Speech alignment not judged by listening."
+      }
+    ]
+  },
+  "completed_date": "2026-12-14",
+  "runtime_source_commit": "0f57c41",
+  "completion": {
+    "gpu_jobs_remaining": 0,
+    "reference_cases_exact": 4,
+    "comparison_clips": 52,
+    "teacher_clips": 6,
+    "broader_quality_gap_closed": false,
+    "existing_serving_presets_changed": false,
+    "follow_up": "Larger curated teacher set and a separate test of teacher continuations from student states; no guaranteed repair claimed."
+  }
+}
