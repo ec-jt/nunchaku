@@ -292,7 +292,16 @@ def main():
             loss = loss + a.decoded_weight * decoded.to(devices[0])
         if not torch.isfinite(loss):
             raise RuntimeError("Nonfinite training objective")
+        decoded_input_gradient_norm = None
+        if a.contract_only:
+            decoded_gradient = torch.autograd.grad(decoded, states[0], retain_graph=True)[0]
+            if not torch.isfinite(decoded_gradient).all() or not bool(decoded_gradient.norm() > 0):
+                raise RuntimeError("Decoded loss does not provide a finite nonzero gradient at the student endpoint")
+            decoded_input_gradient_norm = float(decoded_gradient.norm())
+            del decoded_gradient
         loss.backward()
+        if any(p.requires_grad or p.grad is not None for module in (decoder, perceptual) for p in module.parameters()):
+            raise RuntimeError("Training-only loss networks must remain frozen")
         for value, scale in zip(params, rms):
             if value.grad is None:
                 raise RuntimeError("Missing trainable-factor gradient")
@@ -327,6 +336,8 @@ def main():
                         all_factor_gradients_finite=True,
                         factor_gradient_norms=norms,
                         decoder_frozen=True,
+                        perceptual_frozen=True,
+                        decoded_endpoint_gradient_norm=decoded_input_gradient_norm,
                         optimizer_updates=0,
                         final_step_gradient_only=True,
                     ),
