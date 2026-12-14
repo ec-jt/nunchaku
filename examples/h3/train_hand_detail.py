@@ -7,6 +7,7 @@ rollout differentiation, teacher continuation, DMD or a Nunchux reproduction.
 """
 
 import argparse
+import inspect
 import json
 import math
 import time
@@ -159,6 +160,9 @@ def main():
         curation_sha256=digest(a.curation),
         preview_alignment_sha256=digest(a.root / "artifacts/hand-detail/preview-alignment.json"),
         conditioning_sha256=digest(a.root / "artifacts/hand-detail/conditioning.pt"),
+        base_quant_manifest_sha256=digest(a.root / "models/h3-smd-native-best-r32/manifest.json"),
+        decoder_source_sha256=digest(Path(inspect.getfile(type(decoder.vae)))),
+        runtime_versions=dict(torch=str(torch.__version__), cuda=torch.version.cuda),
         source_sha256={name: digest(Path(__file__).with_name(name)) for name in source_names},
         rank=32,
         nfe=8,

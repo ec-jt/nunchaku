@@ -47,6 +47,16 @@ def main():
             f'<button data-frame="{region["frames"][0]}">Frames {region["frames"][0]}–{region["frames"][1] - 1}</button>'
             for region in row["regions"]
         )
+        inspection_links = []
+        for relative, sha in row["inspection_sha256"].items():
+            source_image = study / relative
+            assert digest(source_image) == sha
+            target_image = a.output / relative
+            target_image.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source_image, target_image)
+            inspection_links.append(
+                f'<a href="{html.escape(relative, quote=True)}">{html.escape(Path(relative).name)}</a>'
+            )
         regions = html.escape(json.dumps(row["regions"]), quote=True)
         cards.append(
             f'<section data-regions="{regions}"><h2>Candidate {index} · {split} · seed {teacher["seed"]}</h2>'
@@ -56,7 +66,8 @@ def main():
             f'<div class="buttons">{buttons}<button data-step="-1">Previous frame</button>'
             '<button data-step="1">Next frame</button><span class="time"></span></div>'
             f'<details><summary>Prompt and inspection</summary><p>{html.escape(teacher["prompt"])}</p>'
-            f'<p>{html.escape(row["overview"])}</p><pre>{html.escape(json.dumps(row["regions"], indent=2))}</pre></details>'
+            f'<p>{html.escape(row["overview"])}</p><p>{" · ".join(inspection_links)}</p>'
+            f'<pre>{html.escape(json.dumps(row["regions"], indent=2))}</pre></details>'
             "</section>"
         )
         rows.append(dict(row, file=filename, prompt=teacher["prompt"], seed=teacher["seed"]))

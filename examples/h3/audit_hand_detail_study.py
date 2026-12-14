@@ -48,6 +48,7 @@ def main():
         assert config["train_indices"] == training and config["validation_indices"] == validation
         assert config["curation_sha256"] == digest(study / "curation.json")
         assert config["conditioning_sha256"] == digest(study / "conditioning.pt")
+        assert config["base_quant_manifest_sha256"] == digest(a.root / "models/h3-smd-native-best-r32/manifest.json")
         assert config["preview_alignment_sha256"] == digest(study / "preview-alignment.json")
         for name, sha in config["source_sha256"].items():
             assert digest(Path(__file__).with_name(name)) == sha
