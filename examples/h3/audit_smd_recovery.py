@@ -114,8 +114,25 @@ def main():
             old, new = load(previous / route / (stem + ".pt")), load(study / route / (stem + ".pt"))
             meta = json.loads((study / route / (stem + ".json")).read_text())
             assert meta["steps"] == 8 and meta["seed"] == 821 and meta["reference_count"] == count
-            assert all(torch.isfinite(new[k]).all() and torch.equal(old[k], new[k]) for k in ("video", "audio"))
-            references.append(dict(route=route, reference_count=count, previous_latents_exact=True, steps=8))
+            prior_meta = json.loads((previous / route / (stem + ".json")).read_text())
+            assert meta["fixture_sha256"] == prior_meta["fixture_sha256"]
+            assert all(torch.isfinite(new[k]).all() and old[k].shape == new[k].shape for k in ("video", "audio"))
+            exact = {k: torch.equal(old[k], new[k]) for k in ("video", "audio")}
+            references.append(
+                dict(
+                    route=route,
+                    reference_count=count,
+                    fixture_sha256=meta["fixture_sha256"],
+                    previous_latents_exact=all(exact.values()),
+                    exact=exact,
+                    relative_l2={
+                        k: float((new[k].float() - old[k].float()).norm() / old[k].float().norm().clamp_min(1e-12))
+                        for k in exact
+                    },
+                    steps=8,
+                )
+            )
+    failed = [(r["route"], r["reference_count"]) for r in references if not r["previous_latents_exact"]]
     a.output.write_text(
         json.dumps(
             dict(
@@ -127,12 +144,15 @@ def main():
                 serving_non_weight_configuration=common,
                 heldout=rows,
                 references=references,
+                references_passed=not failed,
                 quality_note="Teacher latent error is descriptive. Promotion also requires motion/detail/audio review; different trajectories can be perceptually valid.",
             ),
             indent=2,
         )
         + "\n"
     )
+    if failed:
+        raise RuntimeError(f"Reference latents changed for {failed}. See {a.output} for per-stream errors.")
 
 
 if __name__ == "__main__":

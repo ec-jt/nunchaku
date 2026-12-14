@@ -1,0 +1,143 @@
+{
+  "gradient_contract": {
+    "all_factor_gradients_finite": true,
+    "factor_gradient_norms": [
+      0.2001628577709198,
+      0.0932135209441185,
+      0.09716282784938812,
+      0.13079200685024261,
+      0.27115321159362793,
+      0.0872080847620964,
+      0.07761472463607788,
+      0.1005229577422142
+    ],
+    "decoder_frozen": true,
+    "perceptual_frozen": true,
+    "decoded_endpoint_gradient_norm": 0.05603054538369179,
+    "optimizer_updates": 0,
+    "final_step_gradient_only": true
+  },
+  "training_indices": [
+    0,
+    2,
+    4,
+    5,
+    6
+  ],
+  "validation_indices": [
+    8,
+    9,
+    10
+  ],
+  "rejected_indices": [
+    1,
+    3,
+    7,
+    11
+  ],
+  "paired_initial_outputs_and_schedule_exact": true,
+  "selections": {
+    "latent": {
+      "baseline": 3.6766311566914536,
+      "best": 3.323811524322567,
+      "best_iteration": 32,
+      "best_trained": 3.323811524322567,
+      "best_trained_iteration": 32,
+      "completed_iterations": 48,
+      "promoted": false
+    },
+    "decoded": {
+      "baseline": 3.6766311566914536,
+      "best": 3.403663375065662,
+      "best_iteration": 16,
+      "best_trained": 3.403663375065662,
+      "best_trained_iteration": 16,
+      "completed_iterations": 48,
+      "promoted": false
+    }
+  },
+  "validation_serving": [
+    {
+      "arm": "control",
+      "index": 8,
+      "seed": 6108,
+      "training_baseline_matches_sp7": {
+        "video": true,
+        "audio": true
+      }
+    },
+    {
+      "arm": "control",
+      "index": 9,
+      "seed": 6109,
+      "training_baseline_matches_sp7": {
+        "video": true,
+        "audio": true
+      }
+    },
+    {
+      "arm": "control",
+      "index": 10,
+      "seed": 6110,
+      "training_baseline_matches_sp7": {
+        "video": true,
+        "audio": true
+      }
+    },
+    {
+      "arm": "control",
+      "index": 11,
+      "seed": 6111,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "latent",
+      "index": 8,
+      "seed": 6108,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "latent",
+      "index": 9,
+      "seed": 6109,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "latent",
+      "index": 10,
+      "seed": 6110,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "latent",
+      "index": 11,
+      "seed": 6111,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "decoded",
+      "index": 8,
+      "seed": 6108,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "decoded",
+      "index": 9,
+      "seed": 6109,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "decoded",
+      "index": 10,
+      "seed": 6110,
+      "training_baseline_matches_sp7": null
+    },
+    {
+      "arm": "decoded",
+      "index": 11,
+      "seed": 6111,
+      "training_baseline_matches_sp7": null
+    }
+  ],
+  "note": "Engineering and data-isolation audit only; visual acceptance and latency are reported separately."
+}

@@ -18,11 +18,14 @@ export CUDA_VISIBLE_DEVICES=""
   --arms control-opening,hand-latent,hand-decoded,control-closing --output "$study/serving-audit.json"
 "$python" examples/h3/audit_student_serving.py --root "$root" --study "$study" \
   --arms hand-latent-secondary,hand-decoded-secondary --seed-base 2000 --output "$study/secondary-audit.json"
+# A failed reference comparison must remain a failure, but the other export
+# and independent media checks still supply useful diagnostics.
+export_status=0
 for arm in latent decoded; do
   "$python" examples/h3/audit_smd_recovery.py --root "$root" --study "$study" \
     --training "$study/training-$arm" --primary-arm "hand-$arm" --secondary-arm "hand-$arm-secondary" \
     --opening-arm control-opening --closing-arm control-closing \
-    --prior-control "$root/artifacts/smd-qat/int8-opening" --output "$study/export-$arm-audit.json"
+    --prior-control "$root/artifacts/smd-qat/int8-opening" --output "$study/export-$arm-audit.json" || export_status=1
 done
 clips=(); speech=()
 for arm in hand-latent hand-latent-secondary hand-decoded hand-decoded-secondary; do
@@ -51,4 +54,9 @@ wait "$speech_pid"
 "$python" examples/h3/build_motion_review.py --spec "$study/review-spec.json" --output "$study/review"
 "$python" examples/h3/build_motion_review.py --spec "$study/validation-review-spec.json" --output "$study/validation-review"
 "$python" examples/h3/build_hand_teacher_review.py --root "$root" --output "$study/teacher-review"
+touch "$study/media-review-complete"
+if (( export_status )); then
+  echo "Export audit failed. Review the per-arm diagnostics before accepting this run." >&2
+  exit 1
+fi
 touch "$study/acceptance-complete"

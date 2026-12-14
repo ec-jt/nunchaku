@@ -1,7 +1,8 @@
 # Curated hand-detail recovery experiment
 
-Authorized 2026-12-14 after both previous recovery exports retained blurry
-moving fingers. This experiment is active; no quality gain is claimed.
+Completed 2026-12-14 after both previous recovery exports retained blurry
+moving fingers. **Neither new export passed visual review.** The unchanged
+SMD8 serving weights remain in place.
 The serving constraints remain eight evaluations, VC8, rank-32 FP4 factors,
 both separate reference routes and approximately 11.2-second complete-clip
 latency on the eight RTX 5090s.
@@ -38,11 +39,117 @@ improve while the button scene regresses slightly. Audio/outside-region
 anchors also change. The matched decoded-detail arm also completed 48 updates;
 its best checkpoint is update 16 at 3.40366 (7.4% below initialization).
 Updates 32 and 48 regress to 3.69732 and 3.89955. Both arms start with exactly
-the same validation score. The selected exports are now undergoing matched
-serving, reference and visual checks; neither is promoted. These paired
-distances do not establish visual or listening acceptance.
+the same validation score. Updates count optimization steps. Every timed
+render uses eight denoising evaluations.
 [Latent records](results/hand-detail-latent-training.json) and
 [decoded-detail records](results/hand-detail-decoded-training.json).
+
+## Acceptance results
+
+**Moving hands.** The [sampled visual review](results/hand-detail-visual-review.json)
+covers 16 new review clips and 12 extra validation renders, with consecutive
+frames for selected hand regions. On guitar seed 1002, frames 88–99, and
+watch seed 1004, frames 48–59, latent-only training produced smeared or
+doubled fingers. The detail and motion run reduced that extra ghosting but
+did not consistently improve on unchanged. Inspect violin seed 1003 at
+frames 70–81 for fingers that still merge. The synchronized viewer opens
+on the two new exports and includes unchanged and native50 controls.
+Matching seeds do not lock pose, identity, position or timing.
+
+**Why the score is misleading.** At frames 22–27 in the marble scene
+(seed 6109), the same coordinates can contain a teacher fingertip and a
+student marble. To test what the decoded loss rewards, we introduced
+controlled degradation only in tensors used for scoring. The targets,
+crop coordinates, latents, weights and review files were held fixed.
+The table counts windows where a perturbation produced a lower decoded
+loss than the original. Windows overlap and are not independent samples.
+
+| Scored against native50 | 3×3 mean | 7×7 mean | 25% previous frame |
+| --- | ---: | ---: | ---: |
+| Unchanged, training | 12/16 | 12/16 | 15/16 |
+| Unchanged, validation | 8/11 | 8/11 | 11/11 |
+| Latent update 32, validation | 10/11 | 8/11 | 11/11 |
+| Detail update 16, validation | 9/11 | 7/11 | 10/11 |
+| Teacher against itself, both splits | 0/27 | 0/27 | 0/27 |
+
+For five of the eleven detail-trained validation windows, adding a trail
+strictly improved **all five** individual terms, including VGG LPIPS.
+Any nonzero, nonnegative weighting of those terms still favors the trail in
+these cases. This [post hoc sensitivity test](results/hand-detail-blur-probe.json)
+shows a failure of the score. It cannot establish what caused the original
+ghosting. Before further optimization, check correspondence of visible
+fingers across frames and reject objective variants that reward synthetic
+blur or trails on held-out motion.
+
+**Serving.** All nine [selection scores and components](results/hand-detail-served-selection-metric-audit.json)
+reproduced exactly from actual SP7 validation latents with the native
+loss decoder. Both arms had identical initial samples and schedules
+([training audit](results/hand-detail-training-and-validation-audit.json)).
+Using the deployed FP4 decoder, the equal-scene decoded loss before/after
+MP4 export was 0.69711/0.69596 unchanged, 0.61386/0.61261 latent-only and
+0.63194/0.63140 detail plus motion. These [paired measurements](results/hand-detail-served-pixels.json)
+use unencoded teacher pixels. Small average shifts do not rule out local
+compression artifacts. Both exports updated all 200 rank-32 factor pairs
+and kept the quantized weights and scales fixed.
+
+| Complete MP4, warm median | Primary seeds | Secondary seeds |
+| --- | ---: | ---: |
+| Unchanged, opening / closing | 11.398 / 11.303 s | No fresh timing |
+| Latent update 32 | 11.306 s | 11.322 s |
+| Detail update 16 | 11.287 s | 11.479 s |
+
+Each median uses eight warm requests across four prompts. All 72 timed
+requests include resident text encoding through NVENC and stereo mux.
+Repeats matched exactly for latent, raw and encoded outputs. All eight
+GPUs reported Gen4 ×16 at every [loaded sample](results/hand-detail-pcie-audit.json).
+There is no reliable speedup or demonstrated 11.2 s ceiling.
+[Timed samples, media checks and hashes](results/hand-detail-acceptance.json).
+
+**Speech.** All 44 inspected files passed structural checks at 1344×768,
+124 frames, 24 fps and finite 32 kHz stereo. Whisper recovered the expected
+final word “bag” for detail seed 1001 but missed it for 2001. The historical
+unchanged control also missed 2001. Latent-only missed both and added
+“Now” to one watch line. Face-scene SyncNet offsets were within one
+25 fps frame. Several watch tracks had low confidence. These are automated
+diagnostics. Listening quality and lip sync remain unapproved.
+
+**Reference routes.** Both dedicated Ref2VA SMD8 cases and two-image VDN
+FL2VA DMD8 matched prior video and audio latents. The first one-image VDN
+run differed by relative L2 0.26942 video and 0.22836 audio. The cup action
+remained, but the glass by the laptop disappeared. Both VDN cases matched
+the prior latents and MP4 hashes on an [independent repeat](results/hand-detail-vdn-repeat-audit.json).
+The recorded configurations matched apart from load duration and output
+path. The first failure stands and its cause remains unresolved. Both
+reference routes use separate models outside the timed T2VA path.
+
+### Reproducing the diagnostics
+
+Run `run_hand_detail_acceptance.sh` after benchmarks and reference generation.
+It writes per-export diagnostics, continues independent media checks and
+returns a failure if either export audit fails. The original run stopped
+at the reference mismatch. We ran the outstanding checks separately and
+preserved both the failed result and the independent repeat. The study has
+a `media-review-complete` marker only, with no acceptance marker.
+
+For the post hoc probe, use the original environment and a free GPU.
+For repeatability, use a fresh VDN process with the original fixtures and
+an unused output directory. The following assumes the original run root in
+`H3_RUN_ROOT`, no concurrent GPU jobs and the repository as working directory.
+
+```bash
+root="$H3_RUN_ROOT"
+study="$root/artifacts/hand-detail"
+export PYTHONPATH="$root/nunchaku:$root/nunchaku/examples/h3:$root/ComfyUI"
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+CUDA_VISIBLE_DEVICES=7 "$root/.venv/bin/python" examples/h3/probe_hand_detail_objective.py \
+  --root "$root" --output "$study/blur-probe.json"
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 "$root/.venv-vdn/bin/python" examples/h3/benchmark_reference_routes.py \
+  --root "$root" --fixtures "$root/artifacts/fusion-acceptance/reference-fixtures" \
+  --route vdn --vdn-fp32-statistics --output "$study/vdn-independent-repeat"
+"$root/.venv/bin/python" examples/h3/audit_hand_detail_repeat.py --root "$root"
+"$root/.venv/bin/python" examples/h3/build_motion_review.py \
+  --spec "$study/reference-review-spec.json" --output "$study/reference-review"
+```
 
 ## Protocol fixed before training
 

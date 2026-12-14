@@ -1,6 +1,6 @@
 # H3 optimization plan
 
-## Active: curated hand-detail and temporal recovery
+## Completed hand-detail experiment · neither export promoted
 
 Authorized 2026-12-14 after the user rejected both update-1 and update-32
 clips for blurry moving fingers. Branch `codex/h3-hand-detail`, based on
@@ -37,13 +37,27 @@ separate reference routes and the approximately 11.2-second latency target.
   Two validation scenes improved and one regressed at that checkpoint;
   audio latents also moved. The decoded-detail arm also completed 48 updates;
   its best is update 16 (3.40366, 7.4% below baseline). Later checkpoints
-  regress, reaching 3.89955 at update 48. The two selected exports are now
-  undergoing matched serving and acceptance checks.
-  These scores do not establish visual or audio acceptance.
-- [ ] Render selected exports on the existing prompts and seeds; benchmark
-  complete MP4 latency and repeatability, preserve both reference routes,
-  and publish a review containing only the new comparisons. A null result
-  remains a failed hand-quality target; no automatic promotion.
+  regress, reaching 3.89955 at update 48. All nine physical SP7 validation
+  scores and their components exactly reproduce the recorded training values.
+- [x] Render both exports on the original prompts and seeds, benchmark
+  complete MP4 latency and check both reference routes. The 72 requests
+  gave 48 warm measurements. Primary/secondary medians were 11.306/11.322 s
+  for latent-only and 11.287/11.479 s for detail plus motion. Unchanged
+  primary brackets were 11.398/11.303 s. Timed repeats were exact.
+  Dedicated Ref2VA passed both cases. One-image VDN differed on the first
+  run and matched on independent repeat. Keep that failure open.
+- [x] Review the moving fingers and audit the score. Latent-only increased
+  ghosting. Decoded supervision gave no consistent improvement over unchanged.
+  Mixing in 25% of the previous frame improved the decoded score on 15/16
+  unchanged training crops, 11/11 unchanged validation crops and 10/11
+  detail-trained validation crops. The same test worsened every aligned
+  teacher crop. [Evidence and limitations](HAND_DETAIL.md#acceptance-results).
+
+Before another training run, verify that the teacher and student windows
+actually follow the same visible fingers and motion phase. Exclude occlusions
+and ambiguous matches. Require the revised objective to penalize controlled
+blur and trails on separate moving-hand examples. Independently isolate
+one-image VDN repeatability. Keep serving weights unchanged.
 
 ## Completed pilot: SMD serving isolation and eight-step quality recovery
 
