@@ -24,9 +24,11 @@ def main():
     p.add_argument("--secondary-arm", default="recovery-candidate-secondary")
     p.add_argument("--opening-arm", default="recovery-control-opening")
     p.add_argument("--closing-arm", default="recovery-control-closing")
+    p.add_argument("--study", type=Path, help="Optional independent recovery-study artifact directory")
+    p.add_argument("--prior-control", type=Path, help="Previously verified unchanged primary control directory")
     a = p.parse_args()
     torch.set_num_threads(4)
-    study, previous = a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
+    study, previous = a.study or a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
     selected = json.loads((a.training / "selected-trained.json").read_text())
     if a.checkpoint:
         metadata = json.loads((a.checkpoint / "manifest.json").read_text())["recovery"]
@@ -80,7 +82,7 @@ def main():
             assert before["prompt"] == after["prompt"]
             if base == 1000:
                 closing = load(study / a.closing_arm / f"sample-{index}-r0.pt")
-                prior = load(study / f"int8-opening/sample-{index}-r0.pt")
+                prior = load((a.prior_control or study / "int8-opening") / f"sample-{index}-r0.pt")
                 assert all(
                     torch.equal(before[k], closing[k]) and torch.equal(before[k], prior[k]) for k in ("video", "audio")
                 )

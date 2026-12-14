@@ -1,5 +1,33 @@
 # H3 optimization plan
 
+## Active: curated hand-detail and temporal recovery
+
+Authorized 2026-12-14 after the user rejected both update-1 and update-32
+clips for blurry moving fingers. Branch `codex/h3-hand-detail`, based on
+`eec9d1f`. Keep eight inference steps, VC8, fixed-rank FP4 serving, both
+separate reference routes and the approximately 11.2-second latency target.
+
+- [ ] Generate 12 native50 candidate clips: eight proposed training prompts
+  and four validation prompts, disjoint from the existing review prompts.
+  Inspect full clips and dense moving-hand windows before accepting any label;
+  record accepted/rejected regions and reasons. Do not train on rejected clips.
+- [ ] Implement differentiable frozen-decoder supervision for selected hand
+  regions: decoded detail and adjacent-frame differences, with explicit
+  temporal alignment. Retain latent/audio anchors and actual quantized forward
+  execution. Verify finite gradients and loss behavior before optimization.
+  Six focused CPU loss checks pass. The native decoder crop matches its full
+  temporal decode exactly; combined detail/temporal/VGG LPIPS gradients are
+  finite and nonzero, with frozen decoder/metric weights and 5.49 GiB peak
+  Torch allocation in the standalone check. Full denoiser-gradient acceptance
+  remains pending. [Protocol](HAND_DETAIL.md).
+- [ ] Compare the same curated data with and without decoded losses, using
+  validation independent of the original eight review cases. Record sampling,
+  gradient truncation, decoder fidelity and memory limits explicitly.
+- [ ] Render selected exports on the existing prompts and seeds; benchmark
+  complete MP4 latency and repeatability, preserve both reference routes,
+  and publish a review containing only the new comparisons. A null result
+  remains a failed hand-quality target; no automatic promotion.
+
 ## Completed pilot: SMD serving isolation and eight-step quality recovery
 
 Authorized 2026-12-13; branch `codex/h3-smd-qat`, based on `201e657`.
