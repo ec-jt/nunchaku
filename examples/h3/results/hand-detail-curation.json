@@ -21,53 +21,54 @@
       "regions": [
         {
           "box": [
-            200,
-            190,
-            550,
-            400
+            432,
+            256,
+            512,
+            336
           ],
           "frames": [
+            5,
+            17
+          ],
+          "inspection": "inspection/detail-0-region0.png",
+          "inspection_frames": [
             5,
             17
           ]
         },
         {
           "box": [
-            320,
-            420,
-            740,
-            650
+            608,
+            440,
+            704,
+            512
           ],
           "frames": [
+            8,
+            17
+          ],
+          "inspection": "inspection/detail-0-region1.png",
+          "inspection_frames": [
             5,
             17
-          ]
-        },
-        {
-          "box": [
-            270,
-            290,
-            750,
-            610
-          ],
-          "frames": [
-            24,
-            30
           ]
         }
       ],
-      "observations": "Piano hands have stable contours and visible skin detail in accepted windows. Faster lifts later in the clip soften; those frames are excluded. Reflections and key-contact correctness are not accepted as labels.",
+      "observations": "Piano hands have stable contours and visible skin detail in accepted windows. Faster lifts later in the clip soften; those frames are excluded. Reflections and key-contact correctness are not accepted as labels. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-0-frames5-16.png",
         "inspection/teacher-0-frames24-35.png",
         "inspection/teacher-0-frames84-95.png"
       ],
-      "overview": "Full 5.17-second clip sampled at 2 fps; accepted windows inspected at native 24 fps.",
+      "overview": "Full 5.17-second clip sampled at 2 fps; accepted windows inspected at native 24 fps. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
         "inspection/teacher-0-frames5-16.png": "7449df7b2cda757c39e00e9fbfc90f90bb5c557bf5994da147687bdd6b2d6564",
         "inspection/teacher-0-frames24-35.png": "4d7e81f3334009b910948834d406c1718354bbb873e98e9e5dfe9d47ef0cf18b",
-        "inspection/teacher-0-frames84-95.png": "53919c74b7340383b8dc0b2432ab7b8e57512a9e73e8658af726185ce8b23abc"
-      }
+        "inspection/teacher-0-frames84-95.png": "53919c74b7340383b8dc0b2432ab7b8e57512a9e73e8658af726185ce8b23abc",
+        "inspection/detail-0-region0.png": "f58a1ade3b2aa5720459b6c1af783c0f228bdfe6344330b55afc06fec800c1a6",
+        "inspection/detail-0-region1.png": "8c75f0b2c1d9ac1c1d080d20e7ad3bc183b7660c9196dd40ebeda0cc86ce3778"
+      },
+      "discarded_detail_regions": []
     },
     {
       "index": 1,
@@ -98,39 +99,124 @@
       "regions": [
         {
           "box": [
-            250,
-            20,
-            860,
-            650
+            464,
+            96,
+            528,
+            160
           ],
           "frames": [
+            22,
+            34
+          ],
+          "inspection": "inspection/detail-2-region0.png",
+          "inspection_frames": [
             22,
             34
           ]
         },
         {
           "box": [
-            250,
-            20,
-            860,
-            650
+            608,
+            24,
+            688,
+            160
           ],
           "frames": [
+            22,
+            34
+          ],
+          "inspection": "inspection/detail-2-region1.png",
+          "inspection_frames": [
+            22,
+            34
+          ]
+        },
+        {
+          "box": [
+            464,
+            256,
+            528,
+            336
+          ],
+          "frames": [
+            22,
+            34
+          ],
+          "inspection": "inspection/detail-2-region2.png",
+          "inspection_frames": [
+            22,
+            34
+          ]
+        },
+        {
+          "box": [
+            464,
+            96,
+            528,
+            160
+          ],
+          "frames": [
+            73,
+            85
+          ],
+          "inspection": "inspection/detail-2-region3.png",
+          "inspection_frames": [
+            73,
+            85
+          ]
+        },
+        {
+          "box": [
+            608,
+            24,
+            688,
+            160
+          ],
+          "frames": [
+            73,
+            85
+          ],
+          "inspection": "inspection/detail-2-region4.png",
+          "inspection_frames": [
+            73,
+            85
+          ]
+        },
+        {
+          "box": [
+            464,
+            256,
+            528,
+            336
+          ],
+          "frames": [
+            73,
+            85
+          ],
+          "inspection": "inspection/detail-2-region5.png",
+          "inspection_frames": [
             73,
             85
           ]
         }
       ],
-      "observations": "Accepted four-finger region has separated silhouettes, stable nails and knuckle texture through small lifts/taps. No broad trailing contours in the dense windows. The requested strict sequential tap order is not certified; the thumb is outside these dense-crop labels.",
+      "observations": "Accepted four-finger region has separated silhouettes, stable nails and knuckle texture through small lifts/taps. No broad trailing contours in the dense windows. The requested strict sequential tap order is not certified; the thumb is outside these dense-crop labels. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-2-frames22-33.png",
         "inspection/teacher-2-frames73-84.png"
       ],
-      "overview": "Full clip sampled at 2 fps; accepted windows inspected consecutively at native 24 fps.",
+      "overview": "Full clip sampled at 2 fps; accepted windows inspected consecutively at native 24 fps. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
         "inspection/teacher-2-frames22-33.png": "80042e891cf5983be3dc8095ab72f6d98b3d834cd6db5d2da8cc3a26e252ebd2",
-        "inspection/teacher-2-frames73-84.png": "089398f7e5311ff98b3dd86c31a07ea8cf78aefbc3edea08f2bed4b26774950b"
-      }
+        "inspection/teacher-2-frames73-84.png": "089398f7e5311ff98b3dd86c31a07ea8cf78aefbc3edea08f2bed4b26774950b",
+        "inspection/detail-2-region0.png": "49a3384169b2e096b2afa7576f60621561b9220cb471bb44af65a37fe6a6cd63",
+        "inspection/detail-2-region1.png": "bb17f1064d2b38a64d04590951a6797eb000c87b0c20aca96cb64bf0f50a4e05",
+        "inspection/detail-2-region2.png": "71688b8d5a0bd814719d5e89a43e22086e4aefb27e48f433b6e1c6e276063f96",
+        "inspection/detail-2-region3.png": "965ea2d459b2ce49a7c15627209beb473968ac02230797764930ee39baa5c366",
+        "inspection/detail-2-region4.png": "39bbef46e48a1c9cde475c8b365e283d5d5cd468d9120b07934ef54e67f212f5",
+        "inspection/detail-2-region5.png": "cc2c6543faa05958bf4846b342000eb1b2762a51669e40a3f45e676b0803128f"
+      },
+      "discarded_detail_regions": []
     },
     {
       "index": 3,
@@ -161,37 +247,67 @@
       "regions": [
         {
           "box": [
-            100,
-            40,
-            650,
-            460
+            784,
+            270,
+            864,
+            336
           ],
           "frames": [
             73,
-            85
-          ]
-        },
-        {
-          "box": [
-            700,
-            0,
-            1310,
-            500
+            79
           ],
-          "frames": [
+          "inspection": "inspection/detail-4-region1.png",
+          "inspection_frames": [
             73,
             85
           ]
         }
       ],
-      "observations": "Shoelace close-up has distinct fingertips, nails and skin detail in the selected grip window. Exclude larger pulls around 2\u20132.5 and 4.5 seconds with motion blur. Shoe lettering is malformed; exact knot topology is not certified.",
+      "observations": "Shoelace close-up has distinct fingertips, nails and skin detail in the selected grip window. Exclude larger pulls around 2\u20132.5 and 4.5 seconds with motion blur. Shoe lettering is malformed; exact knot topology is not certified. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-4-frames73-84.png"
       ],
-      "overview": "Full 5.17-second clip sampled at 2 fps; accepted window inspected at native 24 fps.",
+      "overview": "Full 5.17-second clip sampled at 2 fps; accepted window inspected at native 24 fps. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
-        "inspection/teacher-4-frames73-84.png": "ee512257448d3cf3e285948f90ecd412de80622798f2ff6de89f12fc8e59e750"
-      }
+        "inspection/teacher-4-frames73-84.png": "ee512257448d3cf3e285948f90ecd412de80622798f2ff6de89f12fc8e59e750",
+        "inspection/detail-4-region0.png": "2715350a2fa71fdf621b944e2d69d29b0787afa0b8d05bf6243bda9afe6dbb67",
+        "inspection/detail-4-region1.png": "67732ce4984bc4448c871e28ad8201541a4881f615d8ae86fe062d5210fb9a9a",
+        "inspection/detail-4-region2.png": "dae52fe5a138cc044103ae51756fb573a3f2ab1e85d5fcd8c8fa38d87d747d72"
+      },
+      "discarded_detail_regions": [
+        {
+          "region": {
+            "box": [
+              608,
+              112,
+              704,
+              160
+            ],
+            "frames": [
+              73,
+              85
+            ]
+          },
+          "inspection": "inspection/detail-4-region0.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        },
+        {
+          "region": {
+            "box": [
+              432,
+              256,
+              528,
+              336
+            ],
+            "frames": [
+              73,
+              85
+            ]
+          },
+          "inspection": "inspection/detail-4-region2.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        }
+      ]
     },
     {
       "index": 5,
@@ -204,63 +320,123 @@
       "regions": [
         {
           "box": [
-            0,
-            400,
-            620,
-            768
+            832,
+            592,
+            880,
+            672
           ],
           "frames": [
+            22,
+            34
+          ],
+          "inspection": "inspection/detail-5-region2.png",
+          "inspection_frames": [
             22,
             34
           ]
         },
         {
           "box": [
-            650,
-            430,
-            1344,
-            768
+            480,
+            480,
+            528,
+            512
           ],
           "frames": [
-            22,
-            34
-          ]
-        },
-        {
-          "box": [
-            0,
-            400,
-            620,
-            768
+            73,
+            85
           ],
-          "frames": [
+          "inspection": "inspection/detail-5-region3.png",
+          "inspection_frames": [
             73,
             85
           ]
         },
         {
           "box": [
-            650,
-            430,
-            1344,
-            768
+            800,
+            480,
+            864,
+            512
           ],
           "frames": [
+            73,
+            85
+          ],
+          "inspection": "inspection/detail-5-region4.png",
+          "inspection_frames": [
+            73,
+            85
+          ]
+        },
+        {
+          "box": [
+            832,
+            592,
+            880,
+            672
+          ],
+          "frames": [
+            73,
+            85
+          ],
+          "inspection": "inspection/detail-5-region5.png",
+          "inspection_frames": [
             73,
             85
           ]
         }
       ],
-      "observations": "Accepted thumb/finger regions maintain nail edges, skin detail and continuous small grip adjustments in both dense windows. Most other fingers are occluded by cards. The number/design of cards does not exactly satisfy the prompt and is not certified; supervision is restricted to the hand-region boxes.",
+      "observations": "Accepted thumb/finger regions maintain nail edges, skin detail and continuous small grip adjustments in both dense windows. Most other fingers are occluded by cards. The number/design of cards does not exactly satisfy the prompt and is not certified; supervision is restricted to the hand-region boxes. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-5-frames22-33.png",
         "inspection/teacher-5-frames73-84.png"
       ],
-      "overview": "Full clip sampled at 2 fps; accepted windows inspected consecutively at native 24 fps.",
+      "overview": "Full clip sampled at 2 fps; accepted windows inspected consecutively at native 24 fps. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
         "inspection/teacher-5-frames22-33.png": "0fa1da3868c7615d5d52fe134a0877857a277d382c53eefc74fcf32e1d0f9f7f",
-        "inspection/teacher-5-frames73-84.png": "f2a930e72b782c0b96ac3179eaa3a216342f593034850f7d2f3621b720c9bb2f"
-      }
+        "inspection/teacher-5-frames73-84.png": "f2a930e72b782c0b96ac3179eaa3a216342f593034850f7d2f3621b720c9bb2f",
+        "inspection/detail-5-region0.png": "ee8450f3b5b56f83ec14778d203349b8c759f6b514d2bb93c0377c3d3acf1b15",
+        "inspection/detail-5-region1.png": "54a921a6f4f133b57b38ed6ac5d0fb6a300b06aa3a04b40e46de5d8d5721021e",
+        "inspection/detail-5-region2.png": "f999e7fa11e26d4c66888e4772c27a7347818f741030102b54cc88beb98e8b52",
+        "inspection/detail-5-region3.png": "4f972e42869f3154e762a1af7d08d32e2e1f252c8b76f931c0c9d6f062b81aff",
+        "inspection/detail-5-region4.png": "81a22338525c5a8fa6bef40899d5c4440f53daace080bf163742b27c0d6a5fe4",
+        "inspection/detail-5-region5.png": "be04f971f697fba83e7875805b83edafeef6916ef3b496089fd8e4cf188ed8ae"
+      },
+      "discarded_detail_regions": [
+        {
+          "region": {
+            "box": [
+              480,
+              480,
+              528,
+              512
+            ],
+            "frames": [
+              22,
+              34
+            ]
+          },
+          "inspection": "inspection/detail-5-region0.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        },
+        {
+          "region": {
+            "box": [
+              800,
+              480,
+              864,
+              512
+            ],
+            "frames": [
+              22,
+              34
+            ]
+          },
+          "inspection": "inspection/detail-5-region1.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        }
+      ]
     },
     {
       "index": 6,
@@ -273,39 +449,70 @@
       "regions": [
         {
           "box": [
-            600,
-            120,
-            1290,
-            750
+            992,
+            256,
+            1072,
+            320
           ],
           "frames": [
+            39,
+            47
+          ],
+          "inspection": "inspection/detail-6-region0.png",
+          "inspection_frames": [
             39,
             51
           ]
         },
         {
           "box": [
-            0,
-            230,
-            640,
-            750
+            64,
+            416,
+            176,
+            512
           ],
           "frames": [
+            77,
+            85
+          ],
+          "inspection": "inspection/detail-6-region1.png",
+          "inspection_frames": [
+            77,
+            85
+          ]
+        },
+        {
+          "box": [
+            256,
+            416,
+            352,
+            512
+          ],
+          "frames": [
+            77,
+            85
+          ],
+          "inspection": "inspection/detail-6-region2.png",
+          "inspection_frames": [
             77,
             85
           ]
         }
       ],
-      "observations": "Accepted right-hand lowering and later left-hand return retain distinct finger/nail contours and continuous motion. Earlier fast left-hand lift is excluded. Keyboard lettering/layout is malformed and exact keypress mechanics are not certified; this is a hand-detail label.",
+      "observations": "Accepted right-hand lowering and later left-hand return retain distinct finger/nail contours and continuous motion. Earlier fast left-hand lift is excluded. Keyboard lettering/layout is malformed and exact keypress mechanics are not certified; this is a hand-detail label. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-6-frames39-50.png",
         "inspection/teacher-6-frames73-84.png"
       ],
-      "overview": "Full clip sampled at 2 fps; frames 39\u201350 and 73\u201384 inspected at native 24 fps, with the later left-hand acceptance narrowed to 77\u201384.",
+      "overview": "Full clip sampled at 2 fps; frames 39\u201350 and 73\u201384 inspected at native 24 fps, with the later left-hand acceptance narrowed to 77\u201384. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
         "inspection/teacher-6-frames39-50.png": "17452323e5ffc39108f2b9ac4d77e3336bcd6f90001d3a1ea052a5a360103ba0",
-        "inspection/teacher-6-frames73-84.png": "8233d195b44a10aa87a72104ced8157e145e7893600f0d57207e55062b5de8b9"
-      }
+        "inspection/teacher-6-frames73-84.png": "8233d195b44a10aa87a72104ced8157e145e7893600f0d57207e55062b5de8b9",
+        "inspection/detail-6-region0.png": "faaac42db2dd8d3e35d467b691d547aaa14da356d23ae0850e7f148123e86554",
+        "inspection/detail-6-region1.png": "e73d59f7b6ad8bb05dc02000ac9a2353136c3593599e29819d107dc49f81346d",
+        "inspection/detail-6-region2.png": "80d7b749229f4706a40bbfd9f0350936dd65e14039d09f1630a6225403b4f9e1"
+      },
+      "discarded_detail_regions": []
     },
     {
       "index": 7,
@@ -336,39 +543,123 @@
       "regions": [
         {
           "box": [
-            0,
-            20,
-            560,
-            740
+            256,
+            256,
+            352,
+            336
           ],
           "frames": [
+            22,
+            30
+          ],
+          "inspection": "inspection/detail-8-region0.png",
+          "inspection_frames": [
             22,
             30
           ]
         },
         {
           "box": [
-            0,
-            20,
-            560,
-            740
+            80,
+            608,
+            176,
+            704
           ],
           "frames": [
+            22,
+            30
+          ],
+          "inspection": "inspection/detail-8-region2.png",
+          "inspection_frames": [
+            22,
+            30
+          ]
+        },
+        {
+          "box": [
+            256,
+            256,
+            352,
+            336
+          ],
+          "frames": [
+            78,
+            85
+          ],
+          "inspection": "inspection/detail-8-region3.png",
+          "inspection_frames": [
+            78,
+            85
+          ]
+        },
+        {
+          "box": [
+            80,
+            608,
+            176,
+            704
+          ],
+          "frames": [
+            78,
+            85
+          ],
+          "inspection": "inspection/detail-8-region5.png",
+          "inspection_frames": [
             78,
             85
           ]
         }
       ],
-      "observations": "Accepted plucking-hand windows retain a clear thumb silhouette, skin creases and separated curled-finger edges. Faster thumb transitions in adjacent frames are excluded. Fretting-hand chord changes are outside the view, and precise string-contact/audio correspondence is not certified.",
+      "observations": "Accepted plucking-hand windows retain a clear thumb silhouette, skin creases and separated curled-finger edges. Faster thumb transitions in adjacent frames are excluded. Fretting-hand chord changes are outside the view, and precise string-contact/audio correspondence is not certified. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-8-frames22-33.png",
         "inspection/teacher-8-frames73-84.png"
       ],
-      "overview": "Full clip sampled at 2 fps; frames 22\u201333 and 73\u201384 inspected at native 24 fps, with acceptance narrowed to 22\u201329 and 78\u201384.",
+      "overview": "Full clip sampled at 2 fps; frames 22\u201333 and 73\u201384 inspected at native 24 fps, with acceptance narrowed to 22\u201329 and 78\u201384. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
         "inspection/teacher-8-frames22-33.png": "dd7154db4249571551ffb190bdc99a0a9c344166c9ece010aadbdaf02b36b4f4",
-        "inspection/teacher-8-frames73-84.png": "e87572b7c0807ea631183cfa9f81ae18ae85adb768b081075635a8dc75f8ba15"
-      }
+        "inspection/teacher-8-frames73-84.png": "e87572b7c0807ea631183cfa9f81ae18ae85adb768b081075635a8dc75f8ba15",
+        "inspection/detail-8-region0.png": "8fb75969bc50de4cd0b4c855f617686f08523ce66a049611feeaf8e314f8c914",
+        "inspection/detail-8-region1.png": "916e4daca5e4a26194c0015c4fe5d20b961bd5627edba5f226f1de3d6642b1ae",
+        "inspection/detail-8-region2.png": "3411a38a40ddda31acbf8e419fa8a1743987d864b30f7a02d4b1513bc16c122f",
+        "inspection/detail-8-region3.png": "b788a1c0cdc3dd85c75e8adb75a1763befe04056f8bf1a3430a93f6128301062",
+        "inspection/detail-8-region4.png": "ff304204f6ec54d7def0d1b1b6772660056d5f7bfd0570b8f7956ee08fca6fb1",
+        "inspection/detail-8-region5.png": "7d29d8bdfda7e0de41808c618da610676eeb5987455a8d67a1cc4c0c06ab1a9a"
+      },
+      "discarded_detail_regions": [
+        {
+          "region": {
+            "box": [
+              256,
+              440,
+              352,
+              512
+            ],
+            "frames": [
+              22,
+              30
+            ]
+          },
+          "inspection": "inspection/detail-8-region1.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        },
+        {
+          "region": {
+            "box": [
+              256,
+              440,
+              352,
+              512
+            ],
+            "frames": [
+              78,
+              85
+            ]
+          },
+          "inspection": "inspection/detail-8-region4.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        }
+      ]
     },
     {
       "index": 9,
@@ -381,25 +672,86 @@
       "regions": [
         {
           "box": [
-            180,
-            40,
-            740,
-            640
+            608,
+            256,
+            672,
+            336
           ],
           "frames": [
             22,
+            28
+          ],
+          "inspection": "inspection/detail-9-region0.png",
+          "inspection_frames": [
+            22,
+            28
+          ]
+        },
+        {
+          "box": [
+            432,
+            432,
+            528,
+            512
+          ],
+          "frames": [
+            22,
+            28
+          ],
+          "inspection": "inspection/detail-9-region1.png",
+          "inspection_frames": [
+            22,
+            28
+          ]
+        },
+        {
+          "box": [
+            608,
+            256,
+            672,
+            336
+          ],
+          "frames": [
+            28,
+            34
+          ],
+          "inspection": "inspection/detail-9-region2.png",
+          "inspection_frames": [
+            28,
+            34
+          ]
+        },
+        {
+          "box": [
+            432,
+            432,
+            528,
+            512
+          ],
+          "frames": [
+            28,
+            34
+          ],
+          "inspection": "inspection/detail-9-region3.png",
+          "inspection_frames": [
+            28,
             34
           ]
         }
       ],
-      "observations": "The selected slow placement retains distinct thumb/index silhouettes, a visible thumbnail edge and skin creases across adjacent frames. Other fingers are occluded by held marbles. Marble reflection/color continuity and exact grasp mechanics are not certified.",
-      "overview": "Full clip sampled at 2 fps; frames 22\u201333 inspected consecutively at native 24 fps.",
+      "observations": "The selected slow placement retains distinct thumb/index silhouettes, a visible thumbnail edge and skin creases across adjacent frames. Other fingers are occluded by held marbles. Marble reflection/color continuity and exact grasp mechanics are not certified. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
+      "overview": "Full clip sampled at 2 fps; frames 22\u201333 inspected consecutively at native 24 fps. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection": [
         "inspection/teacher-9-frames22-33.png"
       ],
       "inspection_sha256": {
-        "inspection/teacher-9-frames22-33.png": "3cd2bb24e79039d87a6893ff78a0852a18d5451f574ea19497587e0c990cf712"
-      }
+        "inspection/teacher-9-frames22-33.png": "3cd2bb24e79039d87a6893ff78a0852a18d5451f574ea19497587e0c990cf712",
+        "inspection/detail-9-region0.png": "1bc89788eae736ed5cfc358e4feb37a1aa890dd8e50a6c0b9101a7652f896a8e",
+        "inspection/detail-9-region1.png": "b7689382a9a4307cf31a5fef67deeb481f1fe97245936a22066fd2f4ffc2c1c6",
+        "inspection/detail-9-region2.png": "576ef07ecb12430c073e752f4a7e822e7d207e4ab8b3dd80cc9f13562dbd08f4",
+        "inspection/detail-9-region3.png": "8b8d8d507930b065a9745e873954907f0d23bf7cc1fd3202ec88396cea415abc"
+      },
+      "discarded_detail_regions": []
     },
     {
       "index": 10,
@@ -412,39 +764,105 @@
       "regions": [
         {
           "box": [
-            420,
-            130,
-            660,
-            540
+            464,
+            416,
+            528,
+            512
           ],
           "frames": [
             39,
+            45
+          ],
+          "inspection": "inspection/detail-10-region0.png",
+          "inspection_frames": [
+            39,
+            45
+          ]
+        },
+        {
+          "box": [
+            464,
+            416,
+            528,
+            512
+          ],
+          "frames": [
+            45,
+            51
+          ],
+          "inspection": "inspection/detail-10-region2.png",
+          "inspection_frames": [
+            45,
             51
           ]
         },
         {
           "box": [
-            430,
-            140,
-            730,
-            550
+            608,
+            256,
+            672,
+            304
           ],
           "frames": [
+            81,
+            85
+          ],
+          "inspection": "inspection/detail-10-region4.png",
+          "inspection_frames": [
             81,
             85
           ]
         }
       ],
-      "observations": "Accepted central left-hand fingertip/nail regions stay in focus during a small grip adjustment and the final part of a regrip. Foreground knuckles and the fast transition around frames 75\u201380 are excluded. Only one button is shown, not all three requested; exact fabric/button mechanics are not certified.",
+      "observations": "Accepted central left-hand fingertip/nail regions stay in focus during a small grip adjustment and the final part of a regrip. Foreground knuckles and the fast transition around frames 75\u201380 are excluded. Only one button is shown, not all three requested; exact fabric/button mechanics are not certified. Final supervision is restricted to the listed small native tile-interior crops containing finger edges, nails or skin creases; broad hand-box edge crops are excluded.",
       "inspection": [
         "inspection/teacher-10-frames39-50.png",
         "inspection/teacher-10-frames73-84.png"
       ],
-      "overview": "Full clip sampled at 2 fps; frames 39\u201350 and 73\u201384 inspected at native 24 fps, with the second acceptance narrowed to 81\u201384.",
+      "overview": "Full clip sampled at 2 fps; frames 39\u201350 and 73\u201384 inspected at native 24 fps, with the second acceptance narrowed to 81\u201384. Every final native loss crop was additionally inspected in consecutive-frame, 2x nearest-neighbor contact sheets. Black padding in sheets is outside the extracted frames.",
       "inspection_sha256": {
         "inspection/teacher-10-frames39-50.png": "6d0b01c2a2c8c3a718adce030885f52485b3e291e58b6109359d88215b5ccdd2",
-        "inspection/teacher-10-frames73-84.png": "f670404e218c833a85d61d6de2277771f769c373c18a5db97505923336a3f9ad"
-      }
+        "inspection/teacher-10-frames73-84.png": "f670404e218c833a85d61d6de2277771f769c373c18a5db97505923336a3f9ad",
+        "inspection/detail-10-region0.png": "8907769944be8dc95a30d48516402dabda801395c2173e741bee649fef63956e",
+        "inspection/detail-10-region1.png": "e1df97a49be1e8d8232a3f3e993c8fbf78086e48af6b8a9ae2ccbf64edbaa74b",
+        "inspection/detail-10-region2.png": "c01c80cfeb3df6897d3206bfcdeaee82529125ec53ac3b634b314d716cb968c2",
+        "inspection/detail-10-region3.png": "e383f4fdc280fecd6f49f93623d83ad6c6af30a391f82801a9d0ed98c68a0e69",
+        "inspection/detail-10-region4.png": "d5bfe70ed851dab4a09349e3bad879d62e9b9e3ae4ca61e0e39f2bcb25037066"
+      },
+      "discarded_detail_regions": [
+        {
+          "region": {
+            "box": [
+              608,
+              256,
+              656,
+              320
+            ],
+            "frames": [
+              39,
+              45
+            ]
+          },
+          "inspection": "inspection/detail-10-region1.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        },
+        {
+          "region": {
+            "box": [
+              608,
+              256,
+              656,
+              320
+            ],
+            "frames": [
+              45,
+              51
+            ]
+          },
+          "inspection": "inspection/detail-10-region3.png",
+          "reason": "Excluded from the final supervision set: redundant small skin patch, weak detail visibility, or finger leaving the crop."
+        }
+      ]
     },
     {
       "index": 11,
@@ -466,6 +884,9 @@
     }
   ],
   "conditioning_sha256": "aacf05e0094541d0295cab8e45fc5f1bd885f97e8f936b1ac6d11783b013ec19",
-  "frozen_utc": "2026-12-14T03:08:34.593110+00:00",
-  "review_method": "Assistant visual curation of complete-clip 2 fps overviews and consecutive native-24-fps crop contact sheets; accepted ranges recorded before student training or viewing student outputs."
+  "frozen_utc": "2026-12-14T03:39:02.044388+00:00",
+  "review_method": "Assistant visual curation of complete-clip 2 fps overviews and consecutive native-24-fps crop contact sheets; accepted ranges recorded before student training or viewing student outputs.",
+  "loss_crop_review": "each_native_window_inspected",
+  "supersedes_curation_sha256": "df30727e22b70d6419a3a929b74bd2b64202c3237e33d472dd58021d18f2f8ce",
+  "revision_reason": "Broad hand boxes admitted background-only edge windows. Refined actual native loss crops after teacher-only inspection; the prior attempt was stopped with zero optimizer updates."
 }

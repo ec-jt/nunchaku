@@ -17,11 +17,11 @@ import torch
 from hand_detail_loss import (
     FrozenHandDecoder,
     FrozenPerceptual,
+    curated_windows,
     decoded_objective,
     endpoint_anchor,
     image_terms,
     latent_region_mask,
-    windows_for_region,
 )
 from train_smd_recovery import build, digest, export
 
@@ -31,6 +31,8 @@ def load_curated(root, curation_path):
     curation = json.loads(curation_path.read_text())
     if curation.get("status") != "curated-before-training":
         raise ValueError("Teacher labels must be inspected and frozen before training")
+    if curation.get("loss_crop_review") != "each_native_window_inspected":
+        raise ValueError("Every actual native loss window needs detail inspection")
     alignment = json.loads((study / "preview-alignment.json").read_text())
     if not alignment.get("passed") or alignment.get("curation_sha256") != digest(curation_path):
         raise ValueError("Loss-decoder alignment has not passed for this frozen curation")
@@ -68,7 +70,7 @@ def load_curated(root, curation_path):
             or (teacher["width"], teacher["height"], teacher["frames"]) != (1344, 768, 124)
         ):
             raise ValueError("Teacher identity mismatch")
-        windows = [w for region in row["regions"] for w in windows_for_region(region)]
+        windows = curated_windows(row["regions"])
         windows = list({json.dumps(w, sort_keys=True): w for w in windows}.values())
         if not windows:
             raise ValueError("No native decoder interiors intersect the curated region")
@@ -152,6 +154,7 @@ def main():
     ]
     config = dict(
         arm=a.arm,
+        contract_only=a.contract_only,
         iterations=a.iterations,
         lr=a.lr,
         decoded_weight=a.decoded_weight,
@@ -261,9 +264,11 @@ def main():
         report(dict(validation_iteration=iteration, validation_score=score, rows=rows))
         return score
 
-    baseline = validation(0)
+    baseline = None if a.contract_only else validation(0)
     with torch.no_grad():
-        for index in train:
+        # The zero-update probe needs one real endpoint; training arms still
+        # independently generate every baseline and all validation outputs.
+        for index in train[:1] if a.contract_only else train:
             record = records[index]
             states = rollout(model, record["condition"], contexts[index], devices, 6100 + index)
             baseline_outputs[index] = dict(video=states[0].cpu(), audio=states[1].cpu())
@@ -276,6 +281,8 @@ def main():
     for index in order[: a.iterations]:
         position = int(torch.randint(len(records[index]["windows"]), (), generator=generator))
         schedule.append(dict(index=index, window=records[index]["windows"][position]))
+    if a.contract_only:
+        schedule = [dict(index=train[0], window=records[train[0]]["windows"][0])]
     (a.output / "schedule.json").write_text(json.dumps(schedule, indent=2) + "\n")
     best, best_iteration, divergence_count = baseline, 0, 0
     best_trained, best_trained_iteration = float("inf"), None

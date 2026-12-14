@@ -12,7 +12,7 @@ from pathlib import Path
 import av
 import numpy as np
 import torch
-from hand_detail_loss import FrozenPerceptual, decoded_objective, image_terms, windows_for_region
+from hand_detail_loss import FrozenPerceptual, curated_windows, decoded_objective, image_terms
 
 
 def digest(path):
@@ -55,7 +55,7 @@ def main():
         teacher_path = (study / teacher["preview"]).with_name("decoded.pt")
         teacher_sha256 = digest(teacher_path)
         target = torch.load(teacher_path, weights_only=True, map_location="cpu", mmap=True)["video"]
-        windows = [w for region in teacher["regions"] for w in windows_for_region(region)]
+        windows = curated_windows(teacher["regions"])
         windows = list({json.dumps(w, sort_keys=True): w for w in windows}.values())
         positions = torch.linspace(0, len(windows) - 1, min(4, len(windows))).round().long().tolist()
         selected = [windows[pos] for pos in positions]

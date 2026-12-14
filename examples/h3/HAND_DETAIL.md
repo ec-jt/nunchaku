@@ -12,17 +12,20 @@ sampled at 2 fps and dense hand crops inspected at native 24 fps. Rejected
 moving hands were soft or obscured; even native50 candidate 11 smeared fast
 finger bends. These are local detail labels, not whole-clip correctness
 certificates. [Decisions and hashes](results/hand-detail-curation.json).
-All sixteen final preview/loss-decoder alignment crops pass at 58.27–58.86 dB;
-[receipt](results/hand-detail-preview-alignment.json). No optimization had run
-when these decisions and this receipt were fixed.
+A preflight inspection found that broad hand boxes admitted background-only
+edge windows. The first attempt was stopped before any optimizer update and
+preserved under `superseded-broad-boxes-before-updates`. Curation was refined
+using teacher pixels alone: each of the 27 final regions is exactly one
+inspected native loss window (16 training, 11 validation). Crops contain
+visible finger contours, nails or skin creases. The crop guard rejects broad
+boxes that would create additional uninspected windows.
+All 27 final crops pass the preview/loss-decoder alignment check at
+57.44–58.86 dB; [receipt](results/hand-detail-preview-alignment.json).
 
-The full-model pre-update contract also passes: video and audio exactly match
-both the unchanged sampler and the saved physical SP7 output. Decoded loss
-provides a finite endpoint-gradient norm of 0.06572; all trainable factor
-gradients are finite, both loss networks remain frozen, and maximum Torch
-allocation is 23.27 GiB. [Gradient receipt](results/hand-detail-gradient-contract.json)
-and [sampler receipt](results/hand-detail-rollout-contract.json). This checks
-the training implementation, not whether optimization improves output.
+The pre-refinement full-model check matched physical SP7 exactly and produced
+finite decoded-loss and factor gradients with frozen loss networks and
+23.27 GiB peak Torch allocation. The complete probe is being rerun on the
+refined curation; this checks implementation, not output improvement.
 
 ## Protocol fixed before training
 
@@ -62,7 +65,7 @@ loss must give finite, nonzero gradients through the decoder to its inputs.
 The serving FP4 decoder remains unchanged; its arithmetic differs from this
 native loss decoder. No extra inference component is introduced.
 Also compare native loss-decoder crops with the uncompressed ComfyUI preview
-pixels used for curation. Check two windows per accepted clip and require
+pixels used for curation. Check every inspected loss window and require
 every crop to exceed 50 dB PSNR; bind this receipt to the frozen curation hash.
 This verifies geometry and preview fidelity, not student quality. The initial
 six-crop check on three provisionally accepted scenes measured 58.69–58.85 dB.
@@ -88,7 +91,7 @@ teacher soundtrack. This is a video-detail study, not speech retraining.
 Targets are native decoded float tensors, not compressed MP4 frames.
 
 Validate at updates 0, 8, 16, 32 and 48 using the same combined objective for
-both arms and four fixed windows per accepted validation scene. Save baseline,
+both arms and up to four fixed windows per accepted validation scene. Save baseline,
 best trained and final checkpoints; retain update 0 as a valid winner. Stop an
 arm if two consecutive validation scores exceed baseline by more than 25%.
 No review prompt contributes gradients or checkpoint selection. Paired
@@ -118,7 +121,7 @@ diagnostics excluded from the latency aggregates. Compare those directly to
 the native50 teachers, including rejected teachers clearly marked as such.
 Validation scenes select checkpoints; they are not a separate blind test set.
 
-After serving, also measure the same four fixed hand windows per accepted
+After serving, also measure the same up to four fixed hand windows per accepted
 validation scene using raw FP4-decoder RGB and RGB decoded from the final MP4,
 against uncompressed native50 teacher pixels. Report the decoded objective,
 its components and PSNR for each arm. These measurements expose changes after

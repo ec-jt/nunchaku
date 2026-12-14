@@ -67,6 +67,21 @@ def windows_for_region(region, width=1344, height=768):
     return result
 
 
+def curated_windows(regions):
+    """Require each inspected crop to map to exactly one actual loss window."""
+    result = []
+    for region in regions:
+        windows = windows_for_region(region)
+        if (
+            len(windows) != 1
+            or windows[0]["global_box"] != region["box"]
+            or windows[0]["global_frames"] != region["frames"]
+        ):
+            raise ValueError("Inspect the actual native loss crop; broad boxes may admit background-only windows")
+        result.extend(windows)
+    return result
+
+
 def charbonnier(error, epsilon=1e-3):
     return (error.square() + epsilon**2).sqrt().sub(epsilon).mean()
 

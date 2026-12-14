@@ -6,6 +6,7 @@ from pathlib import Path
 
 import torch
 from audit_smd_transport import signature
+from hand_detail_loss import curated_windows
 from train_smd_recovery import digest
 
 
@@ -31,6 +32,7 @@ def main():
     assert gradient["decoded_endpoint_gradient_norm"] > 0 and gradient["optimizer_updates"] == 0
     curation = read(study / "curation.json")
     assert curation["status"] == "curated-before-training"
+    assert curation["loss_crop_review"] == "each_native_window_inspected"
     assert sorted(row["index"] for row in curation["candidates"]) == list(range(12))
     accepted = {row["index"] for row in curation["candidates"] if row["accepted"]}
     training, validation = sorted(accepted & set(range(8))), sorted(accepted & set(range(8, 12)))
@@ -44,6 +46,12 @@ def main():
     for row in curation["candidates"]:
         assert digest(study / row["sample"]) == row["sample_sha256"]
         assert digest(study / row["preview"]) == row["preview_sha256"]
+        if row["accepted"]:
+            expected = curated_windows(row["regions"])
+            actual = [r["window"] for r in alignment["rows"] if r["index"] == row["index"]]
+            assert actual == expected
+        for relative, sha in row["inspection_sha256"].items():
+            assert digest(study / relative) == sha
     configs, baselines, selections = {}, {}, {}
     for arm in ("latent", "decoded"):
         folder = study / f"training-{arm}"

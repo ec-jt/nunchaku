@@ -12,20 +12,23 @@ separate reference routes and the approximately 11.2-second latency target.
   Inspect full clips and dense moving-hand windows before accepting any label;
   record accepted/rejected regions and reasons. Do not train on rejected clips.
   Frozen curation accepts training indices 0, 2, 4, 5, 6 and validation 8, 9,
-  10; rejects 1, 3, 7, 11. All sixteen preview/loss-decoder alignment crops
-  pass at 58.27–58.86 dB. [Decisions](results/hand-detail-curation.json).
+  10; rejects 1, 3, 7, 11. A zero-update preflight exposed background-only
+  edge windows; teacher-only detail inspection refined these to 27 actual
+  native loss crops. All 27 alignment checks pass at 57.44–58.86 dB.
+  [Decisions](results/hand-detail-curation.json).
 - [x] Implement differentiable frozen-decoder supervision for selected hand
   regions: decoded detail and adjacent-frame differences, with explicit
   temporal alignment. Retain latent/audio anchors and actual quantized forward
   execution. Verify finite gradients and loss behavior before optimization.
-  Six focused CPU loss checks pass. The native decoder crop matches its full
+  Seven focused CPU loss checks cover the crop-regression guard as well. The native decoder crop matches its full
   temporal decode exactly; combined detail/temporal/VGG LPIPS gradients are
   finite and nonzero, with frozen decoder/metric weights and 5.49 GiB peak
   Torch allocation in the standalone check. The actual training sampler now
   matches both the unchanged sampler and physical SP7 output exactly in video
   and audio. Full decoded-loss endpoint and factor gradients pass, with frozen
   loss networks and 23.27 GiB maximum allocated on any GPU. No optimizer update
-  occurred during this contract. [Protocol](HAND_DETAIL.md).
+  occurred during this contract. The full probe is being repeated on the
+  refined crop set before optimization. [Protocol](HAND_DETAIL.md).
 - [ ] Compare the same curated data with and without decoded losses, using
   validation independent of the original eight review cases. Record sampling,
   gradient truncation, decoder fidelity and memory limits explicitly.

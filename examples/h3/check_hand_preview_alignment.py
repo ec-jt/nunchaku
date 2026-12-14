@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import torch
-from hand_detail_loss import FrozenHandDecoder, windows_for_region
+from hand_detail_loss import FrozenHandDecoder, curated_windows
 
 
 @torch.inference_mode()
@@ -25,8 +25,8 @@ def main():
             continue
         sample = torch.load(study / row["sample"], weights_only=True)
         preview = torch.load((study / row["preview"]).with_name("decoded.pt"), weights_only=True)["video"]
-        windows = [w for region in row["regions"] for w in windows_for_region(region)]
-        for window in (windows[0], windows[-1]):
+        windows = curated_windows(row["regions"])
+        for window in windows:
             native = decoder(sample["video"], window).cpu()[0].permute(1, 2, 3, 0)
             f0, f1 = window["global_frames"]
             x0, y0, x1, y1 = window["global_box"]

@@ -4,6 +4,7 @@ import pytest
 import torch
 import torch.nn.functional as F
 from hand_detail_loss import (
+    curated_windows,
     decoded_objective,
     endpoint_anchor,
     image_terms,
@@ -65,6 +66,17 @@ def test_invalid_curation_is_rejected():
         windows_for_region(dict(box=[-1, 0, 100, 100], frames=[0, 30]))
     with pytest.raises(ValueError):
         image_terms(torch.zeros(1, 3, 1, 4, 4), torch.zeros(1, 3, 1, 4, 4))
+
+
+def test_loss_crop_guard_rejects_broad_box_edge_windows():
+    # The broad piano-hand box admitted a background-only corner during preflight.
+    with pytest.raises(ValueError, match="background-only"):
+        curated_windows([dict(box=[320, 420, 740, 650], frames=[5, 17])])
+    region = dict(box=[432, 256, 512, 336], frames=[5, 17])
+    result = curated_windows([region])
+    assert len(result) == 1
+    assert result[0]["global_box"] == region["box"]
+    assert result[0]["global_frames"] == region["frames"]
 
 
 def test_teacher_anchor_excludes_unapproved_regions():
