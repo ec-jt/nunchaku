@@ -110,6 +110,13 @@ diagnostics excluded from the latency aggregates. Compare those directly to
 the native50 teachers, including rejected teachers clearly marked as such.
 Validation scenes select checkpoints; they are not a separate blind test set.
 
+After serving, also measure the same four fixed hand windows per accepted
+validation scene using raw FP4-decoder RGB and RGB decoded from the final MP4,
+against uncompressed native50 teacher pixels. Report the decoded objective,
+its components and PSNR for each arm. These measurements expose changes after
+the served decoder/export; they remain paired-distance diagnostics, not proof
+of anatomical correctness or a perceptual ranking when poses differ.
+
 The curation viewer publishes all twelve candidates and overlays approved
 regions only during their accepted frame intervals. Curation records include
 exact sample, preview and conditioning hashes. The trainer rejects an
