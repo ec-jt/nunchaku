@@ -43,6 +43,11 @@ output must match the corresponding native full-temporal decode, and the
 loss must give finite, nonzero gradients through the decoder to its inputs.
 The serving FP4 decoder remains unchanged; its arithmetic differs from this
 native loss decoder. No extra inference component is introduced.
+Also compare native loss-decoder crops with the uncompressed ComfyUI preview
+pixels used for curation. Check two windows per accepted clip and require
+every crop to exceed 50 dB PSNR; bind this receipt to the frozen curation hash.
+This verifies geometry and preview fidelity, not student quality. The initial
+six-crop check on three provisionally accepted scenes measured 58.69–58.85 dB.
 
 Compare two arms, each with 48 optimizer updates and relative-RMS AdamW
 learning rate 1e-4, weight decay zero, per-device gradient norm clipped at 1:

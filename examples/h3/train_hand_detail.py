@@ -30,6 +30,9 @@ def load_curated(root, curation_path):
     curation = json.loads(curation_path.read_text())
     if curation.get("status") != "curated-before-training":
         raise ValueError("Teacher labels must be inspected and frozen before training")
+    alignment = json.loads((study / "preview-alignment.json").read_text())
+    if not alignment.get("passed") or alignment.get("curation_sha256") != digest(curation_path):
+        raise ValueError("Loss-decoder alignment has not passed for this frozen curation")
     conditions = torch.load(study / "conditioning.pt", weights_only=True)
     if curation.get("conditioning_sha256") != digest(study / "conditioning.pt"):
         raise ValueError("Conditioning changed after curation")
@@ -154,6 +157,7 @@ def main():
         train_indices=train,
         validation_indices=valid,
         curation_sha256=digest(a.curation),
+        preview_alignment_sha256=digest(a.root / "artifacts/hand-detail/preview-alignment.json"),
         conditioning_sha256=digest(a.root / "artifacts/hand-detail/conditioning.pt"),
         source_sha256={name: digest(Path(__file__).with_name(name)) for name in source_names},
         rank=32,
