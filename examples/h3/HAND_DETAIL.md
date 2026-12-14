@@ -35,9 +35,14 @@ The latent-only arm has completed 48 updates. Its best trained checkpoint is
 update 32, with validation objective 3.32381 versus 3.67663 at initialization
 (9.6% lower); update 48 scores 3.42582. At update 32, ukulele and marble crops
 improve while the button scene regresses slightly. Audio/outside-region
-anchors also change. The matched decoded-detail arm is still running, and
-these paired distances do not establish visual or listening acceptance.
-[Completed control records](results/hand-detail-latent-training.json).
+anchors also change. The matched decoded-detail arm also completed 48 updates;
+its best checkpoint is update 16 at 3.40366 (7.4% below initialization).
+Updates 32 and 48 regress to 3.69732 and 3.89955. Both arms start with exactly
+the same validation score. The selected exports are now undergoing matched
+serving, reference and visual checks; neither is promoted. These paired
+distances do not establish visual or listening acceptance.
+[Latent records](results/hand-detail-latent-training.json) and
+[decoded-detail records](results/hand-detail-decoded-training.json).
 
 ## Protocol fixed before training
 

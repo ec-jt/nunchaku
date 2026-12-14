@@ -28,14 +28,17 @@ separate reference routes and the approximately 11.2-second latency target.
   and audio. Full decoded-loss endpoint and factor gradients pass, with frozen
   loss networks and 23.27 GiB maximum allocated on any GPU. No optimizer update
   occurred during either preflight contract; the refined finger-crop probe
-  passes too. Matched training is now active. [Protocol](HAND_DETAIL.md).
-- [ ] Compare the same curated data with and without decoded losses, using
+  passes too. Both matched training arms are complete. [Protocol](HAND_DETAIL.md).
+- [x] Compare the same curated data with and without decoded losses, using
   validation independent of the original eight review cases. Record sampling,
   gradient truncation, decoder fidelity and memory limits explicitly.
   The latent-only arm has completed all 48 updates; update 32 is its best
   checkpoint (validation 3.32381 versus 3.67663 unchanged, 9.6% lower).
   Two validation scenes improved and one regressed at that checkpoint;
-  audio latents also moved. The matched decoded-detail arm is running.
+  audio latents also moved. The decoded-detail arm also completed 48 updates;
+  its best is update 16 (3.40366, 7.4% below baseline). Later checkpoints
+  regress, reaching 3.89955 at update 48. The two selected exports are now
+  undergoing matched serving and acceptance checks.
   These scores do not establish visual or audio acceptance.
 - [ ] Render selected exports on the existing prompts and seeds; benchmark
   complete MP4 latency and repeatability, preserve both reference routes,
