@@ -1,6 +1,6 @@
 # H3 optimization plan
 
-## Active: SMD serving isolation and eight-step quality recovery
+## Completed pilot: SMD serving isolation and eight-step quality recovery
 
 Authorized 2026-12-13; branch `codex/h3-smd-qat`, based on `201e657`.
 Keep native FP4 on the RTX 5090s, eight evaluations, VC throughout, both
@@ -25,11 +25,17 @@ reference routes and the existing full-clip latency comparison.
   Keep the existing quantized weights and packed execution auditable. All 32
   scene/step examples are complete. No validated export beats baseline
   (0.05814); best trained update 1 scores 0.05910 and update 32 scores 0.06038.
-  Both update 1 and update 32 enter the held-out video/latency comparison.
-- [ ] Benchmark the candidate against the unchanged SMD/PDD controls;
-  review motion, hands, faces, audio and both reference routes. Decode the six
-  saved native50 endpoints so the supervision itself can be inspected. Promote only
-  if measured quality improves within the latency target.
+  Both update 1 and update 32 completed the held-out video/latency comparison.
+- [x] Benchmark both exports against fresh unchanged SMD controls, retaining
+  the previous PDD comparison separately. All 84 requests (56 warm) complete;
+  update 32 primary/secondary medians are 11.219/11.212 s, with an adjacent
+  unchanged control at 11.253 s. All repeats are exact in latents, raw AV and
+  decoded encoded streams; all eight GPUs are observed at Gen4 ×16 under load.
+  Both reference routes reproduce one-/two-image video/audio latents exactly.
+  All 16 trained clips and six teacher endpoints have sampled visual review;
+  media, ASR and SyncNet diagnostics are complete, without listening acceptance.
+  Fast-hand artifacts remain, one watch-detail gain does not generalize, and
+  neither trained export beats validation. No promotion or serving-default change.
 - [ ] Publish reproducible evidence, the updated review and a stacked draft PR.
 
 Implementation checkpoint: native50 trajectory capture, independently aligned
@@ -41,23 +47,31 @@ Six new prompts are declared: training 0–3,
 validation 4–5, with all four existing review scenes excluded. The first
 training test uses offline native50 trajectory intervals, not on-policy teacher
 continuations. Full-model INT8 SP7 video/audio rollout parity and all 200
-zero-update exports are exact. Training is complete; video/latency acceptance
-is running. Two absolute-learning-rate attempts are retained after overshoot.
+zero-update exports are exact. Training and serving/reference checks completed
+2026-12-14. Two absolute-learning-rate attempts are retained after overshoot.
 Initial-factor-RMS coordinates stabilized the completed 32-update run, but
 none of its validated exports beats the unchanged validation objective.
+The [52-clip comparison](http://127.0.0.1:8766/smd-recovery-final/) and
+[six-clip teacher gallery](http://127.0.0.1:8766/smd-recovery-teachers/) are
+local; all 108 and 14 HTTP assets respectively are verified. The labels were
+not manually curated before this small pilot; later inspection found teacher
+detail, motion and speech limitations. See [method and results](SMD_RECOVERY.md).
 
 ## Research follow-up: model/runtime co-design
 
 The [MI355X post reread](AUTHOR_RESEARCH.md#mi355x-post-reread-after-the-completed-smd-comparison)
 supports post-training and hardware-specific precision choices as leads, not
-a disclosed H3 reproduction recipe. The active work above now executes the
+a disclosed H3 reproduction recipe. The completed pilot above tested the
 transport and quantized-training leads. Further research remains conditional:
 
 - [x] Isolate the extra serving arithmetic difference with identical-SP7
   packet controls. Lossless transfers reproduce the earlier capacity output
   exactly on all four primary scenes; further non-packet arithmetic work is
   not indicated by this comparison. Perceptual student/quantization gaps remain.
-- [ ] If offline native50 trajectory recovery leaves rollout drift, evaluate
+- [ ] Build a larger, curated teacher set before a further quality-recovery
+  training study. Keep validation independent and do not alter this pilot's
+  recorded selection after seeing its labels or review outputs.
+- [ ] Since the offline pilot did not establish a quality gain, evaluate
   native50 teacher continuations from student states. Retain native BF16 SMD
   as a separate control; do not equate the old three-prompt 8-to-4 PDD pilot
   with this eight-step recovery experiment.
