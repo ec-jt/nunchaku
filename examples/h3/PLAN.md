@@ -7,10 +7,13 @@ clips for blurry moving fingers. Branch `codex/h3-hand-detail`, based on
 `eec9d1f`. Keep eight inference steps, VC8, fixed-rank FP4 serving, both
 separate reference routes and the approximately 11.2-second latency target.
 
-- [ ] Generate 12 native50 candidate clips: eight proposed training prompts
+- [x] Generate 12 native50 candidate clips: eight proposed training prompts
   and four validation prompts, disjoint from the existing review prompts.
   Inspect full clips and dense moving-hand windows before accepting any label;
   record accepted/rejected regions and reasons. Do not train on rejected clips.
+  Frozen curation accepts training indices 0, 2, 4, 5, 6 and validation 8, 9,
+  10; rejects 1, 3, 7, 11. All sixteen preview/loss-decoder alignment crops
+  pass at 58.27–58.86 dB. [Decisions](results/hand-detail-curation.json).
 - [ ] Implement differentiable frozen-decoder supervision for selected hand
   regions: decoded detail and adjacent-frame differences, with explicit
   temporal alignment. Retain latent/audio anchors and actual quantized forward

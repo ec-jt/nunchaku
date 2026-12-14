@@ -6,6 +6,16 @@ The serving constraints remain eight evaluations, VC8, rank-32 FP4 factors,
 both separate reference routes and approximately 11.2-second complete-clip
 latency on the eight RTX 5090s.
 
+Teacher curation is frozen before training: training indices 0, 2, 4, 5, 6;
+validation 8, 9, 10; rejected 1, 3, 7, 11. The twelve complete clips were
+sampled at 2 fps and dense hand crops inspected at native 24 fps. Rejected
+moving hands were soft or obscured; even native50 candidate 11 smeared fast
+finger bends. These are local detail labels, not whole-clip correctness
+certificates. [Decisions and hashes](results/hand-detail-curation.json).
+All sixteen final preview/loss-decoder alignment crops pass at 58.27–58.86 dB;
+[receipt](results/hand-detail-preview-alignment.json). No optimization had run
+when these decisions and this receipt were fixed.
+
 ## Protocol fixed before training
 
 Generate twelve native BF1650 candidates at 1344×768, 124 frames and seeds
