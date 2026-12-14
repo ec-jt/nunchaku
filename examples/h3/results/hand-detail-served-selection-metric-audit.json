@@ -1,0 +1,416 @@
+{
+  "passed": true,
+  "curation_sha256": "244a84be0924d4f3c7eff549f7bc1a7c74b4b55c84283169a44c36b1f6341c9d",
+  "rows": [
+    {
+      "arm": "control",
+      "iteration": 0,
+      "index": 8,
+      "sample_sha256": "d4b46475b6219cdf302ca21a50c9a0002283f9e69dda38811f9f2a84c59260cc",
+      "measured": {
+        "video_anchor": 0.5340102910995483,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded": {
+          "pixel": 0.17976049706339836,
+          "edge": 0.010497648152522743,
+          "temporal": 0.13358889427036047,
+          "edge_motion": 0.011295574251562357,
+          "perceptual": 0.5638458281755447
+        },
+        "score": 3.9392629240173846
+      },
+      "expected": {
+        "index": 8,
+        "video_anchor": 0.5340102910995483,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded": {
+          "pixel": 0.17976049706339836,
+          "edge": 0.010497648152522743,
+          "temporal": 0.13358889427036047,
+          "edge_motion": 0.011295574251562357,
+          "perceptual": 0.5638458281755447
+        },
+        "score": 3.9392629240173846
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "control",
+      "iteration": 0,
+      "index": 9,
+      "sample_sha256": "8f3697c40be2b32761bc2c373b29882975fa92479d6d35b97c7fd12cf92d9051",
+      "measured": {
+        "video_anchor": 1.1195151805877686,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded": {
+          "pixel": 0.16589892096817493,
+          "edge": 0.00980559317395091,
+          "temporal": 0.06146370247006416,
+          "edge_motion": 0.011966290418058634,
+          "perceptual": 0.6707059293985367
+        },
+        "score": 3.5586626320146024
+      },
+      "expected": {
+        "index": 9,
+        "video_anchor": 1.1195151805877686,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded": {
+          "pixel": 0.16589892096817493,
+          "edge": 0.00980559317395091,
+          "temporal": 0.06146370247006416,
+          "edge_motion": 0.011966290418058634,
+          "perceptual": 0.6707059293985367
+        },
+        "score": 3.5586626320146024
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "control",
+      "iteration": 0,
+      "index": 10,
+      "sample_sha256": "dabceff84fd940c2d51d0c78495ef774c2c7123352ba493af45b7e448900f5c5",
+      "measured": {
+        "video_anchor": 0.6156120896339417,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded": {
+          "pixel": 0.29583752155303955,
+          "edge": 0.009939982245365778,
+          "temporal": 0.05605755870540937,
+          "edge_motion": 0.009328357564906279,
+          "perceptual": 0.476904034614563
+        },
+        "score": 3.531967914042374
+      },
+      "expected": {
+        "index": 10,
+        "video_anchor": 0.6156120896339417,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded": {
+          "pixel": 0.29583752155303955,
+          "edge": 0.009939982245365778,
+          "temporal": 0.05605755870540937,
+          "edge_motion": 0.009328357564906279,
+          "perceptual": 0.476904034614563
+        },
+        "score": 3.531967914042374
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "latent",
+      "iteration": 32,
+      "index": 8,
+      "sample_sha256": "f667c0cde00b19b4d181abc0b7c4e67bd57169e4429cc9f9fc223c31521f79df",
+      "measured": {
+        "video_anchor": 0.4098780155181885,
+        "audio_anchor": 0.06398200243711472,
+        "outside_anchor": 0.2743992507457733,
+        "decoded": {
+          "pixel": 0.14729009196162224,
+          "edge": 0.009326909086667001,
+          "temporal": 0.09639581479132175,
+          "edge_motion": 0.010647187125869095,
+          "perceptual": 0.5166469886898994
+        },
+        "score": 3.3187025747960432
+      },
+      "expected": {
+        "index": 8,
+        "video_anchor": 0.4098780155181885,
+        "audio_anchor": 0.06398200243711472,
+        "outside_anchor": 0.2743992507457733,
+        "decoded": {
+          "pixel": 0.14729009196162224,
+          "edge": 0.009326909086667001,
+          "temporal": 0.09639581479132175,
+          "edge_motion": 0.010647187125869095,
+          "perceptual": 0.5166469886898994
+        },
+        "score": 3.3187025747960432
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "latent",
+      "iteration": 32,
+      "index": 9,
+      "sample_sha256": "0ccfd3476a0ec0311327708e9fe2112d0a6d07a66168b539cd680975101b2a49",
+      "measured": {
+        "video_anchor": 0.796535313129425,
+        "audio_anchor": 0.063705213367939,
+        "outside_anchor": 0.20566672086715698,
+        "decoded": {
+          "pixel": 0.13379752822220325,
+          "edge": 0.009733401238918304,
+          "temporal": 0.045844188425689936,
+          "edge_motion": 0.010306613985449076,
+          "perceptual": 0.5779674649238586
+        },
+        "score": 2.9943376476876438
+      },
+      "expected": {
+        "index": 9,
+        "video_anchor": 0.796535313129425,
+        "audio_anchor": 0.063705213367939,
+        "outside_anchor": 0.20566672086715698,
+        "decoded": {
+          "pixel": 0.13379752822220325,
+          "edge": 0.009733401238918304,
+          "temporal": 0.045844188425689936,
+          "edge_motion": 0.010306613985449076,
+          "perceptual": 0.5779674649238586
+        },
+        "score": 2.9943376476876438
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "latent",
+      "iteration": 32,
+      "index": 10,
+      "sample_sha256": "9ccfa65c40bab572efe8d5e6c7951dbbe2bfcf75b8c98b6d86f483709b0a15b0",
+      "measured": {
+        "video_anchor": 0.5947228074073792,
+        "audio_anchor": 0.16446873545646667,
+        "outside_anchor": 0.1996614933013916,
+        "decoded": {
+          "pixel": 0.2901175518830617,
+          "edge": 0.010456642446418604,
+          "temporal": 0.05719820410013199,
+          "edge_motion": 0.010194805761178335,
+          "perceptual": 0.4628606339295705
+        },
+        "score": 3.6583943504840137
+      },
+      "expected": {
+        "index": 10,
+        "video_anchor": 0.5947228074073792,
+        "audio_anchor": 0.16446873545646667,
+        "outside_anchor": 0.1996614933013916,
+        "decoded": {
+          "pixel": 0.2901175518830617,
+          "edge": 0.010456642446418604,
+          "temporal": 0.05719820410013199,
+          "edge_motion": 0.010194805761178335,
+          "perceptual": 0.4628606339295705
+        },
+        "score": 3.6583943504840137
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "decoded",
+      "iteration": 16,
+      "index": 8,
+      "sample_sha256": "97ae86c3472d829011ff3c95e17a61667d03bd1e61c2c443710c1ea620675c5c",
+      "measured": {
+        "video_anchor": 0.5013841986656189,
+        "audio_anchor": 0.08464059978723526,
+        "outside_anchor": 0.24163588881492615,
+        "decoded": {
+          "pixel": 0.1944090910255909,
+          "edge": 0.009033978916704655,
+          "temporal": 0.11033984087407589,
+          "edge_motion": 0.009393738233484328,
+          "perceptual": 0.5564705729484558
+        },
+        "score": 3.8259972204687074
+      },
+      "expected": {
+        "index": 8,
+        "video_anchor": 0.5013841986656189,
+        "audio_anchor": 0.08464059978723526,
+        "outside_anchor": 0.24163588881492615,
+        "decoded": {
+          "pixel": 0.1944090910255909,
+          "edge": 0.009033978916704655,
+          "temporal": 0.11033984087407589,
+          "edge_motion": 0.009393738233484328,
+          "perceptual": 0.5564705729484558
+        },
+        "score": 3.8259972204687074
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "decoded",
+      "iteration": 16,
+      "index": 9,
+      "sample_sha256": "e4546c737f94dedf648dc748357afcbe26819eadf4720bc20c5e2f564696b833",
+      "measured": {
+        "video_anchor": 0.9597271680831909,
+        "audio_anchor": 0.06332538276910782,
+        "outside_anchor": 0.20506836473941803,
+        "decoded": {
+          "pixel": 0.14680912345647812,
+          "edge": 0.008238207432441413,
+          "temporal": 0.054279147647321224,
+          "edge_motion": 0.009555203840136528,
+          "perceptual": 0.6504644006490707
+        },
+        "score": 3.346666781930253
+      },
+      "expected": {
+        "index": 9,
+        "video_anchor": 0.9597271680831909,
+        "audio_anchor": 0.06332538276910782,
+        "outside_anchor": 0.20506836473941803,
+        "decoded": {
+          "pixel": 0.14680912345647812,
+          "edge": 0.008238207432441413,
+          "temporal": 0.054279147647321224,
+          "edge_motion": 0.009555203840136528,
+          "perceptual": 0.6504644006490707
+        },
+        "score": 3.346666781930253
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    },
+    {
+      "arm": "decoded",
+      "iteration": 16,
+      "index": 10,
+      "sample_sha256": "bda4d60c683e7e72dc450ca745923affb03b0e2ff8da68e092c5c94619fdb454",
+      "measured": {
+        "video_anchor": 0.5831226110458374,
+        "audio_anchor": 0.0368693582713604,
+        "outside_anchor": 0.14088474214076996,
+        "decoded": {
+          "pixel": 0.21011845270792642,
+          "edge": 0.010998236015439034,
+          "temporal": 0.05289734775821368,
+          "edge_motion": 0.010676866707702478,
+          "perceptual": 0.44227977593739826
+        },
+        "score": 3.0383261227980256
+      },
+      "expected": {
+        "index": 10,
+        "video_anchor": 0.5831226110458374,
+        "audio_anchor": 0.0368693582713604,
+        "outside_anchor": 0.14088474214076996,
+        "decoded": {
+          "pixel": 0.21011845270792642,
+          "edge": 0.010998236015439034,
+          "temporal": 0.05289734775821368,
+          "edge_motion": 0.010676866707702478,
+          "perceptual": 0.44227977593739826
+        },
+        "score": 3.0383261227980256
+      },
+      "absolute_errors": {
+        "video_anchor": 0.0,
+        "audio_anchor": 0.0,
+        "outside_anchor": 0.0,
+        "decoded_pixel": 0.0,
+        "decoded_edge": 0.0,
+        "decoded_temporal": 0.0,
+        "decoded_edge_motion": 0.0,
+        "decoded_perceptual": 0.0,
+        "score": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "absolute_tolerance": {
+    "components": 1e-05,
+    "scene_and_mean_score": 0.0001
+  },
+  "note": "Recomputes native loss-decoder metrics from the actual exported FP4/SP7 output. Matching metrics do not prove exact latent identity or perceptual quality."
+}

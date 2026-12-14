@@ -1,0 +1,356 @@
+{
+  "target": "Unencoded native50 RGB uint8 preview pixels; no compressed teacher is used as a target",
+  "note": "Descriptive paired distances only. Poses and motion phase may differ; these do not certify sharp or anatomically correct fingers. Validation scenes also select checkpoints.",
+  "equal_scene_means": [
+    {
+      "arm": "control",
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.21331327263679767,
+        "edge": 0.010311024185890952,
+        "temporal": 0.08305859203553863,
+        "edge_motion": 0.011314927833154798,
+        "perceptual": 0.5714862942695618,
+        "decoded_objective": 0.6971105800475925,
+        "psnr": 12.16359133190579
+      }
+    },
+    {
+      "arm": "control",
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.21424783911142087,
+        "edge": 0.010107854820994867,
+        "temporal": 0.08302219905373123,
+        "edge_motion": 0.01153314739672674,
+        "perceptual": 0.5678385413355297,
+        "decoded_objective": 0.6959603649253646,
+        "psnr": 12.131155755784777
+      }
+    },
+    {
+      "arm": "latent",
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.1896960019237465,
+        "edge": 0.010108735231268736,
+        "temporal": 0.0662896421013607,
+        "edge_motion": 0.010927937717901336,
+        "perceptual": 0.5208836827013228,
+        "decoded_objective": 0.6138625356575681,
+        "psnr": 13.713961892657808
+      }
+    },
+    {
+      "arm": "latent",
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.190526131954458,
+        "edge": 0.009921403252519667,
+        "temporal": 0.06630527895564835,
+        "edge_motion": 0.011140100412174232,
+        "perceptual": 0.5169706559843487,
+        "decoded_objective": 0.6126049247751427,
+        "psnr": 13.67965038617452
+      }
+    },
+    {
+      "arm": "decoded",
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.18324578553438187,
+        "edge": 0.009656497380799718,
+        "temporal": 0.0721102375537157,
+        "edge_motion": 0.0103465571689109,
+        "perceptual": 0.5496267196204927,
+        "decoded_objective": 0.63193917238257,
+        "psnr": 12.678521739112007
+      }
+    },
+    {
+      "arm": "decoded",
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.1842425287597709,
+        "edge": 0.009477260160363384,
+        "temporal": 0.07212108906565441,
+        "edge_motion": 0.0105339246802032,
+        "perceptual": 0.546860987941424,
+        "decoded_objective": 0.6314036458627217,
+        "psnr": 12.638813071780733
+      }
+    }
+  ],
+  "per_scene": [
+    {
+      "arm": "control",
+      "index": 8,
+      "seed": 6108,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.179169200360775,
+        "edge": 0.010681109270080924,
+        "temporal": 0.13251018151640892,
+        "edge_motion": 0.011650998843833804,
+        "perceptual": 0.5657914280891418,
+        "decoded_objective": 0.7600984948221594,
+        "psnr": 13.158350944519043
+      }
+    },
+    {
+      "arm": "control",
+      "index": 8,
+      "seed": 6108,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.17982429638504982,
+        "edge": 0.010506035992875695,
+        "temporal": 0.13248218595981598,
+        "edge_motion": 0.011776897124946117,
+        "perceptual": 0.563456803560257,
+        "decoded_objective": 0.7593060391955078,
+        "psnr": 13.12335729598999
+      }
+    },
+    {
+      "arm": "latent",
+      "index": 8,
+      "seed": 6108,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.1468875426799059,
+        "edge": 0.009619818069040775,
+        "temporal": 0.09632980916649103,
+        "edge_motion": 0.01122044282965362,
+        "perceptual": 0.5176985934376717,
+        "decoded_objective": 0.628856536699459,
+        "psnr": 15.492578744888306
+      }
+    },
+    {
+      "arm": "latent",
+      "index": 8,
+      "seed": 6108,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.1472791824489832,
+        "edge": 0.009397632325999439,
+        "temporal": 0.0962487943470478,
+        "edge_motion": 0.01128234772477299,
+        "perceptual": 0.5140484347939491,
+        "decoded_objective": 0.6268786009168252,
+        "psnr": 15.469770193099976
+      }
+    },
+    {
+      "arm": "decoded",
+      "index": 8,
+      "seed": 6108,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.1941124014556408,
+        "edge": 0.009237505262717605,
+        "temporal": 0.10953699983656406,
+        "edge_motion": 0.00980276835616678,
+        "perceptual": 0.5546163767576218,
+        "decoded_objective": 0.7187723683891818,
+        "psnr": 12.690901517868042
+      }
+    },
+    {
+      "arm": "decoded",
+      "index": 8,
+      "seed": 6108,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.19488143920898438,
+        "edge": 0.009033821523189545,
+        "temporal": 0.10951176099479198,
+        "edge_motion": 0.009895559633150697,
+        "perceptual": 0.5532986223697662,
+        "decoded_objective": 0.7185174750629812,
+        "psnr": 12.659918546676636
+      }
+    },
+    {
+      "arm": "control",
+      "index": 9,
+      "seed": 6109,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.16584995947778225,
+        "edge": 0.010075367987155914,
+        "temporal": 0.06100471597164869,
+        "edge_motion": 0.012483016587793827,
+        "perceptual": 0.6720254421234131,
+        "decoded_objective": 0.6565058650448918,
+        "psnr": 13.602850437164307
+      }
+    },
+    {
+      "arm": "control",
+      "index": 9,
+      "seed": 6109,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.16656292043626308,
+        "edge": 0.00980857526883483,
+        "temporal": 0.060852096416056156,
+        "edge_motion": 0.012586596887558699,
+        "perceptual": 0.6679476648569107,
+        "decoded_objective": 0.6544446931220591,
+        "psnr": 13.576550960540771
+      }
+    },
+    {
+      "arm": "latent",
+      "index": 9,
+      "seed": 6109,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.13367259688675404,
+        "edge": 0.010039361892268062,
+        "temporal": 0.04582032188773155,
+        "edge_motion": 0.010939695173874497,
+        "perceptual": 0.5798827633261681,
+        "decoded_objective": 0.5462730412837118,
+        "psnr": 15.847837924957275
+      }
+    },
+    {
+      "arm": "latent",
+      "index": 9,
+      "seed": 6109,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.13422339968383312,
+        "edge": 0.009803082793951035,
+        "temporal": 0.04576030885800719,
+        "edge_motion": 0.011092850239947438,
+        "perceptual": 0.5743856206536293,
+        "decoded_objective": 0.5436358435545117,
+        "psnr": 15.808794975280762
+      }
+    },
+    {
+      "arm": "decoded",
+      "index": 9,
+      "seed": 6109,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.14675746485590935,
+        "edge": 0.008538166293874383,
+        "temporal": 0.05424199067056179,
+        "edge_motion": 0.010110671748407185,
+        "perceptual": 0.6522564888000488,
+        "decoded_objective": 0.6085566949332133,
+        "psnr": 14.273622274398804
+      }
+    },
+    {
+      "arm": "decoded",
+      "index": 9,
+      "seed": 6109,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.14767951890826225,
+        "edge": 0.008330227341502905,
+        "temporal": 0.05427485192194581,
+        "edge_motion": 0.01023799111135304,
+        "perceptual": 0.6464066654443741,
+        "decoded_objective": 0.6063310012686998,
+        "psnr": 14.223633527755737
+      }
+    },
+    {
+      "arm": "control",
+      "index": 10,
+      "seed": 6110,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.2949206580718358,
+        "edge": 0.01017659530043602,
+        "temporal": 0.05566087861855825,
+        "edge_motion": 0.009810768067836761,
+        "perceptual": 0.47664201259613037,
+        "decoded_objective": 0.6747273802757263,
+        "psnr": 9.729572614034018
+      }
+    },
+    {
+      "arm": "control",
+      "index": 10,
+      "seed": 6110,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.29635630051294964,
+        "edge": 0.010008953201274077,
+        "temporal": 0.055732314785321556,
+        "edge_motion": 0.010235948177675406,
+        "perceptual": 0.47211115558942157,
+        "decoded_objective": 0.6741303624585271,
+        "psnr": 9.693559010823568
+      }
+    },
+    {
+      "arm": "latent",
+      "index": 10,
+      "seed": 6110,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.28852786620457965,
+        "edge": 0.010667025732497374,
+        "temporal": 0.05671879524985949,
+        "edge_motion": 0.01062367515017589,
+        "perceptual": 0.4650696913401286,
+        "decoded_objective": 0.6664580289895335,
+        "psnr": 9.801469008127848
+      }
+    },
+    {
+      "arm": "latent",
+      "index": 10,
+      "seed": 6110,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.29007581373055774,
+        "edge": 0.010563494637608528,
+        "temporal": 0.05690673366189003,
+        "edge_motion": 0.011045103271802267,
+        "perceptual": 0.4624779125054677,
+        "decoded_objective": 0.667300329854091,
+        "psnr": 9.760385990142822
+      }
+    },
+    {
+      "arm": "decoded",
+      "index": 10,
+      "seed": 6110,
+      "representation": "raw_decoded",
+      "mean": {
+        "pixel": 0.20886749029159546,
+        "edge": 0.011193820585807165,
+        "temporal": 0.05255172215402126,
+        "edge_motion": 0.011126231402158737,
+        "perceptual": 0.44200729330380756,
+        "decoded_objective": 0.5684884538253149,
+        "psnr": 11.071041425069174
+      }
+    },
+    {
+      "arm": "decoded",
+      "index": 10,
+      "seed": 6110,
+      "representation": "mp4_decoded",
+      "mean": {
+        "pixel": 0.21016662816206613,
+        "edge": 0.0110677316163977,
+        "temporal": 0.052576654280225434,
+        "edge_motion": 0.011468223296105862,
+        "perceptual": 0.44087767601013184,
+        "decoded_objective": 0.5693624612564842,
+        "psnr": 11.03288714090983
+      }
+    }
+  ]
+}

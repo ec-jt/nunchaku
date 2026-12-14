@@ -1,0 +1,1007 @@
+{
+  "passed": true,
+  "curation_sha256": "244a84be0924d4f3c7eff549f7bc1a7c74b4b55c84283169a44c36b1f6341c9d",
+  "rows": [
+    {
+      "index": 0,
+      "window": {
+        "chunk": 0,
+        "tile_y": 1,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          10,
+          38,
+          26
+        ],
+        "crop_box": [
+          80,
+          96,
+          160,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          5,
+          17
+        ],
+        "global_box": [
+          432,
+          256,
+          512,
+          336
+        ]
+      },
+      "mean_absolute": 0.0009917118586599827,
+      "maximum_absolute": 0.009951472282409668,
+      "psnr": 58.749027252197266
+    },
+    {
+      "index": 0,
+      "window": {
+        "chunk": 0,
+        "tile_y": 2,
+        "tile_x": 3,
+        "latent_box": [
+          33,
+          21,
+          49,
+          37
+        ],
+        "crop_box": [
+          80,
+          104,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          8,
+          17
+        ],
+        "global_frames": [
+          8,
+          17
+        ],
+        "global_box": [
+          608,
+          440,
+          704,
+          512
+        ]
+      },
+      "mean_absolute": 0.0009817441459745169,
+      "maximum_absolute": 0.005514712072908878,
+      "psnr": 58.74559020996094
+    },
+    {
+      "index": 2,
+      "window": {
+        "chunk": 1,
+        "tile_y": 0,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          0,
+          38,
+          16
+        ],
+        "crop_box": [
+          112,
+          96,
+          176,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          22,
+          34
+        ],
+        "global_box": [
+          464,
+          96,
+          528,
+          160
+        ]
+      },
+      "mean_absolute": 0.0009896759875118732,
+      "maximum_absolute": 0.00438787043094635,
+      "psnr": 58.67207336425781
+    },
+    {
+      "index": 2,
+      "window": {
+        "chunk": 1,
+        "tile_y": 0,
+        "tile_x": 3,
+        "latent_box": [
+          33,
+          0,
+          49,
+          16
+        ],
+        "crop_box": [
+          80,
+          24,
+          160,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          22,
+          34
+        ],
+        "global_box": [
+          608,
+          24,
+          688,
+          160
+        ]
+      },
+      "mean_absolute": 0.0010084387613460422,
+      "maximum_absolute": 0.005917906761169434,
+      "psnr": 58.551082611083984
+    },
+    {
+      "index": 2,
+      "window": {
+        "chunk": 1,
+        "tile_y": 1,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          10,
+          38,
+          26
+        ],
+        "crop_box": [
+          112,
+          96,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          22,
+          34
+        ],
+        "global_box": [
+          464,
+          256,
+          528,
+          336
+        ]
+      },
+      "mean_absolute": 0.0010162040125578642,
+      "maximum_absolute": 0.006047248840332031,
+      "psnr": 58.453163146972656
+    },
+    {
+      "index": 2,
+      "window": {
+        "chunk": 4,
+        "tile_y": 0,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          0,
+          38,
+          16
+        ],
+        "crop_box": [
+          112,
+          96,
+          176,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          73,
+          85
+        ],
+        "global_box": [
+          464,
+          96,
+          528,
+          160
+        ]
+      },
+      "mean_absolute": 0.0009963209740817547,
+      "maximum_absolute": 0.0051988959312438965,
+      "psnr": 58.599220275878906
+    },
+    {
+      "index": 2,
+      "window": {
+        "chunk": 4,
+        "tile_y": 0,
+        "tile_x": 3,
+        "latent_box": [
+          33,
+          0,
+          49,
+          16
+        ],
+        "crop_box": [
+          80,
+          24,
+          160,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          73,
+          85
+        ],
+        "global_box": [
+          608,
+          24,
+          688,
+          160
+        ]
+      },
+      "mean_absolute": 0.001001802971586585,
+      "maximum_absolute": 0.005196690559387207,
+      "psnr": 58.60493087768555
+    },
+    {
+      "index": 2,
+      "window": {
+        "chunk": 4,
+        "tile_y": 1,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          10,
+          38,
+          26
+        ],
+        "crop_box": [
+          112,
+          96,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          73,
+          85
+        ],
+        "global_box": [
+          464,
+          256,
+          528,
+          336
+        ]
+      },
+      "mean_absolute": 0.0010044947266578674,
+      "maximum_absolute": 0.005735218524932861,
+      "psnr": 58.593719482421875
+    },
+    {
+      "index": 4,
+      "window": {
+        "chunk": 4,
+        "tile_y": 1,
+        "tile_x": 4,
+        "latent_box": [
+          44,
+          10,
+          60,
+          26
+        ],
+        "crop_box": [
+          80,
+          110,
+          160,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          11
+        ],
+        "global_frames": [
+          73,
+          79
+        ],
+        "global_box": [
+          784,
+          270,
+          864,
+          336
+        ]
+      },
+      "mean_absolute": 0.0009917508577927947,
+      "maximum_absolute": 0.0035106241703033447,
+      "psnr": 58.760841369628906
+    },
+    {
+      "index": 5,
+      "window": {
+        "chunk": 1,
+        "tile_y": 3,
+        "tile_x": 4,
+        "latent_box": [
+          44,
+          32,
+          60,
+          48
+        ],
+        "crop_box": [
+          128,
+          80,
+          176,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          22,
+          34
+        ],
+        "global_box": [
+          832,
+          592,
+          880,
+          672
+        ]
+      },
+      "mean_absolute": 0.0010007598903030157,
+      "maximum_absolute": 0.004841029644012451,
+      "psnr": 58.657997131347656
+    },
+    {
+      "index": 5,
+      "window": {
+        "chunk": 4,
+        "tile_y": 2,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          21,
+          38,
+          37
+        ],
+        "crop_box": [
+          128,
+          144,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          73,
+          85
+        ],
+        "global_box": [
+          480,
+          480,
+          528,
+          512
+        ]
+      },
+      "mean_absolute": 0.0010822855401784182,
+      "maximum_absolute": 0.01644200086593628,
+      "psnr": 57.443214416503906
+    },
+    {
+      "index": 5,
+      "window": {
+        "chunk": 4,
+        "tile_y": 2,
+        "tile_x": 4,
+        "latent_box": [
+          44,
+          21,
+          60,
+          37
+        ],
+        "crop_box": [
+          96,
+          144,
+          160,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          73,
+          85
+        ],
+        "global_box": [
+          800,
+          480,
+          864,
+          512
+        ]
+      },
+      "mean_absolute": 0.0010493213776499033,
+      "maximum_absolute": 0.00908881425857544,
+      "psnr": 58.018497467041016
+    },
+    {
+      "index": 5,
+      "window": {
+        "chunk": 4,
+        "tile_y": 3,
+        "tile_x": 4,
+        "latent_box": [
+          44,
+          32,
+          60,
+          48
+        ],
+        "crop_box": [
+          128,
+          80,
+          176,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          17
+        ],
+        "global_frames": [
+          73,
+          85
+        ],
+        "global_box": [
+          832,
+          592,
+          880,
+          672
+        ]
+      },
+      "mean_absolute": 0.001050198101438582,
+      "maximum_absolute": 0.013353705406188965,
+      "psnr": 57.95466613769531
+    },
+    {
+      "index": 6,
+      "window": {
+        "chunk": 2,
+        "tile_y": 1,
+        "tile_x": 5,
+        "latent_box": [
+          56,
+          10,
+          72,
+          26
+        ],
+        "crop_box": [
+          96,
+          96,
+          176,
+          160
+        ],
+        "chunk_frames": [
+          5,
+          13
+        ],
+        "global_frames": [
+          39,
+          47
+        ],
+        "global_box": [
+          992,
+          256,
+          1072,
+          320
+        ]
+      },
+      "mean_absolute": 0.0010090266587212682,
+      "maximum_absolute": 0.007777541875839233,
+      "psnr": 58.5275993347168
+    },
+    {
+      "index": 6,
+      "window": {
+        "chunk": 4,
+        "tile_y": 2,
+        "tile_x": 0,
+        "latent_box": [
+          0,
+          21,
+          16,
+          37
+        ],
+        "crop_box": [
+          64,
+          80,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          9,
+          17
+        ],
+        "global_frames": [
+          77,
+          85
+        ],
+        "global_box": [
+          64,
+          416,
+          176,
+          512
+        ]
+      },
+      "mean_absolute": 0.0009921800810843706,
+      "maximum_absolute": 0.007573544979095459,
+      "psnr": 58.755043029785156
+    },
+    {
+      "index": 6,
+      "window": {
+        "chunk": 4,
+        "tile_y": 2,
+        "tile_x": 1,
+        "latent_box": [
+          11,
+          21,
+          27,
+          37
+        ],
+        "crop_box": [
+          80,
+          80,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          9,
+          17
+        ],
+        "global_frames": [
+          77,
+          85
+        ],
+        "global_box": [
+          256,
+          416,
+          352,
+          512
+        ]
+      },
+      "mean_absolute": 0.000990709406323731,
+      "maximum_absolute": 0.005149215459823608,
+      "psnr": 58.7568359375
+    },
+    {
+      "index": 8,
+      "window": {
+        "chunk": 1,
+        "tile_y": 1,
+        "tile_x": 1,
+        "latent_box": [
+          11,
+          10,
+          27,
+          26
+        ],
+        "crop_box": [
+          80,
+          96,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          13
+        ],
+        "global_frames": [
+          22,
+          30
+        ],
+        "global_box": [
+          256,
+          256,
+          352,
+          336
+        ]
+      },
+      "mean_absolute": 0.0009501331369392574,
+      "maximum_absolute": 0.00462871789932251,
+      "psnr": 58.86439895629883
+    },
+    {
+      "index": 8,
+      "window": {
+        "chunk": 1,
+        "tile_y": 3,
+        "tile_x": 0,
+        "latent_box": [
+          0,
+          32,
+          16,
+          48
+        ],
+        "crop_box": [
+          80,
+          96,
+          176,
+          192
+        ],
+        "chunk_frames": [
+          5,
+          13
+        ],
+        "global_frames": [
+          22,
+          30
+        ],
+        "global_box": [
+          80,
+          608,
+          176,
+          704
+        ]
+      },
+      "mean_absolute": 0.0009907321073114872,
+      "maximum_absolute": 0.004819393157958984,
+      "psnr": 58.79814147949219
+    },
+    {
+      "index": 8,
+      "window": {
+        "chunk": 4,
+        "tile_y": 1,
+        "tile_x": 1,
+        "latent_box": [
+          11,
+          10,
+          27,
+          26
+        ],
+        "crop_box": [
+          80,
+          96,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          10,
+          17
+        ],
+        "global_frames": [
+          78,
+          85
+        ],
+        "global_box": [
+          256,
+          256,
+          352,
+          336
+        ]
+      },
+      "mean_absolute": 0.0009776054648682475,
+      "maximum_absolute": 0.0126856230199337,
+      "psnr": 58.61139678955078
+    },
+    {
+      "index": 8,
+      "window": {
+        "chunk": 4,
+        "tile_y": 3,
+        "tile_x": 0,
+        "latent_box": [
+          0,
+          32,
+          16,
+          48
+        ],
+        "crop_box": [
+          80,
+          96,
+          176,
+          192
+        ],
+        "chunk_frames": [
+          10,
+          17
+        ],
+        "global_frames": [
+          78,
+          85
+        ],
+        "global_box": [
+          80,
+          608,
+          176,
+          704
+        ]
+      },
+      "mean_absolute": 0.0009891910012811422,
+      "maximum_absolute": 0.004606619477272034,
+      "psnr": 58.80096435546875
+    },
+    {
+      "index": 9,
+      "window": {
+        "chunk": 1,
+        "tile_y": 1,
+        "tile_x": 3,
+        "latent_box": [
+          33,
+          10,
+          49,
+          26
+        ],
+        "crop_box": [
+          80,
+          96,
+          144,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          11
+        ],
+        "global_frames": [
+          22,
+          28
+        ],
+        "global_box": [
+          608,
+          256,
+          672,
+          336
+        ]
+      },
+      "mean_absolute": 0.0009891806403174996,
+      "maximum_absolute": 0.003964245319366455,
+      "psnr": 58.773582458496094
+    },
+    {
+      "index": 9,
+      "window": {
+        "chunk": 1,
+        "tile_y": 2,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          21,
+          38,
+          37
+        ],
+        "crop_box": [
+          80,
+          96,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          11
+        ],
+        "global_frames": [
+          22,
+          28
+        ],
+        "global_box": [
+          432,
+          432,
+          528,
+          512
+        ]
+      },
+      "mean_absolute": 0.0009793093195185065,
+      "maximum_absolute": 0.0036725103855133057,
+      "psnr": 58.85210037231445
+    },
+    {
+      "index": 9,
+      "window": {
+        "chunk": 1,
+        "tile_y": 1,
+        "tile_x": 3,
+        "latent_box": [
+          33,
+          10,
+          49,
+          26
+        ],
+        "crop_box": [
+          80,
+          96,
+          144,
+          176
+        ],
+        "chunk_frames": [
+          11,
+          17
+        ],
+        "global_frames": [
+          28,
+          34
+        ],
+        "global_box": [
+          608,
+          256,
+          672,
+          336
+        ]
+      },
+      "mean_absolute": 0.0009911858942359686,
+      "maximum_absolute": 0.003943920135498047,
+      "psnr": 58.774417877197266
+    },
+    {
+      "index": 9,
+      "window": {
+        "chunk": 1,
+        "tile_y": 2,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          21,
+          38,
+          37
+        ],
+        "crop_box": [
+          80,
+          96,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          11,
+          17
+        ],
+        "global_frames": [
+          28,
+          34
+        ],
+        "global_box": [
+          432,
+          432,
+          528,
+          512
+        ]
+      },
+      "mean_absolute": 0.0009796636877581477,
+      "maximum_absolute": 0.002988383173942566,
+      "psnr": 58.857200622558594
+    },
+    {
+      "index": 10,
+      "window": {
+        "chunk": 2,
+        "tile_y": 2,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          21,
+          38,
+          37
+        ],
+        "crop_box": [
+          112,
+          80,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          5,
+          11
+        ],
+        "global_frames": [
+          39,
+          45
+        ],
+        "global_box": [
+          464,
+          416,
+          528,
+          512
+        ]
+      },
+      "mean_absolute": 0.0009969642851501703,
+      "maximum_absolute": 0.0061917901039123535,
+      "psnr": 58.69969940185547
+    },
+    {
+      "index": 10,
+      "window": {
+        "chunk": 2,
+        "tile_y": 2,
+        "tile_x": 2,
+        "latent_box": [
+          22,
+          21,
+          38,
+          37
+        ],
+        "crop_box": [
+          112,
+          80,
+          176,
+          176
+        ],
+        "chunk_frames": [
+          11,
+          17
+        ],
+        "global_frames": [
+          45,
+          51
+        ],
+        "global_box": [
+          464,
+          416,
+          528,
+          512
+        ]
+      },
+      "mean_absolute": 0.000997164985165,
+      "maximum_absolute": 0.0046111345291137695,
+      "psnr": 58.71152877807617
+    },
+    {
+      "index": 10,
+      "window": {
+        "chunk": 4,
+        "tile_y": 1,
+        "tile_x": 3,
+        "latent_box": [
+          33,
+          10,
+          49,
+          26
+        ],
+        "crop_box": [
+          80,
+          96,
+          144,
+          144
+        ],
+        "chunk_frames": [
+          13,
+          17
+        ],
+        "global_frames": [
+          81,
+          85
+        ],
+        "global_box": [
+          608,
+          256,
+          672,
+          304
+        ]
+      },
+      "mean_absolute": 0.0010143268154934049,
+      "maximum_absolute": 0.0057618021965026855,
+      "psnr": 58.458465576171875
+    }
+  ],
+  "comparison": "Native float crop versus unencoded ComfyUI uint8 preview pixels",
+  "criterion": "Every checked crop exceeds 50 dB PSNR; checks crop/time geometry, not student quality"
+}

@@ -24,9 +24,11 @@ def main():
     p.add_argument("--secondary-arm", default="recovery-candidate-secondary")
     p.add_argument("--opening-arm", default="recovery-control-opening")
     p.add_argument("--closing-arm", default="recovery-control-closing")
+    p.add_argument("--study", type=Path, help="Optional independent recovery-study artifact directory")
+    p.add_argument("--prior-control", type=Path, help="Previously verified unchanged primary control directory")
     a = p.parse_args()
     torch.set_num_threads(4)
-    study, previous = a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
+    study, previous = a.study or a.root / "artifacts/smd-qat", a.root / "artifacts/student-quality"
     selected = json.loads((a.training / "selected-trained.json").read_text())
     if a.checkpoint:
         metadata = json.loads((a.checkpoint / "manifest.json").read_text())["recovery"]
@@ -80,7 +82,7 @@ def main():
             assert before["prompt"] == after["prompt"]
             if base == 1000:
                 closing = load(study / a.closing_arm / f"sample-{index}-r0.pt")
-                prior = load(study / f"int8-opening/sample-{index}-r0.pt")
+                prior = load((a.prior_control or study / "int8-opening") / f"sample-{index}-r0.pt")
                 assert all(
                     torch.equal(before[k], closing[k]) and torch.equal(before[k], prior[k]) for k in ("video", "audio")
                 )
@@ -112,8 +114,25 @@ def main():
             old, new = load(previous / route / (stem + ".pt")), load(study / route / (stem + ".pt"))
             meta = json.loads((study / route / (stem + ".json")).read_text())
             assert meta["steps"] == 8 and meta["seed"] == 821 and meta["reference_count"] == count
-            assert all(torch.isfinite(new[k]).all() and torch.equal(old[k], new[k]) for k in ("video", "audio"))
-            references.append(dict(route=route, reference_count=count, previous_latents_exact=True, steps=8))
+            prior_meta = json.loads((previous / route / (stem + ".json")).read_text())
+            assert meta["fixture_sha256"] == prior_meta["fixture_sha256"]
+            assert all(torch.isfinite(new[k]).all() and old[k].shape == new[k].shape for k in ("video", "audio"))
+            exact = {k: torch.equal(old[k], new[k]) for k in ("video", "audio")}
+            references.append(
+                dict(
+                    route=route,
+                    reference_count=count,
+                    fixture_sha256=meta["fixture_sha256"],
+                    previous_latents_exact=all(exact.values()),
+                    exact=exact,
+                    relative_l2={
+                        k: float((new[k].float() - old[k].float()).norm() / old[k].float().norm().clamp_min(1e-12))
+                        for k in exact
+                    },
+                    steps=8,
+                )
+            )
+    failed = [(r["route"], r["reference_count"]) for r in references if not r["previous_latents_exact"]]
     a.output.write_text(
         json.dumps(
             dict(
@@ -125,12 +144,15 @@ def main():
                 serving_non_weight_configuration=common,
                 heldout=rows,
                 references=references,
+                references_passed=not failed,
                 quality_note="Teacher latent error is descriptive. Promotion also requires motion/detail/audio review; different trajectories can be perceptually valid.",
             ),
             indent=2,
         )
         + "\n"
     )
+    if failed:
+        raise RuntimeError(f"Reference latents changed for {failed}. See {a.output} for per-stream errors.")
 
 
 if __name__ == "__main__":

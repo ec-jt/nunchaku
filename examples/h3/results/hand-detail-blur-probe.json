@@ -1,0 +1,398 @@
+{
+  "curation_sha256": "244a84be0924d4f3c7eff549f7bc1a7c74b4b55c84283169a44c36b1f6341c9d",
+  "scope": "Post hoc sensitivity of the decoded term. Negative changes favor degradation. Training uses the unchanged student's baseline. Validation uses real served latents. Teacher self-comparison is the aligned control. These probes do not establish the cause of ghosting.",
+  "perturbations": "3x3 or 7x7 spatial mean excluding padding, or 25% previous frame with the first frame unchanged.",
+  "summary": [
+    {
+      "split": "training",
+      "arm": "control",
+      "variant": "box_3",
+      "windows": 16,
+      "windows_scored_better": 12,
+      "equal_scene_mean_change": -0.006562858788917462,
+      "scene_changes": {
+        "0": -0.005646002944558859,
+        "2": -0.02555072121322155,
+        "4": -0.00046235788613557816,
+        "5": 0.0004035644233226776,
+        "6": -0.0015587763239940007
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 16,
+        "edge": 16,
+        "temporal": 16,
+        "edge_motion": 16,
+        "perceptual": 6
+      },
+      "windows_all_five_terms_strictly_lower": 6
+    },
+    {
+      "split": "training",
+      "arm": "control",
+      "variant": "box_7",
+      "windows": 16,
+      "windows_scored_better": 12,
+      "equal_scene_mean_change": -0.007544625364243985,
+      "scene_changes": {
+        "0": -0.0028329025954008102,
+        "2": -0.03855633347605666,
+        "4": -0.0014118170365691185,
+        "5": 0.005291819106787443,
+        "6": -0.00021389281998078027
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 16,
+        "edge": 16,
+        "temporal": 16,
+        "edge_motion": 16,
+        "perceptual": 2
+      },
+      "windows_all_five_terms_strictly_lower": 2
+    },
+    {
+      "split": "training",
+      "arm": "control",
+      "variant": "trail_25pct",
+      "windows": 16,
+      "windows_scored_better": 15,
+      "equal_scene_mean_change": -0.014433136054625114,
+      "scene_changes": {
+        "0": -0.01769935805350542,
+        "2": -0.030492221626142662,
+        "4": -0.011454244144260883,
+        "5": -0.002621751744300127,
+        "6": -0.009898104704916477
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 9,
+        "edge": 16,
+        "temporal": 16,
+        "edge_motion": 16,
+        "perceptual": 11
+      },
+      "windows_all_five_terms_strictly_lower": 7
+    },
+    {
+      "split": "training",
+      "arm": "teacher_self",
+      "variant": "box_3",
+      "windows": 16,
+      "windows_scored_better": 0,
+      "equal_scene_mean_change": 0.07646795238057773,
+      "scene_changes": {
+        "0": 0.06835232092998922,
+        "2": 0.07199283095542341,
+        "4": 0.0631939412560314,
+        "5": 0.11667342309374362,
+        "6": 0.06212724566770097
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 0,
+        "edge": 0,
+        "temporal": 0,
+        "edge_motion": 0,
+        "perceptual": 0
+      },
+      "windows_all_five_terms_strictly_lower": 0
+    },
+    {
+      "split": "training",
+      "arm": "teacher_self",
+      "variant": "box_7",
+      "windows": 16,
+      "windows_scored_better": 0,
+      "equal_scene_mean_change": 0.19292554709439477,
+      "scene_changes": {
+        "0": 0.1921918634325266,
+        "2": 0.1768575234649082,
+        "4": 0.15416232589632273,
+        "5": 0.26800538692623377,
+        "6": 0.17341063575198254
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 0,
+        "edge": 0,
+        "temporal": 0,
+        "edge_motion": 0,
+        "perceptual": 0
+      },
+      "windows_all_five_terms_strictly_lower": 0
+    },
+    {
+      "split": "training",
+      "arm": "teacher_self",
+      "variant": "trail_25pct",
+      "windows": 16,
+      "windows_scored_better": 0,
+      "equal_scene_mean_change": 0.08478689755623539,
+      "scene_changes": {
+        "0": 0.04524730716366321,
+        "2": 0.12059258937370032,
+        "4": 0.11562278843484819,
+        "5": 0.08086208626627922,
+        "6": 0.06160971654268602
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 0,
+        "edge": 0,
+        "temporal": 0,
+        "edge_motion": 0,
+        "perceptual": 0
+      },
+      "windows_all_five_terms_strictly_lower": 0
+    },
+    {
+      "split": "validation",
+      "arm": "control",
+      "variant": "box_3",
+      "windows": 11,
+      "windows_scored_better": 8,
+      "equal_scene_mean_change": -0.00402808719728556,
+      "scene_changes": {
+        "8": -0.0007725642062723637,
+        "9": -0.003456786507740617,
+        "10": -0.007854910877843698
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 10,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 4
+      },
+      "windows_all_five_terms_strictly_lower": 3
+    },
+    {
+      "split": "validation",
+      "arm": "control",
+      "variant": "box_7",
+      "windows": 11,
+      "windows_scored_better": 8,
+      "equal_scene_mean_change": -0.005247946492292815,
+      "scene_changes": {
+        "8": 0.0007387157529592514,
+        "9": -0.0061159145552664995,
+        "10": -0.010366640674571196
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 10,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 2
+      },
+      "windows_all_five_terms_strictly_lower": 1
+    },
+    {
+      "split": "validation",
+      "arm": "control",
+      "variant": "trail_25pct",
+      "windows": 11,
+      "windows_scored_better": 11,
+      "equal_scene_mean_change": -0.02029111436826901,
+      "scene_changes": {
+        "8": -0.033342124545015395,
+        "9": -0.019205032382160425,
+        "10": -0.00832618617763122
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 5,
+        "edge": 11,
+        "temporal": 10,
+        "edge_motion": 11,
+        "perceptual": 7
+      },
+      "windows_all_five_terms_strictly_lower": 4
+    },
+    {
+      "split": "validation",
+      "arm": "decoded",
+      "variant": "box_3",
+      "windows": 11,
+      "windows_scored_better": 9,
+      "equal_scene_mean_change": -0.0028034877290742262,
+      "scene_changes": {
+        "8": 0.0009379654657095671,
+        "9": -0.0025721010752022266,
+        "10": -0.00677632757773002
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 11,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 5
+      },
+      "windows_all_five_terms_strictly_lower": 5
+    },
+    {
+      "split": "validation",
+      "arm": "decoded",
+      "variant": "box_7",
+      "windows": 11,
+      "windows_scored_better": 7,
+      "equal_scene_mean_change": -0.0027968591699997583,
+      "scene_changes": {
+        "8": 0.005453354911878705,
+        "9": -0.001814024755731225,
+        "10": -0.012029907666146755
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 11,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 2
+      },
+      "windows_all_five_terms_strictly_lower": 2
+    },
+    {
+      "split": "validation",
+      "arm": "decoded",
+      "variant": "trail_25pct",
+      "windows": 11,
+      "windows_scored_better": 10,
+      "equal_scene_mean_change": -0.012545686745498743,
+      "scene_changes": {
+        "8": -0.009295140276663005,
+        "9": -0.021663992200046778,
+        "10": -0.006677927759786447
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 6,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 9
+      },
+      "windows_all_five_terms_strictly_lower": 5
+    },
+    {
+      "split": "validation",
+      "arm": "latent",
+      "variant": "box_3",
+      "windows": 11,
+      "windows_scored_better": 10,
+      "equal_scene_mean_change": -0.006490956642664969,
+      "scene_changes": {
+        "8": -0.005595492315478623,
+        "9": -0.006441597128286958,
+        "10": -0.007435780484229326
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 10,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 6
+      },
+      "windows_all_five_terms_strictly_lower": 5
+    },
+    {
+      "split": "validation",
+      "arm": "latent",
+      "variant": "box_7",
+      "windows": 11,
+      "windows_scored_better": 8,
+      "equal_scene_mean_change": -0.007152075568834941,
+      "scene_changes": {
+        "8": -0.0043402943992987275,
+        "9": -0.005738285253755748,
+        "10": -0.011377647053450346
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 10,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 5
+      },
+      "windows_all_five_terms_strictly_lower": 4
+    },
+    {
+      "split": "validation",
+      "arm": "latent",
+      "variant": "trail_25pct",
+      "windows": 11,
+      "windows_scored_better": 11,
+      "equal_scene_mean_change": -0.011978734207029143,
+      "scene_changes": {
+        "8": -0.013059159042313695,
+        "9": -0.013210586737841368,
+        "10": -0.00966645684093237
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 6,
+        "edge": 11,
+        "temporal": 11,
+        "edge_motion": 11,
+        "perceptual": 10
+      },
+      "windows_all_five_terms_strictly_lower": 5
+    },
+    {
+      "split": "validation",
+      "arm": "teacher_self",
+      "variant": "box_3",
+      "windows": 11,
+      "windows_scored_better": 0,
+      "equal_scene_mean_change": 0.045169962301669225,
+      "scene_changes": {
+        "8": 0.042203450022498146,
+        "9": 0.05352937005227432,
+        "10": 0.03977706683023522
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 0,
+        "edge": 0,
+        "temporal": 0,
+        "edge_motion": 0,
+        "perceptual": 0
+      },
+      "windows_all_five_terms_strictly_lower": 0
+    },
+    {
+      "split": "validation",
+      "arm": "teacher_self",
+      "variant": "box_7",
+      "windows": 11,
+      "windows_scored_better": 0,
+      "equal_scene_mean_change": 0.10676283292963894,
+      "scene_changes": {
+        "8": 0.10381968860747293,
+        "9": 0.11330973613075912,
+        "10": 0.10315907405068477
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 0,
+        "edge": 0,
+        "temporal": 0,
+        "edge_motion": 0,
+        "perceptual": 0
+      },
+      "windows_all_five_terms_strictly_lower": 0
+    },
+    {
+      "split": "validation",
+      "arm": "teacher_self",
+      "variant": "trail_25pct",
+      "windows": 11,
+      "windows_scored_better": 0,
+      "equal_scene_mean_change": 0.06355764725594781,
+      "scene_changes": {
+        "8": 0.09777669425238855,
+        "9": 0.03905447106808424,
+        "10": 0.05384177644737065
+      },
+      "windows_scored_better_by_term": {
+        "pixel": 0,
+        "edge": 0,
+        "temporal": 0,
+        "edge_motion": 0,
+        "perceptual": 0
+      },
+      "windows_all_five_terms_strictly_lower": 0
+    }
+  ],
+  "raw_sha256": "0c7b57d41e26d1318069268bc1b1dcb0495cbd3134373031df799fccf8697413"
+}

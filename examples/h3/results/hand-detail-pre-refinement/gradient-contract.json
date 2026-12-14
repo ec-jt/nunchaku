@@ -1,0 +1,18 @@
+{
+  "all_factor_gradients_finite": true,
+  "factor_gradient_norms": [
+    0.13658365607261658,
+    0.05856300890445709,
+    0.06496050208806992,
+    0.06844965368509293,
+    0.11840066313743591,
+    0.10743871331214905,
+    0.1107608899474144,
+    0.1587848961353302
+  ],
+  "decoder_frozen": true,
+  "perceptual_frozen": true,
+  "decoded_endpoint_gradient_norm": 0.06571577489376068,
+  "optimizer_updates": 0,
+  "final_step_gradient_only": true
+}

@@ -1,5 +1,64 @@
 # H3 optimization plan
 
+## Completed hand-detail experiment · neither export promoted
+
+Authorized 2026-12-14 after the user rejected both update-1 and update-32
+clips for blurry moving fingers. Branch `codex/h3-hand-detail`, based on
+`eec9d1f`. Keep eight inference steps, VC8, fixed-rank FP4 serving, both
+separate reference routes and the approximately 11.2-second latency target.
+
+- [x] Generate 12 native50 candidate clips: eight proposed training prompts
+  and four validation prompts, disjoint from the existing review prompts.
+  Inspect full clips and dense moving-hand windows before accepting any label;
+  record accepted/rejected regions and reasons. Do not train on rejected clips.
+  Frozen curation accepts training indices 0, 2, 4, 5, 6 and validation 8, 9,
+  10; rejects 1, 3, 7, 11. A zero-update preflight exposed background-only
+  edge windows; teacher-only detail inspection refined these to 27 actual
+  native loss crops. All 27 alignment checks pass at 57.44–58.86 dB.
+  [Decisions](results/hand-detail-curation.json).
+- [x] Implement differentiable frozen-decoder supervision for selected hand
+  regions: decoded detail and adjacent-frame differences, with explicit
+  temporal alignment. Retain latent/audio anchors and actual quantized forward
+  execution. Verify finite gradients and loss behavior before optimization.
+  Seven focused CPU loss checks pass, including the crop-regression guard. The native decoder crop matches its full
+  temporal decode exactly; combined detail/temporal/VGG LPIPS gradients are
+  finite and nonzero, with frozen decoder/metric weights and 5.49 GiB peak
+  Torch allocation in the standalone check. The actual training sampler now
+  matches both the unchanged sampler and physical SP7 output exactly in video
+  and audio. Full decoded-loss endpoint and factor gradients pass, with frozen
+  loss networks and 23.27 GiB maximum allocated on any GPU. No optimizer update
+  occurred during either preflight contract; the refined finger-crop probe
+  passes too. Both matched training arms are complete. [Protocol](HAND_DETAIL.md).
+- [x] Compare the same curated data with and without decoded losses, using
+  validation independent of the original eight review cases. Record sampling,
+  gradient truncation, decoder fidelity and memory limits explicitly.
+  The latent-only arm has completed all 48 updates; update 32 is its best
+  checkpoint (validation 3.32381 versus 3.67663 unchanged, 9.6% lower).
+  Two validation scenes improved and one regressed at that checkpoint;
+  audio latents also moved. The decoded-detail arm also completed 48 updates;
+  its best is update 16 (3.40366, 7.4% below baseline). Later checkpoints
+  regress, reaching 3.89955 at update 48. All nine physical SP7 validation
+  scores and their components exactly reproduce the recorded training values.
+- [x] Render both exports on the original prompts and seeds, benchmark
+  complete MP4 latency and check both reference routes. The 72 requests
+  gave 48 warm measurements. Primary/secondary medians were 11.306/11.322 s
+  for latent-only and 11.287/11.479 s for detail plus motion. Unchanged
+  primary brackets were 11.398/11.303 s. Timed repeats were exact.
+  Dedicated Ref2VA passed both cases. One-image VDN differed on the first
+  run and matched on independent repeat. Keep that failure open.
+- [x] Review the moving fingers and audit the score. Latent-only increased
+  ghosting. Decoded supervision gave no consistent improvement over unchanged.
+  Mixing in 25% of the previous frame improved the decoded score on 15/16
+  unchanged training crops, 11/11 unchanged validation crops and 10/11
+  detail-trained validation crops. The same test worsened every aligned
+  teacher crop. [Evidence and limitations](HAND_DETAIL.md#acceptance-results).
+
+Before another training run, verify that the teacher and student windows
+actually follow the same visible fingers and motion phase. Exclude occlusions
+and ambiguous matches. Require the revised objective to penalize controlled
+blur and trails on separate moving-hand examples. Independently isolate
+one-image VDN repeatability. Keep serving weights unchanged.
+
 ## Completed pilot: SMD serving isolation and eight-step quality recovery
 
 Authorized 2026-12-13; branch `codex/h3-smd-qat`, based on `201e657`.

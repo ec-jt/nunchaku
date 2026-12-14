@@ -1,0 +1,311 @@
+{
+  "selection": {
+    "baseline": 3.6766311566914536,
+    "best": 3.323811524322567,
+    "best_iteration": 32,
+    "best_trained": 3.323811524322567,
+    "best_trained_iteration": 32,
+    "completed_iterations": 48,
+    "promoted": false
+  },
+  "validation": [
+    {
+      "validation_iteration": 0,
+      "validation_score": 3.6766311566914536,
+      "rows": [
+        {
+          "index": 8,
+          "video_anchor": 0.5340102910995483,
+          "audio_anchor": 0.0,
+          "outside_anchor": 0.0,
+          "decoded": {
+            "pixel": 0.17976049706339836,
+            "edge": 0.010497648152522743,
+            "temporal": 0.13358889427036047,
+            "edge_motion": 0.011295574251562357,
+            "perceptual": 0.5638458281755447
+          },
+          "score": 3.9392629240173846
+        },
+        {
+          "index": 9,
+          "video_anchor": 1.1195151805877686,
+          "audio_anchor": 0.0,
+          "outside_anchor": 0.0,
+          "decoded": {
+            "pixel": 0.16589892096817493,
+            "edge": 0.00980559317395091,
+            "temporal": 0.06146370247006416,
+            "edge_motion": 0.011966290418058634,
+            "perceptual": 0.6707059293985367
+          },
+          "score": 3.5586626320146024
+        },
+        {
+          "index": 10,
+          "video_anchor": 0.6156120896339417,
+          "audio_anchor": 0.0,
+          "outside_anchor": 0.0,
+          "decoded": {
+            "pixel": 0.29583752155303955,
+            "edge": 0.009939982245365778,
+            "temporal": 0.05605755870540937,
+            "edge_motion": 0.009328357564906279,
+            "perceptual": 0.476904034614563
+          },
+          "score": 3.531967914042374
+        }
+      ]
+    },
+    {
+      "validation_iteration": 8,
+      "validation_score": 3.720671118772589,
+      "rows": [
+        {
+          "index": 8,
+          "video_anchor": 0.53313148021698,
+          "audio_anchor": 0.14888374507427216,
+          "outside_anchor": 0.2364572286605835,
+          "decoded": {
+            "pixel": 0.1651063058525324,
+            "edge": 0.009842650732025504,
+            "temporal": 0.13586975820362568,
+            "edge_motion": 0.012229053070768714,
+            "perceptual": 0.5238534137606621
+          },
+          "score": 3.947423894936219
+        },
+        {
+          "index": 9,
+          "video_anchor": 0.9927551746368408,
+          "audio_anchor": 0.0822313204407692,
+          "outside_anchor": 0.12520760297775269,
+          "decoded": {
+            "pixel": 0.16443384066224098,
+            "edge": 0.01076249883044511,
+            "temporal": 0.06210704334080219,
+            "edge_motion": 0.012874398496933281,
+            "perceptual": 0.6572633981704712
+          },
+          "score": 3.5950756071833894
+        },
+        {
+          "index": 10,
+          "video_anchor": 0.6369820833206177,
+          "audio_anchor": 0.047173336148262024,
+          "outside_anchor": 0.1474435031414032,
+          "decoded": {
+            "pixel": 0.2960178206364314,
+            "edge": 0.01086557594438394,
+            "temporal": 0.05134690242509047,
+            "edge_motion": 0.010368621908128262,
+            "perceptual": 0.5006663302580515
+          },
+          "score": 3.619513854198158
+        }
+      ]
+    },
+    {
+      "validation_iteration": 16,
+      "validation_score": 3.851834323515909,
+      "rows": [
+        {
+          "index": 8,
+          "video_anchor": 0.5641447305679321,
+          "audio_anchor": 0.2421860545873642,
+          "outside_anchor": 0.32984718680381775,
+          "decoded": {
+            "pixel": 0.21721550822257996,
+            "edge": 0.009576543932780623,
+            "temporal": 0.09312431421130896,
+            "edge_motion": 0.009324475307948887,
+            "perceptual": 0.6188478171825409
+          },
+          "score": 4.10654263861943
+        },
+        {
+          "index": 9,
+          "video_anchor": 1.1044578552246094,
+          "audio_anchor": 0.0466349758207798,
+          "outside_anchor": 0.11218465119600296,
+          "decoded": {
+            "pixel": 0.18841957300901413,
+            "edge": 0.012281634728424251,
+            "temporal": 0.05437210015952587,
+            "edge_motion": 0.012404346489347517,
+            "perceptual": 0.719438374042511
+          },
+          "score": 3.797611553664319
+        },
+        {
+          "index": 10,
+          "video_anchor": 0.5991787314414978,
+          "audio_anchor": 0.19416049122810364,
+          "outside_anchor": 0.2964584231376648,
+          "decoded": {
+            "pixel": 0.306645671526591,
+            "edge": 0.00991757990171512,
+            "temporal": 0.04367919762929281,
+            "edge_motion": 0.009056442882865667,
+            "perceptual": 0.4712369342645009
+          },
+          "score": 3.651348778263977
+        }
+      ]
+    },
+    {
+      "validation_iteration": 32,
+      "validation_score": 3.323811524322567,
+      "rows": [
+        {
+          "index": 8,
+          "video_anchor": 0.4098780155181885,
+          "audio_anchor": 0.06398200243711472,
+          "outside_anchor": 0.2743992507457733,
+          "decoded": {
+            "pixel": 0.14729009196162224,
+            "edge": 0.009326909086667001,
+            "temporal": 0.09639581479132175,
+            "edge_motion": 0.010647187125869095,
+            "perceptual": 0.5166469886898994
+          },
+          "score": 3.3187025747960432
+        },
+        {
+          "index": 9,
+          "video_anchor": 0.796535313129425,
+          "audio_anchor": 0.063705213367939,
+          "outside_anchor": 0.20566672086715698,
+          "decoded": {
+            "pixel": 0.13379752822220325,
+            "edge": 0.009733401238918304,
+            "temporal": 0.045844188425689936,
+            "edge_motion": 0.010306613985449076,
+            "perceptual": 0.5779674649238586
+          },
+          "score": 2.9943376476876438
+        },
+        {
+          "index": 10,
+          "video_anchor": 0.5947228074073792,
+          "audio_anchor": 0.16446873545646667,
+          "outside_anchor": 0.1996614933013916,
+          "decoded": {
+            "pixel": 0.2901175518830617,
+            "edge": 0.010456642446418604,
+            "temporal": 0.05719820410013199,
+            "edge_motion": 0.010194805761178335,
+            "perceptual": 0.4628606339295705
+          },
+          "score": 3.6583943504840137
+        }
+      ]
+    },
+    {
+      "validation_iteration": 48,
+      "validation_score": 3.4258179572773066,
+      "rows": [
+        {
+          "index": 8,
+          "video_anchor": 0.4117632508277893,
+          "audio_anchor": 0.11737066507339478,
+          "outside_anchor": 0.24408882856369019,
+          "decoded": {
+            "pixel": 0.18911245092749596,
+            "edge": 0.009275156655348837,
+            "temporal": 0.08723510429263115,
+            "edge_motion": 0.009384847362525761,
+            "perceptual": 0.5795716345310211
+          },
+          "score": 3.6390341064659877
+        },
+        {
+          "index": 9,
+          "video_anchor": 0.9008496999740601,
+          "audio_anchor": 0.05749957263469696,
+          "outside_anchor": 0.20360302925109863,
+          "decoded": {
+            "pixel": 0.16075416281819344,
+            "edge": 0.012088975054211915,
+            "temporal": 0.05146082444116473,
+            "edge_motion": 0.01414789364207536,
+            "perceptual": 0.7211707830429077
+          },
+          "score": 3.6058273839531467
+        },
+        {
+          "index": 10,
+          "video_anchor": 0.4279387593269348,
+          "audio_anchor": 0.14192594587802887,
+          "outside_anchor": 0.3748871088027954,
+          "decoded": {
+            "pixel": 0.20517619450887045,
+            "edge": 0.010583305731415749,
+            "temporal": 0.045112160965800285,
+            "edge_motion": 0.01020077553888162,
+            "perceptual": 0.4524391492207845
+          },
+          "score": 3.0325923814127846
+        }
+      ]
+    }
+  ],
+  "updates": 48,
+  "config": {
+    "arm": "latent",
+    "contract_only": false,
+    "iterations": 48,
+    "lr": 0.0001,
+    "decoded_weight": 5.0,
+    "train_indices": [
+      0,
+      2,
+      4,
+      5,
+      6
+    ],
+    "validation_indices": [
+      8,
+      9,
+      10
+    ],
+    "curation_sha256": "244a84be0924d4f3c7eff549f7bc1a7c74b4b55c84283169a44c36b1f6341c9d",
+    "preview_alignment_sha256": "f25f5037b7d679680a9029d3da76bbb580986fb475f44c6e3877ecb97b6612bd",
+    "conditioning_sha256": "aacf05e0094541d0295cab8e45fc5f1bd885f97e8f936b1ac6d11783b013ec19",
+    "base_quant_manifest_sha256": "cc25e8b36c612d7e8d7ed0bf73e1759fd67e791f94fe88933ba27e53cf9c3937",
+    "decoder_source_sha256": "58e0ed47fdee8227d738eec5bb1e7a47acc21c65ee3de01aa3795c97d679d015",
+    "runtime_versions": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0"
+    },
+    "source_sha256": {
+      "train_hand_detail.py": "33fe2c331fa3eaa4296726965c018687099cdc52e3213bdb1b803c302b73aa2d",
+      "hand_detail_loss.py": "87adde6106d4e8948fdc74cabc985a59fab99e533516d17474faef3a82ac241c",
+      "train_smd_recovery.py": "e72b9ca82bf8fcfd05317a73f49762aa988d1148d001e49583b0f1f283afb0a9",
+      "recovery_forward.py": "6a96c163db6e7e772edae41d765b8fb2a6527d464ecb8d8cf4994e3efd98d3e1",
+      "recovery_quant.py": "f5c5d5a99ec4e5edf13839b6015bff0256eb026cd6aacbf2dd3b08492cb02469",
+      "runtime.py": "cf8ee2370474bb1b7e60ab4d828d498c58797a9c0e1e601f5a9c2ec6008a96b0",
+      "attention.py": "427c18e64928300d18126d4d157e4f03d9d6b425b55688077e7326e9bf3663e9",
+      "native_arithmetic.py": "b7c5c73f9f65a26d3405377f2762ae584fe5a0acaa87487b942cee2920240d02",
+      "native_mlp_fusion.py": "eafe35814cdc7efa66ca6ef73e5bf1dd94f2cd0a0f576b06d7218cd3c11b6308",
+      "transport_precision.py": "0034cecd9bbf4aa1b7469f1b540fb69fe282cd31a31383fe01a4d20b8b9ccf9d",
+      "transport_kernels.py": "4e6e505658cb703d40dfc00ccdc02f1647d2b1b2ad49622fbea866e94bdc0a15",
+      "train_fourtune.py": "84fa7de1bfd04275f643daf45e04ab31fe10998ab2a970f12e97b870a4463864",
+      "smd.py": "c749fcf854f162f89105b588cfb87cba5015aa35e521909c3c10481674c8b61a"
+    },
+    "rank": 32,
+    "nfe": 8,
+    "parameter_count": 149094400,
+    "optimizer_coordinates": "Initial-factor-RMS gradients and group learning rates; per-device norm clipping at 1",
+    "forward": "Actual FP4, VC8 and INT8 packet rounding; current-weight eight-step rollout",
+    "backward": "Only final denoising evaluation; BF16/FP32 denoiser surrogate; native decoder autograd",
+    "decoder": "Frozen native mixed FP16/FP32 spatial tile; unblended temporal/spatial interior",
+    "perceptual": "Frozen LPIPS 0.1 VGG, package 0.1.4; RGB [-1,1]; undersized crops bilinearly enlarged to minimum side 64 only for this term",
+    "perceptual_receipt_sha256": "05dcac4e53715a97ea16b7d25d61083655768213b68222092ca5cd638b58b4d7",
+    "temporal_objective": "Match adjacent-frame changes and changes of spatial edges, not zero motion",
+    "audio_anchor": "Unchanged eight-step student's output, not the native50 audio trajectory",
+    "selection": "Mean validation decoded objective*5.0 + approved-hand latent relative MSE*0.25 + outside-region baseline relative MSE*0.05 + audio-anchor relative MSE",
+    "inference_changes": "Only existing rank-32 factors; serving decoder, layouts, steps and reference routes unchanged",
+    "limitations": "Small generated dataset; final-step truncated gradients; paired teacher compositions may differ; native loss decoder differs from served FP4 decoder"
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "date": "2026-12-14",
+  "promoted": false,
+  "hand_quality_passed": false,
+  "conclusion": "The moving-finger quality target is not met. Latent-only adds visible ghosting despite a lower selection objective; decoded detail/motion is closer to unchanged but has no consistent clear recovery. Neither export is visually accepted or promoted.",
+  "selection_objective_replay": {
+    "scenes_by_arms": 9,
+    "max_absolute_term_error": 0.0
+  },
+  "exports": {
+    "latent": {
+      "changed_factor_pairs": 200,
+      "mean_relative_l2_vs_native50": {
+        "before": {
+          "video": 0.8145253658294678,
+          "audio": 0.5865013338625431
+        },
+        "native_bf16_smd": {
+          "video": 0.7963837720453739,
+          "audio": 0.5758808590471745
+        },
+        "after": {
+          "video": 0.76831429079175,
+          "audio": 0.5909901522099972
+        }
+      },
+      "rank": 32,
+      "calibrated_projections": 200,
+      "frozen_quantization_unchanged": true,
+      "selected_trained": {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/hand-detail/training-latent/export-32",
+        "validation_mean": 3.323811524322567
+      }
+    },
+    "decoded": {
+      "changed_factor_pairs": 200,
+      "mean_relative_l2_vs_native50": {
+        "before": {
+          "video": 0.8145253658294678,
+          "audio": 0.5865013338625431
+        },
+        "native_bf16_smd": {
+          "video": 0.7963837720453739,
+          "audio": 0.5758808590471745
+        },
+        "after": {
+          "video": 0.8281408362090588,
+          "audio": 0.5848818048834801
+        }
+      },
+      "rank": 32,
+      "calibrated_projections": 200,
+      "frozen_quantization_unchanged": true,
+      "selected_trained": {
+        "path": "/mnt/nvme0/h3-svdquant-20261211/artifacts/hand-detail/training-decoded/export-16",
+        "validation_mean": 3.403663375065662
+      }
+    }
+  },
+  "serving": {
+    "profile": "Eight RTX 5090s, SP7 plus auxiliary. SMD8, rank-32 FP4, VC8, INT8 peer packets, resident text encoding through NVENC and stereo mux.",
+    "units": "seconds",
+    "warm_rule": "Eight denoising evaluations; discard first full request for each prompt. Startup and raw evidence export excluded.",
+    "primary_control_latents_match_prior_and_closing": true,
+    "arms": {
+      "control-opening": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_mp4": 11.398165980470367,
+        "warm_median_decoded_av": 11.29434711590875,
+        "warm_median_denoise": 9.762711085029878,
+        "warm_range_mp4": [
+          11.23817339586094,
+          11.57340739085339
+        ],
+        "mp4_seconds_by_seed": {
+          "1003": [
+            11.748528964119032,
+            11.240349936997518,
+            11.23817339586094
+          ],
+          "1004": [
+            11.498336896998808,
+            11.368083322187886,
+            11.384702333947644
+          ],
+          "1001": [
+            11.89388549188152,
+            11.412498137913644,
+            11.41162962699309
+          ],
+          "1002": [
+            12.025962376967072,
+            11.57340739085339,
+            11.555710996966809
+          ]
+        },
+        "exact_latents_raw_and_encoded_repeats": true
+      },
+      "hand-latent": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_mp4": 11.305967565393075,
+        "warm_median_decoded_av": 11.201385542401113,
+        "warm_median_denoise": 9.675398155930452,
+        "warm_range_mp4": [
+          11.176968365907669,
+          11.48445641505532
+        ],
+        "mp4_seconds_by_seed": {
+          "1003": [
+            14.371688481187448,
+            11.176968365907669,
+            11.246896325843409
+          ],
+          "1004": [
+            11.272183141903952,
+            11.286082044942304,
+            11.30142510891892
+          ],
+          "1001": [
+            11.557344840141013,
+            11.31051002186723,
+            11.324135688133538
+          ],
+          "1002": [
+            12.070265757851303,
+            11.480384889990091,
+            11.48445641505532
+          ]
+        },
+        "exact_latents_raw_and_encoded_repeats": true
+      },
+      "hand-decoded": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_mp4": 11.287431270582601,
+        "warm_median_decoded_av": 11.19566666346509,
+        "warm_median_denoise": 9.6599127210211,
+        "warm_range_mp4": [
+          11.14957761601545,
+          11.39336531306617
+        ],
+        "mp4_seconds_by_seed": {
+          "1003": [
+            17.62200975907035,
+            11.14957761601545,
+            11.19717247900553
+          ],
+          "1004": [
+            11.210692225955427,
+            11.232532694004476,
+            11.309302874840796
+          ],
+          "1001": [
+            11.510013594990596,
+            11.28259404702112,
+            11.292268494144082
+          ],
+          "1002": [
+            11.782143408898264,
+            11.380962713854387,
+            11.39336531306617
+          ]
+        },
+        "exact_latents_raw_and_encoded_repeats": true
+      },
+      "control-closing": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_mp4": 11.302870783023536,
+        "warm_median_decoded_av": 11.19824308808893,
+        "warm_median_denoise": 9.678030454088002,
+        "warm_range_mp4": [
+          11.181022905977443,
+          11.44878917816095
+        ],
+        "mp4_seconds_by_seed": {
+          "1003": [
+            11.841952399117872,
+            11.181022905977443,
+            11.20987103600055
+          ],
+          "1004": [
+            11.249748607864603,
+            11.292356438934803,
+            11.2980567261111
+          ],
+          "1001": [
+            11.560684551019222,
+            11.307684839935973,
+            11.348502031993121
+          ],
+          "1002": [
+            11.891136947087944,
+            11.44878917816095,
+            11.3921042769216
+          ]
+        },
+        "exact_latents_raw_and_encoded_repeats": true
+      },
+      "hand-latent-secondary": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_mp4": 11.321857886970975,
+        "warm_median_decoded_av": 11.191785688046366,
+        "warm_median_denoise": 9.67263462394476,
+        "warm_range_mp4": [
+          11.245460187084973,
+          11.42799023911357
+        ],
+        "mp4_seconds_by_seed": {
+          "2003": [
+            11.854227350791916,
+            11.245460187084973,
+            11.30920072295703
+          ],
+          "2004": [
+            11.247331786900759,
+            11.255410233978182,
+            11.314543270040303
+          ],
+          "2001": [
+            11.581150925019756,
+            11.329172503901646,
+            11.329598041018471
+          ],
+          "2002": [
+            11.853413111995906,
+            11.388213943922892,
+            11.42799023911357
+          ]
+        },
+        "exact_latents_raw_and_encoded_repeats": true
+      },
+      "hand-decoded-secondary": {
+        "requests": 12,
+        "warm_requests": 8,
+        "warm_median_mp4": 11.478763320017606,
+        "warm_median_decoded_av": 11.35942600038834,
+        "warm_median_denoise": 9.664595674024895,
+        "warm_range_mp4": [
+          11.30041897087358,
+          11.542920029954985
+        ],
+        "mp4_seconds_by_seed": {
+          "2003": [
+            11.771844818023965,
+            11.30041897087358,
+            11.377830595010892
+          ],
+          "2004": [
+            11.418000723933801,
+            11.391072090948,
+            11.473026497056708
+          ],
+          "2001": [
+            11.683425572002307,
+            11.484500142978504,
+            11.52752545219846
+          ],
+          "2002": [
+            11.985884157009423,
+            11.542920029954985,
+            11.53694175183773
+          ]
+        },
+        "exact_latents_raw_and_encoded_repeats": true
+      }
+    }
+  },
+  "media": {
+    "all_passed": 44,
+    "frames": 124,
+    "size": [
+      1344,
+      768
+    ],
+    "fps": 24,
+    "uniform_timestamps": true,
+    "finite_stereo_32khz": true,
+    "clipping_fraction": 0,
+    "max_duration_diff_seconds": 0.0173333333333332,
+    "speech": [
+      {
+        "clip": "hand-latent/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Look what I found. Now.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -1,
+            "confidence": 2.0739059448242188
+          }
+        ]
+      },
+      {
+        "clip": "hand-latent/pipeline-6.mp4",
+        "historical_control": false,
+        "asr": "Please bring me the blue paper bravic.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -1,
+            "confidence": 5.1874589920043945
+          }
+        ]
+      },
+      {
+        "clip": "hand-latent-secondary/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Look what I found.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -10,
+            "confidence": 0.2512226104736328
+          },
+          {
+            "offset_frames_at_25fps": -7,
+            "confidence": 1.470846176147461
+          }
+        ]
+      },
+      {
+        "clip": "hand-latent-secondary/pipeline-6.mp4",
+        "historical_control": false,
+        "asr": "Please bring me the blue paper bobbing.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 1,
+            "confidence": 5.87908411026001
+          }
+        ]
+      },
+      {
+        "clip": "hand-decoded/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Look what I found.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 0,
+            "confidence": 0.26912975311279297
+          }
+        ]
+      },
+      {
+        "clip": "hand-decoded/pipeline-6.mp4",
+        "historical_control": false,
+        "asr": "Please bring me the blue paper bag.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -1,
+            "confidence": 4.371149063110352
+          }
+        ]
+      },
+      {
+        "clip": "hand-decoded-secondary/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Look what I found.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -7,
+            "confidence": 1.3910722732543945
+          }
+        ]
+      },
+      {
+        "clip": "hand-decoded-secondary/pipeline-6.mp4",
+        "historical_control": false,
+        "asr": "Please bring me the blue paper babbock.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 0,
+            "confidence": 6.7916646003723145
+          }
+        ]
+      },
+      {
+        "clip": "decoded-11/video.mp4",
+        "historical_control": false,
+        "asr": "Have a lovely morning!",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 0,
+            "confidence": 2.601515769958496
+          }
+        ]
+      },
+      {
+        "clip": "validation-control/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Have a lovely morning.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 0,
+            "confidence": 5.026770114898682
+          }
+        ]
+      },
+      {
+        "clip": "validation-latent/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Have a lovely morning.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 1,
+            "confidence": 2.5711288452148438
+          }
+        ]
+      },
+      {
+        "clip": "validation-decoded/pipeline-3.mp4",
+        "historical_control": false,
+        "asr": "Have a lovely morning.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 0,
+            "confidence": 4.235610008239746
+          }
+        ]
+      },
+      {
+        "clip": "serving-smd/pipeline-3.mp4",
+        "historical_control": true,
+        "asr": "Look what I found.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -12,
+            "confidence": 0.36455774307250977
+          }
+        ]
+      },
+      {
+        "clip": "serving-smd/pipeline-6.mp4",
+        "historical_control": true,
+        "asr": "Please bring me the blue paper bag.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -1,
+            "confidence": 3.7210497856140137
+          }
+        ]
+      },
+      {
+        "clip": "serving-smd-seed2/pipeline-3.mp4",
+        "historical_control": true,
+        "asr": "Look what I found.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": -6,
+            "confidence": 0.4692955017089844
+          }
+        ]
+      },
+      {
+        "clip": "serving-smd-seed2/pipeline-6.mp4",
+        "historical_control": true,
+        "asr": "Please bring me the blue paper popping.",
+        "syncnet": [
+          {
+            "offset_frames_at_25fps": 1,
+            "confidence": 5.954689979553223
+          }
+        ]
+      }
+    ],
+    "speech_scope": "Whisper small without supplied transcript. SyncNet on detected tracks at 25 fps. Several watch tracks have low confidence. The 4 prior controls are outside the 44 new media checks. No listening or lip-sync acceptance."
+  },
+  "references": {
+    "first_passed": false,
+    "initial_checks": [
+      {
+        "route": "smd8-ref2va",
+        "reference_count": 1,
+        "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+        "previous_latents_exact": true,
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "steps": 8
+      },
+      {
+        "route": "smd8-ref2va",
+        "reference_count": 2,
+        "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+        "previous_latents_exact": true,
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "steps": 8
+      },
+      {
+        "route": "vdn-ref2va-like",
+        "reference_count": 1,
+        "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+        "previous_latents_exact": false,
+        "exact": {
+          "video": false,
+          "audio": false
+        },
+        "relative_l2": {
+          "video": 0.26941993832588196,
+          "audio": 0.2283618152141571
+        },
+        "steps": 8
+      },
+      {
+        "route": "vdn-ref2va-like",
+        "reference_count": 2,
+        "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+        "previous_latents_exact": true,
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "steps": 8
+      }
+    ],
+    "repeat_file": "hand-detail-vdn-repeat-audit.json",
+    "observations": "Both dedicated renders preserved the subject and cup action. One-image VDN first run changed the scene, including a missing drinking glass near the laptop. The independent one- and two-image VDN repeats matched the prior video and audio latents and MP4 hashes. The discrepancy remains unresolved. The two reference models run separately from the trained T2VA factors."
+  },
+  "source_sha256": {
+    "curation.json": "244a84be0924d4f3c7eff549f7bc1a7c74b4b55c84283169a44c36b1f6341c9d",
+    "blur-probe.json": "0c7b57d41e26d1318069268bc1b1dcb0495cbd3134373031df799fccf8697413",
+    "export-latent-audit.json": "914a6c2e6876f172f5c686e0619cb736cfdaeda4bcdd245d15f58a5ee3151522",
+    "export-decoded-audit.json": "d0f12b647fb11207f872af8aa840bac091fda1de7fbab2adad25c0d64745b047",
+    "training-and-validation-audit.json": "2ee5008254254c0f6974def973d02831e326ebb2292192be022d412192997262",
+    "served-selection-metric-audit.json": "90c7d752711dcf036dc50c738d34dd387bf30dc49c6eb0ff39cf871d712c2a0f",
+    "serving-audit.json": "c029792f47486c96c10d551838da6dd48311b073a79b028467d8b61b44ee5c37",
+    "secondary-audit.json": "f875ea95b7ab0dbb68c2614ba9954839376be5f8a9c93129073dc66d01a6adc3",
+    "pcie-audit.json": "c3d82d8ce7ed713de2c0a4db7158b57599a153fa87b63919b14df91599619828",
+    "media.json": "e528ffa411c6f6c8d474d7bc5fdf881294156115dd42338e63a753e4acae3fe8",
+    "speech.json": "cd8d7100b94d64db8e06358db1320b17b08d428fab2f95874fa2e375fe8c74ba",
+    "lipsync/results.json": "294fa933ad4c6c917a4979060003b73a3057ceb45d910562f9f51be37a919a14",
+    "../student-quality/runs/serving-speech-audit.json": "0a660d65193bc26c0e3b2f8d344a56e689da082817099cf3a3d1baa5785f394a",
+    "../student-quality/runs/serving-lipsync/results.json": "64d1650c51b08eb4dba3fc7fbd0553ac83f0b61b5c64862ec9e02de07f00435c",
+    "served-pixel-metrics.json": "fa895f6552f0a3c813697222edd6d76a116271cc8eb7a8612e86a8b5891e1b80",
+    "visual-review.json": "570f61b02902d1e47f3b3a3bef07ee7456d1a923fab526e0881ca9caa0ac27a7",
+    "vdn-repeat-audit.json": "c4305d99808fc4107b1d98ea117983e6a09f13fbe726ca039e5978726ddbcd55",
+    "review/manifest.json": "ec2d1ce16f0ef9788b61f2dcd4c10db3dc22646fa84644a96ec63fafc497948c",
+    "validation-review/manifest.json": "e1aceabda8779546aed12e110ffe5a067006d2970f9f684be1d3f65140fe59a0",
+    "teacher-review/manifest.json": "e74281ad17c5c18a19ec231cb1097ca3f0296ac412c7ae8eb9f5f3fc8a96c5e0",
+    "reference-review/manifest.json": "a09dfc19799db7e0a79234b8ddb785beabad4d246a374f98dc4fa6d043a239c6"
+  }
+}

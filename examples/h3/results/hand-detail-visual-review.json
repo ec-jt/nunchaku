@@ -1,0 +1,577 @@
+{
+  "status": "sampled-visual-inspection-complete",
+  "scope": "Sampled visual inspection; not a subjective user acceptance decision.",
+  "rows": [
+    {
+      "arm": "hand-latent",
+      "pipeline": 0,
+      "sha256": "ee144f0b8530295801e696d3dde3d37783f555b222b78016459d5ff6160c8338",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Violin: bow hand/forearm still visibly smeared and doubled around 3 s and 5 s; fretting fingers are also ambiguous. Face and courtyard remain broadly coherent in sparse samples.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-latent-p0-f70-81.png",
+        "sha256": "6358ed53307426c55e0fabbd2302b0b0eb9aa034672fa942383c75063911e688",
+        "frames": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "observations": "Adjacent native crops f70\u201381 retain soft/ambiguous fretting fingertips and changing contours."
+      }
+    },
+    {
+      "arm": "hand-latent",
+      "pipeline": 3,
+      "sha256": "d507498baa13643af8e99cb120f39f12a33d9fdc92b40cc5795c6c0d0b4abd88",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Watch: moving hands remain strongly smeared/ghosted around 2\u20134 s; the 5 s close-up has clearer static skin detail but does not establish moving-finger recovery.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-latent-p3-f48-59.png",
+        "sha256": "751cdc41341b7a47064db8d48626fd93d6a5e257887c1a2f32c26e36369012fd",
+        "frames": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "observations": "Adjacent native crops f48\u201359 show broad doubled finger/hand contours and smear."
+      }
+    },
+    {
+      "arm": "hand-latent",
+      "pipeline": 6,
+      "sha256": "fb6620c6fc21d16eb6316d460de225e7fa3049ac6539fec85cf84bafaaf928aa",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Face: head/face remain broadly stable through sampled speech and final smile. Sparse frames do not assess lip-sync or audio quality.",
+      "audio_listened": false
+    },
+    {
+      "arm": "hand-latent",
+      "pipeline": 9,
+      "sha256": "2c804841fb0b669e2ee2e4ff3a17a006b97f8cf5f7982f5a940d5d65b0e478ef",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Guitar: visible fretting-finger trails during the movement around 4 s; static fret/string detail is clearer than the moving fingers.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-latent-p9-f88-99.png",
+        "sha256": "87845c52c3dfa45c5822d1c08acaef48de195aeea261ea771397951433a498c4",
+        "frames": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "observations": "Adjacent native crops f88\u201399 show severe transparent/duplicated fretting-finger trails."
+      }
+    },
+    {
+      "arm": "hand-decoded",
+      "pipeline": 0,
+      "sha256": "5f80066dbca2030c09c6b4179e0d6257f3208fb8e6385ae1b28676449914bb8e",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Violin: changed face/hair/background composition versus latent-control render. Bow-hand blur remains near 2 s and 5 s; fretting fingers remain soft/ambiguous around 4 s. Some sampled silhouettes are cleaner, but changed pose/phase prevents a matched sharpness claim.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-decoded-p0-f70-81.png",
+        "sha256": "82211f39425a43bc1d8abf5a88db9bbd3fa2a85d7cb98498e42f1bc0d8a39488",
+        "frames": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "observations": "Adjacent native crops f70\u201381 retain soft/merged fretting fingers; no sharp-finger acceptance."
+      }
+    },
+    {
+      "arm": "hand-decoded",
+      "pipeline": 3,
+      "sha256": "feef6668a87dfc731d291a32ca879c72752e21b0440673a8d9cf56c3fda22394",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Watch: motion around 2\u20133 s still smears fingers. Earlier close-up transition gives clearer static watch/skin detail at 4\u20135 s, but is a changed shot trajectory rather than proof of recovered moving hands.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-decoded-p3-f48-59.png",
+        "sha256": "7242b6a76ad04e407c2990c5830d1cd1958738ba3e1c28872f697ea504ddd50b",
+        "frames": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "observations": "Adjacent native crops f48\u201359 show more separate finger silhouettes than the latent-control clip, with residual soft and doubled contours."
+      }
+    },
+    {
+      "arm": "hand-decoded",
+      "pipeline": 6,
+      "sha256": "46ac8a329460c5b655dca2de336940bb079391fc4b08a6998763787f8b8d5a0c",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Face: broadly stable face/head; expression and onset of visible speech differ from the latent-control clip. No listening or lip-sync acceptance from these sparse frames.",
+      "audio_listened": false
+    },
+    {
+      "arm": "hand-decoded",
+      "pipeline": 9,
+      "sha256": "0c1b5171326ad9954532ff73dd1f61d9310a09688038d6d0f64ac09bec42f0fa",
+      "sampling": "1 fps across 0\u20135 s; 384-pixel short side for violin, 256 for other clips",
+      "observations": "Guitar: fretting hand is visibly more separated in several sparse samples than the latent-control render, but composition and movement timing differ. Moving fingertips remain soft; adjacent-frame inspection is required.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-decoded-p9-f88-99.png",
+        "sha256": "bc7cb4ae3683562439ee69017d519207c388b61184cabc76f134cedbc777c78f",
+        "frames": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "observations": "Adjacent native crops f88\u201399 show substantially more separate finger silhouettes than the latent-control clip, but motion phase and pose differ. This does not yet establish a gain over the unchanged checkpoint."
+      }
+    },
+    {
+      "arm": "hand-latent-secondary",
+      "pipeline": 0,
+      "sha256": "8077680b89978eb3d45ed635c1c4ace33be7ea119fda4176ccec932abfa0fc77",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary violin: moving bow arm/hand retains doubled, transparent contours, especially around 2\u20135 s; fretting fingertips remain small and soft.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-latent-secondary-p0-f70-81.png",
+        "sha256": "5cfd704bf8114082c47db873df6592637b969c78ff9c10caede196b2eb1ee3da",
+        "frames": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "observations": "Native adjacent fretting-hand crops f70\u201381 show held finger shapes with soft details; sparse overview separately shows bow-arm ghosting."
+      }
+    },
+    {
+      "arm": "hand-latent-secondary",
+      "pipeline": 3,
+      "sha256": "849302f4514515a7ae84474fe19605df3dda5a6b5a3344609bb86cacaa3c0d32",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary watch: moving hand is smeared around 2 s and 4 s; static close-up at 5 s is clearer. Opening/handling action persists.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-latent-secondary-p3-f48-59.png",
+        "sha256": "3a5de45c45841c59accca9bbd6cae4352bfa5dd629b949482f2d88802b01c320",
+        "frames": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "observations": "Native adjacent hand crops f48\u201359 retain severe duplicated/transparent finger contours during the lift."
+      }
+    },
+    {
+      "arm": "hand-latent-secondary",
+      "pipeline": 6,
+      "sha256": "05e07aa907add9ffbafdc8c3f5b5f6e50d1065ca19872c16a4b7a0d39b5a766d",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary face: glasses/face remain broadly stable across sampled speech and smile; no audio or lip-sync acceptance.",
+      "audio_listened": false
+    },
+    {
+      "arm": "hand-latent-secondary",
+      "pipeline": 9,
+      "sha256": "aaea44e40984650625bb0636475558f10169a4d1fd5caeebfde6fe7bf231e3cf",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary guitar: fretting fingers are relatively distinct while held, but blurred/duplicated during the shift near 3 s; picking hand is also soft in motion.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-latent-secondary-p9-f70-81.png",
+        "sha256": "c0a3065d75cb6df1cc95af16def1ab5b58431908ef6e63df2ba7c4cac4f66bfc",
+        "frames": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "observations": "Native adjacent fretting-hand crops f70\u201381 retain broad blur and duplicated contours during the chord shift."
+      }
+    },
+    {
+      "arm": "hand-decoded-secondary",
+      "pipeline": 0,
+      "sha256": "8e38256391a0cbd1fe8766956f804e74ae5029c7d1ffdfb3988494e8b4c338fa",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary violin: closer composition than the latent-control render; bow hand and fretting fingers remain smeared in motion near 2\u20135 s. No sharp moving-finger recovery established.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-decoded-secondary-p0-f70-81.png",
+        "sha256": "149e7754dfd66da08811f808322401598da4f6e2ad00fe9bfdae45b97840c3ee",
+        "frames": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "observations": "Native adjacent fretting-hand crops f70\u201381 remain soft; different framing and pose prevent an exact sharpness comparison."
+      }
+    },
+    {
+      "arm": "hand-decoded-secondary",
+      "pipeline": 3,
+      "sha256": "341f6efbefaf323bf102be7b583897ecea0f3e1ef835791512511b6264b1032a",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary watch: distinct finger silhouettes in several sampled frames and clear static watch detail. Different setting/shot trajectory versus latent-control; motion onset around 2 s remains soft.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-decoded-secondary-p3-f48-59.png",
+        "sha256": "11d8660f808628ef7b77b3f909bea8a011ceff42027ed1cec5dba5e26ab9336b",
+        "frames": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "observations": "Native adjacent partial-hand/knuckle crops f48\u201359 have less transparent ghosting than latent-only, but soft contours persist; some fingertips leave this fixed crop."
+      }
+    },
+    {
+      "arm": "hand-decoded-secondary",
+      "pipeline": 6,
+      "sha256": "789a546c8d42a5f42f75a2d6e9ae3467c54c036d779033ce1c8c2aee6cf9874c",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary face: broadly stable face through speech/smile; glasses are absent versus the latent-control render, demonstrating composition/appearance drift. No audio or lip-sync acceptance.",
+      "audio_listened": false
+    },
+    {
+      "arm": "hand-decoded-secondary",
+      "pipeline": 9,
+      "sha256": "0c8b6755aa95b53d98b64df21edb99e282bd7c1c065110b07961aceb0a2ed115",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Secondary guitar: held fingers are distinct, but fretting shifts near 3 s and 5 s remain blurred; picking fingertips remain soft in motion.",
+      "audio_listened": false,
+      "dense_inspection": {
+        "file": "student-inspection/hand-decoded-secondary-p9-f70-81.png",
+        "sha256": "e280d01eb15f8e95a94f01ad26d27b38adf5b551bf82f7e6a86f9da96e20a61d",
+        "frames": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "observations": "Native adjacent fretting-hand crops f70\u201381 still smear during movement despite more separate silhouettes than latent-only."
+      }
+    },
+    {
+      "arm": "validation-control",
+      "pipeline": 0,
+      "candidate_index": 8,
+      "sha256": "4ddb10ce645cddc7ccb54e091e2d607d26458621fdf5af8f4b655f4b4eb0a406",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Unchanged instrument: held fretting fingers and strings are fairly distinct; picking and chord-change fingertips are soft in motion. The generated instrument/pose differs from the teacher trajectory.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-control",
+      "pipeline": 1,
+      "candidate_index": 9,
+      "sha256": "7c94eae7c0eb85707810521deb66b2892d07c58a934e508345bf6084a96f1814",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Unchanged marbles: clear nail/skin detail in slow moments, with visible ghosting/smear near the moving index finger around 2 s; object positions/count/contact are not certified.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-control",
+      "pipeline": 2,
+      "candidate_index": 10,
+      "sha256": "97b50502fa81e6b29c92c327e07b2b3083e8e23ebf1c5fbe2140b6b66c364921",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Unchanged buttons: visible nails/skin creases around 1\u20132 s, softer/occluded fingers during manipulation and a blurred exit at 5 s.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-control",
+      "pipeline": 3,
+      "candidate_index": 11,
+      "sha256": "04842410b21c9356f5e91ed51633997eca362de53927d9ce27a6f91ba9e371f9",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Unchanged rejected-teacher diagnostic: stable face and readable held open palm, with blurred/ambiguous finger bends near 2 s. Not used for validation selection.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-latent",
+      "pipeline": 0,
+      "candidate_index": 8,
+      "sha256": "b6ea35ff7bdeba6a326247d6de60843c6bd441921ff0a2a0106dd98bbd557f36",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Latent-control instrument: picking fingers and moving fretting hand show stronger transparent/duplicated contours than unchanged in sparse samples, despite a better paired validation score.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-latent",
+      "pipeline": 1,
+      "candidate_index": 9,
+      "sha256": "58cccaf9680095a36385838e3a5d8f52e1e3ef91e6710c2047ad2196d1920542",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Latent-control marbles: nail/hand edges and moving fingers have strong doubled contours around 0\u20132 s, worse than unchanged; marble positions and timing also change.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-latent",
+      "pipeline": 2,
+      "candidate_index": 10,
+      "sha256": "8a9a0ea00b3f8f3c263566aa77d27f47488a512174b98778a6984f73d2f635aa",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Latent-control buttons: overall action persists; finger/skin details remain soft with moving-hand smear. No clear sharpness recovery over unchanged.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-latent",
+      "pipeline": 3,
+      "candidate_index": 11,
+      "sha256": "974d0c23e80655f2aaf445056bc8980aa250697efd3415bb89f0dcc988729103",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Latent-control rejected-teacher diagnostic: room/pose changes substantially; palm/fingers show transparent duplicated contours during bends near 1\u20133 s. No hand-quality acceptance.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-decoded",
+      "pipeline": 0,
+      "candidate_index": 8,
+      "sha256": "1ae30bc62336f0ca3029e149beebb783eba932597806c6bbac305250c9d21ca0",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Decoded-loss instrument: closer to unchanged than the ghosted latent-control export; moving picking/fretting fingertips remain soft. No clear sharpness recovery.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-decoded",
+      "pipeline": 1,
+      "candidate_index": 9,
+      "sha256": "d020ec62d4eb6129171e62a1381c16e9d1a9e990a90954a3924bf87cf6a92bdf",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Decoded-loss marbles: distinct nails in slow moments, but the lift near 2 s still has transparent duplicated fingers. Motion/positions differ from unchanged and teacher.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-decoded",
+      "pipeline": 2,
+      "candidate_index": 10,
+      "sha256": "ba7f9ab4c2c9ca63628db9c2ab335766b4722bbf2c7d91e17ad0f00076d0a2b6",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Decoded-loss buttons: visible nails and creases around 1\u20132 s, persistent softness/occlusion during manipulation; no consistent moving-detail gain over unchanged.",
+      "audio_listened": false
+    },
+    {
+      "arm": "validation-decoded",
+      "pipeline": 3,
+      "candidate_index": 11,
+      "sha256": "5e752452b3e712b9393bdf2fef17780c42c1721ec7cf849ef43f0ec0d4d64123",
+      "sampling": "1 fps across 0\u20135 s, 256-pixel short side",
+      "observations": "Decoded-loss rejected-teacher diagnostic: held palm is clearer than latent-control, but pose/framing and extent/timing of finger bends change. No established improvement over unchanged or native50.",
+      "audio_listened": false
+    }
+  ],
+  "control_crop_comparisons": [
+    {
+      "pipeline": 0,
+      "frames": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "file": "student-inspection/control-opening-p0-f70-81.png",
+      "sha256": "bd4a50b0e815b0cfb263c63698da797f5f19874c3572f1bcfb19fa302a02e8f3",
+      "observations": "Unchanged control already has soft fretting fingers. Decoded-loss export remains similar in this interval; no clear sharp-finger recovery."
+    },
+    {
+      "pipeline": 3,
+      "frames": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "file": "student-inspection/control-opening-p3-f48-59.png",
+      "sha256": "1d03f74ee3f6b0e4843bc4e4dff8561774b635d13cd15133054f7bc770587eac",
+      "observations": "Unchanged control retains distinct but soft moving fingers. Decoded-loss export is similar; latent-only export has stronger doubled/ghosted contours."
+    },
+    {
+      "pipeline": 9,
+      "frames": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "file": "student-inspection/control-opening-p9-f88-99.png",
+      "sha256": "df4f3bbf5e8b412fa8d0d78606def7da3a395d9d38a8e578b4ca397d64850de1",
+      "observations": "Unchanged control already has substantially separated fingers during this movement. Decoded-loss export resembles that behavior; its apparent improvement over latent-only is largely a regression of the latent-only arm, not established recovery beyond unchanged."
+    }
+  ],
+  "main_review_complete": true,
+  "new_main_clips_reviewed": 16,
+  "validation_clips_reviewed": 12,
+  "fixed_validation_crop_comparisons": [
+    {
+      "candidate_index": 8,
+      "file": "student-inspection/validation-8-metric-comparison.png",
+      "sha256": "0f5bd072268270294b980beeb9e0debb3f157abde5614f11c2de2be5971fbed9",
+      "row_order": [
+        "native50",
+        "unchanged",
+        "latent32",
+        "decoded16"
+      ],
+      "display_scale": "nearest-neighbor 2x",
+      "observations": "The same image coordinates cover different thumb/finger poses across teacher and student. Latent-only has strong duplicated skin contours; decoded-loss is closer to unchanged, without a clear sharper-detail gain."
+    },
+    {
+      "candidate_index": 9,
+      "file": "student-inspection/validation-9-metric-comparison.png",
+      "sha256": "8e0055af55d7f0e799837033351b4835826578f65d2582bd4b0ce0615b5fca94",
+      "row_order": [
+        "native50",
+        "unchanged",
+        "latent32",
+        "decoded16"
+      ],
+      "display_scale": "nearest-neighbor 2x",
+      "observations": "The approved teacher crop contains an index-finger edge, while the unchanged and latent-only crops at the same coordinates often contain a marble/background instead. Decoded-loss shifts the finger into parts of that crop. Paired distances can improve by changing position/phase, rather than anatomical detail."
+    },
+    {
+      "candidate_index": 10,
+      "file": "student-inspection/validation-10-metric-comparison.png",
+      "sha256": "c0ff56dd6bcfdb13e66f51deb843eaa7fe637f167f875e2846821300f031e22c",
+      "row_order": [
+        "native50",
+        "unchanged",
+        "latent32",
+        "decoded16"
+      ],
+      "display_scale": "nearest-neighbor 2x",
+      "observations": "Teacher crop shows a nail edge; student rows show differently placed fingers/nails. Neither trained row establishes clearer native detail over unchanged. These are fixed-coordinate comparisons, not anatomically registered patches."
+    }
+  ],
+  "conclusion": "The moving-finger quality target is not met. Latent-only adds visible ghosting despite a lower selection objective; decoded detail/motion is closer to unchanged but has no consistent clear recovery. Neither export is visually accepted or promoted."
+}
