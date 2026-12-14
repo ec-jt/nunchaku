@@ -32,6 +32,11 @@ separate reference routes and the approximately 11.2-second latency target.
 - [ ] Compare the same curated data with and without decoded losses, using
   validation independent of the original eight review cases. Record sampling,
   gradient truncation, decoder fidelity and memory limits explicitly.
+  The latent-only arm has completed all 48 updates; update 32 is its best
+  checkpoint (validation 3.32381 versus 3.67663 unchanged, 9.6% lower).
+  Two validation scenes improved and one regressed at that checkpoint;
+  audio latents also moved. The matched decoded-detail arm is running.
+  These scores do not establish visual or audio acceptance.
 - [ ] Render selected exports on the existing prompts and seeds; benchmark
   complete MP4 latency and repeatability, preserve both reference routes,
   and publish a review containing only the new comparisons. A null result

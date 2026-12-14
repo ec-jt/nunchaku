@@ -31,6 +31,14 @@ finite. Both loss networks remain frozen; peak Torch allocation is 23.27 GiB.
 update occurred in the probe. The two training arms independently generate
 all baseline outputs and validation results before their 48 updates.
 
+The latent-only arm has completed 48 updates. Its best trained checkpoint is
+update 32, with validation objective 3.32381 versus 3.67663 at initialization
+(9.6% lower); update 48 scores 3.42582. At update 32, ukulele and marble crops
+improve while the button scene regresses slightly. Audio/outside-region
+anchors also change. The matched decoded-detail arm is still running, and
+these paired distances do not establish visual or listening acceptance.
+[Completed control records](results/hand-detail-latent-training.json).
+
 ## Protocol fixed before training
 
 Generate twelve native BF1650 candidates at 1344×768, 124 frames and seeds
