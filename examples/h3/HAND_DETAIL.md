@@ -145,6 +145,14 @@ its components and PSNR for each arm. These measurements expose changes after
 the served decoder/export; they remain paired-distance diagnostics, not proof
 of anatomical correctness or a perceptual ranking when poses differ.
 
+Also recompute the original native-decoder checkpoint-selection objective from
+the physical SP7 latents for the unchanged checkpoint and both selected
+exports. Compare every validation component to the recorded training values
+(absolute tolerance 1e-5; scene/mean score 1e-4). This checks whether a
+disappointing rendered result reflects the selection objective or an
+export/serving discrepancy. Matching metrics does not prove exact latent
+identity or perceptual quality.
+
 The curation viewer publishes all twelve candidates and overlays approved
 regions only during their accepted frame intervals. Curation records include
 exact sample, preview and conditioning hashes. The trainer rejects an

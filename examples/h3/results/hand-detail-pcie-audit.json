@@ -1,0 +1,96 @@
+{
+  "source_sha256": "da71aff6c5db3bd1867d9a8d0b6e8f15642f287f76df5d821bffa864bdd00051",
+  "loaded_threshold_percent": 50,
+  "gpus": [
+    {
+      "index": 0,
+      "loaded_samples": 983,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 983
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "loaded_samples": 983,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 983
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "loaded_samples": 986,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 986
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "loaded_samples": 988,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 988
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "loaded_samples": 994,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 994
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "loaded_samples": 993,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 993
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "loaded_samples": 996,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 996
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "loaded_samples": 20,
+      "links": [
+        {
+          "generation": 4,
+          "width": 16,
+          "count": 20
+        }
+      ]
+    }
+  ],
+  "all_eight_observed_gen4_x16_under_load": true,
+  "all_loaded_samples_gen4_x16": true
+}

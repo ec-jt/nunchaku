@@ -5,8 +5,12 @@ study="$root/artifacts/hand-detail"
 test -f "$study/benchmark-complete"
 test -f "$study/references-complete"
 cd "$root/nunchaku"
-export PYTHONPATH=. CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 HF_HUB_OFFLINE=1
+export PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 HF_HUB_OFFLINE=1
 python="$root/.venv/bin/python"
+flock "$root/work/h3-gpu-phase.lock" env CUDA_VISIBLE_DEVICES=7 "$python" \
+  examples/h3/audit_hand_detail_served_validation.py --root "$root" \
+  --output "$study/served-selection-metric-audit.json" > "$study/served-selection-metric-audit.log" 2>&1
+export CUDA_VISIBLE_DEVICES=""
 "$python" examples/h3/audit_hand_detail_study.py --root "$root" --output "$study/training-and-validation-audit.json"
 "$python" examples/h3/audit_hand_detail_pixels.py --root "$root" --output "$study/served-pixel-metrics.json" \
   > "$study/served-pixel-metrics.log" 2>&1
