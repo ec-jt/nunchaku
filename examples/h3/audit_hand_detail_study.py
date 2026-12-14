@@ -25,6 +25,10 @@ def main():
     a = p.parse_args()
     torch.set_num_threads(4)
     study = a.root / "artifacts/hand-detail"
+    gradient = read(study / "gradient-contract/gradient-contract.json")
+    assert gradient["all_factor_gradients_finite"]
+    assert gradient["decoder_frozen"] and gradient["perceptual_frozen"]
+    assert gradient["decoded_endpoint_gradient_norm"] > 0 and gradient["optimizer_updates"] == 0
     curation = read(study / "curation.json")
     assert curation["status"] == "curated-before-training"
     assert sorted(row["index"] for row in curation["candidates"]) == list(range(12))
@@ -96,6 +100,7 @@ def main():
                 )
             diagnostics.append(dict(arm=arm, index=index, seed=6100 + index, training_baseline_matches_sp7=exact))
     result = dict(
+        gradient_contract=gradient,
         training_indices=training,
         validation_indices=validation,
         rejected_indices=sorted(set(range(12)) - accepted),

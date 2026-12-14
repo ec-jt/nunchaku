@@ -16,6 +16,14 @@ All sixteen final preview/loss-decoder alignment crops pass at 58.27–58.86 dB;
 [receipt](results/hand-detail-preview-alignment.json). No optimization had run
 when these decisions and this receipt were fixed.
 
+The full-model pre-update contract also passes: video and audio exactly match
+both the unchanged sampler and the saved physical SP7 output. Decoded loss
+provides a finite endpoint-gradient norm of 0.06572; all trainable factor
+gradients are finite, both loss networks remain frozen, and maximum Torch
+allocation is 23.27 GiB. [Gradient receipt](results/hand-detail-gradient-contract.json)
+and [sampler receipt](results/hand-detail-rollout-contract.json). This checks
+the training implementation, not whether optimization improves output.
+
 ## Protocol fixed before training
 
 Generate twelve native BF1650 candidates at 1344×768, 124 frames and seeds
