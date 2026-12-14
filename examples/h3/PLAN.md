@@ -20,15 +20,15 @@ separate reference routes and the approximately 11.2-second latency target.
   regions: decoded detail and adjacent-frame differences, with explicit
   temporal alignment. Retain latent/audio anchors and actual quantized forward
   execution. Verify finite gradients and loss behavior before optimization.
-  Seven focused CPU loss checks cover the crop-regression guard as well. The native decoder crop matches its full
+  Seven focused CPU loss checks pass, including the crop-regression guard. The native decoder crop matches its full
   temporal decode exactly; combined detail/temporal/VGG LPIPS gradients are
   finite and nonzero, with frozen decoder/metric weights and 5.49 GiB peak
   Torch allocation in the standalone check. The actual training sampler now
   matches both the unchanged sampler and physical SP7 output exactly in video
   and audio. Full decoded-loss endpoint and factor gradients pass, with frozen
   loss networks and 23.27 GiB maximum allocated on any GPU. No optimizer update
-  occurred during this contract. The full probe is being repeated on the
-  refined crop set before optimization. [Protocol](HAND_DETAIL.md).
+  occurred during either preflight contract; the refined finger-crop probe
+  passes too. Matched training is now active. [Protocol](HAND_DETAIL.md).
 - [ ] Compare the same curated data with and without decoded losses, using
   validation independent of the original eight review cases. Record sampling,
   gradient truncation, decoder fidelity and memory limits explicitly.

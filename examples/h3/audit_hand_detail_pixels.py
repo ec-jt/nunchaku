@@ -114,7 +114,7 @@ def main():
             dict(
                 curation_sha256=digest(study / "curation.json"),
                 target="Unencoded native50 RGB uint8 preview pixels; no compressed teacher is used as a target",
-                selection="Same four fixed windows per accepted validation scene as training validation",
+                selection="Same up to four fixed windows per accepted validation scene as training validation",
                 note="Descriptive paired distances only. Poses and motion phase may differ; these do not certify sharp or anatomically correct fingers. Validation scenes also select checkpoints.",
                 rows=rows,
                 aggregates=aggregates,

@@ -22,10 +22,14 @@ boxes that would create additional uninspected windows.
 All 27 final crops pass the preview/loss-decoder alignment check at
 57.44–58.86 dB; [receipt](results/hand-detail-preview-alignment.json).
 
-The pre-refinement full-model check matched physical SP7 exactly and produced
-finite decoded-loss and factor gradients with frozen loss networks and
-23.27 GiB peak Torch allocation. The complete probe is being rerun on the
-refined curation; this checks implementation, not output improvement.
+The full-model probe passes again on the final finger crop: video/audio match
+both the unchanged sampler and saved physical SP7 output exactly, decoded
+loss has finite endpoint-gradient norm 0.05603, and all factor gradients are
+finite. Both loss networks remain frozen; peak Torch allocation is 23.27 GiB.
+[Gradient receipt](results/hand-detail-gradient-contract.json) and
+[sampler receipt](results/hand-detail-rollout-contract.json). No optimizer
+update occurred in the probe. The two training arms independently generate
+all baseline outputs and validation results before their 48 updates.
 
 ## Protocol fixed before training
 
