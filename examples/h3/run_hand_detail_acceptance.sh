@@ -7,6 +7,7 @@ test -f "$study/references-complete"
 cd "$root/nunchaku"
 export PYTHONPATH=. CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 HF_HUB_OFFLINE=1
 python="$root/.venv/bin/python"
+"$python" examples/h3/audit_hand_detail_study.py --root "$root" --output "$study/training-and-validation-audit.json"
 "$python" examples/h3/audit_student_serving.py --root "$root" --study "$study" \
   --arms control-opening,hand-latent,hand-decoded,control-closing --output "$study/serving-audit.json"
 "$python" examples/h3/audit_student_serving.py --root "$root" --study "$study" \

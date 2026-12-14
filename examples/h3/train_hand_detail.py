@@ -191,10 +191,18 @@ def main():
         candidate = rollout(model, review, context, devices, 1003)
         reference = sample(model, review, 1344, 768, 124, 8, 1003, devices)
     contract = {name: torch.equal(value.cpu(), reference[name]) for name, value in zip(("video", "audio"), candidate)}
+    served_path = a.root / "artifacts/smd-qat/int8-opening/sample-3-r0.pt"
+    served = torch.load(served_path, weights_only=True)
+    contract.update(
+        {
+            f"{name}_matches_sp7": torch.equal(value.cpu(), served[name])
+            for name, value in zip(("video", "audio"), candidate)
+        }
+    )
     (a.output / "rollout-contract.json").write_text(json.dumps(contract, indent=2) + "\n")
     if not all(contract.values()):
         raise RuntimeError(f"Eight-step rollout differs from unchanged sampler: {contract}")
-    del candidate, reference, context
+    del candidate, reference, served, context
 
     baseline_outputs = {}
     region_masks = {i: latent_region_mask(r["windows"], devices[0]) for i, r in records.items()}
