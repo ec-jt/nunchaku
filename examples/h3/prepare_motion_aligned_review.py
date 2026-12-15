@@ -18,11 +18,14 @@ def main():
     a = p.parse_args()
     folder = motion_study.path(a.root)
     energy = folder.name == "motion-energy"
-    if energy:
-        prior = read(folder.parent / "motion-aligned/review/manifest.json")
+    geometry = folder.name == "early-geometry"
+    if energy or geometry:
+        prior_run = "motion-energy" if geometry else "motion-aligned"
+        prior = read(folder.parent / prior_run / "review/manifest.json")
     previous = folder.parent / "hand-detail"
     audit = read(folder / "serving-audit.json")
     step = audit["selection"]["best_trained_iteration"]
+    name = {"early-geometry": "Early geometry", "motion-energy": "Motion energy"}.get(folder.name, "Motion training")
     cases = {}
     for r in audit["rows"]:
         q = r["request"]
@@ -37,7 +40,7 @@ def main():
     locations = {
         1002: (95, 1180, 457),
         1003: (74, 1010, 490),
-        1004: (51, 890, 590),
+        1004: (59, 886, 567) if geometry else (51, 890, 590),
         1001: (78, 658, 445),
         2003: (73, 806, 453),
         2002: (72, 950, 388),
@@ -56,7 +59,8 @@ def main():
         assert hashlib.sha256(Path(teacher["source"]).read_bytes()).hexdigest() == teacher["sha256"]
         trained, prompt = cases[(seed, "motion")]
         if is_valid:
-            original = folder / f"baseline/pipeline-{seed-6103}.mp4"
+            offset = 6104 if geometry else 6103
+            original = folder / f"baseline/pipeline-{seed-offset}.mp4"
             meta = read(original.with_suffix(".json"))
             assert meta["seed"] == seed
             before = meta["prompt"]
@@ -67,8 +71,12 @@ def main():
             dict(source=str(original), label="Current FP4", note="Unchanged SMD8 with VC throughout."),
             dict(
                 source=str(trained),
-                label=f"Motion energy · update {step}" if energy else f"Motion training · update {step}",
-                note="Step eight uses trained factors in the final eight blocks.",
+                label=f"{name} · update {step}",
+                note=(
+                    "Steps 4–7 use a learned video velocity correction."
+                    if geometry
+                    else "Step eight uses trained factors in the final eight blocks."
+                ),
             ),
             dict(
                 source=teacher["source"],
@@ -76,29 +84,32 @@ def main():
                 note="Same seed and prompt. Hand position and timing can differ.",
             ),
         ]
-        if energy:
+        if energy or geometry:
             (old,) = [g for g in prior["groups"] if g["title"] == ref["title"]]
             assert old["prompt"] == prompt
+            assert old["clips"][2]["sha256"] == teacher["sha256"]
             anchored = old["clips"][1]
             assert hashlib.sha256(Path(anchored["source"]).read_bytes()).hexdigest() == anchored["sha256"]
             clips.append(
                 dict(
                     source=anchored["source"],
-                    label="First run · fixed edge positions",
-                    note="The first loss penalized clean restorations. This checkpoint was rejected.",
+                    label="Step eight · motion energy" if geometry else "First run · fixed edge positions",
+                    note=(
+                        "Previous experiment. Only step eight changed."
+                        if geometry
+                        else "The first loss penalized clean restorations. This checkpoint was rejected."
+                    ),
                 )
             )
         note = ref["note"] if not is_valid else "Checkpoint-selection scene. Outside the timed benchmark."
+        if geometry and seed == 1004:
+            note = "Watch the space above the watch crown in frames 56–63 as the grip changes."
         groups.append(dict(title=ref["title"], note=note, prompt=prompt, clips=clips, default_choices=[0, 1]))
         if seed in locations:
             frame, x, y = locations[seed]
             groups[-1]["focus"] = dict(frame=frame, x=x, y=y)
     spec = dict(
-        title=(
-            "Moving hands · current and motion energy FP4"
-            if energy
-            else "Moving hands · current and motion-trained FP4"
-        ),
+        title=f"Moving hands · current FP4 and {name.lower()}",
         groups=groups,
         summary=[
             "Both sides use eight denoising steps with VC attention. The native 50-step output is in either menu.",
@@ -109,7 +120,7 @@ def main():
             dict(label=label, seconds=audit["timing"][arm]["median"])
             for arm, label in [
                 ("control", "Current FP4"),
-                ("motion", f"Motion energy update {step}" if energy else f"Motion update {step}"),
+                ("motion", f"{name} update {step}"),
             ]
         ],
     )

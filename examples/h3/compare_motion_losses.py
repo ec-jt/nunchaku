@@ -1,4 +1,4 @@
-"""Cross-score three actual raw decoder outputs with each objective on identical moving tracks."""
+"""Cross-score raw decoder outputs with the same diagnostics on identical moving tracks."""
 
 import argparse
 import json
@@ -7,6 +7,7 @@ from statistics import mean
 
 import motion_energy
 import motion_loss
+import motion_study
 import torch
 from probe_motion import raw_crop
 from train_motion import check_gate
@@ -42,15 +43,26 @@ def measure(data, prediction):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
-    folder = parser.parse_args().root / "artifacts"
+    root = parser.parse_args().root
+    folder = root / "artifacts"
     first = folder / "motion-aligned"
     second = folder / "motion-energy"
+    early = motion_study.path(root)
+    geometry = early.name == "early-geometry"
     torch.set_num_threads(4)
     pairs, _ = check_gate(first / "gate-v5")
     rows = []
     indices = [8, 9, 10]
     for i in indices:
         files = dict(control=first / f"baseline/decoded-{i-3}.pt", anchored=output(first, i), energy=output(second, i))
+        if geometry:
+            files.update(geometry=output(early, i))
+            old, new = [
+                torch.load(f, map_location="cpu", weights_only=True)
+                for f in (files["control"], early / f"baseline/decoded-{i-4}.pt")
+            ]
+            assert all(torch.equal(new[k], old[k]) for k in ("video", "audio"))
+            del old, new
         for arm, path in files.items():
             video = torch.load(path, map_location="cpu", weights_only=True)["video"]
             for key, pair in pairs.items():
@@ -58,7 +70,7 @@ def main():
                     q = measure(pair, raw_crop(video, pair["window"]))
                     rows.append(dict(key=key, index=i, arm=arm, scores=q))
             del video
-    assert len(rows) == 12
+    assert len(rows) == 4 * len(files)
     report = {}
     for arm in files:
         report[arm] = {
@@ -73,7 +85,8 @@ def main():
         means=report,
         rows=rows,
     )
-    (second / "cross-score.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    destination = early if geometry else second
+    (destination / "cross-score.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     print(report)
 
 

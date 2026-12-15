@@ -83,8 +83,9 @@ def main():
     a = p.parse_args()
     torch.set_num_threads(4)
     d = motion_study.path(a.root)
+    geometry = d.name == "early-geometry"
     energy = d.name == "motion-energy"
-    if energy:
+    if energy or geometry:
         from motion_energy import targets
         from probe_motion_energy import evaluate as evaluate_energy
 
@@ -96,16 +97,22 @@ def main():
     run = d / "serving"
     sel = read(train / "selection.json")
     step = sel["best_trained_iteration"]
-    assert digest(train / f"factors-{step}.pt") == sel["sha256"]
+    prefix = "head" if geometry else "factors"
+    assert digest(train / f"{prefix}-{step}.pt") == sel["sha256"]
     requests = read(d / "requests.json")
     old = d.parent / "hand-detail"
-    deployed = load(train / f"validation-{step}.pt")
-    pairs = load(d / "gate-v5/pairs.pt")
-    assert digest(d / "gate-v5/pairs.pt") == read(d / "gate-v5/gate.json")["pairs_sha256"]
+    deployed = None if geometry else load(train / f"validation-{step}.pt")
+    gate = (d.parent / "motion-aligned" if geometry else d) / "gate-v5"
+    pairs = load(gate / "pairs.pt")
+    assert digest(gate / "pairs.pt") == read(gate / "gate.json")["pairs_sha256"]
     assert len(requests) == 51
     original = load(d.parent / "bf16-quality/original-conditioning.pt")
     validation = load(old / "conditioning.pt")
     config = read(train / "config.json")
+    if geometry:
+        assert config["indices"] == [3, 4, 5, 6] and config["gate_sha256"] == digest(d / "gate.json")
+        previous = read(d.parent / "motion-energy/serving-audit.json")
+        assert requests == [r["request"] for r in previous["rows"]]
     assert energy == ("energy_gate_sha256" in config)
     if energy:
         assert config["energy_gate_sha256"] == digest(d.parent / "motion-aligned/energy-gate.json")
@@ -160,16 +167,23 @@ def main():
             denoise_seconds=sample["denoise_seconds"],
             sha256=hashes,
         )
+        if geometry:
+            applied = sample["motion"]["applied_indices"]
+            assert applied == (config["indices"] if arm == "motion" else [])
+            row["applied_indices"] = applied
+            if arm == "control" and row["sha256"] != previous["rows"][j]["sha256"]:
+                flags.append(dict(position=j, failed="prior_control_hashes"))
         if request["split"] == "validation":
-            exact = {k: torch.equal(sample[k], deployed[i][k]) for k in ["audio", "video"]}
-            row["selection_replay_exact"] = exact
-            if not all(exact.values()):
-                flags.append(dict(position=j, failed="validation_replay"))
+            if deployed is not None:
+                exact = {k: torch.equal(sample[k], deployed[i][k]) for k in ["audio", "video"]}
+                row["selection_replay_exact"] = exact
+                if not all(exact.values()):
+                    flags.append(dict(position=j, failed="validation_replay"))
             for name, pair in pairs.items():
                 if pair["index"] == i:
                     target = targets(pair["student"], pair["teacher"], pair["track"])
                     rgb = raw_crop(decoded["video"], pair["window"])
-                    scores[name] = evaluate_energy(rgb, target, rng) if energy else evaluate(rgb, target)
+                    scores[name] = evaluate_energy(rgb, target, rng) if energy or geometry else evaluate(rgb, target)
         elif repeat == 0:
             if arm == "control":
                 prior = old / "control-opening" if seed < 2000 else d.parent / "student-quality/serving-smd-seed2"
