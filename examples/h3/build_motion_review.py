@@ -122,7 +122,30 @@ if(g.focus){
   };
   s.querySelector('.prev').parentElement.prepend(button,reset);
 }
-articles.forEach((a,i)=>{const select=a.querySelector('.pick');select.value=String(g.default_choices?.[i]??i);const choose=()=>{pause();const c=g.clips[Number(select.value)];vs[i].src=c.file;vs[i].poster=c.poster;a.querySelector('.note').textContent=c.note||'';a.querySelector('.original').href=c.file;seek.value=0;s.querySelector('.position').textContent='0 / 123';vs.forEach(v=>{if(v.readyState>=1)v.currentTime=0;});settings();};select.onchange=choose;choose();});
+articles.forEach((a,i)=>{
+  const select=a.querySelector('.pick');
+  select.value=String(g.default_choices?.[i]??i);
+  const choose=async(preserve)=>{
+    const frame=preserve?Number(seek.value):0;
+    pause();
+    const c=g.clips[Number(select.value)];
+    vs[i].src=c.file;
+    vs[i].poster=c.poster;
+    a.querySelector('.note').textContent=c.note||'';
+    a.querySelector('.original').href=c.file;
+    status.textContent='';
+    settings();
+    if(preserve){
+      try{await jump(frame);settings();}catch{status.textContent='Could not load this frame.';}
+    }else{
+      seek.value=0;
+      s.querySelector('.position').textContent='0 / 123';
+      vs.forEach(v=>{if(v.readyState>=1)v.currentTime=0;});
+    }
+  };
+  select.onchange=()=>choose(Boolean(g.focus));
+  choose(false);
+});
 s.querySelector('.play').onclick=async()=>{status.textContent='';sections.filter(x=>x!==s).forEach(x=>x.querySelectorAll('video').forEach(v=>v.pause()));try{await Promise.all(vs.map(ready));vs[1].currentTime=vs[0].ended?0:vs[0].currentTime;if(vs[0].ended)vs[0].currentTime=0;settings();await Promise.all(vs.map(v=>v.play()));}catch(e){status.textContent='Playback failed. Use Open full clip.';}};
 s.querySelector('.pause').onclick=pause;seek.oninput=()=>jump(Number(seek.value)).catch(()=>status.textContent='Could not seek');s.querySelector('.prev').onclick=()=>jump(Number(seek.value)-1);s.querySelector('.next').onclick=()=>jump(Number(seek.value)+1);
 vs[0].addEventListener('timeupdate',()=>{if(!vs[0].paused){seek.value=Math.min(123,Math.round(vs[0].currentTime*24));s.querySelector('.position').textContent=`${seek.value} / 123`;if(Math.abs(vs[1].currentTime-vs[0].currentTime)>.07)vs[1].currentTime=vs[0].currentTime;}});

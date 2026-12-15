@@ -1,0 +1,86 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "route": "smd8-ref2va",
+      "reference_count": 1,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f",
+      "fresh_mp4_sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f"
+    },
+    {
+      "route": "vdn-ref2va-like",
+      "reference_count": 1,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+      "exact": {
+        "video": false,
+        "audio": false
+      },
+      "relative_l2": {
+        "video": 0.26941993832588196,
+        "audio": 0.2283618152141571
+      },
+      "prior_mp4_sha256": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b",
+      "fresh_mp4_sha256": "ec0b09b5fded572c72c89c22811319f60482203b624c9488c2dbab64a2f41a80"
+    },
+    {
+      "route": "smd8-ref2va",
+      "reference_count": 2,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a",
+      "fresh_mp4_sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a"
+    },
+    {
+      "route": "vdn-ref2va-like",
+      "reference_count": 2,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d",
+      "fresh_mp4_sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d"
+    }
+  ],
+  "sha256": "39597722de2be01dc50f2e0dffee249e027a1cd7a8989af6ffc34ef442d7cb05",
+  "manifest": "8003ae0872194ebd37ac4ba02b5ad3fb7b62e16604ba0f34528eeec1ff4aa589",
+  "scope": "Separate reference models. One and two reference images, identical fixture hashes and seeds to the student-quality study. Neither model receives the T2VA intervention.",
+  "one_image_vdn": {
+    "exact_video_and_audio_vs_first_hand_detail_run": true,
+    "mp4_exact_vs_first_hand_detail_run": true,
+    "normalized_manifests_match": true,
+    "ignored": [
+      "load_seconds",
+      "model.overlay.render.out"
+    ],
+    "observation": "The same one-image VDN discrepancy recurred. The cup lift and spoken line remain, but the glass by the laptop disappears. The cause is unresolved."
+  }
+}

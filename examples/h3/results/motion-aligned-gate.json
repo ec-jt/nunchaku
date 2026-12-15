@@ -1,0 +1,232 @@
+{
+  "passed": true,
+  "optimizer_steps": 0,
+  "inputs_sha256": {
+    "motion_tracks.json": "a2d71a04ff8170deddcc6f59185b61d05985d7b8d2b177f4a0da437fc9b4d189",
+    "motion_loss.py": "2f3c1bb69db90f3ea63282ff2f57ae1be956f2a65f245fb1b9aa56c6bb850d35",
+    "probe_motion.py": "64f8f010d895fb50812350e31493a0b348c9137df88ba4f08af723d4b0d0056f"
+  },
+  "baseline": {
+    "windows_sha256": "e54eba2d7c8f6dc9ae97aad7bcd39bb9f857d5bdc52d9ff384e9022ea8c6e996",
+    "baseline_sha256": "c1ee5dd328f00abbfa1e11ccd6b25b07b72193832f0ec1a92bf5630005943a42",
+    "curation_sha256": "244a84be0924d4f3c7eff549f7bc1a7c74b4b55c84283169a44c36b1f6341c9d",
+    "train": [
+      0,
+      2,
+      4,
+      5,
+      6
+    ],
+    "validation": [
+      8,
+      9,
+      10
+    ],
+    "windows": 27
+  },
+  "preflight_sha256": "b270f50bbafc6890e9915fd0d3ee0d8ae870398ad81e56975e832e7f4ebe26e6",
+  "preflight_fixed_denominator": {
+    "box_3": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.051619648933410645,
+      "minimum_detail_increase": 0.06391367316246033
+    },
+    "box_7": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.24694138765335083,
+      "minimum_detail_increase": 0.2690768241882324
+    },
+    "trail_25pct": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.01753389835357666,
+      "minimum_detail_increase": 0.021561414003372192
+    },
+    "trail_50pct": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.16174137592315674,
+      "minimum_detail_increase": 0.17147359251976013
+    },
+    "double_edge": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 19,
+      "minimum_total_increase": 0.018006324768066406,
+      "minimum_detail_increase": -0.007505297660827637
+    }
+  },
+  "preflight_ukulele_double_edge": {
+    "loss": 0.35149794816970825,
+    "detail": 0.3531520366668701,
+    "change": 0.018006324768066406,
+    "detail_change": -0.007505297660827637
+  },
+  "final_sha256": "28dc6b40876557af982fa796c48143b811bd56481a9f8415c250cf66052625c7",
+  "pairs_sha256": "4b182d5921905c503608d77266e26da7cf86e6fbab15d55646771a66f8c0cf68",
+  "normalized": {
+    "box_3": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.18312960863113403,
+      "minimum_detail_increase": 0.22830107808113098
+    },
+    "box_7": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.5912637710571289,
+      "minimum_detail_increase": 0.6994798481464386
+    },
+    "trail_25pct": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.03720614314079285,
+      "minimum_detail_increase": 0.03661586344242096
+    },
+    "trail_50pct": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.18798786401748657,
+      "minimum_detail_increase": 0.18754303455352783
+    },
+    "double_edge": {
+      "n": 20,
+      "total_penalized": 20,
+      "detail_penalized": 20,
+      "minimum_total_increase": 0.08299726247787476,
+      "minimum_detail_increase": 0.0720941573381424
+    }
+  },
+  "tracks": {
+    "0-0": {
+      "index": 0,
+      "gains": {
+        "fine": 1.151598334312439,
+        "medium": 1.350000023841858,
+        "change": 1.0,
+        "moving_edges": 1.0
+      },
+      "split": "training",
+      "gradient_norm": 0.08844922482967377,
+      "passed": true
+    },
+    "2-0": {
+      "index": 2,
+      "gains": {
+        "fine": 1.0,
+        "medium": 1.0,
+        "change": 1.0,
+        "moving_edges": 1.0
+      },
+      "split": "training",
+      "gradient_norm": 0.0,
+      "passed": true
+    },
+    "2-1": {
+      "index": 2,
+      "gains": {
+        "fine": 1.2171822786331177,
+        "medium": 1.3308526277542114,
+        "change": 1.0,
+        "moving_edges": 1.1996105909347534
+      },
+      "split": "training",
+      "gradient_norm": 0.15338894724845886,
+      "passed": true
+    },
+    "2-4": {
+      "index": 2,
+      "gains": {
+        "fine": 1.2078756093978882,
+        "medium": 1.3077510595321655,
+        "change": 1.157059907913208,
+        "moving_edges": 1.1869752407073975
+      },
+      "split": "training",
+      "gradient_norm": 0.12632405757904053,
+      "passed": true
+    },
+    "5-2": {
+      "index": 5,
+      "gains": {
+        "fine": 1.3240269422531128,
+        "medium": 1.350000023841858,
+        "change": 1.0,
+        "moving_edges": 1.350000023841858
+      },
+      "split": "training",
+      "gradient_norm": 0.13764023780822754,
+      "passed": true
+    },
+    "6-2": {
+      "index": 6,
+      "gains": {
+        "fine": 1.350000023841858,
+        "medium": 1.350000023841858,
+        "change": 1.350000023841858,
+        "moving_edges": 1.350000023841858
+      },
+      "split": "training",
+      "gradient_norm": 0.19483692944049835,
+      "passed": true
+    },
+    "8-0": {
+      "index": 8,
+      "gains": {
+        "fine": 1.0,
+        "medium": 1.0,
+        "change": 1.0,
+        "moving_edges": 1.0
+      },
+      "split": "validation",
+      "gradient_norm": 0.0,
+      "passed": true
+    },
+    "9-0": {
+      "index": 9,
+      "gains": {
+        "fine": 1.350000023841858,
+        "medium": 1.350000023841858,
+        "change": 1.0,
+        "moving_edges": 1.350000023841858
+      },
+      "split": "validation",
+      "gradient_norm": 0.1917126476764679,
+      "passed": true
+    },
+    "10-0": {
+      "index": 10,
+      "gains": {
+        "fine": 1.350000023841858,
+        "medium": 1.1487128734588623,
+        "change": 1.0216608047485352,
+        "moving_edges": 1.3179701566696167
+      },
+      "split": "validation",
+      "gradient_norm": 0.44109582901000977,
+      "passed": true
+    },
+    "10-1": {
+      "index": 10,
+      "gains": {
+        "fine": 1.350000023841858,
+        "medium": 1.3155670166015625,
+        "change": 1.1301765441894531,
+        "moving_edges": 1.350000023841858
+      },
+      "split": "validation",
+      "gradient_norm": 0.5194490551948547,
+      "passed": true
+    }
+  }
+}
