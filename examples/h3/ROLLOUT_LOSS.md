@@ -167,12 +167,11 @@ of this amplification. It cannot distinguish quantized linear layers,
 VC arithmetic or the denoiser's inherent sensitivity.
 [Block-by-block measurements](results/rollout-loss-layers.json)
 
-The next useful diagnostic is the same paired input on a matched
-BF16 SMD8 step with and without VC, comparing against FP4 in both
-attention modes. Measure changes within each precision choice. Keep
-the eight-step production path fixed during that test. Before another
-fit, require a loss that can rank plausible alternative hand shapes
-and reject the observed pinch and trail on previously unseen clips.
+The [matched follow-up](STEP5_PRECISION.md) found mean video velocity
+sensitivity of 1.125% in BF16, 6.592% with VC alone, 6.715% with FP4
+alone and 8.090% with both. The production path remains unchanged.
+Before another fit, require a loss that can rank plausible alternative
+hand shapes and reject the observed pinch and trail on unseen clips.
 
 ## What is being optimized
 

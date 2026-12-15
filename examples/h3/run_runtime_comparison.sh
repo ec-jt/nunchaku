@@ -91,6 +91,10 @@ if [[ -n "${H3_ROLLOUT_TRAIN:-}${H3_ROLLOUT_HEAD:-}" ]]; then
   fi
   entrypoint=rollout_resident.py
 fi
+if [[ -n "${H3_STEP5_PRECISION:-}" ]]; then
+  [[ "$layout" == sp7 && "$resolution" == 768 && -n "${H3_SMD_ROOT:-}" && "$entrypoint" == benchmark_layout.py ]] || exit 2
+  entrypoint=step5_precision.py
+fi
 extra=()
 student=()
 if [[ -n "${H3_SMD_ROOT:-}" ]]; then
