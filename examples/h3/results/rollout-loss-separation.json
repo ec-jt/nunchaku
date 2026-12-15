@@ -1,0 +1,493 @@
+{
+  "seed": 2002,
+  "scope": "Guitar finger seam at y=340\u2013359. Five-row median luma. Local minimum near a control annotation, depth below dimmer flank in 8-bit luma units, width at half depth in pixels. Compare paired rows and report missing detections. Lighting, pose or a new artifact can also change the shadow. No automatic anatomical ranking.",
+  "sha256": {
+    "control": "6ab1481fbca171ec65a805e1852f11535142ceece5087dc7846bd91a71d237df",
+    "early": "92e1b1f6e5dde3d64720376d29f766bba3361c3c98ddf7059538eb965bd61ba5",
+    "late": "59d8da646c155e9b98af5d200b9dae2f964db3e7733c641260c4d8e65e3a82ff",
+    "policy": "54829ee5358bb92d0570a11a83fddb6e9adb00becc565dd1008eb37bbcd006e4",
+    "rollout": "b4a847ccca6cad9679f92ce57b9c7dbf64d4903bd8e2619858caabee0222dd5a"
+  },
+  "rows": [
+    {
+      "frame": 70,
+      "center": 866,
+      "span": 15,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 869.0,
+          "depth": 47.0,
+          "width": 9.5
+        },
+        "early": {
+          "x": 869.0,
+          "depth": 72.5,
+          "width": 10.0
+        },
+        "late": {
+          "x": 868.5,
+          "depth": 54.5,
+          "width": 9.0
+        },
+        "policy": {
+          "x": 870.0,
+          "depth": 62.0,
+          "width": 10.0
+        },
+        "rollout": {
+          "x": 871.5,
+          "depth": 54.0,
+          "width": 13.5
+        }
+      }
+    },
+    {
+      "frame": 70,
+      "center": 866,
+      "span": 20,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 869.0,
+          "depth": 60.5,
+          "width": 12.5
+        },
+        "early": {
+          "x": 869.0,
+          "depth": 86.5,
+          "width": 12.0
+        },
+        "late": {
+          "x": 868.5,
+          "depth": 68.0,
+          "width": 12.0
+        },
+        "policy": {
+          "x": 870.0,
+          "depth": 72.0,
+          "width": 11.0
+        },
+        "rollout": {
+          "x": 871.5,
+          "depth": 64.0,
+          "width": 16.0
+        }
+      }
+    },
+    {
+      "frame": 71,
+      "center": 886,
+      "span": 15,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 888.0,
+          "depth": 26.0,
+          "width": 17.0
+        },
+        "early": {
+          "x": 882.0,
+          "depth": 40.0,
+          "width": 19.0
+        },
+        "late": {
+          "x": 887.0,
+          "depth": 28.0,
+          "width": 15.0
+        },
+        "policy": {
+          "x": 888.0,
+          "depth": 38.0,
+          "width": 16.0
+        },
+        "rollout": {
+          "x": 888.0,
+          "depth": 38.0,
+          "width": 17.0
+        }
+      }
+    },
+    {
+      "frame": 71,
+      "center": 886,
+      "span": 20,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 888.0,
+          "depth": 39.0,
+          "width": 21.0
+        },
+        "early": {
+          "x": 882.0,
+          "depth": 49.0,
+          "width": 22.0
+        },
+        "late": {
+          "x": 887.0,
+          "depth": 43.0,
+          "width": 19.0
+        },
+        "policy": {
+          "x": 888.0,
+          "depth": 49.0,
+          "width": 20.0
+        },
+        "rollout": {
+          "x": 888.0,
+          "depth": 48.0,
+          "width": 19.0
+        }
+      }
+    },
+    {
+      "frame": 72,
+      "center": 937,
+      "span": 15,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 940.5,
+          "depth": 28.0,
+          "width": 15.5
+        },
+        "early": {
+          "x": 938.5,
+          "depth": 24.0,
+          "width": 18.0
+        },
+        "late": {
+          "x": 940.0,
+          "depth": 31.5,
+          "width": 14.0
+        },
+        "policy": {
+          "x": 942.0,
+          "depth": 40.5,
+          "width": 14.0
+        },
+        "rollout": {
+          "x": 940.0,
+          "depth": 34.5,
+          "width": 17.0
+        }
+      }
+    },
+    {
+      "frame": 72,
+      "center": 937,
+      "span": 20,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 940.5,
+          "depth": 43.0,
+          "width": 18.0
+        },
+        "early": {
+          "x": 938.5,
+          "depth": 42.0,
+          "width": 22.0
+        },
+        "late": {
+          "x": 940.0,
+          "depth": 49.0,
+          "width": 19.0
+        },
+        "policy": {
+          "x": 942.0,
+          "depth": 56.0,
+          "width": 17.5
+        },
+        "rollout": {
+          "x": 940.0,
+          "depth": 50.0,
+          "width": 20.0
+        }
+      }
+    },
+    {
+      "frame": 73,
+      "center": 1005,
+      "span": 15,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 1008.0,
+          "depth": 51.0,
+          "width": 16.0
+        },
+        "early": {
+          "x": 1000.0,
+          "depth": 56.5,
+          "width": 18.0
+        },
+        "late": {
+          "x": 1006.0,
+          "depth": 61.0,
+          "width": 17.0
+        },
+        "policy": {
+          "x": 1005.5,
+          "depth": 53.0,
+          "width": 19.0
+        },
+        "rollout": {
+          "x": 1005.0,
+          "depth": 49.0,
+          "width": 18.0
+        }
+      }
+    },
+    {
+      "frame": 73,
+      "center": 1005,
+      "span": 20,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 1008.0,
+          "depth": 72.0,
+          "width": 20.0
+        },
+        "early": {
+          "x": 1000.0,
+          "depth": 74.0,
+          "width": 22.0
+        },
+        "late": {
+          "x": 1006.0,
+          "depth": 81.0,
+          "width": 20.0
+        },
+        "policy": {
+          "x": 1005.5,
+          "depth": 73.0,
+          "width": 22.0
+        },
+        "rollout": {
+          "x": 1005.0,
+          "depth": 69.0,
+          "width": 21.0
+        }
+      }
+    },
+    {
+      "frame": 74,
+      "center": 967,
+      "span": 15,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 966.5,
+          "depth": 21.5,
+          "width": 12.5
+        },
+        "early": {
+          "x": 967.5,
+          "depth": 24.0,
+          "width": 14.0
+        },
+        "late": {
+          "x": 967.0,
+          "depth": 22.5,
+          "width": 10.5
+        },
+        "policy": {
+          "x": 965.0,
+          "depth": 21.0,
+          "width": 14.0
+        },
+        "rollout": {
+          "x": 966.0,
+          "depth": 27.5,
+          "width": 13.0
+        }
+      }
+    },
+    {
+      "frame": 74,
+      "center": 967,
+      "span": 20,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 966.5,
+          "depth": 22.5,
+          "width": 13.0
+        },
+        "early": {
+          "x": 967.5,
+          "depth": 26.0,
+          "width": 15.0
+        },
+        "late": {
+          "x": 967.0,
+          "depth": 25.0,
+          "width": 12.0
+        },
+        "policy": {
+          "x": 965.0,
+          "depth": 24.0,
+          "width": 14.0
+        },
+        "rollout": {
+          "x": 966.0,
+          "depth": 31.0,
+          "width": 15.0
+        }
+      }
+    },
+    {
+      "frame": 75,
+      "center": 977,
+      "span": 15,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 977.0,
+          "depth": 21.0,
+          "width": 11.0
+        },
+        "early": {
+          "x": 977.0,
+          "depth": 16.0,
+          "width": 12.5
+        },
+        "late": {
+          "x": 978.0,
+          "depth": 22.0,
+          "width": 10.0
+        },
+        "policy": {
+          "x": 976.0,
+          "depth": 20.0,
+          "width": 11.0
+        },
+        "rollout": {
+          "x": 978.0,
+          "depth": 22.0,
+          "width": 13.0
+        }
+      }
+    },
+    {
+      "frame": 75,
+      "center": 977,
+      "span": 20,
+      "common_rows": 20,
+      "found": {
+        "control": 20,
+        "early": 20,
+        "late": 20,
+        "policy": 20,
+        "rollout": 20
+      },
+      "medians": {
+        "control": {
+          "x": 977.0,
+          "depth": 26.0,
+          "width": 11.5
+        },
+        "early": {
+          "x": 977.0,
+          "depth": 18.0,
+          "width": 13.0
+        },
+        "late": {
+          "x": 978.0,
+          "depth": 26.0,
+          "width": 12.0
+        },
+        "policy": {
+          "x": 976.0,
+          "depth": 25.0,
+          "width": 13.0
+        },
+        "rollout": {
+          "x": 978.0,
+          "depth": 27.0,
+          "width": 13.0
+        }
+      }
+    }
+  ]
+}

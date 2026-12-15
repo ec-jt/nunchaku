@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "route": "smd8-ref2va",
+      "reference_count": 1,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f",
+      "fresh_mp4_sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f",
+      "denoise_seconds_separate_reference_runner": 191.07456388813443,
+      "matches_on_policy_mp4": true
+    },
+    {
+      "route": "vdn-ref2va-like",
+      "reference_count": 1,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b",
+      "fresh_mp4_sha256": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b",
+      "denoise_seconds_separate_reference_runner": 159.36197528615594,
+      "matches_on_policy_mp4": false
+    },
+    {
+      "route": "smd8-ref2va",
+      "reference_count": 2,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a",
+      "fresh_mp4_sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a",
+      "denoise_seconds_separate_reference_runner": 189.49620952410623,
+      "matches_on_policy_mp4": true
+    },
+    {
+      "route": "vdn-ref2va-like",
+      "reference_count": 2,
+      "seed": 821,
+      "steps": 8,
+      "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+      "exact": {
+        "video": true,
+        "audio": true
+      },
+      "relative_l2": {
+        "video": 0.0,
+        "audio": 0.0
+      },
+      "prior_mp4_sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d",
+      "fresh_mp4_sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d",
+      "denoise_seconds_separate_reference_runner": 152.67137440503575,
+      "matches_on_policy_mp4": true
+    }
+  ],
+  "scope": "Dedicated SMD8 and VDN DMD8 operate separately from the trained T2VA sampler. Timings exclude decode. Exactness uses the original fixtures.",
+  "manifest_sha256": "748df2b3a828430b4725d5bfdabadfd43a11fad11e1f1962101f98a610e8511d"
+}

@@ -1,5 +1,35 @@
 # H3 optimization plan
 
+## Final decoded hand loss · preserve the unmodified FP4 model
+
+15 December 2026, branch `codex/h3-rollout-loss` on `a7dbbc8`.
+[Training, measurements and commands](ROLLOUT_LOSS.md) · [Local review](http://127.0.0.1:8766/rollout-loss/)
+
+- [x] Pass 160 synthetic motion and contour checks on the starting
+  model. Verify bitwise replay of seven original endpoints in both
+  streams and ten training crops. Use paired finite differences through
+  the remaining live FP4 and VC steps to train six residual coefficients.
+- [x] Complete 99 remaining trajectories and 21 additional scale and
+  timing controls. [Update two](results/rollout-loss-training.json)
+  performed best among the trained candidates. All four lost to the
+  unmodified model. A 10,000-fold smaller edit still produced a mean
+  10.52% change in final video latents.
+- [x] [51 full requests](results/rollout-loss-acceptance.json), eight
+  VC steps, 11.562 s current and 11.575 s trained to stereo MP4. Both
+  versions repeated exactly. Motion still blurs on the instruments.
+  The new score rewarded an injected pinch on the candidate. The older
+  motion-energy score rewarded a synthetic trail. Leave both limits open.
+- [x] [Both reference modes](results/rollout-loss-references.json)
+  reproduced the original fixtures with one and two images. One-image
+  VDN still differs across studies. No changes to either reference model.
+- [x] [Trace step five](results/rollout-loss-layers.json) with matched
+  INT8 and lossless BF16 peer packets. The same tiny change reaches
+  every unpadded token by block two in both cases. Video velocity
+  sensitivity remains 8.41% and 8.09% respectively.
+- [ ] Isolate the remaining amplification with the same tiny input
+  difference on BF16 and FP4 SMD8 linear layers, each with and without VC.
+  Recheck defect rankings on independent clips before another fit.
+
 ## On-policy native supervision · keep the deployed FP4 weights
 
 15 December 2026, branch `codex/h3-on-policy` on `be727c1`.
@@ -20,9 +50,9 @@
   [Three of four](results/on-policy-references.json) match the original
   fixture. One-image VDN again matches the alternate clip. The strict
   reference audit fails on this case. Both routes remain available.
-- [ ] Before scaling training, check a candidate's hand geometry after
-  the remaining denoising steps. The direct edits have little alignment
-  with the final change. Keep both reference models separate.
+- [x] [Checked hand geometry after all remaining steps](ROLLOUT_LOSS.md).
+  The direct edits have little alignment with the final change. Both
+  reference models remain separate.
 
 ## Earlier motion correction · retain the current FP4 model
 

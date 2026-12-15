@@ -82,6 +82,15 @@ if [[ -n "${H3_POLICY_ROLLOUT:-}${H3_POLICY_WEIGHTS:-}" ]]; then
   fi
   entrypoint=policy_resident.py
 fi
+if [[ -n "${H3_ROLLOUT_TRAIN:-}${H3_ROLLOUT_HEAD:-}" ]]; then
+  [[ "$layout" == sp7 && "$resolution" == 768 && -n "${H3_SMD_ROOT:-}" ]] || exit 2
+  if [[ -n "${H3_ROLLOUT_TRAIN:-}" ]]; then
+    [[ "$entrypoint" == benchmark_layout.py && -z "${H3_ROLLOUT_HEAD:-}" ]] || exit 2
+  else
+    [[ "$mode" == resident && "$entrypoint" == benchmark_resident_pipeline.py ]] || exit 2
+  fi
+  entrypoint=rollout_resident.py
+fi
 extra=()
 student=()
 if [[ -n "${H3_SMD_ROOT:-}" ]]; then

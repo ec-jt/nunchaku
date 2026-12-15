@@ -19,11 +19,14 @@ def main():
     folder = motion_study.path(a.root)
     energy = folder.name == "motion-energy"
     policy = folder.name == "on-policy"
-    geometry = policy or folder.name == "early-geometry"
+    rollout = folder.name == "rollout-loss"
+    geometry = policy or rollout or folder.name == "early-geometry"
     if energy or geometry:
         prior_run = "motion-energy" if geometry else "motion-aligned"
         if policy:
             prior_run = "early-geometry"
+        if rollout:
+            prior_run = "on-policy"
         prior = read(folder.parent / prior_run / "review/manifest.json")
     previous = folder.parent / "hand-detail"
     audit = read(folder / "serving-audit.json")
@@ -31,6 +34,8 @@ def main():
     name = {"early-geometry": "Early geometry", "motion-energy": "Motion energy"}.get(folder.name, "Motion training")
     if policy:
         name = "On-policy"
+    if rollout:
+        name = "Final hand loss"
     cases = {}
     for r in audit["rows"]:
         q = r["request"]
@@ -50,7 +55,7 @@ def main():
         2003: (73, 806, 453),
         2002: (72, 950, 388),
         2004: (51, 730, 427),
-        2001: (99, 633, 520) if policy else (79, 659, 431),
+        2001: (99, 633, 520) if policy or rollout else (79, 659, 431),
         6108: (26, 322, 314),
         6109: (25, 762, 235),
         6110: (42, 489, 492),
@@ -65,7 +70,8 @@ def main():
         trained, prompt = cases[(seed, "motion")]
         if is_valid:
             offset = 6104 if geometry else 6103
-            original = (folder.parent / "early-geometry" if policy else folder) / f"baseline/pipeline-{seed-offset}.mp4"
+            controls = folder.parent / "early-geometry" if policy or rollout else folder
+            original = controls / f"baseline/pipeline-{seed-offset}.mp4"
             meta = read(original.with_suffix(".json"))
             assert meta["seed"] == seed
             before = meta["prompt"]
@@ -93,6 +99,8 @@ def main():
             clips[1].update(
                 label=f"On-policy · round {step}", note="Steps 4–7 use updated video and audio output weights."
             )
+        if rollout:
+            clips[1]["note"] = "Video corrections in steps 4–7 trained on hand detail after all eight steps."
         if energy or geometry:
             (old,) = [g for g in prior["groups"] if g["title"] == ref["title"]]
             assert old["prompt"] == prompt
@@ -115,10 +123,14 @@ def main():
                 label="Earlier geometry correction",
                 note="Previous experiment with a separate video correction at steps 4–7.",
             )
+        if rollout:
+            clips[-1].update(
+                label="Earlier on-policy fit", note="Previous experiment trained on intermediate velocity targets."
+            )
         note = ref["note"] if not is_valid else "Checkpoint-selection scene. Outside the timed benchmark."
         if geometry and seed == 1004:
             note = "Watch the space above the watch crown in frames 56–63 as the grip changes."
-        if policy and seed == 2001:
+        if (policy or rollout) and seed == 2001:
             note = "Listen to the last word, “bag”, at normal speed. Inspect the lips around frame 99."
         groups.append(dict(title=ref["title"], note=note, prompt=prompt, clips=clips, default_choices=[0, 1]))
         if seed in locations:

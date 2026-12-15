@@ -49,7 +49,8 @@ def main():
     second = folder / "motion-energy"
     early = motion_study.path(root)
     policy = early.name == "on-policy"
-    geometry = policy or early.name == "early-geometry"
+    rollout = early.name == "rollout-loss"
+    geometry = rollout or policy or early.name == "early-geometry"
     previous = folder / "early-geometry"
     torch.set_num_threads(4)
     pairs, _ = check_gate(first / "gate-v5")
@@ -59,8 +60,10 @@ def main():
         files = dict(control=first / f"baseline/decoded-{i-3}.pt", anchored=output(first, i), energy=output(second, i))
         if geometry:
             files.update(geometry=output(previous, i))
-            if policy:
-                files.update(policy=output(early, i))
+            if policy or rollout:
+                files.update(policy=output(folder / "on-policy", i))
+            if rollout:
+                files.update(rollout=output(early, i))
             old, new = [
                 torch.load(f, map_location="cpu", weights_only=True)
                 for f in (files["control"], previous / f"baseline/decoded-{i-4}.pt")

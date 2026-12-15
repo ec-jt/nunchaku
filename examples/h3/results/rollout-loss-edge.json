@@ -1,0 +1,184 @@
+{
+  "seed": 1002,
+  "scope": "Exploratory after reviewing the clips. Left edge of moving finger, rows 436 to 466. Seven-row median, nearest rising crossings, common valid rows only. Crossings are sensitive to the chosen search center, contrast, string and fret position. No anatomy, ghost count or perceptual score.",
+  "sha256": {
+    "control": "b6107518230292822c80f4aaf1dd2e40b55b408c17273605a4ab93398a9ceee2",
+    "anchored": "b72dcb4fc9c81ed8512ad24caa35a80824306e2c30c5c88218a527a075c6b1b1",
+    "energy": "d3faddd5fb8ed573a7638def92e40c3305292a5bcfa7a74d0899f3144d327123",
+    "early": "05793486a8b359bc49fcfa08b59f6f556a35476400aa43cf7441835bd59fc2d3",
+    "policy": "1c86f0feae3e24caa4a73055688f38a698b79ec462dfaba332ea265549628c18",
+    "rollout": "e31361e30d874d1027b554e524785e0b0740a57fcae480f8b1a39322ff127789"
+  },
+  "rows": [
+    {
+      "frame": 95,
+      "x": 1136,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 25,
+      "median_pixels": {
+        "control": 16.999999999999996,
+        "anchored": 17.5,
+        "energy": 11.75,
+        "early": 14.0,
+        "policy": 16.966666666666665,
+        "rollout": 12.666666666666668
+      }
+    },
+    {
+      "frame": 95,
+      "x": 1136,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 26,
+      "median_pixels": {
+        "control": 11.15,
+        "anchored": 10.0,
+        "energy": 7.408730158730158,
+        "early": 8.4,
+        "policy": 13.7,
+        "rollout": 8.675
+      }
+    },
+    {
+      "frame": 96,
+      "x": 1210,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 25,
+      "median_pixels": {
+        "control": 21.5,
+        "anchored": 17.5,
+        "energy": 17.933333333333323,
+        "early": 19.333333333333343,
+        "policy": 24.0,
+        "rollout": 23.5
+      }
+    },
+    {
+      "frame": 96,
+      "x": 1210,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 26,
+      "median_pixels": {
+        "control": 14.799999999999997,
+        "anchored": 12.916666666666664,
+        "energy": 12.958333333333336,
+        "early": 11.399999999999999,
+        "policy": 18.950000000000003,
+        "rollout": 13.666666666666671
+      }
+    },
+    {
+      "frame": 97,
+      "x": 1238,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 9.425000000000011,
+        "anchored": 9.050000000000011,
+        "energy": 8.900000000000006,
+        "early": 9.555555555555543,
+        "policy": 11.150000000000006,
+        "rollout": 9.333333333333343
+      }
+    },
+    {
+      "frame": 97,
+      "x": 1238,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 7.2777777777777715,
+        "anchored": 6.5,
+        "energy": 6.099999999999994,
+        "early": 7.166666666666657,
+        "policy": 8.433333333333337,
+        "rollout": 6.0
+      }
+    },
+    {
+      "frame": 98,
+      "x": 1242,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 28,
+      "median_pixels": {
+        "control": 6.897619047619045,
+        "anchored": 6.5726190476190425,
+        "energy": 6.931547619047635,
+        "early": 5.620685111989459,
+        "policy": 10.833333333333343,
+        "rollout": 6.0
+      }
+    },
+    {
+      "frame": 98,
+      "x": 1242,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 28,
+      "median_pixels": {
+        "control": 4.9952380952380935,
+        "anchored": 4.882142857142867,
+        "energy": 5.0,
+        "early": 4.0,
+        "policy": 8.875,
+        "rollout": 4.716596638655446
+      }
+    },
+    {
+      "frame": 99,
+      "x": 1246,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 7.181818181818187,
+        "anchored": 6.199999999999989,
+        "energy": 6.633333333333326,
+        "early": 5.692307692307679,
+        "policy": 8.125,
+        "rollout": 5.166666666666657
+      }
+    },
+    {
+      "frame": 99,
+      "x": 1246,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 4.75,
+        "anchored": 4.37179487179489,
+        "energy": 4.230769230769226,
+        "early": 3.9285714285714164,
+        "policy": 5.650000000000006,
+        "rollout": 3.2954545454545325
+      }
+    }
+  ]
+}
