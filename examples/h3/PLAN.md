@@ -1,5 +1,22 @@
 # H3 optimization plan
 
+## Step-five sensitivity with matched SMD8 inputs
+
+15 December 2026, branch `codex/h3-step5-precision` on `602993e`.
+[Measurements and reproduction](STEP5_PRECISION.md) · [Per-block data](results/step5-precision.json)
+
+- [x] Run six precision configurations on the same three step-five input
+  pairs with BF16 transfers. All 18 clean replays matched exactly in both
+  streams. All three FP4+VC traces matched the preceding study.
+- [x] Separate the linear layers from attention. Video sensitivity was
+  1.125% for BF16, 6.592% with VC alone, 6.715% with FP4 alone and
+  8.090% together. Switching only MLPs or only attention projections
+  to BF16 with VC kept sensitivity above 7.5% on average. Keep serving
+  FP4 and VC for all eight steps. Both reference routes remain unchanged.
+- [ ] Before another fit, recheck the pinch and trail rankings on unseen
+  clips. Test whether higher-precision gradient directions predict useful
+  changes on the deployed path across several scales and both signs.
+
 ## Final decoded hand loss · preserve the unmodified FP4 model
 
 15 December 2026, branch `codex/h3-rollout-loss` on `a7dbbc8`.
@@ -26,9 +43,8 @@
   INT8 and lossless BF16 peer packets. The same tiny change reaches
   every unpadded token by block two in both cases. Video velocity
   sensitivity remains 8.41% and 8.09% respectively.
-- [ ] Isolate the remaining amplification with the same tiny input
-  difference on BF16 and FP4 SMD8 linear layers, each with and without VC.
-  Recheck defect rankings on independent clips before another fit.
+- [x] [Separate linear and attention precision](STEP5_PRECISION.md)
+  on the same tiny input difference. Independent defect rankings remain open.
 
 ## On-policy native supervision · keep the deployed FP4 weights
 
