@@ -50,7 +50,7 @@ def main():
         2003: (73, 806, 453),
         2002: (72, 950, 388),
         2004: (51, 730, 427),
-        2001: (79, 659, 431),
+        2001: (99, 633, 520) if policy else (79, 659, 431),
         6108: (26, 322, 314),
         6109: (25, 762, 235),
         6110: (42, 489, 492),
@@ -118,6 +118,8 @@ def main():
         note = ref["note"] if not is_valid else "Checkpoint-selection scene. Outside the timed benchmark."
         if geometry and seed == 1004:
             note = "Watch the space above the watch crown in frames 56–63 as the grip changes."
+        if policy and seed == 2001:
+            note = "Listen to the last word, “bag”, at normal speed. Inspect the lips around frame 99."
         groups.append(dict(title=ref["title"], note=note, prompt=prompt, clips=clips, default_choices=[0, 1]))
         if seed in locations:
             frame, x, y = locations[seed]

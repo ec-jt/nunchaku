@@ -157,5 +157,7 @@ complete 50-step decoded movie for every query. Keep the four held-out
 prompts isolated. The [observed input drift](results/early-geometry-input-gap.json)
 is the reason to test this before collecting more offline clips.
 
-This is a proposed next experiment. No additional training, step reduction
-or reference-route changes were made on the basis of these papers.
+The [on-policy study](ON_POLICY.md) tests that hypothesis with a
+frozen native teacher, refreshed FP4 states and merged output projections.
+The experiment uses our own training choices. It provides no additional
+information about Nunchux's undisclosed recipe.

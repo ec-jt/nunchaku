@@ -1,5 +1,25 @@
 # H3 optimization plan
 
+## On-policy native supervision · keep the deployed FP4 weights
+
+15 December 2026, branch `codex/h3-on-policy` on `be727c1`.
+[Study and commands](ON_POLICY.md) · [Local review](http://127.0.0.1:8766/on-policy/)
+
+- [x] Verify the unmodified replay on all seven scenes and query the
+  frozen BF16 H3 teacher at steps 4–7 of the joint FP4 sampler. Fit two
+  rank-eight updates and refresh every trajectory and target once.
+- [x] Select round one. [Both fits](results/on-policy-training.json)
+  were close. Across all rows the refreshed video prediction error fell
+  1.75% and audio error fell 3.36% on the selection set. Visual quality
+  remains mixed. The trained weights stay opt-in for T2VA only.
+- [x] [51 full requests](results/on-policy-acceptance.json) using eight
+  VC steps, SP7 and auxiliary GPU, with exact repeats. Current and
+  trained warm MP4 medians were 11.493 s and 11.502 s. The fast guitar
+  shift is softer on one seed. Violin fingers still merge. No promotion.
+- [ ] Before scaling training, check a candidate's hand geometry after
+  the remaining denoising steps. The direct edits have little alignment
+  with the final change. Keep both reference models separate.
+
 ## Earlier motion correction · retain the current FP4 model
 
 15 December 2026, branch `codex/h3-early-geometry` on `a3f6ca3`.
@@ -25,11 +45,10 @@
   [Three of four](results/early-geometry-references.json) matched the original
   video and audio tensors. One-image VDN reproduced its known alternate clip.
   Its strict repeatability issue stays open.
-- [ ] Next training study, if pursued, should query a frozen teacher on
-  the deployed student's own intermediate states, weight audio and video
-  separately and validate complete independent rollouts. Keep eight VC
-  evaluations and both reference models. No new teacher batch was needed
-  here. The native TP2×SP4 time target remains unverified.
+- [x] The [on-policy study](ON_POLICY.md) queried a frozen teacher on
+  the deployed student's own intermediate states, weighted audio and video
+  separately and validated complete independent rollouts. The full native
+  TP2×SP4 time target remains unverified.
 
 ## Motion-aligned hand supervision · keep the current FP4 weights
 
