@@ -61,10 +61,13 @@ def main():
     for field in ("control", "anchored", "energy", "output"):
         parser.add_argument("--" + field, required=True, type=Path)
     parser.add_argument("--early", type=Path, help="Optional fourth clip from the steps 4–7 intervention")
+    parser.add_argument("--policy", type=Path)
     a = parser.parse_args()
     clips = dict(control=a.control, anchored=a.anchored, energy=a.energy)
     if a.early:
         clips["early"] = a.early
+    if a.policy:
+        clips["policy"] = a.policy
     profiles = [profile(f) for f in clips.values()]
     rows = []
     for t, c in enumerate(CENTERS):

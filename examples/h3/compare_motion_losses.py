@@ -48,7 +48,9 @@ def main():
     first = folder / "motion-aligned"
     second = folder / "motion-energy"
     early = motion_study.path(root)
-    geometry = early.name == "early-geometry"
+    policy = early.name == "on-policy"
+    geometry = policy or early.name == "early-geometry"
+    previous = folder / "early-geometry"
     torch.set_num_threads(4)
     pairs, _ = check_gate(first / "gate-v5")
     rows = []
@@ -56,10 +58,12 @@ def main():
     for i in indices:
         files = dict(control=first / f"baseline/decoded-{i-3}.pt", anchored=output(first, i), energy=output(second, i))
         if geometry:
-            files.update(geometry=output(early, i))
+            files.update(geometry=output(previous, i))
+            if policy:
+                files.update(policy=output(early, i))
             old, new = [
                 torch.load(f, map_location="cpu", weights_only=True)
-                for f in (files["control"], early / f"baseline/decoded-{i-4}.pt")
+                for f in (files["control"], previous / f"baseline/decoded-{i-4}.pt")
             ]
             assert all(torch.equal(new[k], old[k]) for k in ("video", "audio"))
             del old, new

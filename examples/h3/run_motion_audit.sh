@@ -17,6 +17,7 @@ variant="${H3_MOTION_EXPERIMENT:-aligned}"
 case "$variant" in
   aligned|energy) study="$root/artifacts/motion-$variant" ;;
   geometry) study="$root/artifacts/early-geometry" ;;
+  policy) study="$root/artifacts/on-policy" ;;
   *) exit 2 ;;
 esac
 test -f "$study/benchmark-complete"

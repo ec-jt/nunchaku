@@ -64,8 +64,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("control", "early", "late", "output"):
         parser.add_argument("--" + field, type=Path, required=True)
+    parser.add_argument("--policy", type=Path)
     a = parser.parse_args()
     paths = dict(control=a.control, early=a.early, late=a.late)
+    if a.policy:
+        paths["policy"] = a.policy
     scores = {k: measure(v) for k, v in paths.items()}
     rows = []
     for t, c in enumerate(CENTERS):

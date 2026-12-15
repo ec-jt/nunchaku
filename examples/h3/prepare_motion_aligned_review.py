@@ -18,14 +18,19 @@ def main():
     a = p.parse_args()
     folder = motion_study.path(a.root)
     energy = folder.name == "motion-energy"
-    geometry = folder.name == "early-geometry"
+    policy = folder.name == "on-policy"
+    geometry = policy or folder.name == "early-geometry"
     if energy or geometry:
         prior_run = "motion-energy" if geometry else "motion-aligned"
+        if policy:
+            prior_run = "early-geometry"
         prior = read(folder.parent / prior_run / "review/manifest.json")
     previous = folder.parent / "hand-detail"
     audit = read(folder / "serving-audit.json")
     step = audit["selection"]["best_trained_iteration"]
     name = {"early-geometry": "Early geometry", "motion-energy": "Motion energy"}.get(folder.name, "Motion training")
+    if policy:
+        name = "On-policy"
     cases = {}
     for r in audit["rows"]:
         q = r["request"]
@@ -60,7 +65,7 @@ def main():
         trained, prompt = cases[(seed, "motion")]
         if is_valid:
             offset = 6104 if geometry else 6103
-            original = folder / f"baseline/pipeline-{seed-offset}.mp4"
+            original = (folder.parent / "early-geometry" if policy else folder) / f"baseline/pipeline-{seed-offset}.mp4"
             meta = read(original.with_suffix(".json"))
             assert meta["seed"] == seed
             before = meta["prompt"]
@@ -84,6 +89,10 @@ def main():
                 note="Same seed and prompt. Hand position and timing can differ.",
             ),
         ]
+        if policy:
+            clips[1].update(
+                label=f"On-policy · round {step}", note="Steps 4–7 use updated video and audio output weights."
+            )
         if energy or geometry:
             (old,) = [g for g in prior["groups"] if g["title"] == ref["title"]]
             assert old["prompt"] == prompt
@@ -100,6 +109,11 @@ def main():
                         else "The first loss penalized clean restorations. This checkpoint was rejected."
                     ),
                 )
+            )
+        if policy:
+            clips[-1].update(
+                label="Earlier geometry correction",
+                note="Previous experiment with a separate video correction at steps 4–7.",
             )
         note = ref["note"] if not is_valid else "Checkpoint-selection scene. Outside the timed benchmark."
         if geometry and seed == 1004:
