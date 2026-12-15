@@ -7,6 +7,7 @@ import pytest
 import torch
 from audit_geometry_response import compare
 from audit_geometry_separation import valley
+from estimate_h3_work import report, work
 from geometry_adapter import INDICES, GeometryHead, Intervention, features
 from geometry_loss import screen
 from test_motion_loss import sample
@@ -117,3 +118,17 @@ def test_response_decomposes_scale_and_direction():
     assert response["cosine"] == -1 and response["projection_gain"] == -2
     assert compare(x, x)["relative_error"] == 0
     assert compare(x, x.flip(0))["cosine"] == 0
+
+
+def test_dense_operation_count_matches_packed_layout():
+    full = work(1344, 768, 124)
+    small = work(832, 480, 124)
+    assert full["video_tokens"] == 37 * 24 * 42
+    assert small["video_tokens"] == 37 * 15 * 26
+    ratio = (832 * 480) / (1344 * 768)
+    for key, power in (("linear_petaops_per_step", 1), ("attention_petaops_per_step", 2)):
+        assert small[key] / full[key] == pytest.approx(ratio**power)
+    assert full["fifty_petaops"] / full["eight_petaops"] == pytest.approx(50 / 8)
+    assert len(report()["mi355x"]) == 12
+    with pytest.raises(ValueError):
+        work(1344, 768, 120)

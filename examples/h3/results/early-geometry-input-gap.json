@@ -1,0 +1,523 @@
+{
+  "scope": "Free FP4 versus teacher-forced FP4 at the same SMD sigmas, before correction. Relative L2 uses the teacher state or the FP4 prediction at that teacher state as denominator. The state gap is also compared to the size of a free Euler update. Includes joint audio conditioning and FP4 execution effects. Neither prediction is a native teacher query on the student's trajectory. Distance is not quality.",
+  "validation": {
+    "video_state_relative": [
+      0.0,
+      0.011832072399556637,
+      0.026672450825572014,
+      0.047750492890675865,
+      0.08111789325873058,
+      0.14129850020011267,
+      0.2737626036008199,
+      0.6409029761950175
+    ],
+    "audio_state_relative": [
+      0.0,
+      0.009029222962756952,
+      0.021351920440793037,
+      0.041410417606433235,
+      0.07768532385428746,
+      0.141632542014122,
+      0.27628260354201,
+      0.5337050259113312
+    ],
+    "video_velocity_relative": [
+      0.0,
+      0.5891745090484619,
+      0.5836527943611145,
+      0.5805415113766988,
+      0.5926568905512491,
+      0.6053526004155477,
+      0.6267730394999186,
+      0.6804486910502116
+    ],
+    "state_gap_over_interval": [
+      0.0,
+      0.4606713851292928,
+      0.748361607392629,
+      0.894920825958252,
+      0.9057031075159708,
+      0.7830171585083008,
+      0.5205949048201243,
+      0.7437242666880289
+    ]
+  },
+  "training": {
+    "video_state_relative": [
+      0.0,
+      0.011239574057981372,
+      0.02430633455514908,
+      0.04310337221249938,
+      0.07277197297662497,
+      0.12634260952472687,
+      0.24512295424938202,
+      0.5852580294013023
+    ],
+    "audio_state_relative": [
+      0.0,
+      0.010401471983641386,
+      0.02296603564172983,
+      0.040139999240636826,
+      0.0652471175417304,
+      0.11169521324336529,
+      0.21806715801358223,
+      0.4324328973889351
+    ],
+    "video_velocity_relative": [
+      0.0,
+      0.545191578567028,
+      0.5246064737439156,
+      0.5250953510403633,
+      0.534978874027729,
+      0.5499055162072182,
+      0.5712593868374825,
+      0.6219252124428749
+    ],
+    "state_gap_over_interval": [
+      0.0,
+      0.44012193381786346,
+      0.6974197700619698,
+      0.8245530277490616,
+      0.8305694535374641,
+      0.7151031419634819,
+      0.47419553250074387,
+      0.6761849075555801
+    ]
+  },
+  "rows": [
+    {
+      "index": 0,
+      "validation": false,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.011567500419914722,
+          "audio_state_relative": 0.011138422414660454,
+          "video_velocity_relative": 0.5563865900039673,
+          "state_gap_over_interval": 0.4463275671005249
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.026362646371126175,
+          "audio_state_relative": 0.03324146568775177,
+          "video_velocity_relative": 0.5465168952941895,
+          "state_gap_over_interval": 0.7349706888198853
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.04684824123978615,
+          "audio_state_relative": 0.06390407681465149,
+          "video_velocity_relative": 0.5542280077934265,
+          "state_gap_over_interval": 0.8719995021820068
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.07917305082082748,
+          "audio_state_relative": 0.11061176657676697,
+          "video_velocity_relative": 0.565406322479248,
+          "state_gap_over_interval": 0.8783629536628723
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.13734200596809387,
+          "audio_state_relative": 0.19000282883644104,
+          "video_velocity_relative": 0.5791216492652893,
+          "state_gap_over_interval": 0.7567346692085266
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.2651202082633972,
+          "audio_state_relative": 0.35815131664276123,
+          "video_velocity_relative": 0.5979257225990295,
+          "state_gap_over_interval": 0.5003267526626587
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.6170269250869751,
+          "audio_state_relative": 0.6663058996200562,
+          "video_velocity_relative": 0.6412661671638489,
+          "state_gap_over_interval": 0.7089654207229614
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "validation": false,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.007335389964282513,
+          "audio_state_relative": 0.010344092734158039,
+          "video_velocity_relative": 0.27899983525276184,
+          "state_gap_over_interval": 0.2964428663253784
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.013715330511331558,
+          "audio_state_relative": 0.01675744354724884,
+          "video_velocity_relative": 0.3117983043193817,
+          "state_gap_over_interval": 0.39541152119636536
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.025240710005164146,
+          "audio_state_relative": 0.028441034257411957,
+          "video_velocity_relative": 0.31640127301216125,
+          "state_gap_over_interval": 0.48348695039749146
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.0435112826526165,
+          "audio_state_relative": 0.04758007079362869,
+          "video_velocity_relative": 0.3300583064556122,
+          "state_gap_over_interval": 0.4981893002986908
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.07667659223079681,
+          "audio_state_relative": 0.08892551064491272,
+          "video_velocity_relative": 0.34749796986579895,
+          "state_gap_over_interval": 0.4363116919994354
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.1513172835111618,
+          "audio_state_relative": 0.189400315284729,
+          "video_velocity_relative": 0.3695760667324066,
+          "state_gap_over_interval": 0.2940797507762909
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.37293800711631775,
+          "audio_state_relative": 0.3843301832675934,
+          "video_velocity_relative": 0.4215555489063263,
+          "state_gap_over_interval": 0.42690014839172363
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "validation": false,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.010514827445149422,
+          "audio_state_relative": 0.010458244010806084,
+          "video_velocity_relative": 0.5570122599601746,
+          "state_gap_over_interval": 0.4079577326774597
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.024190034717321396,
+          "audio_state_relative": 0.020068814978003502,
+          "video_velocity_relative": 0.5131572484970093,
+          "state_gap_over_interval": 0.6887192130088806
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.042315974831581116,
+          "audio_state_relative": 0.03469660505652428,
+          "video_velocity_relative": 0.4948537349700928,
+          "state_gap_over_interval": 0.8063313961029053
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.07009746134281158,
+          "audio_state_relative": 0.05208444595336914,
+          "video_velocity_relative": 0.49874573945999146,
+          "state_gap_over_interval": 0.7984743118286133
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.12038442492485046,
+          "audio_state_relative": 0.08297192305326462,
+          "video_velocity_relative": 0.5148405432701111,
+          "state_gap_over_interval": 0.6802458763122559
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.2322891503572464,
+          "audio_state_relative": 0.15917862951755524,
+          "video_velocity_relative": 0.5389592051506042,
+          "state_gap_over_interval": 0.4506133794784546
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.5458734035491943,
+          "audio_state_relative": 0.3262884020805359,
+          "video_velocity_relative": 0.5940882563591003,
+          "state_gap_over_interval": 0.6482131481170654
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "validation": false,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.01554057840257883,
+          "audio_state_relative": 0.009665128774940968,
+          "video_velocity_relative": 0.7883676290512085,
+          "state_gap_over_interval": 0.6097595691680908
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.032957326620817184,
+          "audio_state_relative": 0.021796418353915215,
+          "video_velocity_relative": 0.7269534468650818,
+          "state_gap_over_interval": 0.9705776572227478
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.05800856277346611,
+          "audio_state_relative": 0.03351828083395958,
+          "video_velocity_relative": 0.7348983883857727,
+          "state_gap_over_interval": 1.1363942623138428
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.0983060970902443,
+          "audio_state_relative": 0.050712186843156815,
+          "video_velocity_relative": 0.7457051277160645,
+          "state_gap_over_interval": 1.1472512483596802
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.17096741497516632,
+          "audio_state_relative": 0.08488059043884277,
+          "video_velocity_relative": 0.7581619024276733,
+          "state_gap_over_interval": 0.9871203303337097
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.33176517486572266,
+          "audio_state_relative": 0.16553837060928345,
+          "video_velocity_relative": 0.7785765528678894,
+          "state_gap_over_interval": 0.6517622470855713
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.8051937818527222,
+          "audio_state_relative": 0.35280710458755493,
+          "video_velocity_relative": 0.8307908773422241,
+          "state_gap_over_interval": 0.9206609129905701
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "validation": true,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.011382298544049263,
+          "audio_state_relative": 0.008634167723357677,
+          "video_velocity_relative": 0.5088660717010498,
+          "state_gap_over_interval": 0.4579882025718689
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.023258525878190994,
+          "audio_state_relative": 0.019140705466270447,
+          "video_velocity_relative": 0.5121662020683289,
+          "state_gap_over_interval": 0.6674227714538574
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.04083749279379845,
+          "audio_state_relative": 0.03359479084610939,
+          "video_velocity_relative": 0.5126281380653381,
+          "state_gap_over_interval": 0.7832944989204407
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.06936506927013397,
+          "audio_state_relative": 0.06841975450515747,
+          "video_velocity_relative": 0.5277129411697388,
+          "state_gap_over_interval": 0.7934797406196594
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.12147446721792221,
+          "audio_state_relative": 0.1298467069864273,
+          "video_velocity_relative": 0.5444480776786804,
+          "state_gap_over_interval": 0.6889654994010925
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.23829537630081177,
+          "audio_state_relative": 0.2707903981208801,
+          "video_velocity_relative": 0.5701290965080261,
+          "state_gap_over_interval": 0.4617379903793335
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.5832582116127014,
+          "audio_state_relative": 0.5440073609352112,
+          "video_velocity_relative": 0.6293039917945862,
+          "state_gap_over_interval": 0.6660429239273071
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "validation": true,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.013745995238423347,
+          "audio_state_relative": 0.010922922752797604,
+          "video_velocity_relative": 0.7002162933349609,
+          "state_gap_over_interval": 0.5232712030410767
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.032363712787628174,
+          "audio_state_relative": 0.022850405424833298,
+          "video_velocity_relative": 0.6975117325782776,
+          "state_gap_over_interval": 0.8948851227760315
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.05835011973977089,
+          "audio_state_relative": 0.04076920449733734,
+          "video_velocity_relative": 0.6933385133743286,
+          "state_gap_over_interval": 1.0770949125289917
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.0989626795053482,
+          "audio_state_relative": 0.07161451876163483,
+          "video_velocity_relative": 0.7017409801483154,
+          "state_gap_over_interval": 1.0880829095840454
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.17125770449638367,
+          "audio_state_relative": 0.12667211890220642,
+          "video_velocity_relative": 0.7065434455871582,
+          "state_gap_over_interval": 0.9350582957267761
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.32776346802711487,
+          "audio_state_relative": 0.23344109952449799,
+          "video_velocity_relative": 0.7222340703010559,
+          "state_gap_over_interval": 0.6167988777160645
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.7395594716072083,
+          "audio_state_relative": 0.43094828724861145,
+          "video_velocity_relative": 0.7693362236022949,
+          "state_gap_over_interval": 0.8673049211502075
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "validation": true,
+      "steps": [
+        {
+          "step": 1,
+          "video_state_relative": 0.0,
+          "audio_state_relative": 0.0,
+          "video_velocity_relative": 0.0,
+          "state_gap_over_interval": 0.0
+        },
+        {
+          "step": 2,
+          "video_state_relative": 0.0103679234161973,
+          "audio_state_relative": 0.007530578412115574,
+          "video_velocity_relative": 0.558441162109375,
+          "state_gap_over_interval": 0.40075474977493286
+        },
+        {
+          "step": 3,
+          "video_state_relative": 0.024395113810896873,
+          "audio_state_relative": 0.022064650431275368,
+          "video_velocity_relative": 0.5412804484367371,
+          "state_gap_over_interval": 0.682776927947998
+        },
+        {
+          "step": 4,
+          "video_state_relative": 0.04406386613845825,
+          "audio_state_relative": 0.049867257475852966,
+          "video_velocity_relative": 0.5356578826904297,
+          "state_gap_over_interval": 0.8243730664253235
+        },
+        {
+          "step": 5,
+          "video_state_relative": 0.07502593100070953,
+          "audio_state_relative": 0.0930216982960701,
+          "video_velocity_relative": 0.5485167503356934,
+          "state_gap_over_interval": 0.8355466723442078
+        },
+        {
+          "step": 6,
+          "video_state_relative": 0.1311633288860321,
+          "audio_state_relative": 0.1683788001537323,
+          "video_velocity_relative": 0.5650662779808044,
+          "state_gap_over_interval": 0.7250276803970337
+        },
+        {
+          "step": 7,
+          "video_state_relative": 0.2552289664745331,
+          "audio_state_relative": 0.32461631298065186,
+          "video_velocity_relative": 0.5879559516906738,
+          "state_gap_over_interval": 0.483247846364975
+        },
+        {
+          "step": 8,
+          "video_state_relative": 0.5998912453651428,
+          "audio_state_relative": 0.6261594295501709,
+          "video_velocity_relative": 0.6427058577537537,
+          "state_gap_over_interval": 0.6978249549865723
+        }
+      ]
+    }
+  ]
+}
