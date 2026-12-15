@@ -103,6 +103,25 @@ const pause=()=>vs.forEach(v=>v.pause());
 const settings=()=>vs.forEach((v,i)=>{v.muted=i!==Number(s.querySelector('.sound').value);v.playbackRate=Number(s.querySelector('.speed').value);v.style.transform=`scale(${s.querySelector('.zoom').value})`;v.style.transformOrigin=`${s.querySelector('.x').value}% ${s.querySelector('.y').value}%`;});
 const ready=v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{v.addEventListener('loadedmetadata',resolve,{once:true});v.addEventListener('error',reject,{once:true});v.load();});
 const jump=async n=>{pause();n=Math.min(123,Math.max(0,n));seek.value=n;s.querySelector('.position').textContent=`${n} / 123 · ${(n/24).toFixed(3)} s`;await Promise.all(vs.map(ready));vs.forEach(v=>v.currentTime=n/24);};
+if(g.focus){
+  const button=document.createElement('button'),reset=document.createElement('button');
+  const {frame,x,y}=g.focus;
+  button.textContent='Inspect frame '+frame+' at 3×';
+  button.onclick=async()=>{
+    s.querySelector('.zoom').value='3';
+    s.querySelector('.x').value=Math.round(100*(3*x/1344-.5)/2);
+    s.querySelector('.y').value=Math.round(100*(3*y/768-.5)/2);
+    s.querySelector('.speed').value='0.25';
+    settings();
+    try{await jump(frame);}catch{status.textContent='Could not load this frame.';}
+  };
+  reset.textContent='Reset view';
+  reset.onclick=()=>{
+    for(const [key,value] of [['.zoom','1'],['.speed','1'],['.x','50'],['.y','50']])s.querySelector(key).value=value;
+    settings();
+  };
+  s.querySelector('.prev').parentElement.prepend(button,reset);
+}
 articles.forEach((a,i)=>{const select=a.querySelector('.pick');select.value=String(g.default_choices?.[i]??i);const choose=()=>{pause();const c=g.clips[Number(select.value)];vs[i].src=c.file;vs[i].poster=c.poster;a.querySelector('.note').textContent=c.note||'';a.querySelector('.original').href=c.file;seek.value=0;s.querySelector('.position').textContent='0 / 123';vs.forEach(v=>{if(v.readyState>=1)v.currentTime=0;});settings();};select.onchange=choose;choose();});
 s.querySelector('.play').onclick=async()=>{status.textContent='';sections.filter(x=>x!==s).forEach(x=>x.querySelectorAll('video').forEach(v=>v.pause()));try{await Promise.all(vs.map(ready));vs[1].currentTime=vs[0].ended?0:vs[0].currentTime;if(vs[0].ended)vs[0].currentTime=0;settings();await Promise.all(vs.map(v=>v.play()));}catch(e){status.textContent='Playback failed. Use Open full clip.';}};
 s.querySelector('.pause').onclick=pause;seek.oninput=()=>jump(Number(seek.value)).catch(()=>status.textContent='Could not seek');s.querySelector('.prev').onclick=()=>jump(Number(seek.value)-1);s.querySelector('.next').onclick=()=>jump(Number(seek.value)+1);
