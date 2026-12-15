@@ -2,8 +2,8 @@
 set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
 study="$root/artifacts/rollout-loss"
-mode=${1:?train or benchmark}
-unset H3_ROLLOUT_HEAD H3_ROLLOUT_TRAIN
+mode=${1:?train, benchmark or layers}
+unset H3_ROLLOUT_HEAD H3_ROLLOUT_TRAIN H3_ROLLOUT_LAYERS
 mkdir -p "$study"
 exec 9>"$root/work/h3-gpu-phase.lock"
 flock 9
@@ -17,16 +17,20 @@ export H3_ATTENTION_PIPELINE=overlap H3_OVERLAP_COPY=peer_enabled
 export H3_MLP_FUSION=native H3_RETURN_FUSION=1
 export H3_QKV_PACKET_PRECISION=int8 H3_RETURN_PACKET_PRECISION=int8
 export H3_SVDQ_DIT="$root/models/h3-smd-native-best-r32"
-if [[ "$mode" == train ]]; then
+if [[ "$mode" == train || "$mode" == layers ]]; then
   test -f "$study/gate.json"
+  if [[ "$mode" == layers ]]; then
+    test -f "$study/sensitivity.json"
+    export H3_ROLLOUT_LAYERS=1
+  fi
   export H3_ROLLOUT_TRAIN="$study"
   export H3_CONDITIONING="$root/artifacts/hand-detail/conditioning.pt" H3_SEED_BASE=6100
   export H3_INDICES=0 H3_REPEATS=1
   export H3_STABLE_LOWRANK=1 H3_TRANSPORT=int8_ipc_events H3_VC_GROUPING=deterministic H3_VC_PREPROCESS=three
   export H3_IPC_HOST_BARRIER=posix H3_IPC_ALLGATHER=1 H3_IPC_PARALLEL=0
   export H3_VC_BUILD="$root/work/h3-vc-sm120-v5" H3_MLP_BUILD="$root/work/h3-fused-swiglu-v2"
-  bash examples/h3/run_runtime_comparison.sh sp7 768 denoise "$study/train" > "$study/train.log" 2>&1
-  touch "$study/train-complete"
+  bash examples/h3/run_runtime_comparison.sh sp7 768 denoise "$study/$mode" > "$study/$mode.log" 2>&1
+  touch "$study/$mode-complete"
   exit 0
 fi
 test "$mode" = benchmark

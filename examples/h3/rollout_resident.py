@@ -22,10 +22,15 @@ def main():
         if training:
             if "limit_steps" in kw:
                 return original(model, condition, *args, **kw)
-            from train_rollout import train
-
             assert kw["seed"] == 6100
-            train(Path(training), model, kw["devices"][0])
+            if os.environ.get("H3_ROLLOUT_LAYERS") == "1":
+                from rollout_layers import trace_layers
+
+                trace_layers(Path(training), model, kw["devices"][0])
+            else:
+                from train_rollout import train
+
+                train(Path(training), model, kw["devices"][0])
             return original(model, condition, *args, **kw)
         if active is None:
             active = Adapter(Path(checkpoint), kw["devices"][0])
