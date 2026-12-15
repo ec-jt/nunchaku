@@ -141,3 +141,7 @@ python3 examples/h3/audit_step5_precision.py "$H3_RUN_ROOT/artifacts/step5-preci
 No new checkpoint, decoder change, clip timing or reference benchmark
 is part of this diagnostic. The [prior reference audit](results/rollout-loss-references.json)
 covers the two unchanged reference routes.
+
+The [follow-up training experiment](STE_ROLLOUT.md) tested surrogate
+gradients on the deployed FP4 and VC path and measured both corrections
+through MP4 export.

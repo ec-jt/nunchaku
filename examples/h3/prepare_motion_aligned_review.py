@@ -19,14 +19,15 @@ def main():
     folder = motion_study.path(a.root)
     energy = folder.name == "motion-energy"
     policy = folder.name == "on-policy"
-    rollout = folder.name == "rollout-loss"
+    ste = folder.name == "ste-rollout"
+    rollout = ste or folder.name == "rollout-loss"
     geometry = policy or rollout or folder.name == "early-geometry"
     if energy or geometry:
         prior_run = "motion-energy" if geometry else "motion-aligned"
         if policy:
             prior_run = "early-geometry"
         if rollout:
-            prior_run = "on-policy"
+            prior_run = "rollout-loss" if ste else "on-policy"
         prior = read(folder.parent / prior_run / "review/manifest.json")
     previous = folder.parent / "hand-detail"
     audit = read(folder / "serving-audit.json")
@@ -36,6 +37,10 @@ def main():
         name = "On-policy"
     if rollout:
         name = "Final hand loss"
+    if ste:
+        chosen = audit["selection"]["chosen"]
+        step = chosen["update"]
+        name = "Multi-step residual" if len(chosen["indices"]) > 1 else "Final-step residual"
     cases = {}
     for r in audit["rows"]:
         q = r["request"]
@@ -127,6 +132,19 @@ def main():
             clips[-1].update(
                 label="Earlier on-policy fit", note="Previous experiment trained on intermediate velocity targets."
             )
+        if ste:
+            clips[1]["note"] = "The learned residual changes the last video prediction only. The audio is unchanged."
+            clips[-1].update(label="Earlier rollout fit", note="The previous model changed steps four through seven.")
+            joint, joint_prompt = cases[seed, "joint"]
+            assert prompt == joint_prompt
+            clips.insert(
+                1,
+                dict(
+                    source=str(joint),
+                    label="FP4 with joint training",
+                    note="Steps four through seven use a correction learned through the remaining denoising steps.",
+                ),
+            )
         note = ref["note"] if not is_valid else "Checkpoint-selection scene. Outside the timed benchmark."
         if geometry and seed == 1004:
             note = "Watch the space above the watch crown in frames 56–63 as the grip changes."
@@ -152,6 +170,9 @@ def main():
             ]
         ],
     )
+    if ste:
+        spec["title"] = "Moving hands · training through FP4 and VC"
+        spec["timings"].insert(1, dict(label="Joint training", seconds=audit["joint_timing"]["motion"]["median"]))
     (folder / "review-spec.json").write_text(json.dumps(spec, indent=2) + "\n")
 
 

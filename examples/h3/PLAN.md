@@ -1,5 +1,29 @@
 # H3 optimization plan
 
+## Backpropagation through the FP4 and VC trajectory
+
+15 December 2026, branch `codex/h3-ste-rollout` on `1c5fe16`.
+[Training and decision](STE_ROLLOUT.md) · [Local video comparison](http://127.0.0.1:8766/ste-rollout/)
+
+- [x] Verify 240 synthetic hand defects before training. Reproduce
+  seven FP4 endpoints, ten crops and 16 recomputed predictions. Use
+  higher-precision derivatives through the four remaining evaluations.
+- [x] Test two directions, both signs and three scales on deployed FP4
+  and VC. No improvement in 84 paired comparisons, even when ignoring
+  drift penalties. Stop the joint fit at zero. Train two alternatives
+  that change only the last video update. Neither beats the unchanged
+  model on the three selection scenes.
+- [x] Render 78 clips. Current, joint and final-step medians were
+  11.569, 11.545 and 11.563 s. The joint edit adds a visible trail in
+  watch seed 1004. The final-step edit leaves blurry fingers. Keep
+  SMD8, FP4 and VC8 unchanged. Recheck saved one- and two-image outputs
+  for both reference routes without modifying either runner.
+- [ ] Before scaling training, establish whether a hand score predicts
+  blinded preferences for actual motion changes on new clips. The
+  current score rewards blur or pinching on two new candidate crops.
+  Separately test whether native50 and SMD8 show the same finger pose
+  before treating a native contour as a geometric target.
+
 ## Step-five sensitivity with matched SMD8 inputs
 
 15 December 2026, branch `codex/h3-step5-precision` on `602993e`.
@@ -13,9 +37,9 @@
   8.090% together. Switching only MLPs or only attention projections
   to BF16 with VC kept sensitivity above 7.5% on average. Keep serving
   FP4 and VC for all eight steps. Both reference routes remain unchanged.
-- [ ] Before another fit, recheck the pinch and trail rankings on unseen
-  clips. Test whether higher-precision gradient directions predict useful
-  changes on the deployed path across several scales and both signs.
+- [x] Recheck the pinch and trail rankings and test higher-precision
+  gradient directions at multiple scales and both signs. See the
+  [signed trials and failed quality checks](STE_ROLLOUT.md).
 
 ## Final decoded hand loss · preserve the unmodified FP4 model
 

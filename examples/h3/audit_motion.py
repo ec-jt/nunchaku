@@ -84,7 +84,8 @@ def main():
     torch.set_num_threads(4)
     d = motion_study.path(a.root)
     policy = d.name == "on-policy"
-    rollout = d.name == "rollout-loss"
+    ste = d.name == "ste-rollout"
+    rollout = ste or d.name == "rollout-loss"
     geometry = rollout or policy or d.name == "early-geometry"
     energy = d.name == "motion-energy"
     if energy or geometry:
@@ -107,12 +108,15 @@ def main():
     gate = (d.parent / "motion-aligned" if geometry else d) / "gate-v5"
     pairs = load(gate / "pairs.pt")
     assert digest(gate / "pairs.pt") == read(gate / "gate.json")["pairs_sha256"]
-    assert len(requests) == 51
+    assert len(requests) == (78 if ste else 51)
     original = load(d.parent / "bf16-quality/original-conditioning.pt")
     validation = load(old / "conditioning.pt")
     config = read(train / "config.json")
     if geometry:
-        assert config["indices"] == [3, 4, 5, 6]
+        if ste:
+            assert config["indices"] in ([3, 4, 5, 6, 7], [7]) and config["applied_indices"] == [7]
+        else:
+            assert config["indices"] == [3, 4, 5, 6]
         if policy:
             assert config["vc_steps"] == config["steps"] == 8
             assert digest(d / f"fit-{step}/head.pt") == sel["sha256"]
@@ -120,10 +124,17 @@ def main():
             assert config["gate_sha256"] == digest(d / "gate.json")
         prior_run = "early-geometry" if policy else "motion-energy"
         if rollout:
-            prior_run = "on-policy"
+            prior_run = "rollout-loss" if ste else "on-policy"
             assert config["vc_steps"] == config["steps"] == 8
         previous = read(d.parent / prior_run / "serving-audit.json")
-        assert requests == [r["request"] for r in previous["rows"]]
+        assert [q for q in requests if q["arm"] != "joint"] == [r["request"] for r in previous["rows"]]
+        prior_hashes = {
+            (r["request"]["seed"], r["request"]["repeat"]): r["sha256"]
+            for r in previous["rows"]
+            if r["request"]["arm"] == "control"
+        }
+        if ste:
+            joint_sha = digest(d / "joint/export.pt")
     assert energy == ("energy_gate_sha256" in config)
     if energy:
         assert config["energy_gate_sha256"] == digest(d.parent / "motion-aligned/energy-gate.json")
@@ -139,8 +150,16 @@ def main():
         decoded = load(run / f"decoded-{j}.pt")
         clip = run / f"pipeline-{j}.mp4"
         assert request == sample["motion"]["request"]
-        assert sample["motion"]["enabled"] == (arm == "motion")
-        assert sample["motion"]["sha256"] == (sel["sha256"] if arm == "motion" else None)
+        if ste and arm != "joint":
+            for field in ("applied_indices", "feature_indices"):
+                indices = config["applied_indices" if field == "applied_indices" else "indices"]
+                assert sample["motion"][field] == (indices if arm == "motion" else [])
+        assert sample["motion"]["enabled"] == (arm != "control")
+        expected_sha = sel["sha256"] if arm == "motion" else None
+        if arm == "joint":
+            assert ste
+            expected_sha = joint_sha
+        assert sample["motion"]["sha256"] == expected_sha
         assert sample["seed"] == result["seed"] == seed
         assert (
             sample["prompt"]
@@ -180,10 +199,16 @@ def main():
         )
         if geometry:
             applied = sample["motion"]["applied_indices"]
-            assert applied == (config["indices"] if arm == "motion" else [])
+            motion_indices = config["applied_indices"] if ste else config["indices"]
+            assert applied == {"control": [], "motion": motion_indices, "joint": [3, 4, 5, 6]}[arm]
             row["applied_indices"] = applied
-            if arm == "control" and row["sha256"] != previous["rows"][j]["sha256"]:
+            if arm == "control" and row["sha256"] != prior_hashes[seed, repeat]:
                 flags.append(dict(position=j, failed="prior_control_hashes"))
+        if arm == "joint":
+            if request["split"] == "review" and repeat == 0:
+                data[key] = j
+            rows.append(row)
+            continue
         if request["split"] == "validation":
             if policy:
                 replay = load(d / f"capture-{step}/sample-{i}-r0.pt")
@@ -209,23 +234,25 @@ def main():
                     flags.append(dict(position=j, failed="prior"))
             data[key] = j
         rows.append(row)
-    measured = []
-    for seed in sorted({s for arm, s in data}):
-        c, m = [data[arm, seed] for arm in ("control", "motion")]
+
+    def compare(seed, candidate):
+        c, m = [data[arm, seed] for arm in ("control", candidate)]
         before, after = [load(run / f"sample-{j}-r0.pt") for j in (c, m)]
         u, v = [load(run / f"decoded-{j}.pt") for j in (c, m)]
+        if ste and candidate == "motion":
+            assert torch.equal(before["audio"], after["audio"]) and torch.equal(u["audio"], v["audio"])
         mse = (
             sum((x.float() - y.float()).square().sum().item() for x, y in zip(u["video"].split(8), v["video"].split(8)))
             / u["video"].numel()
         )
-        measured.append(
-            dict(
-                seed=seed,
-                latent_relative_l2={k: difference(after[k], before[k]) for k in ("audio", "video")},
-                raw_psnr_vs_control=10 * math.log10(255**2 / max(mse, 1e-12)),
-                waveform_relative_l2=difference(v["audio"], u["audio"]),
-            )
+        return dict(
+            seed=seed,
+            latent_relative_l2={k: difference(after[k], before[k]) for k in ("audio", "video")},
+            raw_psnr_vs_control=10 * math.log10(255**2 / max(mse, 1e-12)),
+            waveform_relative_l2=difference(v["audio"], u["audio"]),
         )
+
+    seeds = sorted({s for arm, s in data})
     receipt = dict(
         selection=sel,
         warm_rule="Exclude the first of each three calls per seed and checkpoint. Exclude validation.",
@@ -233,9 +260,17 @@ def main():
         issues=flags,
         pcie=pci(d / "links.csv"),
         rows=rows,
-        checks=measured,
+        checks=[compare(s, "motion") for s in seeds],
         validation=scores,
     )
+    if ste:
+        comparison = [
+            dict(r, request=dict(r["request"], arm="motion" if r["request"]["arm"] == "joint" else "control"))
+            for r in rows
+            if r["request"]["arm"] != "motion"
+        ]
+        receipt["joint_timing"] = summarize(comparison)
+        receipt["joint_checks"] = [compare(s, "joint") for s in seeds]
     (d / "serving-audit.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
     print(receipt["timing"], flags)
     if flags:
