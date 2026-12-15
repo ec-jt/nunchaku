@@ -18,6 +18,7 @@ variant="${H3_MOTION_EXPERIMENT:-aligned}"
 study="$root/artifacts/motion-$variant"
 test -f "$study/benchmark-complete"
 "$python" examples/h3/audit_motion.py --root "$root" || status=1
+"$python" examples/h3/audit_motion_checks.py "$study" || status=1
 "$python" examples/h3/audit_motion_crops.py --root "$root"
 if [[ "$variant" == aligned ]]; then
   "$python" examples/h3/analyze_motion_direction.py --root "$root"

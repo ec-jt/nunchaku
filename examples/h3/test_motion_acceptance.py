@@ -5,6 +5,7 @@ import json
 import pytest
 import torch
 from audit_motion import pci, summarize
+from audit_motion_checks import VARIANTS, check
 from train_motion import check_gate
 from train_smd_recovery import digest
 
@@ -69,3 +70,15 @@ def test_warm_rule_and_paired_delta():
     result = summarize(rows)
     assert result["control"]["median"] == 3.5 and result["motion"]["median"] == 3.75
     assert result["median_paired_delta"] == 0.25 and result["faster_seeds"] == 0
+
+
+def test_post_training_screen_reports_a_rewarded_double_edge():
+    rows = {
+        k: dict(degradation=dict.fromkeys(VARIANTS, 0.1), noise_count=30, minimum_noise_penalty=0.1)
+        for k in ("8-0", "9-0", "10-0", "10-1")
+    }
+    assert check(rows)["passed"]
+    rows["10-0"]["degradation"]["double_edge"] = -0.002
+    result = check(rows)
+    assert not result["passed"] and result["noise_samples"] == 120
+    assert result["failures"] == [dict(track="10-0", variant="double_edge", delta=-0.002)]
