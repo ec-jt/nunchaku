@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
-study="$root/artifacts/motion-aligned"
+study="${H3_REFERENCE_STUDY:-$root/artifacts/motion-aligned}"
 cd "$root/nunchaku"
 python="$root/.venv/bin/python"
 export HF_HUB_OFFLINE=1 PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=""
@@ -14,8 +14,11 @@ if [[ "$1" == "references" ]]; then
 fi
 test "$1" = serving
 variant="${H3_MOTION_EXPERIMENT:-aligned}"
-[[ "$variant" == aligned || "$variant" == energy ]] || exit 2
-study="$root/artifacts/motion-$variant"
+case "$variant" in
+  aligned|energy) study="$root/artifacts/motion-$variant" ;;
+  geometry) study="$root/artifacts/early-geometry" ;;
+  *) exit 2 ;;
+esac
 test -f "$study/benchmark-complete"
 "$python" examples/h3/audit_motion.py --root "$root" || status=1
 "$python" examples/h3/audit_motion_checks.py "$study" || status=1

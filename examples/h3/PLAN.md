@@ -1,5 +1,36 @@
 # H3 optimization plan
 
+## Earlier motion correction · retain the current FP4 model
+
+15 December 2026, branch `codex/h3-early-geometry` on `a3f6ca3`.
+[Study and reproduction](EARLY_GEOMETRY.md) · [Nunchux evidence and dense compute estimates](NUNCHUX_EVIDENCE.md)
+
+- [x] Verify seven captured student trajectories, 56 exact transitions and
+  80 controlled defects before fitting. Reuse existing native50 trajectories.
+- [x] Fit a 15,344-parameter video correction inside SMD steps 4–7. Keep
+  eight evaluations and VC throughout. Teacher-forced validation improved
+  1.15% at update 12. Further updates overfit.
+- [x] Run 51 matched requests. The [warm medians](results/early-geometry-acceptance.json)
+  were 11.437 s current and 11.449 s trained to a stereo MP4. The new
+  checkpoint passes repeatability but fails visual acceptance. The guitar
+  edge briefly improves. Violin fingers still merge. Watch 1004 has a
+  possible extra trail above the crown. Leave the correction disabled.
+- [x] Measure [drift](results/early-geometry-input-gap.json) and the effect
+  of later steps. The predicted and measured changes in final video latents
+  have cosine similarity 0.087–0.103 on selection scenes.
+- [x] Check the five company posts, papers and code. The paper benchmarks
+  PDD8. Production step count remains undisclosed. [Compute estimates](results/early-geometry-dense-work.json)
+  exclude 50 standard dense H3 passes at the MI355X timings under the stated assumptions.
+- [x] Rerun each eight-step reference route with one and two images.
+  [Three of four](results/early-geometry-references.json) matched the original
+  video and audio tensors. One-image VDN reproduced its known alternate clip.
+  Its strict repeatability issue stays open.
+- [ ] Next training study, if pursued, should query a frozen teacher on
+  the deployed student's own intermediate states, weight audio and video
+  separately and validate complete independent rollouts. Keep eight VC
+  evaluations and both reference models. No new teacher batch was needed
+  here. The native TP2×SP4 time target remains unverified.
+
 ## Motion-aligned hand supervision · keep the current FP4 weights
 
 14–15 December 2026, branch `codex/h3-motion-aligned` on `d5f45d0`.

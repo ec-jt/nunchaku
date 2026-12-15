@@ -1,5 +1,9 @@
 # Related research from the VC-Attention authors
 
+See the [15 December 2026 evidence update](NUNCHUX_EVIDENCE.md) for the
+published timing boundaries, dense work estimates and the connection
+between FourTune, π-Flow and on-policy SMD training.
+
 Updated 2026-12-13. This is an evidence map, not a reconstruction of Nunchux's
 undisclosed H3 production recipe. It supplements `FLUX_SVDQUANT_RESEARCH.md`.
 

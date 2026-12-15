@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -12,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
-    out = args.root / "artifacts/motion-aligned"
+    out = Path(os.environ.get("H3_REFERENCE_STUDY", args.root / "artifacts/motion-aligned"))
     before = out.parent / "student-quality"
     prev = json.loads((before / "review/manifest.json").read_text())
     rows, groups = [], []

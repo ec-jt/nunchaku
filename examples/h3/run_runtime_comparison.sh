@@ -60,6 +60,15 @@ case "$mode" in
   *) exit 2 ;;
 esac
 test ! -e "$output"
+if [[ -n "${H3_GEOMETRY_PAIRS:-}" ]]; then
+  [[ "$layout" == sp7 && "$mode" == denoise ]] || exit 2
+  entrypoint=geometry_pairs.py
+fi
+if [[ -n "${H3_GEOMETRY_CAPTURE:-}${H3_GEOMETRY_WEIGHTS:-}" ]]; then
+  [[ "$layout" == sp7 && "$mode" == resident ]] || exit 2
+  [[ -z "${H3_MOTION_CAPTURE:-}${H3_MOTION_FACTORS:-}" ]] || exit 2
+  entrypoint=geometry_resident.py
+fi
 if [[ -n "${H3_MOTION_CAPTURE:-}${H3_MOTION_FACTORS:-}" ]]; then
   test "$layout" = sp7 && test "$mode" = resident || exit 2
   entrypoint=motion_resident.py
