@@ -1,0 +1,151 @@
+{
+  "seed": 1002,
+  "scope": "Exploratory after reviewing the clips. Left edge of moving finger, rows 436 to 466. Seven-row median, nearest rising crossings, common valid rows only. Crossings are sensitive to the chosen search center, contrast, string and fret position. No anatomy, ghost count or perceptual score.",
+  "sha256": {
+    "control": "b6107518230292822c80f4aaf1dd2e40b55b408c17273605a4ab93398a9ceee2",
+    "anchored": "b72dcb4fc9c81ed8512ad24caa35a80824306e2c30c5c88218a527a075c6b1b1",
+    "energy": "d3faddd5fb8ed573a7638def92e40c3305292a5bcfa7a74d0899f3144d327123"
+  },
+  "rows": [
+    {
+      "frame": 95,
+      "x": 1136,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 26,
+      "median_pixels": {
+        "control": 17.041666666666664,
+        "anchored": 17.625,
+        "energy": 11.958333333333334
+      }
+    },
+    {
+      "frame": 95,
+      "x": 1136,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 10.833333333333336,
+        "anchored": 10.0,
+        "energy": 7.428571428571427
+      }
+    },
+    {
+      "frame": 96,
+      "x": 1210,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 26,
+      "median_pixels": {
+        "control": 21.5,
+        "anchored": 17.416666666666664,
+        "energy": 17.883333333333326
+      }
+    },
+    {
+      "frame": 96,
+      "x": 1210,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 14.799999999999997,
+        "anchored": 12.833333333333329,
+        "energy": 12.916666666666671
+      }
+    },
+    {
+      "frame": 97,
+      "x": 1238,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 28,
+      "median_pixels": {
+        "control": 9.430681818181824,
+        "anchored": 9.052777777777791,
+        "energy": 8.950000000000003
+      }
+    },
+    {
+      "frame": 97,
+      "x": 1238,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 28,
+      "median_pixels": {
+        "control": 7.320707070707066,
+        "anchored": 6.520833333333329,
+        "energy": 6.1499999999999915
+      }
+    },
+    {
+      "frame": 98,
+      "x": 1242,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 28,
+      "median_pixels": {
+        "control": 6.897619047619045,
+        "anchored": 6.5726190476190425,
+        "energy": 6.931547619047635
+      }
+    },
+    {
+      "frame": 98,
+      "x": 1242,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 28,
+      "median_pixels": {
+        "control": 4.9952380952380935,
+        "anchored": 4.882142857142867,
+        "energy": 5.0
+      }
+    },
+    {
+      "frame": 99,
+      "x": 1246,
+      "levels": [
+        50,
+        105
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 7.181818181818187,
+        "anchored": 6.199999999999989,
+        "energy": 6.633333333333326
+      }
+    },
+    {
+      "frame": 99,
+      "x": 1246,
+      "levels": [
+        60,
+        100
+      ],
+      "common_rows": 27,
+      "median_pixels": {
+        "control": 4.75,
+        "anchored": 4.37179487179489,
+        "energy": 4.230769230769226
+      }
+    }
+  ]
+}

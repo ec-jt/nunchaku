@@ -1,5 +1,56 @@
 # H3 optimization plan
 
+## Motion-aligned hand supervision · keep the current FP4 weights
+
+14–15 December 2026, branch `codex/h3-motion-aligned` on `d5f45d0`.
+[Design, evidence and reproduction](MOTION_ALIGNED.md).
+
+- [x] Reuse the curated native50 labels and inspect all 27 windows. Follow
+  visible hand features separately in each video, with six training tracks
+  from four scenes and four validation tracks from three other scenes.
+  Drop the obscured shoelace action. No new native50 renders were required.
+- [x] Before training, test both blur levels, two previous-frame blends and
+  a displaced duplicate edge. A fixed denominator failed one detail check.
+  After revising it, the total and detail losses increased in all 100
+  [tests](results/motion-aligned-gate.json). The same check later passed
+  on all 20 perturbed served validation patches.
+- [x] Match the eight physical SP7 prefixes and train only rank-32 factors
+  in the last eight blocks of the eighth evaluation. The best trained
+  checkpoint was update 12. The mean validation objective rose from
+  0.044757 to 0.270004. All three scenes regressed.
+- [x] Compare both seed sets in a shared resident process with eight steps,
+  VC throughout, INT8 peer packets and NVENC. The 16 warm measurements per
+  arm gave medians of 11.493 s unchanged and 11.507 s with the update.
+  Repeats matched exactly. Moving fingers still merge or trail. The two
+  face clips had stable SyncNet offsets. Watch lip sync remains uncertain.
+  [Timing, crops, loss breakdown and media](results/motion-aligned-acceptance.json).
+- [x] Check whether a smaller intervention fixes the first run. None of
+  five [partial factor updates](results/motion-aligned-strength.json)
+  beat the base. The original loss penalized 50/50 [exact restorations](results/motion-aligned-restoration.json)
+  of deliberately damaged native50 tracks, even without the RGB anchor.
+- [x] Replace fixed edge locations with tracked detail and temporal energy.
+  The [revised checks](results/motion-aligned-energy-gate.json) penalized
+  100/100 degradations and 600/600 noise samples, rewarding all 50 clean
+  restorations. The second calibration improved the marble scene. The
+  other two regressed. Mean validation rose from 0.026617 to 0.029642.
+- [x] Repeat the paired 51-request run with motion energy. Warm medians
+  were 11.485 s unchanged and 11.474 s trained. The [second audit](results/motion-aligned-energy-acceptance.json)
+  shows 39.8% lower energy loss on raw validation RGB, but a synthetic
+  doubled nail edge still improved the score. One guitar finger edge
+  [narrowed briefly](results/motion-aligned-edge.json). No consistent
+  hand improvement across both seeds. Keep both experiments disabled.
+- [x] Render dedicated Ref2VA and VDN FL2VA with one and two images each.
+  Dedicated matched both previous samples. Two-image VDN matched. The
+  one-image clip exactly reproduced the earlier alternate VDN output
+  including its missing glass. [Strict reference audit failed](results/motion-aligned-references.json).
+
+Before generating any additional native50 labels, test TP2×SP4 with
+block streaming on the 5090s, and measure the complete teacher time against
+the requested 3–4 minutes. That target remains unverified. For quality,
+require an independent test of finger separation and duplicate contours
+on real moving hands before expanding training. The energy objective
+measures strength and can overlook the wrong number of edges.
+
 ## Completed hand-detail experiment · neither export promoted
 
 Authorized 2026-12-14 after the user rejected both update-1 and update-32
@@ -53,11 +104,9 @@ separate reference routes and the approximately 11.2-second latency target.
   detail-trained validation crops. The same test worsened every aligned
   teacher crop. [Evidence and limitations](HAND_DETAIL.md#acceptance-results).
 
-Before another training run, verify that the teacher and student windows
-actually follow the same visible fingers and motion phase. Exclude occlusions
-and ambiguous matches. Require the revised objective to penalize controlled
-blur and trails on separate moving-hand examples. Independently isolate
-one-image VDN repeatability. Keep serving weights unchanged.
+The follow-up above tested visible finger tracks, excluded ambiguous
+matches and checked sensitivity to controlled blur and trails. The earlier
+one-image VDN repeatability failure remains a separate investigation.
 
 ## Completed pilot: SMD serving isolation and eight-step quality recovery
 

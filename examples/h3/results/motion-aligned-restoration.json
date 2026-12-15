@@ -1,0 +1,378 @@
+{
+  "scope": "After training. Synthetic student is a degraded native50 track. Freeze that anchor and teacher gains. Compare restoring 10, 25, 50 or 100 percent of the original content. Lower is better. Excludes latent terms. Matched geometry and time. No model outputs changed.",
+  "pairs_sha256": "4b182d5921905c503608d77266e26da7cf86e6fbab15d55646771a66f8c0cf68",
+  "groups": {
+    "box_3": {
+      "n": 10,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 9,
+            "penalized": 1,
+            "mean_delta": -0.004087520018219948
+          },
+          "detail": {
+            "rewarded": 9,
+            "penalized": 1,
+            "mean_delta": -0.005610948055982589
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 3,
+            "penalized": 7,
+            "mean_delta": 0.013717634975910187
+          },
+          "detail": {
+            "rewarded": 3,
+            "penalized": 7,
+            "mean_delta": 0.014012371748685836
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.08572677858173847
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.09461978711187839
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.2823243264108896
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.30275065191090106
+          }
+        }
+      }
+    },
+    "box_7": {
+      "n": 10,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 1,
+            "penalized": 9,
+            "mean_delta": 0.06982722356915474
+          },
+          "detail": {
+            "rewarded": 1,
+            "penalized": 9,
+            "mean_delta": 0.08465083241462708
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.3019179828464985
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.3609400026500225
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.6515170708298683
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.7485663913190365
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 1.12998578697443
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 1.1491624735295773
+          }
+        }
+      }
+    },
+    "double_edge": {
+      "n": 10,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 7,
+            "penalized": 3,
+            "mean_delta": -0.0028678893577307463
+          },
+          "detail": {
+            "rewarded": 8,
+            "penalized": 2,
+            "mean_delta": -0.004650714457966387
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 3,
+            "penalized": 7,
+            "mean_delta": 0.001067044585943222
+          },
+          "detail": {
+            "rewarded": 6,
+            "penalized": 4,
+            "mean_delta": -0.005327768437564373
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 2,
+            "penalized": 8,
+            "mean_delta": 0.028161467518657446
+          },
+          "detail": {
+            "rewarded": 3,
+            "penalized": 7,
+            "mean_delta": 0.008555538672953843
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.1491026914678514
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.07979317987337708
+          }
+        }
+      }
+    },
+    "trail_25pct": {
+      "n": 10,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 5,
+            "penalized": 5,
+            "mean_delta": -0.0005122049959027208
+          },
+          "detail": {
+            "rewarded": 9,
+            "penalized": 1,
+            "mean_delta": -0.0022209043134353125
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 2,
+            "penalized": 8,
+            "mean_delta": 0.007620768387278076
+          },
+          "detail": {
+            "rewarded": 3,
+            "penalized": 7,
+            "mean_delta": -0.00035308566148160023
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 1,
+            "penalized": 9,
+            "mean_delta": 0.043750475939305034
+          },
+          "detail": {
+            "rewarded": 1,
+            "penalized": 9,
+            "mean_delta": 0.01517190705781104
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.19199319406034193
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.08192674576566787
+          }
+        }
+      }
+    },
+    "trail_50pct": {
+      "n": 10,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 1,
+            "penalized": 9,
+            "mean_delta": 0.009837379833334126
+          },
+          "detail": {
+            "rewarded": 1,
+            "penalized": 9,
+            "mean_delta": 0.005974132532719523
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.06268712665478234
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.03884271740098484
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.244115474136197
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.14707958580111152
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.8714916473865741
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 10,
+            "mean_delta": 0.4571055322245229
+          }
+        }
+      }
+    },
+    "all": {
+      "n": 50,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 23,
+            "penalized": 27,
+            "mean_delta": 0.01443939780612709
+          },
+          "detail": {
+            "rewarded": 28,
+            "penalized": 22,
+            "mean_delta": 0.015628479623992463
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 8,
+            "penalized": 42,
+            "mean_delta": 0.07740211149008246
+          },
+          "detail": {
+            "rewarded": 12,
+            "penalized": 38,
+            "mean_delta": 0.08162284754012944
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 3,
+            "penalized": 47,
+            "mean_delta": 0.21065425340115326
+          },
+          "detail": {
+            "rewarded": 4,
+            "penalized": 46,
+            "mean_delta": 0.20279864199255826
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 50,
+            "mean_delta": 0.5249795292600175
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 50,
+            "mean_delta": 0.41414771666080924
+          }
+        }
+      }
+    },
+    "validation": {
+      "n": 20,
+      "scores": {
+        "10": {
+          "total": {
+            "rewarded": 10,
+            "penalized": 10,
+            "mean_delta": 0.010484396968968213
+          },
+          "detail": {
+            "rewarded": 12,
+            "penalized": 8,
+            "mean_delta": 0.011350507207680494
+          }
+        },
+        "25": {
+          "total": {
+            "rewarded": 4,
+            "penalized": 16,
+            "mean_delta": 0.06043302499456331
+          },
+          "detail": {
+            "rewarded": 6,
+            "penalized": 14,
+            "mean_delta": 0.06457260511815548
+          }
+        },
+        "50": {
+          "total": {
+            "rewarded": 3,
+            "penalized": 17,
+            "mean_delta": 0.1723636193317361
+          },
+          "detail": {
+            "rewarded": 3,
+            "penalized": 17,
+            "mean_delta": 0.1715798112563789
+          }
+        },
+        "100": {
+          "total": {
+            "rewarded": 0,
+            "penalized": 20,
+            "mean_delta": 0.44265475739957766
+          },
+          "detail": {
+            "rewarded": 0,
+            "penalized": 20,
+            "mean_delta": 0.3778195980470628
+          }
+        }
+      }
+    }
+  },
+  "rows_sha256": "f39dcbe67ea5a908f4fdd85ad2796427a27f0edb6ecedb9becd008bb9fbbe452"
+}

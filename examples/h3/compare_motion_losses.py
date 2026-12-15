@@ -1,0 +1,81 @@
+"""Cross-score three actual raw decoder outputs with each objective on identical moving tracks."""
+
+import argparse
+import json
+from pathlib import Path
+from statistics import mean
+
+import motion_energy
+import motion_loss
+import torch
+from probe_motion import raw_crop
+from train_motion import check_gate
+
+
+def output(study, index):
+    rows = json.loads((study / "requests.json").read_text())
+    (j,) = [
+        j
+        for j, q in enumerate(rows)
+        if q["split"] == "validation" and q["seed"] == 6100 + index and q["arm"] == "motion"
+    ]
+    return study / f"serving/decoded-{j}.pt"
+
+
+def measure(data, prediction):
+    x, y, t = [data[k] for k in ("student", "teacher", "track")]
+    anchored = motion_loss.targets(x, y, t)
+    aligned = motion_energy.targets(x, y, t)
+    a, _ = motion_loss.loss(prediction, anchored)
+    b, terms = motion_energy.loss(prediction, aligned)
+    f = motion_energy.features(prediction, t["student"], t["radius"])
+    return dict(
+        anchored=float(a),
+        energy=float(b),
+        energy_error=float(terms["energy"]),
+        noise_term=float(terms["noise"]),
+        diagonal_rms_255=float(f[-1] * 255),
+    )
+
+
+@torch.no_grad()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True)
+    folder = parser.parse_args().root / "artifacts"
+    first = folder / "motion-aligned"
+    second = folder / "motion-energy"
+    torch.set_num_threads(4)
+    pairs, _ = check_gate(first / "gate-v5")
+    rows = []
+    indices = [8, 9, 10]
+    for i in indices:
+        files = dict(control=first / f"baseline/decoded-{i-3}.pt", anchored=output(first, i), energy=output(second, i))
+        for arm, path in files.items():
+            video = torch.load(path, map_location="cpu", weights_only=True)["video"]
+            for key, pair in pairs.items():
+                if pair["index"] == i:
+                    q = measure(pair, raw_crop(video, pair["window"]))
+                    rows.append(dict(key=key, index=i, arm=arm, scores=q))
+            del video
+    assert len(rows) == 12
+    report = {}
+    for arm in files:
+        report[arm] = {
+            k: mean(mean(r["scores"][k] for r in rows if r["index"] == i and r["arm"] == arm) for i in indices)
+            for k in rows[0]["scores"]
+        }
+    check = json.loads((first / "direction.json").read_text())["means"]
+    for before, now in (("control", "control"), ("motion", "anchored")):
+        assert abs(report[now]["anchored"] - check[before]["loss"]) < 1e-6
+    data = dict(
+        scope="Post hoc, raw FP4 decoder RGB on the three checkpoint-selection scenes. Equal scene weights. Latent anchors excluded. Compare within each metric. Lower error does not establish a better video.",
+        means=report,
+        rows=rows,
+    )
+    (second / "cross-score.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    print(report)
+
+
+if __name__ == "__main__":
+    main()

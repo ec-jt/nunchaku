@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
-study="$root/artifacts/hand-detail"
+study="${H3_REFERENCE_STUDY:-$root/artifacts/hand-detail}"
 exec 9>"$root/work/h3-gpu-phase.lock"
 flock 9
 test -f "$study/benchmark-complete"

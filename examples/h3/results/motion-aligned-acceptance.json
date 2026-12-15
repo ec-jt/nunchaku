@@ -1,0 +1,1753 @@
+{
+  "scope": "Paired SMD T2VA, 8 steps, VC8, rank 32 NVFP4, SP7 plus auxiliary GPU, INT8 peer, stereo NVENC MP4. No reference route timing included.",
+  "sha256": {
+    "serving-audit.json": "c2093bfda098df2d57631a498eec8e8f9f2d81a34a09df3509dea4a9955f53ba",
+    "media.json": "80dcd3058bcdfb5e477364c125b25df38e648e1ba6c402f853a5fcc5e7f67c71",
+    "speech.json": "85211da8f77706925fbf095a318709763cbab7882f38dab19b2bf489aa6ac2e6",
+    "lipsync/results.json": "4943e3a78aa79714ba7778b0ed199ba41cb8e6ec65e15e0eba8e6821dfb906e9",
+    "direction.json": "40c3d733acc8ccce35ee492e83b8af258870dbcb6929e9a4abd13a788161cbaa",
+    "crop-report.json": "b5e30a3764558de167d609ab092f606306ef4b2902115b00edb8778882dee856",
+    "review/manifest.json": "c5ce935e2371f7c19af59fdedc98a10663653c7a64585d161801c562650880bc"
+  },
+  "selection": {
+    "best_trained_iteration": 12,
+    "best_trained": 0.2700038055578868,
+    "baseline": 0.04475701848665873,
+    "promoted": false,
+    "sha256": "f125805271468806ba575aab5386888d485a2aa5c6273c0c644d5c7c4e5208f5"
+  },
+  "warm_rule": "Exclude the first of each three calls per seed and checkpoint. Exclude validation.",
+  "timing": {
+    "control": {
+      "warm": 16,
+      "median": 11.493493574555032,
+      "mean": 11.4743879554444,
+      "minimum": 11.297317126067355,
+      "maximum": 11.567604596028104,
+      "median_denoise": 9.809645145083778,
+      "per_seed": {
+        "1001": 11.46781679103151,
+        "1002": 11.473120028036647,
+        "1003": 11.322512550512329,
+        "1004": 11.491410113405436,
+        "2001": 11.518425587099046,
+        "2002": 11.520278223557398,
+        "2003": 11.459427977446467,
+        "2004": 11.542112372466363
+      }
+    },
+    "motion": {
+      "warm": 16,
+      "median": 11.506815777509473,
+      "mean": 11.491584563380457,
+      "minimum": 11.25491670309566,
+      "maximum": 11.628931561019272,
+      "median_denoise": 9.805051049566828,
+      "per_seed": {
+        "1001": 11.500708926934749,
+        "1002": 11.463729181676172,
+        "1003": 11.301531797507778,
+        "1004": 11.517937445431016,
+        "2001": 11.51899705012329,
+        "2002": 11.542627173475921,
+        "2003": 11.544586890959181,
+        "2004": 11.542558040935546
+      }
+    },
+    "median_paired_delta": 0.011460206471383572,
+    "faster_seeds": 2
+  },
+  "issues": [],
+  "pcie": [
+    {
+      "index": 0,
+      "loaded": 560,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 1,
+      "loaded": 561,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 2,
+      "loaded": 567,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 3,
+      "loaded": 563,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 4,
+      "loaded": 570,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 5,
+      "loaded": 573,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 6,
+      "loaded": 576,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    },
+    {
+      "index": 7,
+      "loaded": 11,
+      "links": [
+        [
+          4,
+          16
+        ]
+      ],
+      "all_gen4_x16": true
+    }
+  ],
+  "checks": [
+    {
+      "seed": 1001,
+      "latent_relative_l2": {
+        "audio": 0.044468726962804794,
+        "video": 0.04476724565029144
+      },
+      "raw_psnr_vs_control": 45.03474853729819,
+      "waveform_relative_l2": 0.11324609071016312
+    },
+    {
+      "seed": 1002,
+      "latent_relative_l2": {
+        "audio": 0.048609476536512375,
+        "video": 0.05850975215435028
+      },
+      "raw_psnr_vs_control": 39.329948717358775,
+      "waveform_relative_l2": 0.07635635882616043
+    },
+    {
+      "seed": 1003,
+      "latent_relative_l2": {
+        "audio": 0.05133291333913803,
+        "video": 0.06527920067310333
+      },
+      "raw_psnr_vs_control": 37.92056992538376,
+      "waveform_relative_l2": 0.15283401310443878
+    },
+    {
+      "seed": 1004,
+      "latent_relative_l2": {
+        "audio": 0.04892890527844429,
+        "video": 0.06026565656065941
+      },
+      "raw_psnr_vs_control": 41.273101008402755,
+      "waveform_relative_l2": 0.2596845030784607
+    },
+    {
+      "seed": 2001,
+      "latent_relative_l2": {
+        "audio": 0.05094069987535477,
+        "video": 0.048647962510585785
+      },
+      "raw_psnr_vs_control": 41.07061593147169,
+      "waveform_relative_l2": 0.14602212607860565
+    },
+    {
+      "seed": 2002,
+      "latent_relative_l2": {
+        "audio": 0.047406889498233795,
+        "video": 0.05793004110455513
+      },
+      "raw_psnr_vs_control": 39.205043813716536,
+      "waveform_relative_l2": 0.0714951828122139
+    },
+    {
+      "seed": 2003,
+      "latent_relative_l2": {
+        "audio": 0.053015440702438354,
+        "video": 0.06747150421142578
+      },
+      "raw_psnr_vs_control": 37.32485898518853,
+      "waveform_relative_l2": 0.12093150615692139
+    },
+    {
+      "seed": 2004,
+      "latent_relative_l2": {
+        "audio": 0.0434110127389431,
+        "video": 0.058238375931978226
+      },
+      "raw_psnr_vs_control": 41.37382902298181,
+      "waveform_relative_l2": 0.16894976794719696
+    }
+  ],
+  "validation": {
+    "8-0": {
+      "original": {
+        "loss": 0.3807068467140198,
+        "detail": 0.37957096099853516,
+        "change": 0.0,
+        "detail_change": 0.0
+      },
+      "box_3": {
+        "loss": 0.5128823518753052,
+        "detail": 0.5508649945259094,
+        "change": 0.1321755051612854,
+        "detail_change": 0.17129403352737427
+      },
+      "box_7": {
+        "loss": 0.9414175152778625,
+        "detail": 1.0564939975738525,
+        "change": 0.5607106685638428,
+        "detail_change": 0.6769230365753174
+      },
+      "trail_25pct": {
+        "loss": 0.4870239198207855,
+        "detail": 0.43578630685806274,
+        "change": 0.10631707310676575,
+        "detail_change": 0.05621534585952759
+      },
+      "trail_50pct": {
+        "loss": 0.9448875188827515,
+        "detail": 0.6769177317619324,
+        "change": 0.5641806721687317,
+        "detail_change": 0.2973467707633972
+      },
+      "double_edge": {
+        "loss": 0.4134763181209564,
+        "detail": 0.4321014881134033,
+        "change": 0.032769471406936646,
+        "detail_change": 0.052530527114868164
+      }
+    },
+    "9-0": {
+      "original": {
+        "loss": 0.2852587103843689,
+        "detail": 0.3092261254787445,
+        "change": 0.0,
+        "detail_change": 0.0
+      },
+      "box_3": {
+        "loss": 0.8766700625419617,
+        "detail": 1.0264474153518677,
+        "change": 0.5914113521575928,
+        "detail_change": 0.7172212898731232
+      },
+      "box_7": {
+        "loss": 1.4404337406158447,
+        "detail": 1.6244537830352783,
+        "change": 1.1551750302314758,
+        "detail_change": 1.3152276575565338
+      },
+      "trail_25pct": {
+        "loss": 0.7170480489730835,
+        "detail": 0.5183913707733154,
+        "change": 0.4317893385887146,
+        "detail_change": 0.20916524529457092
+      },
+      "trail_50pct": {
+        "loss": 1.7323287725448608,
+        "detail": 0.8746919631958008,
+        "change": 1.447070062160492,
+        "detail_change": 0.5654658377170563
+      },
+      "double_edge": {
+        "loss": 0.7212074995040894,
+        "detail": 0.6753293871879578,
+        "change": 0.43594878911972046,
+        "detail_change": 0.36610326170921326
+      }
+    },
+    "10-0": {
+      "original": {
+        "loss": 0.40867820382118225,
+        "detail": 0.48962998390197754,
+        "change": 0.0,
+        "detail_change": 0.0
+      },
+      "box_3": {
+        "loss": 0.7743943929672241,
+        "detail": 0.9478555917739868,
+        "change": 0.36571618914604187,
+        "detail_change": 0.4582256078720093
+      },
+      "box_7": {
+        "loss": 1.3080755472183228,
+        "detail": 1.605283260345459,
+        "change": 0.8993973433971405,
+        "detail_change": 1.1156532764434814
+      },
+      "trail_25pct": {
+        "loss": 0.5653241872787476,
+        "detail": 0.6816697716712952,
+        "change": 0.1566459834575653,
+        "detail_change": 0.19203978776931763
+      },
+      "trail_50pct": {
+        "loss": 0.9731367230415344,
+        "detail": 1.154134750366211,
+        "change": 0.5644585192203522,
+        "detail_change": 0.6645047664642334
+      },
+      "double_edge": {
+        "loss": 0.5454761385917664,
+        "detail": 0.6482008695602417,
+        "change": 0.1367979347705841,
+        "detail_change": 0.15857088565826416
+      }
+    },
+    "10-1": {
+      "original": {
+        "loss": 0.32622119784355164,
+        "detail": 0.3942316174507141,
+        "change": 0.0,
+        "detail_change": 0.0
+      },
+      "box_3": {
+        "loss": 0.8386057615280151,
+        "detail": 1.0335456132888794,
+        "change": 0.5123845636844635,
+        "detail_change": 0.6393139958381653
+      },
+      "box_7": {
+        "loss": 1.480097770690918,
+        "detail": 1.8251365423202515,
+        "change": 1.1538765728473663,
+        "detail_change": 1.4309049248695374
+      },
+      "trail_25pct": {
+        "loss": 0.40914398431777954,
+        "detail": 0.4921848177909851,
+        "change": 0.0829227864742279,
+        "detail_change": 0.097953200340271
+      },
+      "trail_50pct": {
+        "loss": 0.5811244249343872,
+        "detail": 0.6885299682617188,
+        "change": 0.25490322709083557,
+        "detail_change": 0.29429835081100464
+      },
+      "double_edge": {
+        "loss": 0.5580646991729736,
+        "detail": 0.6684281229972839,
+        "change": 0.231843501329422,
+        "detail_change": 0.2741965055465698
+      }
+    }
+  },
+  "repeat_hashes_match_for": [
+    "latent_video",
+    "latent_audio",
+    "raw_video",
+    "raw_audio",
+    "mp4"
+  ],
+  "rows": [
+    {
+      "position": 0,
+      "request": {
+        "arm": "control",
+        "seed": 1003,
+        "index": 3,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 13.555233261082321,
+      "denoise_seconds": 9.48913925793022,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "ac97b5db69495b084f3719aaf71854909ac4ada75c47cd167bc003c798be6d9f"
+    },
+    {
+      "position": 1,
+      "request": {
+        "arm": "motion",
+        "seed": 1003,
+        "index": 3,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.195723657961935,
+      "denoise_seconds": 9.50787132512778,
+      "mp4_sha256": "aec37a09ce4d6edfb1c0555b526ee7e5d7dfd3cb2683854e48e4737df60139e5"
+    },
+    {
+      "position": 2,
+      "request": {
+        "arm": "motion",
+        "seed": 1003,
+        "index": 3,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.25491670309566,
+      "denoise_seconds": 9.561619798187166,
+      "mp4_sha256": "aec37a09ce4d6edfb1c0555b526ee7e5d7dfd3cb2683854e48e4737df60139e5"
+    },
+    {
+      "position": 3,
+      "request": {
+        "arm": "control",
+        "seed": 1003,
+        "index": 3,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.297317126067355,
+      "denoise_seconds": 9.59306675591506,
+      "mp4_sha256": "ac97b5db69495b084f3719aaf71854909ac4ada75c47cd167bc003c798be6d9f"
+    },
+    {
+      "position": 4,
+      "request": {
+        "arm": "control",
+        "seed": 1003,
+        "index": 3,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.347707974957302,
+      "denoise_seconds": 9.632056930102408,
+      "mp4_sha256": "ac97b5db69495b084f3719aaf71854909ac4ada75c47cd167bc003c798be6d9f"
+    },
+    {
+      "position": 5,
+      "request": {
+        "arm": "motion",
+        "seed": 1003,
+        "index": 3,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.348146891919896,
+      "denoise_seconds": 9.657090354943648,
+      "mp4_sha256": "aec37a09ce4d6edfb1c0555b526ee7e5d7dfd3cb2683854e48e4737df60139e5"
+    },
+    {
+      "position": 6,
+      "request": {
+        "arm": "motion",
+        "seed": 1002,
+        "index": 2,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.86940279090777,
+      "denoise_seconds": 10.201083531137556,
+      "mp4_sha256": "b72dcb4fc9c81ed8512ad24caa35a80824306e2c30c5c88218a527a075c6b1b1"
+    },
+    {
+      "position": 7,
+      "request": {
+        "arm": "control",
+        "seed": 1002,
+        "index": 2,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.448483688989654,
+      "denoise_seconds": 9.750182861927897,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "b6107518230292822c80f4aaf1dd2e40b55b408c17273605a4ab93398a9ceee2"
+    },
+    {
+      "position": 8,
+      "request": {
+        "arm": "control",
+        "seed": 1002,
+        "index": 2,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.419908256968483,
+      "denoise_seconds": 9.757337965071201,
+      "mp4_sha256": "b6107518230292822c80f4aaf1dd2e40b55b408c17273605a4ab93398a9ceee2"
+    },
+    {
+      "position": 9,
+      "request": {
+        "arm": "motion",
+        "seed": 1002,
+        "index": 2,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.47150918818079,
+      "denoise_seconds": 9.773976675001904,
+      "mp4_sha256": "b72dcb4fc9c81ed8512ad24caa35a80824306e2c30c5c88218a527a075c6b1b1"
+    },
+    {
+      "position": 10,
+      "request": {
+        "arm": "motion",
+        "seed": 1002,
+        "index": 2,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.455949175171554,
+      "denoise_seconds": 9.79070937493816,
+      "mp4_sha256": "b72dcb4fc9c81ed8512ad24caa35a80824306e2c30c5c88218a527a075c6b1b1"
+    },
+    {
+      "position": 11,
+      "request": {
+        "arm": "control",
+        "seed": 1002,
+        "index": 2,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.52633179910481,
+      "denoise_seconds": 9.796569247962907,
+      "mp4_sha256": "b6107518230292822c80f4aaf1dd2e40b55b408c17273605a4ab93398a9ceee2"
+    },
+    {
+      "position": 12,
+      "request": {
+        "arm": "motion",
+        "seed": 1004,
+        "index": 4,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.565812522079796,
+      "denoise_seconds": 9.869782185181975,
+      "mp4_sha256": "b4244527e3032c9b1f55290970a738d0cb90789378c55582a1c99121cbe6c21b"
+    },
+    {
+      "position": 13,
+      "request": {
+        "arm": "control",
+        "seed": 1004,
+        "index": 4,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.49412888311781,
+      "denoise_seconds": 9.816939939977601,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "5edfafd30ecff5aa2081d05a4f6f6f40f99123b8498bbf92e7c95639491cf344"
+    },
+    {
+      "position": 14,
+      "request": {
+        "arm": "control",
+        "seed": 1004,
+        "index": 4,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.484390055993572,
+      "denoise_seconds": 9.80997817707248,
+      "mp4_sha256": "5edfafd30ecff5aa2081d05a4f6f6f40f99123b8498bbf92e7c95639491cf344"
+    },
+    {
+      "position": 15,
+      "request": {
+        "arm": "motion",
+        "seed": 1004,
+        "index": 4,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.5276230617892,
+      "denoise_seconds": 9.811301627196372,
+      "mp4_sha256": "b4244527e3032c9b1f55290970a738d0cb90789378c55582a1c99121cbe6c21b"
+    },
+    {
+      "position": 16,
+      "request": {
+        "arm": "motion",
+        "seed": 1004,
+        "index": 4,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.508251829072833,
+      "denoise_seconds": 9.823375555919483,
+      "mp4_sha256": "b4244527e3032c9b1f55290970a738d0cb90789378c55582a1c99121cbe6c21b"
+    },
+    {
+      "position": 17,
+      "request": {
+        "arm": "control",
+        "seed": 1004,
+        "index": 4,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.4984301708173,
+      "denoise_seconds": 9.826393018011004,
+      "mp4_sha256": "5edfafd30ecff5aa2081d05a4f6f6f40f99123b8498bbf92e7c95639491cf344"
+    },
+    {
+      "position": 18,
+      "request": {
+        "arm": "control",
+        "seed": 1001,
+        "index": 1,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 12.07834233599715,
+      "denoise_seconds": 10.379785437136889,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "72a937b70ebe08f6f082d3770f5ef3586091f0ec267a2ac5514634b5a900cc04"
+    },
+    {
+      "position": 19,
+      "request": {
+        "arm": "motion",
+        "seed": 1001,
+        "index": 1,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.498575600096956,
+      "denoise_seconds": 9.813458021963015,
+      "mp4_sha256": "906acb0e73658672a947343d39fe87d50ba23ee3a2aef1f982c51ac6d4d5a581"
+    },
+    {
+      "position": 20,
+      "request": {
+        "arm": "motion",
+        "seed": 1001,
+        "index": 1,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.496038127923384,
+      "denoise_seconds": 9.807753319153562,
+      "mp4_sha256": "906acb0e73658672a947343d39fe87d50ba23ee3a2aef1f982c51ac6d4d5a581"
+    },
+    {
+      "position": 21,
+      "request": {
+        "arm": "control",
+        "seed": 1001,
+        "index": 1,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.49670054903254,
+      "denoise_seconds": 9.80436297901906,
+      "mp4_sha256": "72a937b70ebe08f6f082d3770f5ef3586091f0ec267a2ac5514634b5a900cc04"
+    },
+    {
+      "position": 22,
+      "request": {
+        "arm": "control",
+        "seed": 1001,
+        "index": 1,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.43893303303048,
+      "denoise_seconds": 9.812716176034883,
+      "mp4_sha256": "72a937b70ebe08f6f082d3770f5ef3586091f0ec267a2ac5514634b5a900cc04"
+    },
+    {
+      "position": 23,
+      "request": {
+        "arm": "motion",
+        "seed": 1001,
+        "index": 1,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.505379725946113,
+      "denoise_seconds": 9.817300731083378,
+      "mp4_sha256": "906acb0e73658672a947343d39fe87d50ba23ee3a2aef1f982c51ac6d4d5a581"
+    },
+    {
+      "position": 24,
+      "request": {
+        "arm": "motion",
+        "seed": 2003,
+        "index": 3,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.4963898609858,
+      "denoise_seconds": 9.750364660052583,
+      "mp4_sha256": "f7dccae099001f72f9bf4d91dd9935d99955b8660ea556307188b3c24234a5ac"
+    },
+    {
+      "position": 25,
+      "request": {
+        "arm": "control",
+        "seed": 2003,
+        "index": 3,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.456960997078568,
+      "denoise_seconds": 9.741798806935549,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "6f77f66b65f905ebe4a8675c8b5a9e005b238701a8bb7446bef361af88e7053c"
+    },
+    {
+      "position": 26,
+      "request": {
+        "arm": "control",
+        "seed": 2003,
+        "index": 3,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.47078598686494,
+      "denoise_seconds": 9.742808780865744,
+      "mp4_sha256": "6f77f66b65f905ebe4a8675c8b5a9e005b238701a8bb7446bef361af88e7053c"
+    },
+    {
+      "position": 27,
+      "request": {
+        "arm": "motion",
+        "seed": 2003,
+        "index": 3,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.46024222089909,
+      "denoise_seconds": 9.754475081106648,
+      "mp4_sha256": "f7dccae099001f72f9bf4d91dd9935d99955b8660ea556307188b3c24234a5ac"
+    },
+    {
+      "position": 28,
+      "request": {
+        "arm": "motion",
+        "seed": 2003,
+        "index": 3,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.628931561019272,
+      "denoise_seconds": 9.765290320850909,
+      "mp4_sha256": "f7dccae099001f72f9bf4d91dd9935d99955b8660ea556307188b3c24234a5ac"
+    },
+    {
+      "position": 29,
+      "request": {
+        "arm": "control",
+        "seed": 2003,
+        "index": 3,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.448069968027994,
+      "denoise_seconds": 9.74883428402245,
+      "mp4_sha256": "6f77f66b65f905ebe4a8675c8b5a9e005b238701a8bb7446bef361af88e7053c"
+    },
+    {
+      "position": 30,
+      "request": {
+        "arm": "control",
+        "seed": 2002,
+        "index": 2,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.991913257166743,
+      "denoise_seconds": 10.288226030999795,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "6ab1481fbca171ec65a805e1852f11535142ceece5087dc7846bd91a71d237df"
+    },
+    {
+      "position": 31,
+      "request": {
+        "arm": "motion",
+        "seed": 2002,
+        "index": 2,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.582551986910403,
+      "denoise_seconds": 9.831810652976856,
+      "mp4_sha256": "43e8691ba04936e686dc13c40d41ed094cb0ee2d5a694273639cbeb1b9e1c85f"
+    },
+    {
+      "position": 32,
+      "request": {
+        "arm": "motion",
+        "seed": 2002,
+        "index": 2,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.532392888097093,
+      "denoise_seconds": 9.823841800913215,
+      "mp4_sha256": "43e8691ba04936e686dc13c40d41ed094cb0ee2d5a694273639cbeb1b9e1c85f"
+    },
+    {
+      "position": 33,
+      "request": {
+        "arm": "control",
+        "seed": 2002,
+        "index": 2,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.513558028033003,
+      "denoise_seconds": 9.828501156996936,
+      "mp4_sha256": "6ab1481fbca171ec65a805e1852f11535142ceece5087dc7846bd91a71d237df"
+    },
+    {
+      "position": 34,
+      "request": {
+        "arm": "control",
+        "seed": 2002,
+        "index": 2,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.526998419081792,
+      "denoise_seconds": 9.835983145982027,
+      "mp4_sha256": "6ab1481fbca171ec65a805e1852f11535142ceece5087dc7846bd91a71d237df"
+    },
+    {
+      "position": 35,
+      "request": {
+        "arm": "motion",
+        "seed": 2002,
+        "index": 2,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.55286145885475,
+      "denoise_seconds": 9.852805091068149,
+      "mp4_sha256": "43e8691ba04936e686dc13c40d41ed094cb0ee2d5a694273639cbeb1b9e1c85f"
+    },
+    {
+      "position": 36,
+      "request": {
+        "arm": "control",
+        "seed": 2004,
+        "index": 4,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.499185937922448,
+      "denoise_seconds": 9.832162591163069,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "fa643f7b0c88747303c8e6b722a9125fef7eed74535b7107efb26db3521d591b"
+    },
+    {
+      "position": 37,
+      "request": {
+        "arm": "motion",
+        "seed": 2004,
+        "index": 4,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.523740216856822,
+      "denoise_seconds": 9.842907132813707,
+      "mp4_sha256": "ca9b9d58902cc97620e64f9ce414d6b06140702ea32025717bb72bc2a8623c71"
+    },
+    {
+      "position": 38,
+      "request": {
+        "arm": "motion",
+        "seed": 2004,
+        "index": 4,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.563296014908701,
+      "denoise_seconds": 9.820498452987522,
+      "mp4_sha256": "ca9b9d58902cc97620e64f9ce414d6b06140702ea32025717bb72bc2a8623c71"
+    },
+    {
+      "position": 39,
+      "request": {
+        "arm": "control",
+        "seed": 2004,
+        "index": 4,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.516620148904622,
+      "denoise_seconds": 9.829054492991418,
+      "mp4_sha256": "fa643f7b0c88747303c8e6b722a9125fef7eed74535b7107efb26db3521d591b"
+    },
+    {
+      "position": 40,
+      "request": {
+        "arm": "control",
+        "seed": 2004,
+        "index": 4,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.567604596028104,
+      "denoise_seconds": 9.831745089031756,
+      "mp4_sha256": "fa643f7b0c88747303c8e6b722a9125fef7eed74535b7107efb26db3521d591b"
+    },
+    {
+      "position": 41,
+      "request": {
+        "arm": "motion",
+        "seed": 2004,
+        "index": 4,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.521820066962391,
+      "denoise_seconds": 9.829234342090786,
+      "mp4_sha256": "ca9b9d58902cc97620e64f9ce414d6b06140702ea32025717bb72bc2a8623c71"
+    },
+    {
+      "position": 42,
+      "request": {
+        "arm": "motion",
+        "seed": 2001,
+        "index": 1,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 12.00985316815786,
+      "denoise_seconds": 10.316686002071947,
+      "mp4_sha256": "aa7aa93cfc6a29ada8451beb6c3e1c66b12378d2fdf82fccecb599b2e911b684"
+    },
+    {
+      "position": 43,
+      "request": {
+        "arm": "control",
+        "seed": 2001,
+        "index": 1,
+        "repeat": 0,
+        "split": "review"
+      },
+      "mp4_seconds": 11.499364542076364,
+      "denoise_seconds": 9.807957269018516,
+      "prior_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "49a02a546346564ebfd54641fc0d3f2055aa3aed6c1fa2a9edd848d0a5c43c32"
+    },
+    {
+      "position": 44,
+      "request": {
+        "arm": "control",
+        "seed": 2001,
+        "index": 1,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.546564574120566,
+      "denoise_seconds": 9.820247119991109,
+      "mp4_sha256": "49a02a546346564ebfd54641fc0d3f2055aa3aed6c1fa2a9edd848d0a5c43c32"
+    },
+    {
+      "position": 45,
+      "request": {
+        "arm": "motion",
+        "seed": 2001,
+        "index": 1,
+        "repeat": 1,
+        "split": "review"
+      },
+      "mp4_seconds": 11.542018758133054,
+      "denoise_seconds": 9.798607364995405,
+      "mp4_sha256": "aa7aa93cfc6a29ada8451beb6c3e1c66b12378d2fdf82fccecb599b2e911b684"
+    },
+    {
+      "position": 46,
+      "request": {
+        "arm": "motion",
+        "seed": 2001,
+        "index": 1,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.495975342113525,
+      "denoise_seconds": 9.802348779980093,
+      "mp4_sha256": "aa7aa93cfc6a29ada8451beb6c3e1c66b12378d2fdf82fccecb599b2e911b684"
+    },
+    {
+      "position": 47,
+      "request": {
+        "arm": "control",
+        "seed": 2001,
+        "index": 1,
+        "repeat": 2,
+        "split": "review"
+      },
+      "mp4_seconds": 11.490286600077525,
+      "denoise_seconds": 9.809312113095075,
+      "mp4_sha256": "49a02a546346564ebfd54641fc0d3f2055aa3aed6c1fa2a9edd848d0a5c43c32"
+    },
+    {
+      "position": 48,
+      "request": {
+        "arm": "motion",
+        "seed": 6108,
+        "index": 8,
+        "repeat": 0,
+        "split": "validation"
+      },
+      "mp4_seconds": 12.081276627955958,
+      "denoise_seconds": 10.351298998109996,
+      "selection_replay_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "0ea6f2411e1c8ad7577ff789c979e62f136383cc9f938250714ee1927b50877a"
+    },
+    {
+      "position": 49,
+      "request": {
+        "arm": "motion",
+        "seed": 6109,
+        "index": 9,
+        "repeat": 0,
+        "split": "validation"
+      },
+      "mp4_seconds": 11.467753728153184,
+      "denoise_seconds": 9.801422383869067,
+      "selection_replay_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "5bfa2be8502ea86f85cb665e189d0a5c9c5bc653dd1d6019b1591975a9793282"
+    },
+    {
+      "position": 50,
+      "request": {
+        "arm": "motion",
+        "seed": 6110,
+        "index": 10,
+        "repeat": 0,
+        "split": "validation"
+      },
+      "mp4_seconds": 11.522581428987905,
+      "denoise_seconds": 9.798496498027816,
+      "selection_replay_exact": {
+        "audio": true,
+        "video": true
+      },
+      "mp4_sha256": "41cc0182a1cae6bcf33fd1188f9dbb4bd8b3261f4c84137abac196cfd60f47b5"
+    }
+  ],
+  "post_training_perturbations_passed": 20,
+  "decoded_validation": {
+    "scope": "Post hoc decomposition on fixed validation tracks in FP4 raw pixels. No video or audio latent anchors. Equal weight per scene. Direction includes phase changes and noise.",
+    "means": {
+      "control": {
+        "loss": 0.26196740319331485,
+        "appearance_contribution": 0.026392706747477252,
+        "magnitude_contribution": 0.06232137649203651,
+        "direction_contribution": 0.1732533174256484
+      },
+      "motion": {
+        "loss": 0.3444717526435852,
+        "appearance_contribution": 0.042944318149238825,
+        "magnitude_contribution": 0.05997025091583054,
+        "direction_contribution": 0.2415571864694357
+      }
+    },
+    "rows": [
+      {
+        "key": "8-0",
+        "index": 8,
+        "control": {
+          "loss": 0.3460162878036499,
+          "appearance_contribution": 0.044965751469135284,
+          "magnitude_contribution": 0.003910917515167966,
+          "direction_contribution": 0.2971396088600159,
+          "bands": {
+            "fine": {
+              "relative_strength": 1.0266826152801514,
+              "magnitude_loss": 0.0006932329852133989,
+              "direction_loss": 0.5285974144935608
+            },
+            "medium": {
+              "relative_strength": 0.9354702830314636,
+              "magnitude_loss": 0.004441449884325266,
+              "direction_loss": 0.335330992937088
+            },
+            "change": {
+              "relative_strength": 0.9813295602798462,
+              "magnitude_loss": 0.00035515500348992646,
+              "direction_loss": 0.1327851414680481
+            },
+            "moving_edges": {
+              "relative_strength": 0.8878576159477234,
+              "magnitude_loss": 0.014064749702811241,
+              "direction_loss": 0.48898449540138245
+            }
+          }
+        },
+        "motion": {
+          "loss": 0.3807068467140198,
+          "appearance_contribution": 0.07705007493495941,
+          "magnitude_contribution": 0.0027391837153118103,
+          "direction_contribution": 0.30091759860515593,
+          "bands": {
+            "fine": {
+              "relative_strength": 1.1012145280838013,
+              "magnitude_loss": 0.009259895421564579,
+              "direction_loss": 0.5929757952690125
+            },
+            "medium": {
+              "relative_strength": 1.010991096496582,
+              "magnitude_loss": 0.00011948411702178419,
+              "direction_loss": 0.3935795724391937
+            },
+            "change": {
+              "relative_strength": 1.0478702783584595,
+              "magnitude_loss": 0.002184493001550436,
+              "direction_loss": 0.16121284663677216
+            },
+            "moving_edges": {
+              "relative_strength": 1.0472782850265503,
+              "magnitude_loss": 0.0021320460364222527,
+              "direction_loss": 0.3568197786808014
+            }
+          }
+        }
+      },
+      {
+        "key": "9-0",
+        "index": 9,
+        "control": {
+          "loss": 0.24636021256446838,
+          "appearance_contribution": 0.029032781720161438,
+          "magnitude_contribution": 0.13199663534760475,
+          "direction_contribution": 0.08533078990876675,
+          "bands": {
+            "fine": {
+              "relative_strength": 0.677568793296814,
+              "magnitude_loss": 0.2063170075416565,
+              "direction_loss": 0.17947235703468323
+            },
+            "medium": {
+              "relative_strength": 0.6599517464637756,
+              "magnitude_loss": 0.23497062921524048,
+              "direction_loss": 0.09349998831748962
+            },
+            "change": {
+              "relative_strength": 0.9219270348548889,
+              "magnitude_loss": 0.006589774042367935,
+              "direction_loss": 0.011945797130465508
+            },
+            "moving_edges": {
+              "relative_strength": 0.6738842725753784,
+              "magnitude_loss": 0.21210576593875885,
+              "direction_loss": 0.14173580706119537
+            }
+          }
+        },
+        "motion": {
+          "loss": 0.2852587103843689,
+          "appearance_contribution": 0.03787781298160553,
+          "magnitude_contribution": 0.12559207081794738,
+          "direction_contribution": 0.12178881950676441,
+          "bands": {
+            "fine": {
+              "relative_strength": 0.6800141930580139,
+              "magnitude_loss": 0.20253214240074158,
+              "direction_loss": 0.23755106329917908
+            },
+            "medium": {
+              "relative_strength": 0.6558393239974976,
+              "magnitude_loss": 0.24201878905296326,
+              "direction_loss": 0.13134774565696716
+            },
+            "change": {
+              "relative_strength": 0.9561305642127991,
+              "magnitude_loss": 0.0020108073949813843,
+              "direction_loss": 0.021852130070328712
+            },
+            "moving_edges": {
+              "relative_strength": 0.6942517161369324,
+              "magnitude_loss": 0.18139861524105072,
+              "direction_loss": 0.2181931585073471
+            }
+          }
+        }
+      },
+      {
+        "key": "10-0",
+        "index": 10,
+        "control": {
+          "loss": 0.19796958565711975,
+          "appearance_contribution": 0.006203734781593084,
+          "magnitude_contribution": 0.04959045257419348,
+          "direction_contribution": 0.14217540845274926,
+          "bands": {
+            "fine": {
+              "relative_strength": 0.7805610299110413,
+              "magnitude_loss": 0.08317200094461441,
+              "direction_loss": 0.30588170886039734
+            },
+            "medium": {
+              "relative_strength": 0.8580948710441589,
+              "magnitude_loss": 0.026954494416713715,
+              "direction_loss": 0.149873286485672
+            },
+            "change": {
+              "relative_strength": 0.9099618196487427,
+              "magnitude_loss": 0.009077872149646282,
+              "direction_loss": 0.047638293355703354
+            },
+            "moving_edges": {
+              "relative_strength": 0.7324314713478088,
+              "magnitude_loss": 0.12874789535999298,
+              "direction_loss": 0.20748375356197357
+            }
+          }
+        },
+        "motion": {
+          "loss": 0.40867820382118225,
+          "appearance_contribution": 0.016974221915006638,
+          "magnitude_contribution": 0.031440273101543424,
+          "direction_contribution": 0.36026371121406553,
+          "bands": {
+            "fine": {
+              "relative_strength": 0.7803587317466736,
+              "magnitude_loss": 0.08334813266992569,
+              "direction_loss": 0.735629141330719
+            },
+            "medium": {
+              "relative_strength": 0.905972421169281,
+              "magnitude_loss": 0.011201214045286179,
+              "direction_loss": 0.38378238677978516
+            },
+            "change": {
+              "relative_strength": 1.003589153289795,
+              "magnitude_loss": 1.3110167856211774e-05,
+              "direction_loss": 0.14760622382164001
+            },
+            "moving_edges": {
+              "relative_strength": 0.8043177723884583,
+              "magnitude_loss": 0.06263890862464905,
+              "direction_loss": 0.5343008041381836
+            }
+          }
+        }
+      },
+      {
+        "key": "10-1",
+        "index": 10,
+        "control": {
+          "loss": 0.1890818327665329,
+          "appearance_contribution": 0.0041554393246769905,
+          "magnitude_contribution": 0.052522700652480124,
+          "direction_contribution": 0.13240369856357576,
+          "bands": {
+            "fine": {
+              "relative_strength": 0.7921504378318787,
+              "magnitude_loss": 0.07346263527870178,
+              "direction_loss": 0.2627190947532654
+            },
+            "medium": {
+              "relative_strength": 0.7726612091064453,
+              "magnitude_loss": 0.087986521422863,
+              "direction_loss": 0.14448386430740356
+            },
+            "change": {
+              "relative_strength": 0.8784582614898682,
+              "magnitude_loss": 0.019004909321665764,
+              "direction_loss": 0.045929327607154846
+            },
+            "moving_edges": {
+              "relative_strength": 0.7817257046699524,
+              "magnitude_loss": 0.08215943723917007,
+              "direction_loss": 0.20888620615005493
+            }
+          }
+        },
+        "motion": {
+          "loss": 0.32622119784355164,
+          "appearance_contribution": 0.010835911147296429,
+          "magnitude_contribution": 0.07171872332692146,
+          "direction_contribution": 0.2436665713787079,
+          "bands": {
+            "fine": {
+              "relative_strength": 0.7481268048286438,
+              "magnitude_loss": 0.11447795480489731,
+              "direction_loss": 0.44478294253349304
+            },
+            "medium": {
+              "relative_strength": 0.7543708086013794,
+              "magnitude_loss": 0.10521537065505981,
+              "direction_loss": 0.2955455183982849
+            },
+            "change": {
+              "relative_strength": 0.8680617213249207,
+              "magnitude_loss": 0.022659938782453537,
+              "direction_loss": 0.10922273993492126
+            },
+            "moving_edges": {
+              "relative_strength": 0.7464731931686401,
+              "magnitude_loss": 0.11624035239219666,
+              "direction_loss": 0.3687816560268402
+            }
+          }
+        }
+      }
+    ]
+  },
+  "paired_crops": {
+    "rows": [
+      {
+        "seed": 1003,
+        "first_frame": 70,
+        "last_frame_inclusive": 81,
+        "xywh": [
+          920,
+          405,
+          210,
+          160
+        ],
+        "rgb_mae_255": 4.117757936507936,
+        "psnr_vs_control": 31.43678180219554,
+        "control": {
+          "edge": 9.20959236851842,
+          "temporal": 30.93455939625142
+        },
+        "motion": {
+          "edge": 9.174696345264888,
+          "temporal": 30.475280943428427
+        },
+        "relative_change": {
+          "edge": -0.0037890953103222325,
+          "temporal": -0.014846775314945826
+        }
+      },
+      {
+        "seed": 1002,
+        "first_frame": 88,
+        "last_frame_inclusive": 99,
+        "xywh": [
+          1104,
+          376,
+          238,
+          188
+        ],
+        "rgb_mae_255": 3.1506806623358563,
+        "psnr_vs_control": 33.792382140822625,
+        "control": {
+          "edge": 11.647987656483206,
+          "temporal": 35.90749175567812
+        },
+        "motion": {
+          "edge": 11.806897908832635,
+          "temporal": 36.09680701203073
+        },
+        "relative_change": {
+          "edge": 0.013642721561520688,
+          "temporal": 0.005272305223677165
+        }
+      },
+      {
+        "seed": 1004,
+        "first_frame": 48,
+        "last_frame_inclusive": 59,
+        "xywh": [
+          790,
+          520,
+          206,
+          156
+        ],
+        "rgb_mae_255": 2.7868045182972367,
+        "psnr_vs_control": 34.82357038012972,
+        "control": {
+          "edge": 5.525559223516975,
+          "temporal": 13.391383820573601
+        },
+        "motion": {
+          "edge": 5.67181459050496,
+          "temporal": 13.322660656178611
+        },
+        "relative_change": {
+          "edge": 0.02646888053710783,
+          "temporal": -0.005131894157899386
+        }
+      },
+      {
+        "seed": 2003,
+        "first_frame": 70,
+        "last_frame_inclusive": 81,
+        "xywh": [
+          720,
+          350,
+          182,
+          184
+        ],
+        "rgb_mae_255": 3.900617800074322,
+        "psnr_vs_control": 32.11185210872258,
+        "control": {
+          "edge": 10.433090045544056,
+          "temporal": 31.416164104496083
+        },
+        "motion": {
+          "edge": 10.474960564887978,
+          "temporal": 31.579142439366453
+        },
+        "relative_change": {
+          "edge": 0.0040132424009706735,
+          "temporal": 0.0051877222925202915
+        }
+      },
+      {
+        "seed": 2002,
+        "first_frame": 70,
+        "last_frame_inclusive": 81,
+        "xywh": [
+          806,
+          198,
+          236,
+          216
+        ],
+        "rgb_mae_255": 3.835768575190068,
+        "psnr_vs_control": 31.389861183461466,
+        "control": {
+          "edge": 18.685651627582175,
+          "temporal": 36.95963092231667
+        },
+        "motion": {
+          "edge": 18.815875938254855,
+          "temporal": 36.88106343373597
+        },
+        "relative_change": {
+          "edge": 0.006969214307755545,
+          "temporal": -0.002125764966263821
+        }
+      },
+      {
+        "seed": 2004,
+        "first_frame": 48,
+        "last_frame_inclusive": 59,
+        "xywh": [
+          626,
+          313,
+          196,
+          190
+        ],
+        "rgb_mae_255": 2.840342672156582,
+        "psnr_vs_control": 35.6980978147469,
+        "control": {
+          "edge": 4.919568325970869,
+          "temporal": 24.591060511941695
+        },
+        "motion": {
+          "edge": 4.9816343596550015,
+          "temporal": 24.772802937359483
+        },
+        "relative_change": {
+          "edge": 0.01261615442080144,
+          "temporal": 0.007390589166722972
+        }
+      }
+    ],
+    "scope": "Selected moving hands at native resolution from matched MP4s. Spatial and temporal luma difference RMS are descriptive only. No anatomical or teacher ranking."
+  },
+  "media": {
+    "count": 51,
+    "frames": 124,
+    "size": [
+      1344,
+      768
+    ],
+    "fps": 24.0,
+    "video_start": 0.0,
+    "video_duration": 5.166666666666667,
+    "video_timestamps_uniform": true,
+    "audio_start": 0.0,
+    "audio_samples": 165888,
+    "sample_rate": 32000,
+    "stereo": true,
+    "source_channels": 2,
+    "audio_duration": 5.184,
+    "audio_finite": true,
+    "clipping_fraction": 0.0,
+    "minimum_stereo_difference_rms": 0.002783185103908181,
+    "maximum_audio_peak": 0.9519258737564087
+  },
+  "speech": {
+    "asr_model": "openai/whisper-small",
+    "expected_text_supplied": false,
+    "syncnet": {
+      "source_commit": "907c0b579c2e2d83f0eae1b2ac9e720cde4e5623",
+      "weight_sha256": {
+        "data/syncnet_v2.model": "961e8696f888fce4f3f3a6c3d5b3267cf5b343100b238e79b2659bff2c605442",
+        "detectors/s3fd/weights/sfd_face.pth": "d54a87c2b7543b64729c9a25eafd188da15fd3f6e02f0ecec76ae1b30d86c491"
+      },
+      "scope": "Upstream face tracking and SyncNet offsets. No universal acceptance threshold or listening-quality claim.",
+      "input_resampled_fps": 25
+    },
+    "rows": [
+      {
+        "position": 12,
+        "request": {
+          "arm": "motion",
+          "seed": 1004,
+          "index": 4,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Look what I found.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.29080963134766,
+            "offset_frames_at_25fps": -12,
+            "offset_seconds": -0.48,
+            "confidence": 0.22956609725952148,
+            "minimum_distance": 6.685620307922363
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "request": {
+          "arm": "control",
+          "seed": 1004,
+          "index": 4,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Look what I found.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.30987739562988,
+            "offset_frames_at_25fps": -12,
+            "offset_seconds": -0.48,
+            "confidence": 0.36455774307250977,
+            "minimum_distance": 6.592530250549316
+          }
+        ]
+      },
+      {
+        "position": 18,
+        "request": {
+          "arm": "control",
+          "seed": 1001,
+          "index": 1,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Please bring me the blue paper bag.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.85942459106445,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.7210497856140137,
+            "minimum_distance": 6.208270072937012
+          }
+        ]
+      },
+      {
+        "position": 19,
+        "request": {
+          "arm": "motion",
+          "seed": 1001,
+          "index": 1,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Please bring me the blue paper bag.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.7025661468506,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.822350025177002,
+            "minimum_distance": 6.5169148445129395
+          }
+        ]
+      },
+      {
+        "position": 36,
+        "request": {
+          "arm": "control",
+          "seed": 2004,
+          "index": 4,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Look what I found.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.28,
+            "median_face_half_size": 207.40334701538086,
+            "offset_frames_at_25fps": -6,
+            "offset_seconds": -0.24,
+            "confidence": 0.4692955017089844,
+            "minimum_distance": 8.298378944396973
+          }
+        ]
+      },
+      {
+        "position": 37,
+        "request": {
+          "arm": "motion",
+          "seed": 2004,
+          "index": 4,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Look what I found.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.24,
+            "median_face_half_size": 208.40464401245117,
+            "offset_frames_at_25fps": -5,
+            "offset_seconds": -0.2,
+            "confidence": 0.6323060989379883,
+            "minimum_distance": 8.291854858398438
+          }
+        ]
+      },
+      {
+        "position": 42,
+        "request": {
+          "arm": "motion",
+          "seed": 2001,
+          "index": 1,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Please bring me the blue paper popping.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.52831649780273,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 5.803102493286133,
+            "minimum_distance": 8.409749984741211
+          }
+        ]
+      },
+      {
+        "position": 43,
+        "request": {
+          "arm": "control",
+          "seed": 2001,
+          "index": 1,
+          "repeat": 0,
+          "split": "review"
+        },
+        "transcript": "Please bring me the blue paper popping.",
+        "status": "measured",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.39625358581543,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 5.954689979553223,
+            "minimum_distance": 8.18582534790039
+          }
+        ]
+      }
+    ]
+  },
+  "visual_scope": "Sampled clips and paired hand windows. Qualitative, unblinded. No claim of anatomical or perceptual equivalence.",
+  "visual_review": {
+    "1002": "The chord change still leaves a translucent trail around frame 95.",
+    "2002": "Pronounced moving finger blur at frames 71–73 on both. Clearer when the hand settles.",
+    "1003": "Fingertips still smear together against the violin fingerboard.",
+    "2003": "Changing finger outlines merge in motion in both renders.",
+    "1004": "The lifting thumb still overlaps and smears.",
+    "2004": "Soft tips during the lift in both.",
+    "1001": "Broadly stable face and mouth motion. Both say the requested line.",
+    "2001": "Broadly stable face and mouth motion. Both say popping instead of bag.",
+    "6108": "The ukulele thumb still has a soft edge around frames 22–29.",
+    "6109": "The fingertip moving the marble shows no clear sharpness gain around frames 22–27.",
+    "6110": "The nail is visible in both button clips around frames 39–44."
+  }
+}
