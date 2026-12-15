@@ -73,6 +73,15 @@ if [[ -n "${H3_MOTION_CAPTURE:-}${H3_MOTION_FACTORS:-}" ]]; then
   test "$layout" = sp7 && test "$mode" = resident || exit 2
   entrypoint=motion_resident.py
 fi
+if [[ -n "${H3_POLICY_ROLLOUT:-}${H3_POLICY_WEIGHTS:-}" ]]; then
+  [[ "$layout" == sp7 && "$resolution" == 768 && -n "${H3_SMD_ROOT:-}" ]] || exit 2
+  if [[ -n "${H3_POLICY_ROLLOUT:-}" ]]; then
+    [[ "$entrypoint" == benchmark_layout.py ]] || exit 2
+  else
+    [[ "$mode" == resident && "$entrypoint" == benchmark_resident_pipeline.py ]] || exit 2
+  fi
+  entrypoint=policy_resident.py
+fi
 extra=()
 student=()
 if [[ -n "${H3_SMD_ROOT:-}" ]]; then

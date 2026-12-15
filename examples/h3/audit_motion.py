@@ -83,7 +83,8 @@ def main():
     a = p.parse_args()
     torch.set_num_threads(4)
     d = motion_study.path(a.root)
-    geometry = d.name == "early-geometry"
+    policy = d.name == "on-policy"
+    geometry = policy or d.name == "early-geometry"
     energy = d.name == "motion-energy"
     if energy or geometry:
         from motion_energy import targets
@@ -110,8 +111,13 @@ def main():
     validation = load(old / "conditioning.pt")
     config = read(train / "config.json")
     if geometry:
-        assert config["indices"] == [3, 4, 5, 6] and config["gate_sha256"] == digest(d / "gate.json")
-        previous = read(d.parent / "motion-energy/serving-audit.json")
+        assert config["indices"] == [3, 4, 5, 6]
+        if policy:
+            assert config["vc_steps"] == config["steps"] == 8
+            assert digest(d / f"fit-{step}/head.pt") == sel["sha256"]
+        else:
+            assert config["gate_sha256"] == digest(d / "gate.json")
+        previous = read(d.parent / ("early-geometry" if policy else "motion-energy") / "serving-audit.json")
         assert requests == [r["request"] for r in previous["rows"]]
     assert energy == ("energy_gate_sha256" in config)
     if energy:
@@ -174,6 +180,11 @@ def main():
             if arm == "control" and row["sha256"] != previous["rows"][j]["sha256"]:
                 flags.append(dict(position=j, failed="prior_control_hashes"))
         if request["split"] == "validation":
+            if policy:
+                replay = load(d / f"capture-{step}/sample-{i}-r0.pt")
+                row["selection_replay_exact"] = {k: torch.equal(sample[k], replay[k]) for k in ("video", "audio")}
+                if not all(row["selection_replay_exact"].values()):
+                    flags.append(dict(position=j, failed="validation_replay"))
             if deployed is not None:
                 exact = {k: torch.equal(sample[k], deployed[i][k]) for k in ["audio", "video"]}
                 row["selection_replay_exact"] = exact
