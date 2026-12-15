@@ -83,6 +83,29 @@ informative for the two speaking prompts.
 
 [Per-request timing, audio, repeatability and crop evidence](results/on-policy-acceptance.json)
 
+## Reference routes
+
+Both separate eight-step runners completed. They use their own attention
+and weights. The T2VA projection experiment and its 11.5 s timings do
+not apply to them.
+
+| Route, seed 821 | One image, denoise only | Two images, denoise only |
+| --- | ---: | ---: |
+| Dedicated SMD8 Ref2VA | 175.65 s | 189.44 s |
+| VDN DMD8 Ref2VA-like | 158.67 s | 153.03 s |
+
+The strict audit **failed for one-image VDN**. Compared with the original
+fixture, relative latent L2 was 26.94% in video and 22.84% in audio. The
+glass beside the laptop is absent in the rerun. The rerun matched
+the previous geometry study's alternate latents and MP4 exactly. Both
+dedicated cases and two-image VDN matched the original video and audio
+tensors. All four MP4s match the previous geometry study.
+
+[Compare reference clips locally](http://127.0.0.1:8766/on-policy-references/)
+or inspect the [reference hashes and timing](results/on-policy-references.json).
+The last command below returns a failure status when any original
+fixture differs, after building the comparison viewer.
+
 ## Implication for the next experiment
 
 The correction learned the local objective, but the end result still

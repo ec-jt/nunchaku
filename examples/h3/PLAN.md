@@ -16,6 +16,10 @@
   VC steps, SP7 and auxiliary GPU, with exact repeats. Current and
   trained warm MP4 medians were 11.493 s and 11.502 s. The fast guitar
   shift is softer on one seed. Violin fingers still merge. No promotion.
+- [x] Rerun dedicated SMD8 and VDN DMD8 with one and two references.
+  [Three of four](results/on-policy-references.json) match the original
+  fixture. One-image VDN again matches the alternate clip. The strict
+  reference audit fails on this case. Both routes remain available.
 - [ ] Before scaling training, check a candidate's hand geometry after
   the remaining denoising steps. The direct edits have little alignment
   with the final change. Keep both reference models separate.
