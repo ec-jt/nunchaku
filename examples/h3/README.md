@@ -1,6 +1,10 @@
 # Experimental H3 SVDQuant-style NVFP4
 
 The [active plan](PLAN.md) tracks current work, benchmarks and recovery details.
+The [pose-matched QAT report](POSE_QAT.md) covers the larger 16-block
+fit, the limits of same-seed hand supervision and a masked review.
+Update 16 remains opt-in for eight-step text-to-video with VC throughout.
+
 The [motion-aware training study](STE_ROLLOUT.md) tests higher-precision
 gradients with the deployed FP4 and VC kernels. Both experimental
 corrections remain disabled after the video comparisons.

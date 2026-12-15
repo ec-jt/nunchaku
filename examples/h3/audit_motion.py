@@ -85,10 +85,11 @@ def main():
     d = motion_study.path(a.root)
     policy = d.name == "on-policy"
     ste = d.name == "ste-rollout"
+    pose = d.name == "pose-qat"
     rollout = ste or d.name == "rollout-loss"
     geometry = rollout or policy or d.name == "early-geometry"
     energy = d.name == "motion-energy"
-    if energy or geometry:
+    if energy or geometry or pose:
         from motion_energy import targets
         from probe_motion_energy import evaluate as evaluate_energy
 
@@ -105,13 +106,24 @@ def main():
     requests = read(d / "requests.json")
     old = d.parent / "hand-detail"
     deployed = None if geometry and not rollout else load(train / f"validation-{step}.pt")
-    gate = (d.parent / "motion-aligned" if geometry else d) / "gate-v5"
+    gate = (d.parent / "motion-aligned" if geometry or pose else d) / "gate-v5"
     pairs = load(gate / "pairs.pt")
     assert digest(gate / "pairs.pt") == read(gate / "gate.json")["pairs_sha256"]
     assert len(requests) == (78 if ste else 51)
     original = load(d.parent / "bf16-quality/original-conditioning.pt")
     validation = load(old / "conditioning.pt")
     config = read(train / "config.json")
+    if pose:
+        assert config["indices"] == [7] and config["first_block"] == 34
+        assert config["steps"] == config["vc_steps"] == 8
+        assert config["gate_sha256"] == digest(d / "pose-checks.json")
+        previous = read(d.parent / "ste-rollout/serving-audit.json")
+        prior_hashes = {
+            (r["request"]["seed"], r["request"]["repeat"]): r["sha256"]
+            for r in previous["rows"]
+            if r["request"]["arm"] == "control"
+        }
+        assert requests == [r["request"] for r in previous["rows"] if r["request"]["arm"] != "joint"]
     if geometry:
         if ste:
             assert config["indices"] in ([3, 4, 5, 6, 7], [7]) and config["applied_indices"] == [7]
@@ -197,7 +209,7 @@ def main():
             denoise_seconds=sample["denoise_seconds"],
             sha256=hashes,
         )
-        if geometry:
+        if geometry or pose:
             applied = sample["motion"]["applied_indices"]
             motion_indices = config["applied_indices"] if ste else config["indices"]
             assert applied == {"control": [], "motion": motion_indices, "joint": [3, 4, 5, 6]}[arm]
@@ -224,7 +236,9 @@ def main():
                 if pair["index"] == i:
                     target = targets(pair["student"], pair["teacher"], pair["track"])
                     rgb = raw_crop(decoded["video"], pair["window"])
-                    scores[name] = evaluate_energy(rgb, target, rng) if energy or geometry else evaluate(rgb, target)
+                    scores[name] = (
+                        evaluate_energy(rgb, target, rng) if energy or geometry or pose else evaluate(rgb, target)
+                    )
         elif repeat == 0:
             if arm == "control":
                 prior = old / "control-opening" if seed < 2000 else d.parent / "student-quality/serving-smd-seed2"

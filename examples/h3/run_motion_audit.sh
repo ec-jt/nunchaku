@@ -20,6 +20,7 @@ case "$variant" in
   policy) study="$root/artifacts/on-policy" ;;
   rollout) study="$root/artifacts/rollout-loss" ;;
   ste) study="$root/artifacts/ste-rollout" ;;
+  pose) study="$root/artifacts/pose-qat" ;;
   *) exit 2 ;;
 esac
 test -f "$study/benchmark-complete"

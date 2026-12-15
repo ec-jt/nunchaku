@@ -1,0 +1,641 @@
+{
+  "landmark_frames": {
+    "0": {
+      "student": 121,
+      "teacher": 118,
+      "both": 115
+    },
+    "10": {
+      "student": 0,
+      "teacher": 4,
+      "both": 0
+    },
+    "2": {
+      "student": 0,
+      "teacher": 0,
+      "both": 0
+    },
+    "4": {
+      "student": 29,
+      "teacher": 18,
+      "both": 2
+    },
+    "5": {
+      "student": 25,
+      "teacher": 25,
+      "both": 8
+    },
+    "6": {
+      "student": 0,
+      "teacher": 13,
+      "both": 0
+    },
+    "8": {
+      "student": 65,
+      "teacher": 4,
+      "both": 2
+    },
+    "9": {
+      "student": 0,
+      "teacher": 0,
+      "both": 0
+    }
+  },
+  "timing": {
+    "control": {
+      "warm": 16,
+      "median": 11.515555361052975,
+      "mean": 11.515091486144229,
+      "minimum": 11.31147032789886,
+      "maximum": 11.602327514905483,
+      "median_denoise": 9.84424394601956,
+      "per_seed": {
+        "1001": 11.530941329547204,
+        "1002": 11.50697799900081,
+        "1003": 11.349368775030598,
+        "1004": 11.51086755655706,
+        "2001": 11.56314847804606,
+        "2002": 11.590776180033572,
+        "2003": 11.507270456058905,
+        "2004": 11.561381114879623
+      }
+    },
+    "motion": {
+      "warm": 16,
+      "median": 11.55663688655477,
+      "mean": 11.545897712334408,
+      "minimum": 11.277928326977417,
+      "maximum": 11.678295786958188,
+      "median_denoise": 9.842293419409543,
+      "per_seed": {
+        "1001": 11.546939139952883,
+        "1002": 11.523478143033572,
+        "1003": 11.341675322968513,
+        "1004": 11.537840763572603,
+        "2001": 11.573619598988444,
+        "2002": 11.622326995129697,
+        "2003": 11.604655725532211,
+        "2004": 11.616646009497344
+      }
+    },
+    "median_paired_delta": 0.021736675524152815,
+    "faster_seeds": 1
+  },
+  "repeat_issues": [],
+  "media": {
+    "checked": 51,
+    "max_clipping_fraction": 0.0,
+    "min_stereo_difference_rms": 0.0023779887706041336,
+    "syncnet": {
+      "source_commit": "907c0b579c2e2d83f0eae1b2ac9e720cde4e5623",
+      "weight_sha256": {
+        "data/syncnet_v2.model": "961e8696f888fce4f3f3a6c3d5b3267cf5b343100b238e79b2659bff2c605442",
+        "detectors/s3fd/weights/sfd_face.pth": "d54a87c2b7543b64729c9a25eafd188da15fd3f6e02f0ecec76ae1b30d86c491"
+      },
+      "scope": "Upstream face tracking and SyncNet offsets. No universal acceptance threshold or listening-quality claim.",
+      "input_resampled_fps": 25
+    },
+    "speech": [
+      {
+        "position": 12,
+        "seed": 1004,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.62606239318848,
+            "offset_frames_at_25fps": -12,
+            "offset_seconds": -0.48,
+            "confidence": 0.4556698799133301,
+            "minimum_distance": 6.6079936027526855
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "seed": 1004,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.30987739562988,
+            "offset_frames_at_25fps": -12,
+            "offset_seconds": -0.48,
+            "confidence": 0.36455774307250977,
+            "minimum_distance": 6.592530250549316
+          }
+        ]
+      },
+      {
+        "position": 18,
+        "seed": 1001,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper bag.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.85942459106445,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.7210497856140137,
+            "minimum_distance": 6.208270072937012
+          }
+        ]
+      },
+      {
+        "position": 19,
+        "seed": 1001,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper bag.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.71613311767578,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.627316474914551,
+            "minimum_distance": 6.366814613342285
+          }
+        ]
+      },
+      {
+        "position": 36,
+        "seed": 2004,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.28,
+            "median_face_half_size": 207.40334701538086,
+            "offset_frames_at_25fps": -6,
+            "offset_seconds": -0.24,
+            "confidence": 0.4692955017089844,
+            "minimum_distance": 8.298378944396973
+          }
+        ]
+      },
+      {
+        "position": 37,
+        "seed": 2004,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.24,
+            "median_face_half_size": 207.84487533569336,
+            "offset_frames_at_25fps": -4,
+            "offset_seconds": -0.16,
+            "confidence": 0.7062253952026367,
+            "minimum_distance": 8.471920013427734
+          }
+        ]
+      },
+      {
+        "position": 42,
+        "seed": 2001,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper popping.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.84078216552734,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 6.111162185668945,
+            "minimum_distance": 8.168228149414062
+          }
+        ]
+      },
+      {
+        "position": 43,
+        "seed": 2001,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper popping.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.39625358581543,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 5.954689979553223,
+            "minimum_distance": 8.18582534790039
+          }
+        ]
+      }
+    ]
+  },
+  "viewer": {
+    "groups": 11,
+    "unique_mp4": 44,
+    "current_run": 19
+  },
+  "references": {
+    "passed": true,
+    "rows": [
+      {
+        "route": "smd8-ref2va",
+        "reference_count": 1,
+        "seed": 821,
+        "steps": 8,
+        "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "prior_mp4_sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f",
+        "fresh_mp4_sha256": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f"
+      },
+      {
+        "route": "vdn-ref2va-like",
+        "reference_count": 1,
+        "seed": 821,
+        "steps": 8,
+        "fixture_sha256": "1d298318ed70311e2f6e371d963ee5484c6e0cb7c329e2cbfd45afa48978e7ad",
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "prior_mp4_sha256": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b",
+        "fresh_mp4_sha256": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b"
+      },
+      {
+        "route": "smd8-ref2va",
+        "reference_count": 2,
+        "seed": 821,
+        "steps": 8,
+        "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "prior_mp4_sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a",
+        "fresh_mp4_sha256": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a"
+      },
+      {
+        "route": "vdn-ref2va-like",
+        "reference_count": 2,
+        "seed": 821,
+        "steps": 8,
+        "fixture_sha256": "cf006d156fcc7b0bc56c8384fa191d2bf7837730f1e35514659b47606d6d1901",
+        "exact": {
+          "video": true,
+          "audio": true
+        },
+        "relative_l2": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "prior_mp4_sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d",
+        "fresh_mp4_sha256": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d"
+      }
+    ]
+  },
+  "video_drift": 0.0635459995828569,
+  "audio_drift": 0.052918574307113886,
+  "raw_psnr": 38.681503932246805,
+  "guitar": {
+    "edge_1002": [
+      {
+        "frame": 95,
+        "levels": [
+          50,
+          105
+        ],
+        "common": 26,
+        "pixels": {
+          "control": 17.166666666666668,
+          "pose": 12.7
+        }
+      },
+      {
+        "frame": 95,
+        "levels": [
+          60,
+          100
+        ],
+        "common": 27,
+        "pixels": {
+          "control": 11.0,
+          "pose": 6.950000000000003
+        }
+      },
+      {
+        "frame": 96,
+        "levels": [
+          50,
+          105
+        ],
+        "common": 26,
+        "pixels": {
+          "control": 24.33333333333333,
+          "pose": 22.224999999999994
+        }
+      },
+      {
+        "frame": 96,
+        "levels": [
+          60,
+          100
+        ],
+        "common": 26,
+        "pixels": {
+          "control": 14.899999999999999,
+          "pose": 11.791666666666664
+        }
+      },
+      {
+        "frame": 97,
+        "levels": [
+          50,
+          105
+        ],
+        "common": 28,
+        "pixels": {
+          "control": 9.482142857142854,
+          "pose": 9.39248251748252
+        }
+      },
+      {
+        "frame": 97,
+        "levels": [
+          60,
+          100
+        ],
+        "common": 28,
+        "pixels": {
+          "control": 7.358333333333327,
+          "pose": 6.534090909090914
+        }
+      },
+      {
+        "frame": 98,
+        "levels": [
+          50,
+          105
+        ],
+        "common": 28,
+        "pixels": {
+          "control": 6.994588744588739,
+          "pose": 6.621405228758178
+        }
+      },
+      {
+        "frame": 98,
+        "levels": [
+          60,
+          100
+        ],
+        "common": 28,
+        "pixels": {
+          "control": 5.099509803921563,
+          "pose": 5.0821428571428555
+        }
+      },
+      {
+        "frame": 99,
+        "levels": [
+          50,
+          105
+        ],
+        "common": 27,
+        "pixels": {
+          "control": 7.25,
+          "pose": 5.514285714285734
+        }
+      },
+      {
+        "frame": 99,
+        "levels": [
+          60,
+          100
+        ],
+        "common": 27,
+        "pixels": {
+          "control": 4.833333333333314,
+          "pose": 3.6500000000000057
+        }
+      }
+    ],
+    "seam_2002": [
+      {
+        "frame": 70,
+        "span": 15,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 47.0,
+            "width": 9.5
+          },
+          "pose": {
+            "depth": 53.5,
+            "width": 9.0
+          }
+        }
+      },
+      {
+        "frame": 70,
+        "span": 20,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 61.0,
+            "width": 13.0
+          },
+          "pose": {
+            "depth": 66.5,
+            "width": 12.0
+          }
+        }
+      },
+      {
+        "frame": 71,
+        "span": 15,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 26.0,
+            "width": 17.0
+          },
+          "pose": {
+            "depth": 36.5,
+            "width": 16.0
+          }
+        }
+      },
+      {
+        "frame": 71,
+        "span": 20,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 38.0,
+            "width": 21.0
+          },
+          "pose": {
+            "depth": 48.0,
+            "width": 19.0
+          }
+        }
+      },
+      {
+        "frame": 72,
+        "span": 15,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 28.0,
+            "width": 15.0
+          },
+          "pose": {
+            "depth": 30.5,
+            "width": 16.0
+          }
+        }
+      },
+      {
+        "frame": 72,
+        "span": 20,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 43.0,
+            "width": 18.0
+          },
+          "pose": {
+            "depth": 48.5,
+            "width": 18.0
+          }
+        }
+      },
+      {
+        "frame": 73,
+        "span": 15,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 53.5,
+            "width": 16.0
+          },
+          "pose": {
+            "depth": 56.0,
+            "width": 16.5
+          }
+        }
+      },
+      {
+        "frame": 73,
+        "span": 20,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 73.0,
+            "width": 20.0
+          },
+          "pose": {
+            "depth": 75.0,
+            "width": 20.0
+          }
+        }
+      },
+      {
+        "frame": 74,
+        "span": 15,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 21.0,
+            "width": 12.0
+          },
+          "pose": {
+            "depth": 28.0,
+            "width": 14.5
+          }
+        }
+      },
+      {
+        "frame": 74,
+        "span": 20,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 22.5,
+            "width": 13.0
+          },
+          "pose": {
+            "depth": 30.0,
+            "width": 14.5
+          }
+        }
+      },
+      {
+        "frame": 75,
+        "span": 15,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 22.0,
+            "width": 11.0
+          },
+          "pose": {
+            "depth": 21.5,
+            "width": 11.0
+          }
+        }
+      },
+      {
+        "frame": 75,
+        "span": 20,
+        "common": 20,
+        "medians": {
+          "control": {
+            "depth": 26.0,
+            "width": 12.0
+          },
+          "pose": {
+            "depth": 26.5,
+            "width": 13.0
+          }
+        }
+      }
+    ],
+    "scope": "Moving edges and shadow widths. Both respond to changes in hand position and lighting."
+  }
+}

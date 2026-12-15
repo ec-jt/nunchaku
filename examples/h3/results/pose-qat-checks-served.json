@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "perturbations": 20,
+  "noise_samples": 120,
+  "failures": []
+}

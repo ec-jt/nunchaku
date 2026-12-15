@@ -25,6 +25,8 @@ def main():
                 from motion_factors import FinalFactors
 
                 active = FinalFactors(model, Path(factors))
+            if "limit_steps" in kw and os.environ.get("H3_MOTION_EXPERIMENT") == "pose":
+                return original(model, condition, *args, **kw)
             request = condition.get("motion_request")
             enabled = True if request is None else request["arm"] == "motion"
             if request is not None:
@@ -40,6 +42,8 @@ def main():
                     sha256=active.sha if enabled else None,
                     request=request,
                 )
+                if os.environ.get("H3_MOTION_EXPERIMENT") == "pose":
+                    result["motion"]["applied_indices"] = [7] if active.switched else []
                 return result
             finally:
                 active.reset()

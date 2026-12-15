@@ -1,5 +1,8 @@
 # Motion-aware training through the FP4 and VC denoising steps
 
+The [follow-up study](POSE_QAT.md) trains existing SVDQuant rank
+factors on local contours verified against native50.
+
 **Keep the current SMD8 FP4 model with VC on all eight steps.** The
 joint correction produced an extra finger trail while the last-step
 correction left the blur in place. Neither saves enough time to

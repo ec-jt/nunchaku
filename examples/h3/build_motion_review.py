@@ -7,10 +7,10 @@ import json
 import shutil
 from pathlib import Path
 
-import av
-
 
 def main():
+    import av
+
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--spec", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
@@ -50,6 +50,12 @@ def main():
                     frames[0].to_image().resize((672, 384)).save(a.output / poster, quality=92)
                 unique[digest] = dict(file=name, poster=poster, frames=124, width=1344, height=768, fps=24, stereo=True)
             clip.update(unique[digest], sha256=digest)
+    write_page(spec, a.output)
+    (a.output / "manifest.json").write_text(json.dumps(spec, indent=2) + "\n")
+    print(json.dumps(dict(groups=len(spec["groups"]), unique_clips=len(unique), output=str(a.output))))
+
+
+def write_page(spec, output):
     esc = html.escape
     sections = []
     for number, group in enumerate(spec["groups"]):
@@ -98,11 +104,80 @@ body{background:#101724;color:#edf2fc;font:16px/1.5 system-ui;margin:0}main{max-
     page += '<script type="application/json" id="data">' + json.dumps(spec).replace("<", "\\u003c") + "</script>"
     page += """<script>
 const spec=JSON.parse(document.querySelector('#data').textContent),sections=[...document.querySelectorAll('section')];
+const blind=spec.blind_pair&&new URLSearchParams(location.search).has('blind');
+if(spec.blind_pair){
+  const panel=document.createElement('p'),link=document.createElement('a');
+  link.href=blind?'index.html':'?blind=1';
+  link.textContent=blind?'Open labelled comparison':'Compare with labels hidden';
+  panel.append(link);
+  if(blind){
+    panel.append(' · Sides are randomized for each pair. Pick a side or a tie to reveal both names. Choices reset on reload.');
+    const table=document.querySelector('table');
+    if(table)table.hidden=true;
+    document.querySelector('h1').textContent='Moving hands · blind review';
+  }
+  document.querySelector('nav').before(panel);
+}
 for(const s of sections){const g=spec.groups[Number(s.dataset.group)],articles=[...s.querySelectorAll('article')],vs=articles.map(a=>a.querySelector('video')),seek=s.querySelector('.seek'),status=s.querySelector('.status');
+if(blind){
+  g.default_choices=spec.blind_pair.slice();
+  if(crypto.getRandomValues(new Uint8Array(1))[0]&1)g.default_choices.reverse();
+  const fields=[...s.querySelectorAll('.pick,.note,.original')];
+  for(const field of fields)field.hidden=true;
+  const bar=document.createElement('div');
+  bar.className='bar';
+  bar.append('Which looks more natural in motion?');
+  for(const label of ['Left','Right','Tie','Skip']){
+    const vote=document.createElement('button');
+    vote.textContent=label;
+    vote.onclick=()=>{
+      const picks=g.default_choices.map(j=>g.clips[j].label);
+      bar.textContent='Choice · '+label+'    |    Left · '+picks[0]+'    |    Right · '+picks[1];
+      for(const field of fields)field.hidden=false;
+    };
+    bar.append(vote);
+  }
+  s.querySelector('.clips').before(bar);
+}
 const pause=()=>vs.forEach(v=>v.pause());
 const settings=()=>vs.forEach((v,i)=>{v.muted=i!==Number(s.querySelector('.sound').value);v.playbackRate=Number(s.querySelector('.speed').value);v.style.transform=`scale(${s.querySelector('.zoom').value})`;v.style.transformOrigin=`${s.querySelector('.x').value}% ${s.querySelector('.y').value}%`;});
-const ready=v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{v.addEventListener('loadedmetadata',resolve,{once:true});v.addEventListener('error',reject,{once:true});v.load();});
-const jump=async n=>{pause();n=Math.min(123,Math.max(0,n));seek.value=n;s.querySelector('.position').textContent=`${n} / 123 · ${(n/24).toFixed(3)} s`;await Promise.all(vs.map(ready));vs.forEach(v=>v.currentTime=n/24);};
+const pending=new WeakMap();
+const metadata=v=>v.readyState>=1?Promise.resolve():new Promise((resolve,reject)=>{
+  const finish=()=>{v.removeEventListener('loadedmetadata',ok);v.removeEventListener('error',fail);};
+  const ok=()=>{finish();resolve();},fail=()=>{finish();reject(new Error('Video metadata unavailable'));};
+  v.addEventListener('loadedmetadata',ok);v.addEventListener('error',fail);v.load();
+});
+// Simple local web servers can return the entire file for a byte-range request.
+// Let the browser seek inside a local blob in that case. Keep file:// playback native.
+const ready=v=>{
+  if(pending.has(v))return pending.get(v);
+  const url=v.src;
+  const task=(async()=>{
+    await metadata(v);
+    if(v.src!==url||!/^https?:/.test(url)||(v.seekable.length&&v.seekable.end(0)>0))return;
+    const response=await fetch(url);
+    if(!response.ok)throw new Error('Could not read the comparison clip');
+    const data=await response.blob();
+    if(v.src!==url)return;
+    v.src=URL.createObjectURL(data);
+    await metadata(v);
+    settings();
+  })();
+  pending.set(v,task);
+  task.catch(()=>{if(pending.get(v)===task)pending.delete(v);});
+  return task;
+};
+let ticket=0;
+const jump=async n=>{
+  const id=++ticket;
+  pause();n=Math.min(123,Math.max(0,n));seek.value=n;
+  status.textContent='Loading…';
+  await Promise.all(vs.map(ready));
+  if(id!==ticket)return;
+  vs.forEach(v=>v.currentTime=n/24);
+  s.querySelector('.position').textContent=`${n} / 123 · ${(n/24).toFixed(3)} s`;
+  status.textContent='';
+};
 if(g.focus){
   const button=document.createElement('button'),reset=document.createElement('button');
   const {frame,x,y}=g.focus;
@@ -129,6 +204,8 @@ articles.forEach((a,i)=>{
     const frame=preserve?Number(seek.value):0;
     pause();
     const c=g.clips[Number(select.value)];
+    pending.delete(vs[i]);
+    if(vs[i].src.startsWith('blob:'))URL.revokeObjectURL(vs[i].src);
     vs[i].src=c.file;
     vs[i].poster=c.poster;
     a.querySelector('.note').textContent=c.note||'';
@@ -152,9 +229,7 @@ vs[0].addEventListener('timeupdate',()=>{if(!vs[0].paused){seek.value=Math.min(1
 for(const key of ['.speed','.sound','.zoom','.x','.y'])s.querySelector(key).oninput=settings;
 }
 </script></main></html>"""
-    (a.output / "index.html").write_text(page)
-    (a.output / "manifest.json").write_text(json.dumps(spec, indent=2) + "\n")
-    print(json.dumps(dict(groups=len(spec["groups"]), unique_clips=len(unique), output=str(a.output))))
+    (output / "index.html").write_text(page)
 
 
 if __name__ == "__main__":

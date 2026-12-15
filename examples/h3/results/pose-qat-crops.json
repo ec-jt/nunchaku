@@ -1,0 +1,155 @@
+{
+  "rows": [
+    {
+      "seed": 1003,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        920,
+        405,
+        210,
+        160
+      ],
+      "rgb_mae_255": 4.639534556878307,
+      "psnr_vs_control": 30.8534468094747,
+      "control": {
+        "edge": 9.20959236851842,
+        "temporal": 30.93455939625142
+      },
+      "motion": {
+        "edge": 9.47654754420724,
+        "temporal": 32.30830008873255
+      },
+      "relative_change": {
+        "edge": 0.028986644034470377,
+        "temporal": 0.044407960523517254
+      }
+    },
+    {
+      "seed": 1002,
+      "first_frame": 88,
+      "last_frame_inclusive": 99,
+      "xywh": [
+        1104,
+        376,
+        238,
+        188
+      ],
+      "rgb_mae_255": 3.9578124689592147,
+      "psnr_vs_control": 31.93012496504054,
+      "control": {
+        "edge": 11.647987656483206,
+        "temporal": 35.90749175567812
+      },
+      "motion": {
+        "edge": 12.46757278177379,
+        "temporal": 37.64321261748427
+      },
+      "relative_change": {
+        "edge": 0.07036280853494947,
+        "temporal": 0.04833868301401667
+      }
+    },
+    {
+      "seed": 1004,
+      "first_frame": 48,
+      "last_frame_inclusive": 59,
+      "xywh": [
+        790,
+        520,
+        206,
+        156
+      ],
+      "rgb_mae_255": 3.2368406494620086,
+      "psnr_vs_control": 33.57784232428943,
+      "control": {
+        "edge": 5.525559223516975,
+        "temporal": 13.391383820573601
+      },
+      "motion": {
+        "edge": 5.858263545247779,
+        "temporal": 14.170046433032388
+      },
+      "relative_change": {
+        "edge": 0.06021188232220975,
+        "temporal": 0.058146538318355256
+      }
+    },
+    {
+      "seed": 2003,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        720,
+        350,
+        182,
+        184
+      ],
+      "rgb_mae_255": 4.417242328927111,
+      "psnr_vs_control": 30.948026878044832,
+      "control": {
+        "edge": 10.433090045544056,
+        "temporal": 31.416164104496083
+      },
+      "motion": {
+        "edge": 11.20610081515766,
+        "temporal": 33.76910096918005
+      },
+      "relative_change": {
+        "edge": 0.07409221680625233,
+        "temporal": 0.07489574019468637
+      }
+    },
+    {
+      "seed": 2002,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        806,
+        198,
+        236,
+        216
+      ],
+      "rgb_mae_255": 4.638026282520751,
+      "psnr_vs_control": 29.658091833828863,
+      "control": {
+        "edge": 18.685651627582175,
+        "temporal": 36.95963092231667
+      },
+      "motion": {
+        "edge": 19.624033537186623,
+        "temporal": 38.34101535813514
+      },
+      "relative_change": {
+        "edge": 0.05021938374465296,
+        "temporal": 0.03737549324347755
+      }
+    },
+    {
+      "seed": 2004,
+      "first_frame": 48,
+      "last_frame_inclusive": 59,
+      "xywh": [
+        626,
+        313,
+        196,
+        190
+      ],
+      "rgb_mae_255": 3.38656387993794,
+      "psnr_vs_control": 34.244812869072156,
+      "control": {
+        "edge": 4.919568325970869,
+        "temporal": 24.591060511941695
+      },
+      "motion": {
+        "edge": 5.208607865852499,
+        "temporal": 25.62908020782539
+      },
+      "relative_change": {
+        "edge": 0.05875302886957834,
+        "temporal": 0.042211261908758235
+      }
+    }
+  ],
+  "scope": "Selected moving hands at native resolution from matched MP4s. Spatial and temporal luma difference RMS are descriptive only. No anatomical or teacher ranking."
+}

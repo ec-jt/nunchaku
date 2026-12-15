@@ -1,0 +1,115 @@
+{
+  "scope": "Assistant review of six frames per case with randomized side labels. Prior experiments had shown the control. No independent human votes.",
+  "rows": [
+    {
+      "seed": 1001,
+      "sides": [
+        "control",
+        "pose"
+      ],
+      "choice": "B",
+      "preference": "pose",
+      "note": "Lip edges and teeth look clearer."
+    },
+    {
+      "seed": 1002,
+      "sides": [
+        "control",
+        "pose"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "Moving tip blurred at 95\u201396 on both sides."
+    },
+    {
+      "seed": 1003,
+      "sides": [
+        "pose",
+        "control"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "Contours merge around 75\u201377 on both sides."
+    },
+    {
+      "seed": 1004,
+      "sides": [
+        "control",
+        "pose"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "Both lack the tall, faint finger trail seen in the previous experiment."
+    },
+    {
+      "seed": 2001,
+      "sides": [
+        "pose",
+        "control"
+      ],
+      "choice": "A",
+      "preference": "pose",
+      "note": "Slightly crisper tooth and lip boundaries."
+    },
+    {
+      "seed": 2002,
+      "sides": [
+        "control",
+        "pose"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "Similar separation and softness in the shift."
+    },
+    {
+      "seed": 2003,
+      "sides": [
+        "pose",
+        "control"
+      ],
+      "choice": "A",
+      "preference": "pose",
+      "note": "Center gap a little clearer at 71\u201373. Tips remain soft."
+    },
+    {
+      "seed": 2004,
+      "sides": [
+        "pose",
+        "control"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "A soft pinch in both close-ups."
+    },
+    {
+      "seed": 6108,
+      "sides": [
+        "pose",
+        "control"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "Moving thumb blurred in both."
+    },
+    {
+      "seed": 6109,
+      "sides": [
+        "control",
+        "pose"
+      ],
+      "choice": "B",
+      "preference": "pose",
+      "note": "Crisper fingertip boundary on the last two frames."
+    },
+    {
+      "seed": 6110,
+      "sides": [
+        "pose",
+        "control"
+      ],
+      "choice": "tie",
+      "preference": "tie",
+      "note": "Similar nail edges."
+    }
+  ]
+}

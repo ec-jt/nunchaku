@@ -14,13 +14,14 @@ KEYS = ("video", "audio")
 
 
 class Suffix:
-    def __init__(self, root, write=False):
+    def __init__(self, root, write=False, *, first=START, cache=None):
+        self.first = first
         self.root = root
         self.path = root / "artifacts/motion-aligned"
         old = root / "artifacts/hand-detail"
         self.records, self.train, self.valid = load_curated(root, old / "curation.json")
         self.devices = [torch.device("cuda", i) for i in range(8)]
-        self.cache = self.path / "hidden"
+        self.cache = self.path / "hidden" if cache is None else cache
         self.baseline = torch.load(old / "training-latent/baseline-outputs.pt", map_location="cpu", weights_only=True)
         self.write = write
         self.states = {}
@@ -30,7 +31,7 @@ class Suffix:
             self.cache.mkdir(exist_ok=False)
         else:
             manifest = json.loads((self.cache / "contract.json").read_text())
-            assert manifest["first_block"] == START and manifest["base_sha256"] == digest(
+            assert manifest["first_block"] == first and manifest["base_sha256"] == digest(
                 root / "models/h3-smd-native-best-r32/manifest.json"
             )
             assert manifest["baseline_sha256"] == digest(old / "training-latent/baseline-outputs.pt")
@@ -41,7 +42,7 @@ class Suffix:
                 )
         self.model = build(root, self.devices, "int8")
         assert len(self.model.blocks) == 50
-        for block in self.model.blocks[:START]:
+        for block in self.model.blocks[:first]:
             block.requires_grad_(False)
         self.model._run_blocks = types.MethodType(self.blocks, self.model)
         with torch.no_grad():
@@ -58,7 +59,7 @@ class Suffix:
         return self.path / f"prefix/prefix-{6100+i}.pt"
 
     def hidden(self, i):
-        return self.cache / f"before-{START}-{i}.pt"
+        return self.cache / f"before-{self.first}-{i}.pt"
 
     def blocks(self, model, h, t_emb, segments, layout, transformer_options):
         from train_fourtune import train_blocks
@@ -71,12 +72,12 @@ class Suffix:
 
         if self.write:
             assert not torch.is_grad_enabled()
-            h = run(h, model.blocks[:START])
+            h = run(h, model.blocks[: self.first])
             torch.save(h.contiguous().cpu(), self.hidden(self.index))
         else:
             h = self.states[self.index].to(h.device)
         # VC8 uses no block-dependent scheduling in this step.
-        return run(h, model.blocks[START:])
+        return run(h, model.blocks[self.first :])
 
     def __call__(self, i):
         from smd import sigma_grids
