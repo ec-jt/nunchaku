@@ -77,6 +77,24 @@ The older motion-energy score fell from 0.06324 to 0.05466. It also
 rewarded a synthetic 25% trail on one button track and failed its own
 post-training check. Neither metric alone is adequate for promotion.
 
+## Reference modes
+
+Both eight-step reference models ran unchanged with one and two images.
+The T2VA filter is never applied to either route. The latency figures
+above do not apply to these separate runners.
+
+| Denoising only, seed 821 | One image | Two images |
+| --- | ---: | ---: |
+| Dedicated SMD8 Ref2VA | 191.07 s | 189.50 s |
+| VDN DMD8 Ref2VA-like | 159.36 s | 152.67 s |
+
+All four runs matched the original reference fixtures in both video
+and audio tensors and in MP4 bytes. One-image VDN differs from the
+previous on-policy study. The glass beside the laptop is visible this
+time. One successful replay does not resolve that intermittent variation.
+[View reference clips locally](http://127.0.0.1:8766/rollout-loss-references/)
+or inspect the [reference receipts](results/rollout-loss-references.json).
+
 ## Training result
 
 The seven original audio and video endpoints and all ten hand windows
@@ -122,6 +140,39 @@ At 0.01% strength, the video state after step four differed by just
 give poor local gradient estimates for this fit. Most of the endpoint
 movement persisted when shrinking the direct correction 10,000-fold.
 [Fitting, controls and perturbation data](results/rollout-loss-training.json)
+
+### Is the amplification coming from INT8 peer traffic?
+
+We repeated evaluation five with the same 0.01% edit to the step-four
+prediction. For each transfer mode, compare edited and unedited video
+inputs with identical audio, text, weights and attention. Both QKV
+and attention return packets use the stated precision. Each unedited
+repeat reproduced both velocities exactly. The INT8 velocity differences
+also matched the previous independent sensitivity measurement.
+
+| Measurement, mean over three prompts | INT8 packets | Lossless BF16 packets |
+| --- | ---: | ---: |
+| Tokens changed at the first block input | 976 | 976 |
+| Tokens changed after block 1 | 11,679 | 7,301 |
+| Tokens changed after block 2 | 37,770 | 37,770 |
+| Hidden state relative L2 after block 2 | 2.18% | 1.95% |
+| Step-five video velocity relative L2 | **8.41%** | **8.09%** |
+
+Counts cover all unpadded tokens on all seven ranks. A token counts
+when any channel differs. Every token differed by block two, including
+with lossless peer packets. The paired difference in final velocity
+sensitivity was 0.32 percentage points. This measures sensitivity,
+not image quality. It rules out peer quantization as a necessary cause
+of this amplification. It cannot distinguish quantized linear layers,
+VC arithmetic or the denoiser's inherent sensitivity.
+[Block-by-block measurements](results/rollout-loss-layers.json)
+
+The next useful diagnostic is the same paired input on a matched
+BF16 SMD8 step with and without VC, comparing against FP4 in both
+attention modes. Measure changes within each precision choice. Keep
+the eight-step production path fixed during that test. Before another
+fit, require a loss that can rank plausible alternative hand shapes
+and reject the observed pinch and trail on previously unseen clips.
 
 ## What is being optimized
 

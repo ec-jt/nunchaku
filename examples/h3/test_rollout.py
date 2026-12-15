@@ -6,9 +6,20 @@ import pytest
 import torch
 from geometry_loss import corruptions
 from rollout_adapter import DIMS, check, delta
+from rollout_layers import compare_states
 from rollout_objective import score, target
 from test_motion_loss import sample
 from train_rollout import directions
+
+
+def test_layer_counts_and_aggregate_norm():
+    base = torch.tensor([[0, 1], [1, 0], [0, 1], [1, 1]], dtype=torch.bfloat16)
+    live = base.clone()
+    live[1] += 1
+    live[3, 0] -= 1
+    parts = [compare_states(a, b) for a, b in zip(base.chunk(2), live.chunk(2))]
+    assert (parts[0] + parts[1]).tolist() == [3, 5, 3, 2]
+    assert compare_states(base, base).tolist() == [0, 5, 0, 0]
 
 
 def test_translation_and_motion_controls():

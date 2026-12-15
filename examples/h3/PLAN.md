@@ -19,6 +19,16 @@
   versions repeated exactly. Motion still blurs on the instruments.
   The new score rewarded an injected pinch on the candidate. The older
   motion-energy score rewarded a synthetic trail. Leave both limits open.
+- [x] [Both reference modes](results/rollout-loss-references.json)
+  reproduced the original fixtures with one and two images. One-image
+  VDN still differs across studies. No changes to either reference model.
+- [x] [Trace step five](results/rollout-loss-layers.json) with matched
+  INT8 and lossless BF16 peer packets. The same tiny change reaches
+  every unpadded token by block two in both cases. Video velocity
+  sensitivity remains 8.41% and 8.09% respectively.
+- [ ] Isolate the remaining amplification with the same tiny input
+  difference on BF16 and FP4 SMD8 linear layers, each with and without VC.
+  Recheck defect rankings on independent clips before another fit.
 
 ## On-policy native supervision · keep the deployed FP4 weights
 
