@@ -18,10 +18,14 @@ case "$variant" in
   aligned|energy) study="$root/artifacts/motion-$variant" ;;
   geometry) study="$root/artifacts/early-geometry" ;;
   policy) study="$root/artifacts/on-policy" ;;
+  rollout) study="$root/artifacts/rollout-loss" ;;
   *) exit 2 ;;
 esac
 test -f "$study/benchmark-complete"
 "$python" examples/h3/audit_motion.py --root "$root" || status=1
+if [[ "$variant" == rollout ]]; then
+  "$python" examples/h3/audit_rollout.py --root "$root" || status=1
+fi
 "$python" examples/h3/audit_motion_checks.py "$study" || status=1
 "$python" examples/h3/audit_motion_crops.py --root "$root"
 if [[ "$variant" == aligned ]]; then

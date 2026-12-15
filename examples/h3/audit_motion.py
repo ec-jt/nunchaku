@@ -84,7 +84,8 @@ def main():
     torch.set_num_threads(4)
     d = motion_study.path(a.root)
     policy = d.name == "on-policy"
-    geometry = policy or d.name == "early-geometry"
+    rollout = d.name == "rollout-loss"
+    geometry = rollout or policy or d.name == "early-geometry"
     energy = d.name == "motion-energy"
     if energy or geometry:
         from motion_energy import targets
@@ -102,7 +103,7 @@ def main():
     assert digest(train / f"{prefix}-{step}.pt") == sel["sha256"]
     requests = read(d / "requests.json")
     old = d.parent / "hand-detail"
-    deployed = None if geometry else load(train / f"validation-{step}.pt")
+    deployed = None if geometry and not rollout else load(train / f"validation-{step}.pt")
     gate = (d.parent / "motion-aligned" if geometry else d) / "gate-v5"
     pairs = load(gate / "pairs.pt")
     assert digest(gate / "pairs.pt") == read(gate / "gate.json")["pairs_sha256"]
@@ -117,7 +118,11 @@ def main():
             assert digest(d / f"fit-{step}/head.pt") == sel["sha256"]
         else:
             assert config["gate_sha256"] == digest(d / "gate.json")
-        previous = read(d.parent / ("early-geometry" if policy else "motion-energy") / "serving-audit.json")
+        prior_run = "early-geometry" if policy else "motion-energy"
+        if rollout:
+            prior_run = "on-policy"
+            assert config["vc_steps"] == config["steps"] == 8
+        previous = read(d.parent / prior_run / "serving-audit.json")
         assert requests == [r["request"] for r in previous["rows"]]
     assert energy == ("energy_gate_sha256" in config)
     if energy:
