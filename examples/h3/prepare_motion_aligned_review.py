@@ -20,19 +20,24 @@ def main():
     energy = folder.name == "motion-energy"
     policy = folder.name == "on-policy"
     ste = folder.name == "ste-rollout"
+    pose = folder.name == "pose-qat"
     rollout = ste or folder.name == "rollout-loss"
-    geometry = policy or rollout or folder.name == "early-geometry"
+    geometry = pose or policy or rollout or folder.name == "early-geometry"
     if energy or geometry:
         prior_run = "motion-energy" if geometry else "motion-aligned"
         if policy:
             prior_run = "early-geometry"
         if rollout:
             prior_run = "rollout-loss" if ste else "on-policy"
+        if pose:
+            prior_run = "ste-rollout"
         prior = read(folder.parent / prior_run / "review/manifest.json")
     previous = folder.parent / "hand-detail"
     audit = read(folder / "serving-audit.json")
     step = audit["selection"]["best_trained_iteration"]
     name = {"early-geometry": "Early geometry", "motion-energy": "Motion energy"}.get(folder.name, "Motion training")
+    if pose:
+        name = "Pose-matched QAT"
     if policy:
         name = "On-policy"
     if rollout:
@@ -75,7 +80,7 @@ def main():
         trained, prompt = cases[(seed, "motion")]
         if is_valid:
             offset = 6104 if geometry else 6103
-            controls = folder.parent / "early-geometry" if policy or rollout else folder
+            controls = folder.parent / "early-geometry" if policy or rollout or pose else folder
             original = controls / f"baseline/pipeline-{seed-offset}.mp4"
             meta = read(original.with_suffix(".json"))
             assert meta["seed"] == seed
@@ -109,7 +114,7 @@ def main():
         if energy or geometry:
             (old,) = [g for g in prior["groups"] if g["title"] == ref["title"]]
             assert old["prompt"] == prompt
-            assert old["clips"][2]["sha256"] == teacher["sha256"]
+            assert old["clips"][3 if pose else 2]["sha256"] == teacher["sha256"]
             anchored = old["clips"][1]
             assert hashlib.sha256(Path(anchored["source"]).read_bytes()).hexdigest() == anchored["sha256"]
             clips.append(
@@ -123,6 +128,9 @@ def main():
                     ),
                 )
             )
+        if pose:
+            clips[1]["note"] = "Step eight uses rank-32 factors trained in the final 16 transformer blocks."
+            clips[-1].update(label="Earlier joint fit", note="Small video corrections in steps four through seven.")
         if policy:
             clips[-1].update(
                 label="Earlier geometry correction",
@@ -148,7 +156,7 @@ def main():
         note = ref["note"] if not is_valid else "Checkpoint-selection scene. Outside the timed benchmark."
         if geometry and seed == 1004:
             note = "Watch the space above the watch crown in frames 56–63 as the grip changes."
-        if (policy or rollout) and seed == 2001:
+        if (policy or rollout or pose) and seed == 2001:
             note = "Listen to the last word, “bag”, at normal speed. Inspect the lips around frame 99."
         groups.append(dict(title=ref["title"], note=note, prompt=prompt, clips=clips, default_choices=[0, 1]))
         if seed in locations:
@@ -173,6 +181,9 @@ def main():
     if ste:
         spec["title"] = "Moving hands · training through FP4 and VC"
         spec["timings"].insert(1, dict(label="Joint training", seconds=audit["joint_timing"]["motion"]["median"]))
+    if pose:
+        spec["blind_pair"] = [0, 1]
+        spec["summary"][0] = "Compare both VC8 versions. Each menu also includes native50 and the prior joint fit."
     (folder / "review-spec.json").write_text(json.dumps(spec, indent=2) + "\n")
 
 

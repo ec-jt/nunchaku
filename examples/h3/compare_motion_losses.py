@@ -48,7 +48,8 @@ def main():
     early = motion_study.path(root)
     policy = early.name == "on-policy"
     ste = early.name == "ste-rollout"
-    rollout = ste or early.name == "rollout-loss"
+    pose = early.name == "pose-qat"
+    rollout = pose or ste or early.name == "rollout-loss"
     geometry = rollout or policy or early.name == "early-geometry"
     previous = folder / "early-geometry"
     torch.set_num_threads(4)
@@ -65,6 +66,8 @@ def main():
                 files.update(rollout=output(folder / "rollout-loss", i))
             if ste:
                 files.update(ste=output(early, i, "joint"), readout=output(early, i))
+            if pose:
+                files.update(pose=output(early, i))
             old, new = [
                 torch.load(f, map_location="cpu", weights_only=True)
                 for f in (files["control"], previous / f"baseline/decoded-{i-4}.pt")

@@ -58,12 +58,12 @@ def by_file(folder, name):
     return indexed
 
 
-def summarize_media(folder, rows):
+def summarize_media(folder, rows, renders=78, voice_clips=12):
     media = by_file(folder, "media.json")
     speech = by_file(folder, "speech.json")
     sync = by_file(folder, "lipsync/results.json")
-    assert len(media) == len(rows) == 78
-    assert len(speech) == 12 and speech.keys() == sync.keys()
+    assert len(media) == len(rows) == renders
+    assert len(speech) == voice_clips and speech.keys() == sync.keys()
     speakers = []
     for i, r in enumerate(rows):
         name = f"pipeline-{i}.mp4"
@@ -98,13 +98,13 @@ def summarize_media(folder, rows):
     )
 
 
-def verify_viewer(folder, rows):
+def verify_viewer(folder, rows, per_group=5):
     review = folder / "review"
     groups = read(review / "manifest.json")["groups"]
     assert len(groups) == 11
     rendered = set()
     for g in groups:
-        assert len(g["clips"]) == 5
+        assert len(g["clips"]) == per_group
         for clip in g["clips"]:
             assert digest(review / clip["file"]) == clip["sha256"]
             assert (review / clip["poster"]).stat().st_size > 0

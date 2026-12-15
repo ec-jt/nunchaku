@@ -17,8 +17,11 @@ class FinalFactors:
         base = Path(os.environ["H3_SVDQ_DIT"]) / "manifest.json"
         if config["base_sha256"] != hashlib.sha256(base.read_bytes()).hexdigest():
             raise ValueError("Factors require the matching base model")
-        if (config["steps"], config["vc_steps"], config["rank"], config["first_block"]) != (8, 8, 32, 42):
+        first = 34 if os.environ.get("H3_MOTION_EXPERIMENT") == "pose" else 42
+        if (config["steps"], config["vc_steps"], config["rank"], config["first_block"]) != (8, 8, 32, first):
             raise ValueError("Unsupported motion configuration")
+        if first == 34 and (config.get("indices") != [7] or not config.get("labels")):
+            raise ValueError("Expected the step-eight pose experiment")
         if os.environ.get("H3_ATTENTION") != "vc" or os.environ.get("H3_MLP_FUSION") != "native":
             raise ValueError("Use VC8 and native interleaved SwiGLU")
         self.step = payload["step"]
@@ -27,7 +30,7 @@ class FinalFactors:
         packer = NunchakuWeightPacker(4)
         names = {
             f"blocks.{i}.{suffix}"
-            for i in range(42, 50)
+            for i in range(first, 50)
             for suffix in ("attn.qkv_proj", "attn.out_proj", "mlp.fc1", "mlp.fc2")
         }
         if set(state) != {name + "." + key for name in names for key in ("down", "up")}:

@@ -1,0 +1,392 @@
+{
+  "scope": "Post hoc, raw FP4 decoder RGB on the three checkpoint-selection scenes. Equal scene weights. Latent anchors excluded. Compare within each metric. Lower error does not establish a better video.",
+  "means": {
+    "control": {
+      "anchored": 0.26196740319331485,
+      "energy": 0.06324099427244316,
+      "energy_error": 0.058784723427379504,
+      "noise_term": 0.004456271126400679,
+      "diagonal_rms_255": 1.0554818212985992
+    },
+    "anchored": {
+      "anchored": 0.3444717526435852,
+      "energy": 0.05605695893367132,
+      "energy_error": 0.05330145089465077,
+      "noise_term": 0.002755507924424213,
+      "diagonal_rms_255": 1.0339161654313405
+    },
+    "energy": {
+      "anchored": 0.4248306254545848,
+      "energy": 0.038086240470875055,
+      "energy_error": 0.03544523040181957,
+      "noise_term": 0.0026410099574907995,
+      "diagonal_rms_255": 1.0556971430778503
+    },
+    "geometry": {
+      "anchored": 0.9168519973754883,
+      "energy": 0.06677218014374375,
+      "energy_error": 0.06677218014374375,
+      "noise_term": 0.0,
+      "diagonal_rms_255": 0.883951723575592
+    },
+    "policy": {
+      "anchored": 1.0785598158836365,
+      "energy": 0.0534742403930674,
+      "energy_error": 0.0534742403930674,
+      "noise_term": 0.0,
+      "diagonal_rms_255": 0.9248476326465607
+    },
+    "rollout": {
+      "anchored": 0.8935194909572601,
+      "energy": 0.05465647000043342,
+      "energy_error": 0.05465647000043342,
+      "noise_term": 0.0,
+      "diagonal_rms_255": 0.9486322204271952
+    },
+    "pose": {
+      "anchored": 0.3998465488354365,
+      "energy": 0.04052528628866033,
+      "energy_error": 0.03478128896191871,
+      "noise_term": 0.005743997480749385,
+      "diagonal_rms_255": 1.1152070264021556
+    }
+  },
+  "rows": [
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "control",
+      "scores": {
+        "anchored": 0.3460162878036499,
+        "energy": 0.027469690889120102,
+        "energy_error": 0.016074353829026222,
+        "noise_term": 0.011395337991416454,
+        "diagonal_rms_255": 1.289133071899414
+      }
+    },
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "anchored",
+      "scores": {
+        "anchored": 0.3807068467140198,
+        "energy": 0.008192338980734348,
+        "energy_error": 0.0002672966511454433,
+        "noise_term": 0.007925041951239109,
+        "diagonal_rms_255": 1.2868292331695557
+      }
+    },
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "energy",
+      "scores": {
+        "anchored": 0.5381125211715698,
+        "energy": 0.009513146243989468,
+        "energy_error": 0.002070344751700759,
+        "noise_term": 0.007442801259458065,
+        "diagonal_rms_255": 1.2638722658157349
+      }
+    },
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "geometry",
+      "scores": {
+        "anchored": 0.6911108493804932,
+        "energy": 0.048100873827934265,
+        "energy_error": 0.048100873827934265,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.8732594847679138
+      }
+    },
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "policy",
+      "scores": {
+        "anchored": 0.8971244692802429,
+        "energy": 0.037955138832330704,
+        "energy_error": 0.037955138832330704,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.9113191366195679
+      }
+    },
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "rollout",
+      "scores": {
+        "anchored": 0.6965393424034119,
+        "energy": 0.0013002442428842187,
+        "energy_error": 0.0013002442428842187,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.1280213594436646
+      }
+    },
+    {
+      "key": "8-0",
+      "index": 8,
+      "arm": "pose",
+      "scores": {
+        "anchored": 0.4659713804721832,
+        "energy": 0.022857755422592163,
+        "energy_error": 0.0056448751129209995,
+        "noise_term": 0.01721288077533245,
+        "diagonal_rms_255": 1.4030309915542603
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "control",
+      "scores": {
+        "anchored": 0.24636021256446838,
+        "energy": 0.15897999703884125,
+        "energy_error": 0.15897999703884125,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.1234532594680786
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "anchored",
+      "scores": {
+        "anchored": 0.2852587103843689,
+        "energy": 0.15847022831439972,
+        "energy_error": 0.15847022831439972,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.0939372777938843
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "energy",
+      "scores": {
+        "anchored": 0.29700714349746704,
+        "energy": 0.1011536717414856,
+        "energy_error": 0.1011536717414856,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.179611325263977
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "geometry",
+      "scores": {
+        "anchored": 0.8232802152633667,
+        "energy": 0.13177338242530823,
+        "energy_error": 0.13177338242530823,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.100030779838562
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "policy",
+      "scores": {
+        "anchored": 1.3813867568969727,
+        "energy": 0.11792083829641342,
+        "energy_error": 0.11792083829641342,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.1734849214553833
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "rollout",
+      "scores": {
+        "anchored": 1.0009522438049316,
+        "energy": 0.15312360227108002,
+        "energy_error": 0.15312360227108002,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.040687084197998
+      }
+    },
+    {
+      "key": "9-0",
+      "index": 9,
+      "arm": "pose",
+      "scores": {
+        "anchored": 0.2590831518173218,
+        "energy": 0.09783008694648743,
+        "energy_error": 0.09783008694648743,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 1.227673888206482
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "control",
+      "scores": {
+        "anchored": 0.19796958565711975,
+        "energy": 0.003234386444091797,
+        "energy_error": 0.0020671093370765448,
+        "noise_term": 0.0011672769905999303,
+        "diagonal_rms_255": 0.7459208369255066
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "control",
+      "scores": {
+        "anchored": 0.1890818327665329,
+        "energy": 0.003312203334644437,
+        "energy_error": 0.0005325294914655387,
+        "noise_term": 0.002779673784971237,
+        "diagonal_rms_255": 0.7617974281311035
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "anchored",
+      "scores": {
+        "anchored": 0.40867820382118225,
+        "energy": 0.002268934389576316,
+        "energy_error": 0.0022321606520563364,
+        "noise_term": 3.67737993656192e-05,
+        "diagonal_rms_255": 0.718665361404419
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "anchored",
+      "scores": {
+        "anchored": 0.32622119784355164,
+        "energy": 0.0007476846221834421,
+        "energy_error": 0.00010149478475796059,
+        "noise_term": 0.0006461898447014391,
+        "diagonal_rms_255": 0.7232986092567444
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "energy",
+      "scores": {
+        "anchored": 0.5030912160873413,
+        "energy": 0.005371757782995701,
+        "energy_error": 0.0052812048234045506,
+        "noise_term": 9.055275586433709e-05,
+        "diagonal_rms_255": 0.7210069298744202
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "energy",
+      "scores": {
+        "anchored": 0.3756532073020935,
+        "energy": 0.0018120490713045,
+        "energy_error": 0.0009421446011401713,
+        "noise_term": 0.0008699044701643288,
+        "diagonal_rms_255": 0.7262087464332581
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "geometry",
+      "scores": {
+        "anchored": 1.037180781364441,
+        "energy": 0.03165055811405182,
+        "energy_error": 0.03165055811405182,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.6503050327301025
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "geometry",
+      "scores": {
+        "anchored": 1.435149073600769,
+        "energy": 0.009234010241925716,
+        "energy_error": 0.009234010241925716,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.706824779510498
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "policy",
+      "scores": {
+        "anchored": 1.1422691345214844,
+        "energy": 0.003683914430439472,
+        "energy_error": 0.003683914430439472,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.7044522762298584
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "policy",
+      "scores": {
+        "anchored": 0.7720673084259033,
+        "energy": 0.005409573670476675,
+        "energy_error": 0.005409573670476675,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.6750254034996033
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "rollout",
+      "scores": {
+        "anchored": 0.8264977335929871,
+        "energy": 0.011516835540533066,
+        "energy_error": 0.011516835540533066,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.6606867909431458
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "rollout",
+      "scores": {
+        "anchored": 1.1396360397338867,
+        "energy": 0.007574291434139013,
+        "energy_error": 0.007574291434139013,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.6936896443367004
+      }
+    },
+    {
+      "key": "10-0",
+      "index": 10,
+      "arm": "pose",
+      "scores": {
+        "anchored": 0.5645614266395569,
+        "energy": 0.0003423095040488988,
+        "energy_error": 0.00030408616294153035,
+        "noise_term": 3.8223333831410855e-05,
+        "diagonal_rms_255": 0.726296603679657
+      }
+    },
+    {
+      "key": "10-1",
+      "index": 10,
+      "arm": "pose",
+      "scores": {
+        "anchored": 0.3844088017940521,
+        "energy": 0.001433723489753902,
+        "energy_error": 0.001433723489753902,
+        "noise_term": 0.0,
+        "diagonal_rms_255": 0.703535795211792
+      }
+    }
+  ]
+}

@@ -1,5 +1,31 @@
 # H3 optimization plan
 
+## Pose-matched training of 47.7 million rank-factor parameters
+
+15 December 2026, branch `codex/h3-pose-qat` on `06f33da`.
+[Analysis and reproduction](POSE_QAT.md) · [Blind review](http://127.0.0.1:8766/pose-qat/?blind=1) · [Labelled review](http://127.0.0.1:8766/pose-qat/)
+
+- [x] Compare 27 native50 hand windows with the same-seed FP4 runs.
+  None passes the local pose and motion test. Reuse the native50
+  input state for step eight. Now 25 pass. Retain 18 windows after
+  visual review and check all 288 synthetic perturbations.
+- [x] Fit the existing rank-32 factors of all four projections in the
+  last 16 blocks for step eight. Update 16 reduces the matched-pose
+  objective by 13.7%, LPIPS by 5.2% and motion error by 5.5%. Four
+  new perturbation failures on ukulele limit the quality claim.
+- [x] Benchmark 51 real requests with VC8 and stereo MP4. Warm medians
+  were 11.516 s current and 11.557 s QAT. Repeats matched exactly.
+  The masked review favored QAT on one violin and two face crops.
+  Fast fingertips still smear. Preserve the default and keep update 16
+  available in the opt-in text-to-video launcher.
+- [x] Rerun dedicated Ref2VA and VDN with one and two reference images.
+  All four matched the prior latents and MP4 bytes exactly.
+  [Reference viewer](http://127.0.0.1:8766/pose-qat-references/)
+- [ ] Validate on new action families and independent human preferences
+  before promotion. Measure when the native and student grips diverge
+  earlier in the schedule. A final-step fit cannot move the preceding
+  seven states.
+
 ## Backpropagation through the FP4 and VC trajectory
 
 15 December 2026, branch `codex/h3-ste-rollout` on `1c5fe16`.
@@ -18,11 +44,9 @@
   watch seed 1004. The final-step edit leaves blurry fingers. Keep
   SMD8, FP4 and VC8 unchanged. Recheck saved one- and two-image outputs
   for both reference routes without modifying either runner.
-- [ ] Before scaling training, establish whether a hand score predicts
-  blinded preferences for actual motion changes on new clips. The
-  current score rewards blur or pinching on two new candidate crops.
-  Separately test whether native50 and SMD8 show the same finger pose
-  before treating a native contour as a geometric target.
+- [x] Check native50 and SMD8 pose correspondence before direct edge
+  supervision. Compare the trained results with randomized side labels.
+  Independent human validation remains open in the current study.
 
 ## Step-five sensitivity with matched SMD8 inputs
 

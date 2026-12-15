@@ -2,8 +2,12 @@
 set -euo pipefail
 root="${H3_RUN_ROOT:-/mnt/nvme0/h3-svdquant-20261211}"
 variant="${H3_MOTION_EXPERIMENT:-aligned}"
-[[ "$variant" == aligned || "$variant" == energy ]] || exit 2
+[[ "$variant" == aligned || "$variant" == energy || "$variant" == pose ]] || exit 2
 study="$root/artifacts/motion-$variant"
+if [[ "$variant" == pose ]]; then
+  study="$root/artifacts/pose-qat"
+  test ! -e "$study/serving"
+fi
 exec 9>"$root/work/h3-gpu-phase.lock"
 flock 9
 test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
