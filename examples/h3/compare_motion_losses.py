@@ -13,12 +13,10 @@ from probe_motion import raw_crop
 from train_motion import check_gate
 
 
-def output(study, index):
+def output(study, index, arm="motion"):
     rows = json.loads((study / "requests.json").read_text())
     (j,) = [
-        j
-        for j, q in enumerate(rows)
-        if q["split"] == "validation" and q["seed"] == 6100 + index and q["arm"] == "motion"
+        j for j, q in enumerate(rows) if q["split"] == "validation" and q["seed"] == 6100 + index and q["arm"] == arm
     ]
     return study / f"serving/decoded-{j}.pt"
 
@@ -49,7 +47,8 @@ def main():
     second = folder / "motion-energy"
     early = motion_study.path(root)
     policy = early.name == "on-policy"
-    rollout = early.name == "rollout-loss"
+    ste = early.name == "ste-rollout"
+    rollout = ste or early.name == "rollout-loss"
     geometry = rollout or policy or early.name == "early-geometry"
     previous = folder / "early-geometry"
     torch.set_num_threads(4)
@@ -63,7 +62,9 @@ def main():
             if policy or rollout:
                 files.update(policy=output(folder / "on-policy", i))
             if rollout:
-                files.update(rollout=output(early, i))
+                files.update(rollout=output(folder / "rollout-loss", i))
+            if ste:
+                files.update(ste=output(early, i, "joint"), readout=output(early, i))
             old, new = [
                 torch.load(f, map_location="cpu", weights_only=True)
                 for f in (files["control"], previous / f"baseline/decoded-{i-4}.pt")

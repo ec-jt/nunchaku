@@ -63,6 +63,8 @@ def main():
     parser.add_argument("--early", type=Path, help="Optional fourth clip from the steps 4–7 intervention")
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--rollout", type=Path)
+    parser.add_argument("--joint", type=Path)
+    parser.add_argument("--readout", type=Path)
     a = parser.parse_args()
     clips = dict(control=a.control, anchored=a.anchored, energy=a.energy)
     if a.early:
@@ -71,6 +73,10 @@ def main():
         clips["policy"] = a.policy
     if a.rollout:
         clips["rollout"] = a.rollout
+    if a.joint:
+        clips["joint"] = a.joint
+    if a.readout:
+        clips["readout"] = a.readout
     profiles = [profile(f) for f in clips.values()]
     rows = []
     for t, c in enumerate(CENTERS):

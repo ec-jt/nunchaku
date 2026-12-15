@@ -1,0 +1,307 @@
+{
+  "rows": [
+    {
+      "seed": 1003,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        920,
+        405,
+        210,
+        160
+      ],
+      "rgb_mae_255": 2.213558201058201,
+      "psnr_vs_control": 37.25556742045893,
+      "control": {
+        "edge": 9.20959236851842,
+        "temporal": 30.93455939625142
+      },
+      "motion": {
+        "edge": 9.172338866963608,
+        "temporal": 30.898957483909783
+      },
+      "relative_change": {
+        "edge": -0.004045076053762919,
+        "temporal": -0.0011508782745407453
+      }
+    },
+    {
+      "seed": 1002,
+      "first_frame": 88,
+      "last_frame_inclusive": 99,
+      "xywh": [
+        1104,
+        376,
+        238,
+        188
+      ],
+      "rgb_mae_255": 1.7636759491030454,
+      "psnr_vs_control": 39.696366396870246,
+      "control": {
+        "edge": 11.647987656483206,
+        "temporal": 35.90749175567812
+      },
+      "motion": {
+        "edge": 11.657724826674409,
+        "temporal": 35.92322724984263
+      },
+      "relative_change": {
+        "edge": 0.0008359529970640711,
+        "temporal": 0.00043822315052177707
+      }
+    },
+    {
+      "seed": 1004,
+      "first_frame": 48,
+      "last_frame_inclusive": 59,
+      "xywh": [
+        790,
+        520,
+        206,
+        156
+      ],
+      "rgb_mae_255": 1.6891941885873925,
+      "psnr_vs_control": 39.66179767058167,
+      "control": {
+        "edge": 5.525559223516975,
+        "temporal": 13.391383820573601
+      },
+      "motion": {
+        "edge": 5.540541557596442,
+        "temporal": 13.364247533918752
+      },
+      "relative_change": {
+        "edge": 0.0027114602293467627,
+        "temporal": -0.0020263989904583113
+      }
+    },
+    {
+      "seed": 2003,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        720,
+        350,
+        182,
+        184
+      ],
+      "rgb_mae_255": 2.197336856983596,
+      "psnr_vs_control": 37.626574176647914,
+      "control": {
+        "edge": 10.433090045544056,
+        "temporal": 31.416164104496083
+      },
+      "motion": {
+        "edge": 10.409151886318323,
+        "temporal": 31.41489915961198
+      },
+      "relative_change": {
+        "edge": -0.0022944457606743907,
+        "temporal": -4.026414172952908e-05
+      }
+    },
+    {
+      "seed": 2002,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        806,
+        198,
+        236,
+        216
+      ],
+      "rgb_mae_255": 1.9597991647485526,
+      "psnr_vs_control": 38.58512178239754,
+      "control": {
+        "edge": 18.685651627582175,
+        "temporal": 36.95963092231667
+      },
+      "motion": {
+        "edge": 18.67421545405625,
+        "temporal": 36.92185424936297
+      },
+      "relative_change": {
+        "edge": -0.0006120296874766451,
+        "temporal": -0.0010221063363186067
+      }
+    },
+    {
+      "seed": 2004,
+      "first_frame": 48,
+      "last_frame_inclusive": 59,
+      "xywh": [
+        626,
+        313,
+        196,
+        190
+      ],
+      "rgb_mae_255": 1.5750880176632056,
+      "psnr_vs_control": 41.10904016153911,
+      "control": {
+        "edge": 4.919568325970869,
+        "temporal": 24.591060511941695
+      },
+      "motion": {
+        "edge": 4.910234142498366,
+        "temporal": 24.540839254044556
+      },
+      "relative_change": {
+        "edge": -0.0018973582343041473,
+        "temporal": -0.002042256692132094
+      }
+    }
+  ],
+  "scope": "Selected moving hands at native resolution from matched MP4s. Spatial and temporal luma difference RMS are descriptive only. No anatomical or teacher ranking.",
+  "joint_rows": [
+    {
+      "seed": 1003,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        920,
+        405,
+        210,
+        160
+      ],
+      "rgb_mae_255": 7.283880621693122,
+      "psnr_vs_control": 26.197476199778933,
+      "control": {
+        "edge": 9.20959236851842,
+        "temporal": 30.93455939625142
+      },
+      "relative_change": {
+        "edge": -0.032287732288370896,
+        "temporal": -0.06184344475343728
+      },
+      "joint": {
+        "edge": 8.912235515638674,
+        "temporal": 29.021459681257422
+      }
+    },
+    {
+      "seed": 1002,
+      "first_frame": 88,
+      "last_frame_inclusive": 99,
+      "xywh": [
+        1104,
+        376,
+        238,
+        188
+      ],
+      "rgb_mae_255": 6.560387984981227,
+      "psnr_vs_control": 26.472749699284055,
+      "control": {
+        "edge": 11.647987656483206,
+        "temporal": 35.90749175567812
+      },
+      "relative_change": {
+        "edge": 0.05247864127654034,
+        "temporal": -0.0021216030498117933
+      },
+      "joint": {
+        "edge": 12.259258222301357,
+        "temporal": 35.831310311658186
+      }
+    },
+    {
+      "seed": 1004,
+      "first_frame": 48,
+      "last_frame_inclusive": 59,
+      "xywh": [
+        790,
+        520,
+        206,
+        156
+      ],
+      "rgb_mae_255": 4.768996521727105,
+      "psnr_vs_control": 30.786287302604528,
+      "control": {
+        "edge": 5.525559223516975,
+        "temporal": 13.391383820573601
+      },
+      "relative_change": {
+        "edge": -0.019548418454295446,
+        "temporal": -0.024134756172965344
+      },
+      "joint": {
+        "edge": 5.417543279621674,
+        "temporal": 13.068186037245464
+      }
+    },
+    {
+      "seed": 2003,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        720,
+        350,
+        182,
+        184
+      ],
+      "rgb_mae_255": 11.153564129107608,
+      "psnr_vs_control": 21.66373120557306,
+      "control": {
+        "edge": 10.433090045544056,
+        "temporal": 31.416164104496083
+      },
+      "relative_change": {
+        "edge": -0.00952874100582235,
+        "temporal": -0.0007332154254836576
+      },
+      "joint": {
+        "edge": 10.333675832609643,
+        "temporal": 31.39312928836514
+      }
+    },
+    {
+      "seed": 2002,
+      "first_frame": 70,
+      "last_frame_inclusive": 81,
+      "xywh": [
+        806,
+        198,
+        236,
+        216
+      ],
+      "rgb_mae_255": 6.410506905210295,
+      "psnr_vs_control": 26.3186664511522,
+      "control": {
+        "edge": 18.685651627582175,
+        "temporal": 36.95963092231667
+      },
+      "relative_change": {
+        "edge": -0.01832543549456478,
+        "temporal": -0.020044246671322985
+      },
+      "joint": {
+        "edge": 18.343228924007008,
+        "temporal": 36.2188029632287
+      }
+    },
+    {
+      "seed": 2004,
+      "first_frame": 48,
+      "last_frame_inclusive": 59,
+      "xywh": [
+        626,
+        313,
+        196,
+        190
+      ],
+      "rgb_mae_255": 6.50281432748538,
+      "psnr_vs_control": 27.77555643848568,
+      "control": {
+        "edge": 4.919568325970869,
+        "temporal": 24.591060511941695
+      },
+      "relative_change": {
+        "edge": -0.004362262996204902,
+        "temporal": -0.059010615138256006
+      },
+      "joint": {
+        "edge": 4.898107875105184,
+        "temporal": 23.139926904229938
+      }
+    }
+  ]
+}

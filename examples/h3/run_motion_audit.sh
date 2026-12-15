@@ -19,12 +19,16 @@ case "$variant" in
   geometry) study="$root/artifacts/early-geometry" ;;
   policy) study="$root/artifacts/on-policy" ;;
   rollout) study="$root/artifacts/rollout-loss" ;;
+  ste) study="$root/artifacts/ste-rollout" ;;
   *) exit 2 ;;
 esac
 test -f "$study/benchmark-complete"
 "$python" examples/h3/audit_motion.py --root "$root" || status=1
 if [[ "$variant" == rollout ]]; then
   "$python" examples/h3/audit_rollout.py --root "$root" || status=1
+fi
+if [[ "$variant" == ste ]]; then
+  "$python" examples/h3/audit_ste.py --root "$root" || status=1
 fi
 "$python" examples/h3/audit_motion_checks.py "$study" || status=1
 "$python" examples/h3/audit_motion_crops.py --root "$root"
@@ -45,7 +49,11 @@ for j,r in enumerate(json.loads((p/'requests.json').read_text())):
         print(p/f'serving/pipeline-{j}.mp4')
 PY
 )
-test "${#speech[@]}" -eq 8
+if [[ "$variant" == ste ]]; then
+  test "${#speech[@]}" -eq 12
+else
+  test "${#speech[@]}" -eq 8
+fi
 "$python" examples/h3/audit_media_acceptance.py --videos "${speech[@]}" --asr --cache "$root/work/hf-cache/hub" \
   --output "$study/speech.json" > "$study/speech.log" 2>&1 &
 pid=$!

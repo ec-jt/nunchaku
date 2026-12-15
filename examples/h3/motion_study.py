@@ -5,6 +5,8 @@ import os
 
 def path(root):
     variant = os.environ.get("H3_MOTION_EXPERIMENT", "aligned")
+    if variant == "ste":
+        return root / "artifacts" / "ste-rollout"
     if variant == "rollout":
         return root / "artifacts" / "rollout-loss"
     if variant == "policy":
@@ -12,5 +14,5 @@ def path(root):
     if variant == "geometry":
         return root / "artifacts" / "early-geometry"
     if variant not in ("aligned", "energy"):
-        raise ValueError("Choose aligned, energy, geometry, policy or rollout")
+        raise ValueError("Choose aligned, energy, geometry, policy, rollout or ste")
     return root / "artifacts" / f"motion-{variant}"

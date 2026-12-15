@@ -47,27 +47,30 @@ def main():
     d = motion_study.path(p.parse_args().root)
     req = json.loads((d / "requests.json").read_text())
     first = {(r["seed"], r["arm"]): d / f"serving/pipeline-{i}.mp4" for i, r in enumerate(req) if r["repeat"] == 0}
-    rows = []
-    for seed, region in REGIONS.items():
-        x, y = [crop(first[seed, arm], region) for arm in ("control", "motion")]
+
+    def compare(seed, region, arm):
+        x, y = crop(first[seed, "control"], region), crop(first[seed, arm], region)
         control, candidate = energy(x), energy(y)
-        rows.append(
-            dict(
-                seed=seed,
-                first_frame=region[0],
-                last_frame_inclusive=region[0] + 11,
-                xywh=region[1:],
-                rgb_mae_255=float(np.abs(y - x).mean()),
-                psnr_vs_control=10 * math.log10(255**2 / max(1e-12, np.square(y - x).mean())),
-                control=control,
-                motion=candidate,
-                relative_change={k: candidate[k] / v - 1 for k, v in control.items()},
-            )
+        return dict(
+            seed=seed,
+            first_frame=region[0],
+            last_frame_inclusive=region[0] + 11,
+            xywh=region[1:],
+            rgb_mae_255=float(np.abs(y - x).mean()),
+            psnr_vs_control=10 * math.log10(255**2 / max(1e-12, np.square(y - x).mean())),
+            control=control,
+            motion=candidate,
+            relative_change={k: candidate[k] / v - 1 for k, v in control.items()},
         )
+
     report = dict(
-        rows=rows,
+        rows=[compare(seed, region, "motion") for seed, region in REGIONS.items()],
         scope="Selected moving hands at native resolution from matched MP4s. Spatial and temporal luma difference RMS are descriptive only. No anatomical or teacher ranking.",
     )
+    if d.name == "ste-rollout":
+        report["joint_rows"] = [compare(seed, region, "joint") for seed, region in REGIONS.items()]
+        for row in report["joint_rows"]:
+            row["joint"] = row.pop("motion")
     (d / "crop-report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 

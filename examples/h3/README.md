@@ -1,6 +1,10 @@
 # Experimental H3 SVDQuant-style NVFP4
 
 The [active plan](PLAN.md) tracks current work, benchmarks and recovery details.
+The [motion-aware training study](STE_ROLLOUT.md) tests higher-precision
+gradients with the deployed FP4 and VC kernels. Both experimental
+corrections remain disabled after the video comparisons.
+
 The [native50/PDD8/SMD8 study](STUDENT_QUALITY.md) compares two matched seeds
 per scene and adds an opt-in SMD8 FP4+VC preset. It measures about 11.2–11.3 s
 through MP4 on eight 5090s, versus 11.0–11.1 s for the current PDD8 control.

@@ -95,6 +95,11 @@ if [[ -n "${H3_STEP5_PRECISION:-}" ]]; then
   [[ "$layout" == sp7 && "$resolution" == 768 && -n "${H3_SMD_ROOT:-}" && "$entrypoint" == benchmark_layout.py ]] || exit 2
   entrypoint=step5_precision.py
 fi
+if [[ -n "${H3_STE_STUDY:-}" ]]; then
+  [[ "$layout" == sp7 && "$resolution" == 768 && -n "${H3_SMD_ROOT:-}" ]] || exit 2
+  [[ "$entrypoint" == benchmark_layout.py || ( "$mode" == resident && "$entrypoint" == benchmark_resident_pipeline.py ) ]] || exit 2
+  entrypoint=ste_resident.py
+fi
 extra=()
 student=()
 if [[ -n "${H3_SMD_ROOT:-}" ]]; then

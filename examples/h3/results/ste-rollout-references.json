@@ -1,0 +1,36 @@
+{
+  "scope": "Rechecked saved one and two image outputs against original fixtures without new generation.",
+  "rows": [
+    {
+      "route": "smd8-ref2va",
+      "count": 1,
+      "mp4": "3c5ef9db236e97e157aa01d53127056e9493efdb7d459d672bcdea46baa6088f",
+      "matches": true
+    },
+    {
+      "route": "vdn-ref2va-like",
+      "count": 1,
+      "mp4": "6bfef353775d9c263924e3988515eefc7b6aff777bcafb12f27e86a71612873b",
+      "matches": true
+    },
+    {
+      "route": "smd8-ref2va",
+      "count": 2,
+      "mp4": "f7d3db784681d9d7bd5bfdfd8a84585622c6d2014933bfc8a72d1d28d1ac1b9a",
+      "matches": true
+    },
+    {
+      "route": "vdn-ref2va-like",
+      "count": 2,
+      "mp4": "e999de9134ebc117d81053da4f7ab50ff25916d2adcfd957d2e7c313da6d656d",
+      "matches": true
+    }
+  ],
+  "code": {
+    "student_quality_control.py": "df7d88718594b69294b58fe9e43251a86358a38c7756e0dcae4e54294052bc6e",
+    "benchmark_reference_routes.py": "4af1935d9b0abd28ed2225ae862bd0b860bb3a4aa4c88c05706980bb89223319",
+    "run_hand_detail_references.sh": "559f5bdb8e2042690b8bdbd84b7e2563081ee0ce50f74a31917ff8f6e78592c9",
+    "decode.py": "d7b0e6fdb4ee807b7abdddebf33260adf615727c78beb1b63c0a9560e3964128",
+    "smd.py": "c749fcf854f162f89105b588cfb87cba5015aa35e521909c3c10481674c8b61a"
+  }
+}

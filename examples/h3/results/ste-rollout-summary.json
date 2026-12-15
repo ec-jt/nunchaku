@@ -1,0 +1,297 @@
+{
+  "training": {
+    "comparisons": {
+      "pairs": 84,
+      "lower_loss": 0,
+      "lower_hand_term": 0
+    },
+    "selection_mean_drift_range": {
+      "video": [
+        0.0995372583468755,
+        0.1044195145368576
+      ],
+      "audio": [
+        0.1537240669131279,
+        0.17340116451183954
+      ]
+    },
+    "joint_accepted": false
+  },
+  "viewer": {
+    "groups": 11,
+    "unique_mp4": 55,
+    "current_run": 30
+  },
+  "review_means": {
+    "joint": {
+      "video_relative_l2": 0.10351485759019852,
+      "audio_relative_l2": 0.18428178317844868,
+      "waveform_relative_l2": 0.5596030782908201,
+      "raw_psnr_vs_control": 32.86886817228063
+    },
+    "final_step": {
+      "video_relative_l2": 0.0001905399258248508,
+      "audio_relative_l2": 0.0,
+      "waveform_relative_l2": 0.0,
+      "raw_psnr_vs_control": 47.38112761987213
+    }
+  },
+  "endpoint_failures": [
+    [
+      "joint",
+      "8-0",
+      "box_3",
+      -0.02888152003288269
+    ],
+    [
+      "joint",
+      "10-0",
+      "pinch",
+      -0.031661778688430786
+    ]
+  ],
+  "media": {
+    "checked": 78,
+    "max_clipping_fraction": 0.0,
+    "min_stereo_difference_rms": 0.0026070713065564632,
+    "syncnet": {
+      "source_commit": "907c0b579c2e2d83f0eae1b2ac9e720cde4e5623",
+      "weight_sha256": {
+        "data/syncnet_v2.model": "961e8696f888fce4f3f3a6c3d5b3267cf5b343100b238e79b2659bff2c605442",
+        "detectors/s3fd/weights/sfd_face.pth": "d54a87c2b7543b64729c9a25eafd188da15fd3f6e02f0ecec76ae1b30d86c491"
+      },
+      "scope": "Upstream face tracking and SyncNet offsets. No universal acceptance threshold or listening-quality claim.",
+      "input_resampled_fps": 25
+    },
+    "speech": [
+      {
+        "position": 18,
+        "seed": 1004,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.38489151000977,
+            "offset_frames_at_25fps": -10,
+            "offset_seconds": -0.4,
+            "confidence": 0.34990978240966797,
+            "minimum_distance": 6.651095390319824
+          }
+        ]
+      },
+      {
+        "position": 19,
+        "seed": 1004,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 148.30987739562988,
+            "offset_frames_at_25fps": -12,
+            "offset_seconds": -0.48,
+            "confidence": 0.36455774307250977,
+            "minimum_distance": 6.592530250549316
+          }
+        ]
+      },
+      {
+        "position": 20,
+        "seed": 1004,
+        "arm": "joint",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.36,
+            "median_face_half_size": 149.9325294494629,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 0.3677678108215332,
+            "minimum_distance": 6.400365352630615
+          }
+        ]
+      },
+      {
+        "position": 27,
+        "seed": 1001,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper bag.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.85942459106445,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.7210497856140137,
+            "minimum_distance": 6.208270072937012
+          }
+        ]
+      },
+      {
+        "position": 28,
+        "seed": 1001,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper bag.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.8653736114502,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.9493627548217773,
+            "minimum_distance": 6.300851345062256
+          }
+        ]
+      },
+      {
+        "position": 29,
+        "seed": 1001,
+        "arm": "joint",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper bag.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 236.91558837890625,
+            "offset_frames_at_25fps": -1,
+            "offset_seconds": -0.04,
+            "confidence": 3.8232622146606445,
+            "minimum_distance": 6.042433261871338
+          }
+        ]
+      },
+      {
+        "position": 54,
+        "seed": 2004,
+        "arm": "joint",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.24,
+            "median_face_half_size": 207.74793243408203,
+            "offset_frames_at_25fps": -9,
+            "offset_seconds": -0.36,
+            "confidence": 0.4533543586730957,
+            "minimum_distance": 7.959824085235596
+          }
+        ]
+      },
+      {
+        "position": 55,
+        "seed": 2004,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.28,
+            "median_face_half_size": 207.40334701538086,
+            "offset_frames_at_25fps": -6,
+            "offset_seconds": -0.24,
+            "confidence": 0.4692955017089844,
+            "minimum_distance": 8.298378944396973
+          }
+        ]
+      },
+      {
+        "position": 56,
+        "seed": 2004,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Look what I found.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 1.28,
+            "median_face_half_size": 207.20147514343262,
+            "offset_frames_at_25fps": -6,
+            "offset_seconds": -0.24,
+            "confidence": 0.4712495803833008,
+            "minimum_distance": 8.213892936706543
+          }
+        ]
+      },
+      {
+        "position": 63,
+        "seed": 2001,
+        "arm": "joint",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper popping.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.4925079345703,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 6.043036460876465,
+            "minimum_distance": 7.989783763885498
+          }
+        ]
+      },
+      {
+        "position": 64,
+        "seed": 2001,
+        "arm": "motion",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper popping.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.50047874450684,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 5.83447265625,
+            "minimum_distance": 8.342175483703613
+          }
+        ]
+      },
+      {
+        "position": 65,
+        "seed": 2001,
+        "arm": "control",
+        "model": "openai/whisper-small",
+        "transcript": "Please bring me the blue paper popping.",
+        "tracks": [
+          {
+            "track": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 5.2,
+            "median_face_half_size": 278.39625358581543,
+            "offset_frames_at_25fps": 1,
+            "offset_seconds": 0.04,
+            "confidence": 5.954689979553223,
+            "minimum_distance": 8.18582534790039
+          }
+        ]
+      }
+    ]
+  }
+}
