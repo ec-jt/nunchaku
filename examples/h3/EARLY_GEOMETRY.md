@@ -185,6 +185,22 @@ At update 12 the ukulele score was 0.9984, marbles 1.0087 and the two
 button scores 0.9525 and 0.9642. The pooled 1.15% improvement mainly
 reflects buttons. [Training record and objective checks](results/early-geometry-training.json).
 
+## Reference regression check
+
+[Reference viewer](http://127.0.0.1:8766/early-geometry-references/) ·
+[Audit](results/early-geometry-references.json)
+
+The dedicated SMD8 Ref2VA and VDN DMD8 FL2VA reference workflows both
+rendered with one and two images at seed 821. They are separate from
+the FP4 VC8 text-to-video benchmark and received no correction head.
+Both dedicated results and two-image VDN reproduced the original video
+and audio tensors and MP4 bytes. The strict check failed for one-image
+VDN. Relative L2 against the original was 0.2694 for video and 0.2284
+for audio. Its MP4 again matched the known alternate output in which
+the glass beside the laptop disappears. All four MP4s matched the most
+recent motion experiment. This repeat does not resolve the older
+one-image discrepancy.
+
 ## Reproduction
 
 This experiment uses the existing H3 host environment and the saved

@@ -21,6 +21,10 @@
 - [x] Check the five company posts, papers and code. The paper benchmarks
   PDD8. Production step count remains undisclosed. [Compute estimates](results/early-geometry-dense-work.json)
   exclude 50 standard dense H3 passes at the MI355X timings under the stated assumptions.
+- [x] Rerun each eight-step reference route with one and two images.
+  [Three of four](results/early-geometry-references.json) matched the original
+  video and audio tensors. One-image VDN reproduced its known alternate clip.
+  Its strict repeatability issue stays open.
 - [ ] Next training study, if pursued, should query a frozen teacher on
   the deployed student's own intermediate states, weight audio and video
   separately and validate complete independent rollouts. Keep eight VC
